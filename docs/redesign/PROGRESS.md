@@ -1,0 +1,52 @@
+# Progress
+
+**Current phase:** 00 — Baseline audit · **Status:** Ready for review · **Approved:** No
+
+| Phase | Description | Status | Approved |
+|---|---|---|---|
+| 00 | Baseline audit | Ready for review | No |
+| 01 | UX strategy | Not started | No |
+| 02 | Personal branding | Not started | No |
+| 03 | Design system | Not started | No |
+| 04A | Navigation and hero | Not started | No |
+| 04B | Selected work | Not started | No |
+| 04C | Homepage completion | Not started | No |
+| 05A | Work overview | Not started | No |
+| 05B | Case study template | Not started | No |
+| 05C | Case study migration | Not started | No |
+| 06A | QA Lab overview | Not started | No |
+| 06B | DocuTrail overview | Not started | No |
+| 06C | Test case explorer | Not started | No |
+| 06D | Reports and documentation | Not started | No |
+| 07A | About and experience | Not started | No |
+| 07B | Skills and expertise | Not started | No |
+| 07C | Contact and services | Not started | No |
+| 08 | Responsive, RTL, themes | Not started | No |
+| 09 | Accessibility, performance, SEO | Not started | No |
+| 10 | Final QA | Not started | No |
+| 11 | Deployment | Not started | No |
+
+Statuses: Not started · Planning · In progress · Ready for review · Revision required · Blocked · Approved.
+
+## Log
+
+- 2026-12-17 — Phase 00 plan approved by Ibrahim (also approved saving docs on a separate branch). Audit performed; docs created on branch `redesign/phase-00`.
+
+## Last completed task
+
+Phase 00 baseline audit and documentation set.
+
+## Next recommended action
+
+Ibrahim reviews Phase 00 (AUDIT.md, CONTENT_INVENTORY.md) and answers the open questions in AUDIT.md §7. Then present the Phase 01 plan.
+
+## Outstanding issues
+
+See AUDIT.md §6 (5 High, 8 Medium, 7 Low; no Critical) and BACKLOG.md.
+
+## Latest verification results (2026-12-17, commit 4f327b4)
+
+- typecheck: pass · build: pass · unit: 18/18 · e2e: 25/25
+- No horizontal overflow at 360–1920 px (EN/AR, light/dark); no console errors
+- axe (WCAG 2.0/2.1/2.2 A+AA tags): one rule fails site-wide, `label-content-name-mismatch` (A-1)
+- Lighthouse lab (local): 100/100/100/100 for home and DocuTrail, mobile and desktop
