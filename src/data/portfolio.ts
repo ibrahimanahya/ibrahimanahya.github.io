@@ -95,6 +95,8 @@ export interface Project {
   href: string | null;
   /** Shown only when visible is true and href is a real, supplied link. */
   visible: boolean;
+  /** A short excerpt copied verbatim from the public repository (never written for the site). */
+  excerpt?: { file: string; lang: string; code: string; note: L };
 }
 
 /** Personal practice projects on GitHub. Not production work. */
@@ -109,6 +111,20 @@ export const futureProjects: Project[] = [
     tools: ['Java', 'Selenium WebDriver', 'TestNG', 'Maven', 'Page Object Model'],
     href: 'https://github.com/ibrahimanahya/AutomationExercise-POM-Framework',
     visible: true,
+    excerpt: {
+      file: 'src/pages/LoginPage.java',
+      lang: 'Java',
+      code: `By EmailAddress = By.cssSelector("input[data-qa='login-email']");
+By LoginButton = By.cssSelector("button[data-qa='login-button']");
+
+public void clickLoginButton() {
+    click(LoginButton);
+}`,
+      note: l(
+        'Locators live in the page object, so a changed selector is fixed in one place, not in every test.',
+        'المحددات داخل كائن الصفحة، فإذا تغيّر محدد يُصلَح في مكان واحد وليس في كل اختبار.',
+      ),
+    },
   },
   {
     id: 'selenium-testng',
@@ -131,6 +147,21 @@ export const futureProjects: Project[] = [
     tools: ['Postman', 'Newman', 'Jenkins', 'Slack'],
     href: 'https://github.com/ibrahimanahya/Postman-API-Testing-Automation',
     visible: true,
+    excerpt: {
+      file: 'Login-collection.json · Login › Tests',
+      lang: 'JavaScript',
+      code: `var jsondata = pm.response.json();
+var token = jsondata.accessToken;
+pm.environment.set("token", token);
+
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});`,
+      note: l(
+        'The login response hands its token to the next requests, so the collection runs as one chain in Newman and Jenkins.',
+        'استجابة تسجيل الدخول تمرّر الرمز للطلبات التالية، فتعمل المجموعة كسلسلة واحدة في Newman وJenkins.',
+      ),
+    },
   },
   {
     id: 'bug-reports',
@@ -467,6 +498,13 @@ export const pages = {
       'المساعد يصوغ، وأنا أقرر، ولا تُعلَّم أي حالة ناجحة دون دليل.',
     ),
     onGithub: l('on GitHub', 'على GitHub'),
+    flagshipTitle: l('Flagship: DocuTrail', 'المشروع الرئيسي: DocuTrail'),
+    tryIt: l('Try it here: pick a risk and see the cases written for it.', 'جرّبه هنا: اختر خطرًا وشاهد الحالات المكتوبة له.'),
+    fromRepo: l('From the repository', 'من المستودع'),
+    viewRepo: l('View the code', 'اطّلع على الكود'),
+    aiWho: l('Who does what', 'من يفعل ماذا'),
+    aiAssistant: l('Assistant', 'المساعد'),
+    aiMe: l('Me', 'أنا'),
     description: l(
       'Work Ibrahim Nahya did outside paid work: DocuTrail, a fictional test design project, practice automation and API projects, and how he uses AI in QA.',
       'أعمال أنجزها ابراهيم نهيا خارج العمل المدفوع: DocuTrail، مشروع وهمي لتصميم الاختبارات، ومشاريع تدريبية في الأتمتة واختبار API، وطريقته في استخدام الذكاء الاصطناعي في الاختبار.',
