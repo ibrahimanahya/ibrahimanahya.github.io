@@ -31,12 +31,12 @@ function Hero() {
         <div className="hero-copy">
           <Monogram size={72} />
           <h1 id="hero-name">{t(site.name)}</h1>
-          <p className="hero-role">{t(site.role)}</p>
+          <p className="hero-role">{t(site.headline)}</p>
           <ul className="hero-facts">
             <li>{t(site.location)}</li>
             <li>{t(site.certification)}</li>
           </ul>
-          <p className="hero-line">{t(ui.hero.line)}</p>
+          <p className="hero-line" data-testid="hero-summary">{t(site.summary)}</p>
           <div className="actions">
             <Link to={href('#work')} className="button button-primary">
               {t(ui.hero.viewWork)}
@@ -52,7 +52,17 @@ function Hero() {
           </div>
           <p className="muted small">{t(ui.hero.audience)}</p>
         </div>
-        <TestPanel caseId={featuredCaseId} />
+        <aside className="glance" aria-labelledby="glance-title" data-testid="hero-glance">
+          <h2 id="glance-title" className="eyebrow">{t(ui.glance.title)}</h2>
+          <dl>
+            {(['role', 'focus', 'cert', 'tools', 'languages'] as const).map((k) => (
+              <div key={k}>
+                <dt>{t(ui.glance[k])}</dt>
+                <dd>{t(ui.glance[`${k}Value` as const])}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
       </div>
     </section>
   );
@@ -119,6 +129,7 @@ function Work() {
               </li>
             </ul>
             <p className="muted small">{t(docutrailText.disclaimer)}</p>
+            <TestPanel caseId={featuredCaseId} />
             <Link to={href('work/docutrail')} className="button button-primary">
               {t(ui.hero.viewWork)}
             </Link>

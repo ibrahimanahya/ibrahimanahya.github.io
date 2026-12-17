@@ -1362,3 +1362,52 @@ html[dir='rtl'] .card::before {
 .report-full section {
   margin-top: 0.5rem;
 }
+
+/* Hero: at-a-glance card */
+.hero-line {
+  max-width: 52ch;
+  font-size: 1.15rem;
+  color: var(--hero-muted);
+}
+.hero-role {
+  font-size: 1.25rem;
+}
+.glance {
+  background: rgb(255 255 255 / 6%);
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 14px;
+  padding: 1.5rem;
+  backdrop-filter: blur(6px);
+}
+.glance .eyebrow {
+  color: var(--hero-accent);
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+.glance dl {
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+.glance dt {
+  font-size: 0.8rem;
+  color: var(--hero-muted);
+  font-weight: 600;
+}
+.glance dd {
+  margin: 0.15rem 0 0;
+  color: var(--hero-ink);
+  font-weight: 500;
+}
+.glance dl > div {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+}
+.glance dl > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.docutrail-card .test-panel {
+  margin: 1rem 0 1.25rem;
+  max-width: 640px;
+}

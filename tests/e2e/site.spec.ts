@@ -20,7 +20,7 @@ async function caseCount(page: Page) {
 }
 
 test.describe('first screen', () => {
-  test('English hero with Not Run test panel', async ({ page }) => {
+  test('English hero with title, summary, and the Not Run panel in Work', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
@@ -28,6 +28,8 @@ test.describe('first screen', () => {
     await expect(page.getByText('Software QA Engineer').first()).toBeVisible();
     await expect(page.getByText('ISTQB Certified', { exact: true })).toBeVisible();
     await expect(page.locator('.hero').getByRole('link', { name: 'View QA Work' })).toBeVisible();
+    await expect(page.getByTestId('hero-summary')).toContainText('ISTQB-certified Software QA Engineer');
+    await expect(page.getByTestId('hero-glance')).toContainText('ISTQB CTFL 4.0.1');
     const panel = page.getByTestId('hero-panel');
     await expect(panel).toContainText('TC-021');
     await expect(panel).toContainText('Not Run');
@@ -48,6 +50,7 @@ test.describe('first screen', () => {
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('ابراهيم نهيا');
+    await expect(page.getByTestId('hero-summary')).toContainText('مهندس ضمان جودة');
     await expect(page.getByTestId('hero-panel')).toContainText('لم يُنفَّذ');
     await expect(page.getByTestId('hero-panel').locator('.code').first()).toHaveAttribute('dir', 'ltr');
     // Preference survives a visit to the root URL.

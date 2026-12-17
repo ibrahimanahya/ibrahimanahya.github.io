@@ -28,6 +28,11 @@ export const site = {
   role: l('Software QA Engineer', 'مهندس ضمان جودة البرمجيات'),
   location: l('Amman, Jordan', 'عمّان، الأردن'),
   certification: l('ISTQB Certified', 'حاصل على شهادة ISTQB'),
+  headline: l('Software QA Engineer · API & Integration Testing', 'مهندس ضمان جودة البرمجيات · اختبار API والتكامل'),
+  summary: l(
+    'ISTQB-certified Software QA Engineer experienced in REST API testing, system integration and release validation for multi-tenant B2B SaaS. Led QA for an integration with an external government platform.',
+    'مهندس ضمان جودة برمجيات حاصل على شهادة ISTQB، بخبرة في اختبار REST API وتكامل الأنظمة والتحقق من جاهزية الإصدارات لمنصات SaaS متعددة المستأجرين. قدت ضمان الجودة لمشروع تكامل مع منصة حكومية خارجية.',
+  ),
   description: l(
     'Software QA Engineer in Amman, Jordan. Manual functional, regression, integration, permissions and Arabic/English localization testing for multi-tenant B2B SaaS.',
     'مهندس ضمان جودة برمجيات في عمّان، الأردن. اختبار يدوي وظيفي وانحداري وتكاملي واختبار صلاحيات وتوطين عربي/إنجليزي لمنصات SaaS متعددة المستأجرين.',
@@ -170,6 +175,19 @@ export const ui = {
       'Open to QA roles with GCC and remote teams, and to freelance test work.',
       'متاح لوظائف ضمان الجودة مع فرق خليجية وفرق عن بُعد، ولمشاريع اختبار مستقلة.',
     ),
+  },
+  glance: {
+    title: l('At a glance', 'نظرة سريعة'),
+    role: l('Current role', 'الدور الحالي'),
+    roleValue: l('Sole QA Engineer, B2B SaaS · Jul 2026 – Present', 'مهندس ضمان الجودة الوحيد، شركة SaaS · منذ تموز 2026'),
+    focus: l('Focus', 'التركيز'),
+    focusValue: l('REST API, integrations, payments, permissions, Arabic/English localization', 'REST API، التكامل، المدفوعات، الصلاحيات، التوطين عربي/إنجليزي'),
+    cert: l('Certification', 'الشهادة'),
+    certValue: l('ISTQB CTFL 4.0.1', 'ISTQB CTFL 4.0.1'),
+    tools: l('Tools', 'الأدوات'),
+    toolsValue: l('Jira, Postman, DevTools, Selenium, TestNG', 'Jira، Postman، DevTools، Selenium، TestNG'),
+    languages: l('Languages', 'اللغات'),
+    languagesValue: l('Arabic (native), English (professional)', 'العربية (اللغة الأم)، الإنجليزية (مهنية)'),
   },
   panel: {
     title: l('Test case from DocuTrail', 'حالة اختبار من DocuTrail'),
