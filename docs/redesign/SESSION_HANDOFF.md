@@ -1,10 +1,10 @@
 # Session handoff
 
-_Last updated: 2026-12-17 (end of Phase 00 session)._
+_Last updated: 2026-12-17 (end of Phase 01 work)._
 
 ## Current state
 
-- **Phase:** 00 approved 2026-12-17. **Current:** 01 — UX strategy and IA, plan presented, awaiting approval.
+- **Phase:** 00 approved. **Current:** 01 — UX strategy and IA, **Ready for review** (branch `redesign/phase-01`, built on `redesign/phase-00`).
 - **Branch:** `redesign/phase-00` (docs only). `main` is untouched and equals the live site (commit `4f327b4`).
 - **Code changes:** none. Only `docs/redesign/**` was added.
 
@@ -27,6 +27,8 @@ _Last updated: 2026-12-17 (end of Phase 00 session)._
 | Static route pages, 404, sitemap | `scripts/postbuild.mjs` |
 | CI and manual deploy | `.github/workflows/ci.yml` |
 | Audit | `docs/redesign/baseline/AUDIT.md` |
+| IA, journeys, routes | `docs/redesign/IA.md` |
+| Wireframes | `docs/redesign/wireframes/` |
 
 ## Tests executed this session (commit 4f327b4)
 
@@ -36,16 +38,16 @@ Local e2e needs: `PW_CHROME_PATH=/usr/bin/google-chrome npm run test:e2e`.
 
 ## Open questions for Ibrahim
 
-All Phase 00 questions answered (see DECISIONS D-006…D-009). Portrait received (400×400 JPEG) in project files `portfolio/redesign/assets/portrait-original.jpg`; Ibrahim confirmed using this version (D-010). Not added to the repo until Phase 04A.
+All Phase 00 questions answered (see DECISIONS D-006…D-010). Open: **D-011** DocuTrail location (A `/lab/docutrail/` recommended, or B keep `/work/docutrail/`); work-preference wording for recruiters (Phase 02). Portrait received (400×400 JPEG) in project files `portfolio/redesign/assets/portrait-original.jpg`; Ibrahim confirmed using this version (D-010). Not added to the repo until Phase 04A.
 
 ## Immediate next steps
 
-1. Wait for Ibrahim to approve the Phase 01 plan.
-2. Then produce Phase 01 deliverables on branch `redesign/phase-01` (docs only).
+1. Ibrahim reviews `IA.md`, the migration matrix in `CONTENT_INVENTORY.md`, and `wireframes/`; decides D-011.
+2. On approval: mark 01 Approved; present the Phase 02 plan; wait.
 
 ## How to resume in a new session
 
-1. Clone the repo and check out `redesign/phase-00` (or the latest `redesign/*` branch).
+1. Clone the repo and check out the latest `redesign/phase-*` branch (now `redesign/phase-01`).
 2. Read `docs/redesign/MASTER_PLAN.md`, `PROGRESS.md`, this file, and `DECISIONS.md`.
 3. Run `git status`; `npm ci`; `npm run build`; `npm test`.
 4. Identify the next unapproved phase in PROGRESS.md, summarize the state, present that phase's plan, and wait for approval.

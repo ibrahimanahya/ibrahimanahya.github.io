@@ -1,0 +1,19 @@
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,sans-serif;color:#333;background:#fff}
+.note{background:#fffbe6;border-bottom:1px solid #e6d98a;padding:6px 16px;font-size:12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+header{border-bottom:1px solid #ccc}.bar{display:flex;align-items:center;gap:24px;height:64px}
+.wm{font-weight:700}.nav{display:flex;gap:20px;margin-inline-start:auto}.nav span.cur{text-decoration:underline;text-decoration-thickness:2px}
+.tool{border:1px dashed #999;padding:2px 8px;font-size:12px}.menu{display:none}
+.b{background:#eee;border:1px solid #bbb;padding:10px;color:#555}.b.dk{background:#d6d6d6}.b.ln{background:#fff;border-style:dashed}
+.lbl{font:600 11px/1.2 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;color:#777;margin:0 0 6px}
+h1,h2,h3{margin:0 0 8px;color:#222}h1{font-size:44px}h2{font-size:28px}h3{font-size:18px}
+section{padding:56px 0;border-bottom:1px solid #eee}
+.g{display:grid;gap:24px}.c12{grid-template-columns:repeat(12,1fr)}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.row{display:flex;gap:12px;flex-wrap:wrap}.btn{border:2px solid #444;padding:8px 14px;font-weight:600}.btn.p{background:#444;color:#fff}
+.portrait{aspect-ratio:1;background:#cfcfcf;border:1px solid #aaa;display:grid;place-items:center;max-width:220px}
+.line{height:10px;background:#ddd;margin:8px 0}.w60{width:60%}.w80{width:80%}.w40{width:40%}
+footer{padding:32px 0;background:#f3f3f3}
+.tag{display:inline-block;border:1px solid #999;padding:0 6px;font-size:11px;margin-inline-end:6px}
+@media (max-width:700px){.wrap{padding:0 16px}.nav,.tool.t{display:none}.menu{display:inline-block;margin-inline-start:auto}
+ .c12{grid-template-columns:1fr}.s3,.s4,.s5,.s6,.s7,.s8,.s12{grid-column:auto}h1{font-size:32px}h2{font-size:22px}section{padding:32px 0}.portrait{max-width:120px}.hide-m{display:none}.pfirst{order:-1}.pfirst .portrait{max-width:96px}}

@@ -109,3 +109,56 @@ Each has: title, area/technique, risk, my role, observed, approach, completed ve
 | X-03 | `portfolio/preview/*.png` | Earlier preview screenshots from the build thread. |
 
 No content has been removed or changed in Phase 00.
+
+---
+
+## Migration matrix (Phase 01, pending approval)
+
+Destination URLs assume D-011 option A (DocuTrail under `/lab/`). Under option B, replace `/lab/docutrail/` with `/work/docutrail/`. "Home" = also summarized on the home page. Every ID above has a row; nothing is deleted.
+
+| ID | Destination | Home | Built in phase |
+|---|---|---|---|
+| C-01 Name | Global (header wordmark, hero, footer, meta) | Yes | 04A |
+| C-02 Role | Global | Yes | 04A |
+| C-03 Headline | Home hero (rewritten) | Yes | 02 → 04A |
+| C-04 Location | `/about/`, `/contact/`, footer | Footer | 04A/07 |
+| C-05 ISTQB | Hero credibility line, `/about/` | Yes | 04A |
+| C-06 Summary | `/about/` intro (reworded per D-009) | Short form | 02 → 07A |
+| C-07 Hero line (unused) | Candidate hero copy | Maybe | 02 |
+| C-08 Audience line | Recruiter half: hero; freelance half: `/contact/#services` | Recruiter half | 02 → 04A/07C |
+| C-09 At-a-glance | Hero credibility line + `/about/` facts | Partly | 04A/07A |
+| C-10 Portrait / monogram | Hero, `/about/`; monogram retired as main identity (kept as favicon) | Yes | 04A |
+| C-11 Metadata | Per page, reviewed | — | 09 |
+| S-01…S-03 | `/work/<slug>/` | Yes (selected work) | 04B, 05C |
+| S-04, S-05 | `/work/<slug>/` | No (linked from "All 5") | 05C |
+| S-06 Work section texts | `/work/` intro | Short | 02 → 05A |
+| S-07 Story labels | Case study template | — | 05B |
+| D-01 DocuTrail intro + disclaimer | `/lab/docutrail/`, `/lab/` | 2 lines + label | 06A/06B |
+| D-02 Stats | `/lab/docutrail/`, `/lab/` | "52 designed · 0 executed" | 06B |
+| D-03 TC-021 panel | `/lab/docutrail/` (sample case) | No (moved off home) | 06B |
+| D-04 Why + techniques | `/lab/docutrail/#why` | No | 06B |
+| D-05 Risk matrix | `/lab/docutrail/#why` | No | 06B/06D |
+| D-06 Decision table | `/lab/docutrail/#why`; linked from payment case study | No | 06B/06D |
+| D-07 Explorer | `/lab/docutrail/cases/` | No | 06C |
+| D-08 Case pages | `/lab/docutrail/cases/TC-0xx/` | No | 06C |
+| D-09 Requirement pages + RTM | `/lab/docutrail/requirements/` (+ `/REQ-xx/`) | No | 06D |
+| D-10 Illustrative reports | `/lab/docutrail/reports/` (+ `/BUG-00x/`) | No | 06D |
+| D-11 Bug template | `/lab/docutrail/reports/#bug-template` | No | 06D |
+| D-12 Summary template | `/lab/docutrail/reports/` | No | 06D |
+| D-13 Workbook | Same file path; linked from `/lab/docutrail/` and `/reports/#files` | No | 06D |
+| D-14 CSVs | Unchanged | — | — |
+| G-01…G-04 | `/lab/` practice projects | Compact list | 06A |
+| AI-01 | `/lab/ai-workflow/`; teaser on `/lab/` | No | 06A |
+| E-01, E-02 Experience | `/about/#experience` | Current + previous role, one line each | 07A |
+| E-03 Education | `/about/` | No | 07A |
+| E-04 Certificates | `/about/` | ISTQB only | 07A |
+| E-05 Languages | `/about/`, hero credibility line | "Arabic & English" | 07A |
+| E-06 Skills | `/about/#skills`, linked to evidence | No | 07B |
+| K-01 Services | `/contact/#services` | One-line link | 07C |
+| K-02 Contact intro | `/contact/` | Short | 07C |
+| K-03 Contact links | `/contact/`, footer, home contact block | Email, LinkedIn | 04C/07C |
+| K-04 CV | Header (every page), hero, `/about/`, `/contact/`, footer | Yes | 04A |
+| U-01 UI strings | Global; new strings for new pages | — | 04–07 |
+| U-02 Footer | New footer | — | 04C |
+| U-03 Value labels | Unchanged | — | — |
+| U-04 Content guide | Updated after routes change | — | 10 |

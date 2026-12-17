@@ -1,11 +1,11 @@
 # Progress
 
-**Current phase:** 01 — UX strategy and IA · **Status:** Planning · **Approved:** No
+**Current phase:** 01 — UX strategy and IA · **Status:** Ready for review · **Approved:** No
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
 | 00 | Baseline audit | Approved | Yes (2026-12-17) |
-| 01 | UX strategy | Planning | No |
+| 01 | UX strategy | Ready for review | No |
 | 02 | Personal branding | Not started | No |
 | 03 | Design system | Not started | No |
 | 04A | Navigation and hero | Not started | No |
@@ -34,13 +34,15 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 00 approved by Ibrahim. Answers: name "ابراهيم نهيا"; phone/WhatsApp stay public; reword the government-integration line (he worked as sole QA); portrait coming; recruitment is the homepage goal. Phase 01 plan presented.
 
+- 2026-12-17 — Phase 01 plan approved by Ibrahim. Delivered IA.md, migration matrix (CONTENT_INVENTORY), 15 wireframes on branch `redesign/phase-01`. D-011 (DocuTrail location) awaiting Ibrahim.
+
 ## Last completed task
 
-Phase 00 baseline audit and documentation set.
+Phase 01 IA, journeys, route strategy, migration matrix and wireframes.
 
 ## Next recommended action
 
-Ibrahim approves the Phase 01 plan; then produce the Phase 01 deliverables.
+Ibrahim reviews Phase 01 and decides D-011. Then present the Phase 02 (personal branding and content) plan.
 
 ## Outstanding issues
 
