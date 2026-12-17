@@ -311,3 +311,20 @@ Status values: Not run · Pass · Fail · Partial · Not applicable. "Baseline" 
 | Lighthouse (mobile) | `/` 99/100/100/100, `/ar/` 96/100/100/100 (LCP 2.6 s), TC-001 99/100/100/100, AR case study 97/100/100/100. CLS 0 on all |
 | Keyboard | 18 pages (EN/AR home, work, case study, QA Lab, AI workflow, DocuTrail overview, explorer, case, requirements, reports, report, About, Contact, 404) at 1280 and 390 px: every tab stop visible with a focus ring, no positive tabindex, the closed phone menu takes no focus |
 | Meta | 176 route pages: 0 duplicate titles, 0 duplicate descriptions, longest description 197 characters |
+
+## Phase 10 checks (2026-12-17)
+
+| Check | Result |
+|---|---|
+| Typecheck and build | pass; 176 route pages, 160 redirect pages, 404, sitemap 30 URLs |
+| Unit | 32/32 |
+| e2e | 81/81 locally (twice) and 81/81 in a clean clone with `npm ci`, `CI=1` and a fresh preview server |
+| CV text | `scripts/verify_cv_pdf.py`: OK (1 page, 3,874 characters) |
+| axe | 26 pages (EN/AR home, work, 2 case studies, QA Lab, AI workflow, DocuTrail overview, explorer, case, requirements, requirement, reports, report, About, Contact, 404) × 390/1280 × light/dark = 104 scans: 0 violations |
+| All routes | 176 route pages at 360 and 1280 px: no horizontal overflow, no console errors |
+| Width sweep | 15 pages × EN/AR × light/dark × 320/390/768/1280 = 240 checks: clean |
+| Lighthouse (mobile) | English: home, work, 2 case studies, QA Lab, AI workflow, DocuTrail overview, explorer, reports, TC-001, About, Contact: 99. Arabic: home 96, case study 97, QA Lab 97, About 97, Contact 97 (CLS 0.026), explorer 96. Accessibility, best practices, SEO: 100 on all 17 |
+| Unchanged files | `public/downloads/*`, `src/content/docutrail/*`, `.github/workflows/ci.yml`: identical to `main` |
+| Content | 0 bilingual strings removed since 04C; 70 added or changed (COPY_DECK) |
+| npm audit | shipped dependencies 0; dev 3 (vitest 3), D-067 |
+| Not checked | Firefox and WebKit (not installable here, B-09); a real phone |

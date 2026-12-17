@@ -317,3 +317,9 @@ Nothing was deleted from `src/data/portfolio.ts`. Added: `sections.labPreview`, 
 |---|---|---|
 | Favicon, Apple touch icon, social preview image | `public/` | Redrawn in the new palette, same text (D-063) |
 | Detail-page descriptions (new text) | `docutrailText.meta.caseDetail`, `requirementDetail`, `reportDetail` | New wording, EN/AR (D-065) |
+
+## Phase 10 status (2026-12-17)
+
+| Item | Where now | Status |
+|---|---|---|
+| All content from `main` | See Phases 04A–09 tables above | Kept; no bilingual string removed since 04C (script check) |

@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 10 — Full regression and documentation · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
+**Current phase:** 11 — Deployment · **Status:** Waiting · **Approved:** No. Needs Ibrahim's explicit go-ahead (master prompt; D-045)
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
@@ -23,8 +23,8 @@
 | 07C | Contact and services | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
 | 08 | Responsive, RTL, themes | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
 | 09 | Accessibility, performance, SEO | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
-| 10 | Final QA | In progress | Approved in advance (D-045) |
-| 11 | Deployment | Not started | No |
+| 10 | Final QA | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
+| 11 | Deployment | Waiting for go-ahead | No |
 
 Statuses: Not started · Planning · In progress · Ready for review · Revision required · Blocked · Approved.
 
@@ -88,13 +88,15 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 09 done (approved in advance, D-045). Fonts: each language now preloads its own two body font files (400 and 600) from `postbuild.mjs`; the Arabic case study's layout shift went from 0.127 to 0 and every measured page is at CLS 0 (D-062). Icons: favicon, Apple touch icon and the social preview image redrawn in the new palette with the same text (D-063). Old home anchors `/#experience`, `/#skills`, `/#hero-glance` and `/#personal-projects` now go to their new place on About and QA Lab (D-064, B-24). DocuTrail detail pages each have their own description, in the static page and in the app; before, 74 pages per language shared one (D-065). Sitemap keeps detail pages out (D-065, B-06). Prerendering is deferred (D-066, B-07). In-app links to a #section now wait up to 10 frames for the new page before scrolling, which removed a flaky redirect test. Keyboard: 18 pages × 2 widths tabbed through, every stop visible with a focus ring, no positive tabindex.
 
+- 2026-12-17 — Phase 10 done (approved in advance, D-045): full regression on the final code. Unit 32/32; e2e 81/81 (twice locally, and once in a clean clone with `npm ci` and `CI=1`, the same steps as the CI workflow); CV text check OK; axe on 26 pages × 2 widths × 2 themes (104 scans), 0 violations; all 176 route pages at 360 and 1280 px with no overflow and no console errors; width sweep at 320/390/768/1280 (240 checks) clean; Lighthouse mobile on 17 pages: English 99, Arabic 96–97, accessibility, best practices and SEO 100 on all; meta: 0 duplicate titles or descriptions. Downloads (CV PDF, DocuTrail workbook), DocuTrail CSV data and the CI workflow are byte-identical to `main`. String check against the end of 04C: 70 strings added or changed, 0 removed; the 27 written by Claude are listed in COPY_DECK. `npm audit`: 0 in the shipped site (`--omit=dev`); 3 in the test runner (vitest 3) stay open (D-067, B-15).
+
 ## Last completed task
 
-Phase 09 Accessibility, performance and SEO (see QA_CHECKLIST "Phase 09 checks").
+Phase 10 Final QA (see QA_CHECKLIST "Phase 10 checks").
 
 ## Next recommended action
 
-Phase 10 (Full regression and documentation), approved in advance (D-045).
+Ask Ibrahim once whether to deploy (Phase 11). Deploying means: merge `redesign/phase-10` (which contains every phase branch) into `main`, then run the CI workflow by hand with `deploy=true`. Nothing is deployed before he says yes.
 
 ## Outstanding issues
 

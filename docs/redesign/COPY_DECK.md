@@ -142,3 +142,45 @@ Arabic: عمل مهني مُجهَّل · مشروع وهمي · مشروع تد
 | `/about/` description | Experience, education, certificates, languages and skills of Ibrahim Nahya, Software QA Engineer in Amman. | خبرة ابراهيم نهيا، مهندس ضمان جودة البرمجيات في عمّان، وتعليمه وشهاداته ولغاته ومهاراته. |
 | `/contact/` description | How to reach Ibrahim Nahya for QA roles or freelance testing: email, LinkedIn, WhatsApp and phone. | طرق التواصل مع ابراهيم نهيا لوظائف ضمان الجودة أو الاختبار المستقل: البريد الإلكتروني ولينكدإن وواتساب والهاتف. |
 | Footer landmark names | Site · Contact links | الموقع · روابط التواصل |
+
+## Strings added in Phases 05A–09 (2026-12-17)
+
+Compared with the end of Phase 04C: 70 strings added or changed in `src/data/portfolio.ts`, none removed.
+
+### Written by Claude (27; not in the Phase 02 deck, Ibrahim may revise)
+
+| Key | English | Arabic |
+|---|---|---|
+| `caseStudy.youAreHere` | You are here | أنت هنا |
+| `caseStudy.summary` | Summary | الملخص |
+| `caseStudy.outcome` | Outcome so far | النتيجة حتى الآن |
+| `caseStudy.next` | Next case study | دراسة الحالة التالية |
+| `caseStudy.all` | All case studies | كل دراسات الحالة |
+| `caseStudy.contact` | Hiring for a QA role? Email me: | تبحث عن مهندس ضمان جودة؟ راسلني: |
+| `caseStudy.moved` | This page moved to | نُقلت هذه الصفحة إلى |
+| `docutrailText.inside.title` | Inside the project | داخل المشروع |
+| `docutrailText.inside.cases` | All {n} test cases, with search and filters by module, category and priority. | كل حالات الاختبار ({n})، مع البحث والتصفية حسب الوحدة والفئة والأولوية. |
+| `docutrailText.inside.requirements` | {n} requirements, each with the cases that cover it. | {n} متطلبًا، ولكل منها الحالات التي تغطيه. |
+| `docutrailText.inside.reports` | {n} example bug reports, the bug report template and the test summary template. | {n} تقارير أخطاء نموذجية، وقالب تقرير الخطأ، وقالب ملخص الاختبار. |
+| `docutrailText.statsTitle` | In numbers | بالأرقام |
+| `docutrailText.sample.title` | A sample test case | نموذج حالة اختبار |
+| `docutrailText.sample.open` | Open the full case | افتح الحالة كاملة |
+| `docutrailText.meta.cases` | Search and filter the 52 designed test cases of DocuTrail, a fictional project. None was executed. | ابحث وصفِّ حالات الاختبار الـ52 المصممة لمشروع DocuTrail الوهمي. لم يُنفَّذ أي منها. |
+| `docutrailText.meta.caseDetail` | A designed test case from DocuTrail, a fictional project. Not executed. | حالة اختبار مصممة من مشروع DocuTrail الوهمي. لم تُنفَّذ. |
+| `docutrailText.meta.requirementDetail` | A requirement from DocuTrail, a fictional project, with the test cases designed for it. | متطلب من مشروع DocuTrail الوهمي مع حالات الاختبار المصممة له. |
+| `docutrailText.meta.reportDetail` | An illustrative bug report written for DocuTrail, a fictional project. Not from a real test run. | تقرير خطأ توضيحي كُتب لمشروع DocuTrail الوهمي، وليس من تنفيذ حقيقي. |
+| `pages.work.description` | Five anonymized case studies from my work as a QA engineer: billing, bulk processing, integrations, tenant data and localization. | خمس دراسات حالة مُجهَّلة من عملي كمهندس ضمان جودة: الفوترة، والمعالجة المجمّعة، والتكامل، وبيانات المستأجرين، والتوطين. |
+| `pages.lab.description` | Work Ibrahim Nahya did outside paid work: DocuTrail, a fictional test design project, practice automation and API projects, and how he uses AI in QA. | أعمال أنجزها ابراهيم نهيا خارج العمل المدفوع: DocuTrail، مشروع وهمي لتصميم الاختبارات، ومشاريع تدريبية في الأتمتة واختبار API، وطريقته في استخدام الذكاء الاصطناعي في الاختبار. |
+| `pages.lab.homeLink` | See the whole QA Lab | اطّلع على مختبر الجودة كاملًا |
+| `pages.about.cvNote` | One page, PDF. | صفحة واحدة، بصيغة PDF. |
+| `pages.contact.hiringText` | Email or LinkedIn works best. My CV is a one-page PDF. | البريد الإلكتروني أو لينكدإن هما الأفضل. سيرتي الذاتية ملف PDF من صفحة واحدة. |
+| `pages.contact.examples` | Examples of how I test: | أمثلة على طريقتي في الاختبار: |
+| `skillGroups[core].evidence[1].label` | DocuTrail test design | تصميم اختبارات DocuTrail |
+| `skillGroups[training].evidence[0].label` | Practice projects in the QA Lab | المشاريع التدريبية في مختبر الجودة |
+| `skillsText.seeIt` | Where to see it: | أين تراها: |
+
+### Taken from this deck (43)
+
+`caseStudy.problem`, `caseStudy.role`, `pages.work.title`, `pages.work.intro`, `pages.work.anonNote`, `pages.work.listLabel`, `pages.lab.title`, `pages.lab.intro`, `pages.lab.docutrailIntro`, `pages.lab.docutrailLimits`, `pages.lab.practiceIntro`, `pages.lab.aiTeaser`, `pages.lab.onGithub`, `pages.about.intro[0]`, `pages.about.intro[1]`, `pages.about.howTitle`, `pages.about.how`, `pages.about.cvTitle`, `pages.contact.servicesTitle`, `pages.contact.startTitle`, `pages.contact.start`, `sections.selectedWork.all`, `skillGroups[core].evidence[0].label`, `skillGroups[learning].detail`, `skillGroups[ai].evidence[0].label`, `stories[payment-disabled-service].summary.problem`, `stories[payment-disabled-service].summary.role`, `stories[payment-disabled-service].summary.outcome`, `stories[bulk-splitting-ownership].summary.problem`, `stories[bulk-splitting-ownership].summary.role`, `stories[bulk-splitting-ownership].summary.outcome`, `stories[partial-external-sync].summary.problem`, `stories[partial-external-sync].summary.role`, `stories[partial-external-sync].summary.outcome`, `stories[tenant-validation].summary.problem`, `stories[tenant-validation].summary.role`, `stories[tenant-validation].summary.outcome`, `stories[localization-name-parsing].summary.problem`, `stories[localization-name-parsing].summary.role`, `stories[localization-name-parsing].summary.outcome`, `ui.glance.toolsValue`, `ui.glance.practice`, `ui.glance.practiceValue`.
+
+`ui.glance.toolsValue` changed to "Jira, Postman, Chrome DevTools" in 07A (D-058).
