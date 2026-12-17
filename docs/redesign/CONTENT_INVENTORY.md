@@ -75,7 +75,7 @@ Each has: title, area/technique, risk, my role, observed, approach, completed ve
 
 | # | Content | Current location | Proposed location | Status |
 |---|---|---|---|---|
-| E-01 | QA Engineer, B2B SaaS (name withheld), Amman, Jul 2026–Present, 6 bullets (sole QA, testing types, Scrum with devs and CEO, DevTools, bilingual Jira defects, AI drafting under review, mentored a QA intern) | `experience[0]`; home | About | Baseline |
+| E-01 | QA Engineer, Fekra for Artificial Intelligence (named from Phase 04A, D-025; was "B2B SaaS, name withheld"), Amman, Jul 2026–Present, 6 bullets (sole QA, testing types, Scrum with devs and CEO, DevTools, bilingual Jira defects, AI drafting under review, mentored a QA intern) | `experience[0]`; home | About | Baseline |
 | E-02 | QA Trainee, university training center, Oct 2025–Jan 2026, 3 bullets | `experience[1]`; home | About | Baseline |
 | E-03 | B.A. Sports Management and Training, The Hashemite University, 2018–2022 | `education` | About | Baseline |
 | E-04 | Certificates: ISTQB CTFL 4.0.1 (Feb 2026); QA field training (Apr 2026); Manual + Selenium course (Dec 2025); QA Automation with AI: Playwright, n8n (in progress) | `certificates` | About | Baseline |
@@ -162,3 +162,24 @@ Destination URLs assume D-011 option A (DocuTrail under `/lab/`). Under option B
 | U-02 Footer | New footer | — | 04C |
 | U-03 Value labels | Unchanged | — | — |
 | U-04 Content guide | Updated after routes change | — | 10 |
+
+## Phase 04A status (2026-12-17)
+
+Nothing was deleted from `src/data/portfolio.ts` except interface strings that no element uses any more (`ui.nav.experience`, `ui.nav.skills`, `ui.nav.home`, `ui.nav.close`, `ui.lang.switchLabel`, `ui.hero.line`, `ui.hero.contact`). Their replacements are noted below.
+
+| ID | Where it is now | Status |
+|---|---|---|
+| C-01 Name | Header wordmark, line above the hero headline, page title, footer | Live (04A) |
+| C-02 Role | Hero line "Software QA Engineer, Amman"; page title and meta unchanged | Live (04A) |
+| C-03 Old headline "Software QA Engineer · API & Integration Testing" | Not shown. Kept in `site.headline`. Replaced by the approved headline H-B (C-07 rewritten). | Kept in data; About decides in 07A |
+| C-04 Location | Hero line (Amman), experience, footer | Live |
+| C-05 "ISTQB Certified" pill | Replaced by "ISTQB CTFL 4.0.1" in the hero credibility list. `site.certification` kept. | Live (04A) |
+| C-06 Summary (incl. external government platform line) | Not shown on home. Kept in `site.summary`. Reworded version goes to About intro (COPY_DECK §7, D-009). | Kept in data → 07A |
+| C-07 Unused hero line | Rewritten into the approved headline H-B (`ui.hero.headline`) | Live (04A) |
+| C-08 Audience line | Recruiter half: hero availability line (new approved copy). Freelance half: kept in `ui.hero.audience`; the home page still shows the "Freelance QA services" block; moves to Contact. | Recruiter half live; freelance half → 07C |
+| C-09 At-a-glance card | Not shown. Kept in `ui.glance` (role, focus, certification, tools, languages). Role and focus are now covered by the hero intro; certification by the credibility list. | Kept in data → 07A (About facts; B-03 qualifier) |
+| C-10 Portrait / monogram | Portrait in the hero (`public/images/portrait.webp`, `.jpg`). Monogram component removed; "IN" remains in the favicon (B-16). | Live (04A) |
+| New: employer name | Hero intro and experience entry only (D-025), guarded by a unit test | Live (04A) |
+| New: figures 500+ / 750+ | Hero credibility list (Q-1, D-030), guarded by a unit test | Live (04A) |
+| U-01 Nav labels | Work · QA Lab · About · Contact; CV (PDF); language link "عربي" / "English" | Live (04A) |
+| Hero "Contact" button | Removed from the hero (IA §5: at most two calls to action). Contact stays in the nav and the home Contact section. | Changed (04A) |

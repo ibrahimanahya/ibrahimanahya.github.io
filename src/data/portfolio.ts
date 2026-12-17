@@ -6,9 +6,14 @@
  * - DocuTrail numbers are NOT typed here: they are derived from the CSV files
  *   in src/data/docutrail.ts.
  *
- * Public boundary: no employer, partner or product names, no production
+ * Public boundary: no partner, product or customer names, no production
  * figures, no internal rules, endpoints or ticket keys. Professional stories
  * are anonymized and generalized. See docs/CONTENT-GUIDE.ar.md.
+ * Exceptions approved by Ibrahim (docs/redesign/DECISIONS.md):
+ * - D-025: the current employer is named in the hero and in experience only,
+ *   never inside a professional story.
+ * - Q-1 (Phase 02): two personal work-volume figures from the CV (500+ defect
+ *   reports, 750+ tickets verified), shown in the hero.
  */
 
 export type Lang = 'en' | 'ar';
@@ -40,9 +45,12 @@ export const site = {
 };
 
 export const assets = {
-  /** Set to a local path such as '/images/portrait.webp' once a portrait is supplied. */
-  portrait: null as string | null,
-  monogram: 'IN',
+  /** Supplied by Ibrahim (400 × 400). Shown next to his name, so the alt text is empty. */
+  portrait: {
+    webp: '/images/portrait.webp',
+    jpg: '/images/portrait.jpg',
+    size: 400,
+  } as { webp: string; jpg: string; size: number } | null,
   favicon: '/favicon.svg',
   ogImage: '/og-image.png',
   cv: {
@@ -58,8 +66,8 @@ export const assets = {
 export const visibility = {
   /** Public CV PDF: generated from approved content, text verified (scripts/build_cv_pdf.py). */
   cvDownload: true,
-  /** Personal production metrics stay off until Ibrahim approves exact wording. */
-  personalMetrics: false,
+  /** Ibrahim approved the two CV figures in Phase 02 (Q-1). Off hides them from the hero. */
+  personalMetrics: true,
   education: true,
   certificates: true,
   services: true,
@@ -145,17 +153,16 @@ export const ui = {
   skip: l('Skip to content', 'تخطَّ إلى المحتوى'),
   nav: {
     work: l('Work', 'الأعمال'),
-    experience: l('Experience', 'الخبرة'),
-    skills: l('Skills', 'المهارات'),
+    lab: l('QA Lab', 'مختبر الجودة'),
+    about: l('About', 'عني'),
     contact: l('Contact', 'التواصل'),
+    cv: l('CV (PDF)', 'السيرة الذاتية (PDF)'),
     menu: l('Menu', 'القائمة'),
-    close: l('Close menu', 'إغلاق القائمة'),
     primary: l('Main navigation', 'التنقل الرئيسي'),
-    home: l('Ibrahim Nahya, home', 'ابراهيم نهيا، الصفحة الرئيسية'),
   },
   lang: {
-    switchTo: l('العربية', 'English'),
-    switchLabel: l('Switch to Arabic', 'التبديل إلى الإنجليزية'),
+    /** Visible text is the accessible name (WCAG 2.5.3). */
+    switchTo: l('عربي', 'English'),
   },
   theme: {
     label: l('Theme', 'المظهر'),
@@ -163,14 +170,36 @@ export const ui = {
     light: l('Light', 'فاتح'),
     dark: l('Dark', 'داكن'),
   },
+  /** Button on the home DocuTrail block (unchanged until Phase 04B). */
+  viewQaWork: l('View QA Work', 'شاهد أعمال الاختبار'),
+  /** Home hero: copy approved in Phase 02 (COPY_DECK §1, headline H-B), employer per D-025. */
   hero: {
-    line: l(
-      'I test what happens when a payment goes through, a sync stops halfway, or a tenant’s permissions change.',
-      'أختبر ما يحدث عندما تمر عملية دفع، أو تتوقف مزامنة في منتصفها، أو تتغير صلاحيات أحد المستأجرين.',
+    role: l('Software QA Engineer, Amman', 'مهندس ضمان جودة البرمجيات، عمّان'),
+    headline: l(
+      'I test what happens when a payment goes through, a sync stops halfway, or a document ends up with the wrong owner.',
+      'أختبر ما يحدث عندما تمر عملية دفع، أو تتوقف مزامنة في منتصفها، أو ينتهي مستند عند المالك الخطأ.',
     ),
-    viewWork: l('View QA Work', 'شاهد أعمال الاختبار'),
-    contact: l('Contact', 'تواصل معي'),
-    downloadCv: l('Download CV', 'تحميل السيرة الذاتية'),
+    intro: l(
+      'I’m the only QA engineer at Fekra for Artificial Intelligence, a B2B SaaS company in Amman. I test from the requirement to the release: APIs and integrations, payments, permissions between tenants, and how the product behaves in Arabic and English.',
+      'أعمل مهندس ضمان الجودة الوحيد في شركة فكرة للذكاء الاصطناعي، وهي شركة برمجيات B2B في عمّان. أختبر من المتطلب حتى الإطلاق: واجهات API والتكامل، والمدفوعات، والصلاحيات بين المستأجرين، وسلوك المنتج بالعربية والإنجليزية.',
+    ),
+    /** Credibility line. Figures come from the CV and show only when visibility.personalMetrics is on. */
+    proofLabel: l('Credentials and work volume', 'الشهادة وحجم العمل'),
+    proof: [
+      { id: 'istqb', strong: l('ISTQB CTFL 4.0.1', 'ISTQB CTFL 4.0.1'), rest: null, figure: false },
+      { id: 'defects', strong: l('500+', 'أكثر من 500'), rest: l('bilingual defect reports', 'تقرير خلل ثنائي اللغة'), figure: true },
+      { id: 'tickets', strong: l('750+', 'أكثر من 750'), rest: l('tickets verified', 'تذكرة تحققت منها'), figure: true },
+    ],
+    availability: l(
+      'Open to QA roles in Amman, remote, or with relocation, including the GCC.',
+      'متاح لوظائف ضمان الجودة في عمّان، أو عن بُعد، أو مع الانتقال إلى بلد آخر، بما في ذلك دول الخليج.',
+    ),
+    viewWork: l('View selected work', 'شاهد أعمالًا مختارة'),
+    downloadCv: l('Download CV (PDF)', 'تحميل السيرة الذاتية (PDF)'),
+    /**
+     * Earlier hero lines, kept until their new homes are built (CONTENT_INVENTORY C-08):
+     * the freelance half moves to Contact (services) in Phase 07.
+     */
     audience: l(
       'Open to QA roles with GCC and remote teams, and to freelance test work.',
       'متاح لوظائف ضمان الجودة مع فرق خليجية وفرق عن بُعد، ولمشاريع اختبار مستقلة.',
@@ -508,7 +537,7 @@ export const experience = [
   {
     id: 'qa-engineer',
     title: l('QA Engineer', 'مهندس ضمان جودة'),
-    org: l('B2B SaaS company (name withheld)', 'شركة برمجيات B2B (الاسم محجوب)'),
+    org: l('Fekra for Artificial Intelligence', 'فكرة للذكاء الاصطناعي'),
     location: l('Amman, Jordan', 'عمّان، الأردن'),
     dates: l('Jul 2026 – Present', 'تموز 2026 – حتى الآن'),
     current: true,

@@ -1,6 +1,8 @@
 /* ==================================================================
    Foundation styles and core components — Phase 03.
-   Depends on tokens.css. Not imported by the app yet.
+   Depends on tokens.css. Not imported by the app yet: its element rules would
+   restyle pages that are rebuilt in later phases. Header, buttons and the hero
+   moved to chrome.css, which the app imports from Phase 04A.
    Principles: hairline rules instead of boxes, few radii, no shadows,
    accent used for links, focus and small markers only.
    ================================================================== */
@@ -82,28 +84,7 @@ a:active { color: var(--color-text); }
   .grid > * { grid-column: 1 / -1; }
 }
 
-/* ---- Buttons ---- */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
-  min-height: var(--target-min);
-  padding: var(--space-2) var(--space-5);
-  font: inherit; font-weight: var(--weight-semibold); font-size: var(--step-0);
-  line-height: 1.2;
-  text-decoration: none;
-  border-radius: var(--radius-2);
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
-}
-.btn-primary { background: var(--color-ink-button); color: var(--color-on-ink); }
-.btn-primary:hover { background: var(--color-accent-hover); color: var(--color-on-accent); text-decoration: none; }
-.btn-primary:active { background: var(--color-accent); }
-.btn-secondary { background: transparent; color: var(--color-text); border-color: var(--color-border-strong); }
-.btn-secondary:hover { border-color: var(--color-text); color: var(--color-text); background: var(--color-sunken); text-decoration: none; }
-.btn-secondary:active { background: var(--color-border); }
-.btn[aria-disabled='true'], .btn:disabled {
-  cursor: not-allowed; background: var(--color-sunken); color: var(--color-text-muted); border-color: var(--color-border);
-}
+/* Buttons: moved to chrome.css in Phase 04A. */
 
 /* ---- Honesty labels (text first, small square marker, no pills) ---- */
 .label {
@@ -122,35 +103,7 @@ a:active { color: var(--color-text); }
 .label-proposed { color: var(--color-warning); padding-inline: 0; }
 .label-proposed::before { background: transparent; border: 1.5px dashed currentColor; }
 
-/* ---- Site header ---- */
-.site-header { border-bottom: var(--rule); background: var(--color-bg); }
-.site-header .bar { display: flex; align-items: center; gap: var(--space-5); min-height: 4rem; }
-.wordmark { font-family: var(--font-display); font-weight: var(--weight-semibold); color: var(--color-text); text-decoration: none; font-size: var(--step-1); letter-spacing: var(--tracking-tight); }
-.wordmark:hover { color: var(--color-text); text-decoration: none; }
-.nav { display: flex; gap: var(--space-5); margin-inline-start: auto; list-style: none; padding: 0; margin-block: 0; }
-.nav a { color: var(--color-text); text-decoration: none; padding-block: var(--space-2); border-bottom: 2px solid transparent; }
-.nav a:hover { border-bottom-color: var(--color-border-strong); }
-.nav a[aria-current='page'] { border-bottom-color: var(--color-accent); }
-.header-tools { display: flex; align-items: center; gap: var(--space-4); font-size: var(--step--1); }
-.header-tools a { color: var(--color-text); }
-.lang-link { font-family: 'Segoe UI', Tahoma, 'Geeza Pro', 'Noto Sans Arabic', sans-serif; } /* system Arabic: avoids downloading the Arabic web font on English pages for one word */
-.lang-link[lang='en'] { font-family: var(--font-sans); }
-
-/* Theme control: one compact segmented control */
-.segmented { display: inline-flex; border: 1px solid var(--color-border-strong); border-radius: var(--radius-2); padding: 2px; }
-.segmented button {
-  font: inherit; font-size: var(--step--1); color: var(--color-text-muted);
-  background: none; border: 0; border-radius: var(--radius-1);
-  min-height: 2rem; padding: 0 var(--space-3); cursor: pointer;
-}
-.segmented button:hover { color: var(--color-text); }
-.segmented button[aria-pressed='true'] { background: var(--color-text); color: var(--color-bg); }
-
-.menu-btn { display: none; }
-@media (max-width: 1023px) {
-  .nav, .header-tools .hide-mobile { display: none; }
-  .menu-btn { display: inline-flex; margin-inline-start: auto; }
-}
+/* Site header and theme control: moved to chrome.css in Phase 04A. */
 
 /* ---- Editorial list (replaces card grids) ---- */
 .index-list { list-style: none; margin: 0; padding: 0; border-top: var(--rule-strong); }
@@ -218,7 +171,7 @@ td.num, th.num { text-align: end; }
 .timeline li::before { content: ''; position: absolute; inset-inline-start: -5px; top: 0.6em; width: 9px; height: 9px; background: var(--color-bg); border: 2px solid var(--color-text); }
 .timeline li.current::before { background: var(--color-accent); border-color: var(--color-accent); }
 
-/* ---- Portrait ---- */
+/* ---- Portrait (generic; the hero version lives in chrome.css) ---- */
 .portrait { width: clamp(72px, 12vw, 200px); aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-2); }
 
 /* ---- Footer ---- */

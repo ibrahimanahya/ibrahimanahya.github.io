@@ -1,6 +1,8 @@
 # SHA-256 of lowercase private words (employer, product, partner and training-provider names).
 # Words are never stored in plain text. Add more with: printf '%s' word | sha256sum
-0244796c6ed49de3025b8898975cd35eb424489f78d03bbc25ce1954ae6185f4
+# 2026-12-17 (Phase 04A): the current employer's name was removed from this list because
+# Ibrahim approved naming it in the hero and experience (docs/redesign/DECISIONS.md D-025).
+# Case studies still must not name it; tests/unit/content.test.ts checks that.
 8fdcd86698a147bc647c836b3e0a655df2574d685ecae300e7e629741136df86
 519247e6626d40d5718159436b36eb9c170e9f5ec43c6261f39348673ea15e6d
 90e5a895ec29c421b756946d114008c3ea62da66f96fb5a878f24f274e92e20a

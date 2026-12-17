@@ -17,3 +17,8 @@
 @media (max-width:899px){.hero-demo{grid-template-columns:1fr}.hero-demo .portrait{order:-1}}
 .mock-mobile{width:390px;max-width:100%;border:var(--rule-strong)}
 .cols-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:var(--space-7)}
+
+/* Phase 04A: the real header keeps its nav inside a menu panel; the preview header does not. */
+@media (max-width: 1023px) {
+  .site-header .nav, .header-tools .hide-mobile { display: none; }
+}

@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 04A — Navigation and hero · **Status:** Planning · **Approved:** No
+**Current phase:** 04A — Navigation and hero · **Status:** Ready for review · **Approved:** No
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
@@ -8,7 +8,7 @@
 | 01 | UX strategy | Approved | Yes (2026-12-17) |
 | 02 | Personal branding | Approved | Yes (2026-12-17) |
 | 03 | Design system | Approved | Yes (2026-12-17) |
-| 04A | Navigation and hero | Planning | No |
+| 04A | Navigation and hero | Ready for review | No |
 | 04B | Selected work | Not started | No |
 | 04C | Homepage completion | Not started | No |
 | 05A | Work overview | Not started | No |
@@ -46,19 +46,28 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 03 approved. Ibrahim allows naming his employer, FekraAI, on the site (D-025; hero and experience only). Phase 04A plan presented.
 
+- 2026-12-17 — Phase 04A plan approved (Arabic employer name «فكرة للذكاء الاصطناعي» confirmed). Implemented on `redesign/phase-04a`: IBM Plex fonts, tokens wired into the app, old stylesheet bridged, new header and mobile menu, new hero with portrait and approved copy, employer named in hero and experience, privacy denylist updated, tests updated and added. Ready for review.
+
 ## Last completed task
 
-Phase 03 design system (tokens, components, preview, tests).
+Phase 04A navigation and hero (see QA_CHECKLIST "Phase 04A checks").
 
 ## Next recommended action
 
-Ibrahim approves the Phase 04A plan.
+Ibrahim reviews Phase 04A (approve, request revisions, or split). Then the Phase 04B plan (selected work on the home page).
 
 ## Outstanding issues
 
 See AUDIT.md §6 (5 High, 8 Medium, 7 Low; no Critical) and BACKLOG.md.
 
-## Latest verification results (2026-12-17, commit 4f327b4)
+## Latest verification results (2026-12-17, Phase 04A, branch `redesign/phase-04a`)
+
+- typecheck: pass · build: pass · unit: 30/30 · e2e: 30/30 (Chrome, desktop + Pixel 7 projects)
+- No horizontal overflow and no console errors: all 162 route pages at 360 and 1280 px; 7 key pages × EN/AR × 5 widths × 2 themes
+- axe (WCAG 2.0/2.1/2.2 A+AA tags, all impacts): 0 violations in 36 scans (9 pages × light/dark × 390/1280, menu open on phones)
+- Lighthouse lab (local, one run each): home mobile 98/100/100/100, desktop 100s; Arabic home mobile 97; DocuTrail mobile 98
+
+## Baseline verification results (2026-12-17, commit 4f327b4)
 
 - typecheck: pass · build: pass · unit: 18/18 · e2e: 25/25
 - No horizontal overflow at 360–1920 px (EN/AR, light/dark); no console errors

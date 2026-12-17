@@ -1,0 +1,199 @@
+/* ==================================================================
+   Site chrome — Phase 04A.
+   Header, buttons and the home hero. Imported by the app after the old
+   stylesheet (src/main.tsx), so these class rules win over old element rules.
+   Uses tokens.css only. No shadows, no gradients, no pills.
+   ================================================================== */
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-5);
+  font: inherit; font-weight: var(--weight-semibold); font-size: var(--step-0);
+  line-height: 1.2;
+  text-decoration: none;
+  border-radius: var(--radius-2);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.btn-primary { background: var(--color-ink-button); color: var(--color-on-ink); }
+.btn-primary:hover { background: var(--color-accent-hover); color: var(--color-on-accent); text-decoration: none; }
+.btn-primary:active { background: var(--color-accent); }
+.btn-secondary { background: transparent; color: var(--color-text); border-color: var(--color-border-strong); }
+.btn-secondary:hover { border-color: var(--color-text); color: var(--color-text); background: var(--color-sunken); text-decoration: none; }
+.btn-secondary:active { background: var(--color-border); }
+.btn[aria-disabled='true'], .btn:disabled {
+  cursor: not-allowed; background: var(--color-sunken); color: var(--color-text-muted); border-color: var(--color-border);
+}
+
+/* ---- Site header ---- */
+.site-header {
+  position: sticky; top: 0; z-index: 20;   /* also the containing block of the mobile menu */
+  background: var(--color-bg);
+  border-bottom: var(--rule);
+}
+.site-header .bar { display: flex; align-items: center; gap: var(--space-5); min-height: 4rem; }
+.wordmark {
+  margin-inline-end: auto;
+  font-family: var(--font-display); font-weight: var(--weight-semibold); font-size: var(--step-1);
+  letter-spacing: var(--tracking-tight); white-space: nowrap;
+  color: var(--color-text); text-decoration: none;
+  display: inline-flex; align-items: center; min-height: var(--target-min);
+}
+.wordmark:hover { color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-border-strong); text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+
+.menu-panel { display: flex; align-items: center; gap: var(--space-6); }
+.nav { display: flex; gap: var(--space-5); list-style: none; margin: 0; padding: 0; }
+.nav a {
+  display: inline-flex; align-items: center; min-height: var(--target-min);
+  color: var(--color-text); text-decoration: none;
+}
+.nav a:hover { text-decoration: underline; text-decoration-color: var(--color-border-strong); text-decoration-thickness: 1px; text-underline-offset: 0.45em; }
+/* Current page or area: a visible marker, not colour alone. */
+.nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.45em; }
+
+.header-tools { display: flex; align-items: center; gap: var(--space-4); font-size: 0.9375rem; }
+.lang-link, .cv-link {
+  display: inline-flex; align-items: center; min-height: var(--target-min);
+  color: var(--color-text); text-decoration: none; white-space: nowrap;
+}
+.lang-link:hover, .cv-link:hover { color: var(--color-accent); text-decoration: underline; text-underline-offset: 0.3em; }
+/* System Arabic font for the one word "عربي": avoids downloading the Arabic web font on English pages. */
+.lang-link { font-family: 'Segoe UI', Tahoma, 'Geeza Pro', 'Noto Sans Arabic', sans-serif; }
+.lang-link[lang='en'] { font-family: var(--font-sans); }
+.cv-link { font-weight: var(--weight-semibold); }
+
+/* Theme control: one compact segmented control */
+.segmented { display: inline-flex; border: 1px solid var(--color-border-strong); border-radius: var(--radius-2); padding: 2px; }
+.segmented button {
+  font: inherit; font-size: var(--step--1); color: var(--color-text-muted);
+  background: none; border: 0; border-radius: var(--radius-1);
+  min-height: 2rem; padding: 0 var(--space-3); cursor: pointer;
+}
+.segmented button:hover { color: var(--color-text); }
+.segmented button[aria-pressed='true'] { background: var(--color-text); color: var(--color-bg); }
+
+.menu-btn {
+  display: none; align-items: center; gap: var(--space-2);
+  min-height: var(--target-min); padding: 0 var(--space-4);
+  font: inherit; font-size: 0.9375rem; font-weight: var(--weight-semibold); white-space: nowrap;
+  color: var(--color-text); background: transparent;
+  border: 1px solid var(--color-border-strong); border-radius: var(--radius-2);
+  cursor: pointer;
+}
+.menu-btn:hover { border-color: var(--color-text); background: var(--color-sunken); }
+.menu-icon, .menu-icon::before, .menu-icon::after {
+  display: block; width: 14px; height: 2px; background: currentColor; position: relative;
+}
+.menu-icon::before, .menu-icon::after { content: ''; position: absolute; inset-inline-start: 0; }
+.menu-icon::before { top: -5px; }
+.menu-icon::after { top: 5px; }
+.menu-btn[aria-expanded='true'] .menu-icon { background: transparent; }
+.menu-btn[aria-expanded='true'] .menu-icon::before { top: 0; transform: rotate(45deg); }
+.menu-btn[aria-expanded='true'] .menu-icon::after { top: 0; transform: rotate(-45deg); }
+
+.cv-link-bar { display: none; }
+
+@media (max-width: 1023px) {
+  .site-header .bar { gap: var(--space-4); }
+  .wordmark { font-size: 1.0625rem; }
+  .menu-btn { display: inline-flex; }
+  .cv-link-bar { display: inline-flex; font-size: 0.9375rem; }
+  .cv-link-tools { display: none; }
+  .menu-panel {
+    display: none;
+    position: absolute; inset-inline: 0; top: 100%;
+    max-height: calc(100vh - 4rem); overflow-y: auto;
+    flex-direction: column; align-items: stretch; gap: var(--space-5);
+    padding: var(--space-2) var(--gutter) var(--space-6);
+    background: var(--color-bg);
+    border-bottom: var(--rule-strong);
+  }
+  .menu-panel.is-open { display: flex; }
+  .nav { flex-direction: column; gap: 0; }
+  .nav a { display: flex; min-height: 3rem; font-size: var(--step-1); border-bottom: var(--rule); }
+  .header-tools { justify-content: space-between; flex-wrap: wrap; font-size: var(--step-0); }
+}
+@media (max-width: 359px) {
+  .site-header .bar { gap: var(--space-3); }
+  .menu-btn { padding: 0 var(--space-3); }
+}
+
+/* ---- Home hero ----
+   Large screens: two columns (text | portrait and credibility list).
+   Small screens: the two wrappers dissolve (display: contents) and one grid
+   orders the parts: portrait beside the name, then title, intro, list, buttons.
+   Only non-interactive items move, so focus order follows the DOM. */
+.hero { padding-block: var(--space-6) var(--space-7); border-bottom: var(--rule); }
+.hero-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'portrait kicker'
+    'title title'
+    'intro intro'
+    'proof proof'
+    'actions actions'
+    'avail avail';
+  column-gap: var(--space-4);
+  align-items: start;
+}
+.hero-main, .hero-side { display: contents; }
+.hero-portrait { grid-area: portrait; display: block; }
+.hero-portrait img {
+  display: block; width: 3.5rem; height: auto; aspect-ratio: 1; object-fit: cover;
+  border-radius: var(--radius-2); background: var(--color-sunken);
+}
+.hero-kicker {
+  grid-area: kicker; align-self: center;
+  margin: 0; font-size: var(--step-0); line-height: 1.35; color: var(--color-text-muted);
+}
+.hero-name { color: var(--color-text); font-weight: var(--weight-semibold); }
+.hero-title {
+  grid-area: title;
+  margin: var(--space-5) 0 var(--space-4);
+  font-size: clamp(1.75rem, 1.25rem + 2.1vw, 2.75rem);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  font-weight: var(--weight-semibold);
+  max-width: 21em;
+}
+.hero-intro { grid-area: intro; margin: 0 0 var(--space-4); max-width: 62ch; }
+.hero-proof {
+  grid-area: proof;
+  list-style: none; margin: 0 0 var(--space-5); padding: 0;
+  display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4);
+  font-size: 0.9375rem; color: var(--color-text-muted);
+}
+.hero-proof strong { color: var(--color-text); font-weight: var(--weight-semibold); }
+.hero-actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.hero-availability { grid-area: avail; margin: var(--space-4) 0 0; font-size: 0.9375rem; color: var(--color-text-muted); max-width: 62ch; }
+
+@media (max-width: 599px) {
+  .hero-sep { display: none; }
+  .hero-name, .hero-role { display: block; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { width: 100%; }
+}
+
+@media (min-width: 900px) {
+  .hero { padding-block: var(--space-8); }
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) 13.5rem;
+    grid-template-areas: none;
+    column-gap: clamp(2.5rem, 6vw, 6rem);
+  }
+  .hero-main, .hero-side { display: block; }
+  .hero-title { margin-top: var(--space-4); }
+  .hero-intro { font-size: var(--step-1); }
+  .hero-portrait img { width: 100%; max-width: 200px; }
+  /* The credibility line becomes a short list under the portrait. */
+  .hero-proof { flex-direction: column; gap: 0; margin: var(--space-5) 0 0; border-top: var(--rule-strong); }
+  .hero-proof li { padding-block: var(--space-3); border-bottom: var(--rule); }
+}
+
+@media print {
+  .site-header, .btn, .menu-btn { display: none; }
+}

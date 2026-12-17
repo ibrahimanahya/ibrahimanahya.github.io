@@ -50,13 +50,38 @@ describe('bilingual content', () => {
     for (const s of portfolio.stories) expect(s.proposedRetest.length).toBeGreaterThan(0);
   });
 
-  it('keeps personal metrics off and has no Swagger claim', () => {
-    expect(portfolio.visibility.personalMetrics).toBe(false);
+  it('has no Swagger claim', () => {
     expect(JSON.stringify(portfolio)).not.toMatch(/swagger/i);
   });
 
-  it('has no metric-style figures in editorial content', () => {
-    expect(JSON.stringify(portfolio)).not.toMatch(/\b\d{2,}\s*\+/);
+  // Ibrahim approved two figures from his CV for the hero (Phase 02, Q-1). Any other figure needs his approval.
+  it('has no metric-style figures except the two approved CV figures', () => {
+    const json = JSON.stringify(portfolio);
+    const en = [...json.matchAll(/\b\d{2,}\s*\+/g)].map((m) => m[0].replace(/\s/g, ''));
+    const ar = [...json.matchAll(/أكثر من (\d+)/g)].map((m) => `${m[1]}+`);
+    for (const f of [...en, ...ar]) expect(['500+', '750+'], f).toContain(f);
+    expect(new Set(en)).toEqual(new Set(['500+', '750+']));
+    expect(new Set(ar)).toEqual(new Set(['500+', '750+']));
+  });
+
+  // D-025: the employer is named in the hero and in experience only, never in a professional story.
+  it('names the current employer only in the hero intro and the experience entry', () => {
+    const name = /fekra|فكرة للذكاء/i;
+    const { ui, experience, stories, ...rest } = portfolio;
+    const { hero, ...uiRest } = ui;
+    const { intro, ...heroRest } = hero;
+    expect(intro.en).toMatch(name);
+    expect(intro.ar).toMatch(name);
+    expect(experience[0].org.en).toMatch(name);
+    expect(experience[0].org.ar).toMatch(name);
+    expect(JSON.stringify(stories)).not.toMatch(name);
+    expect(JSON.stringify(experience.slice(1))).not.toMatch(name);
+    expect(JSON.stringify({ ...experience[0], org: null })).not.toMatch(name);
+    expect(JSON.stringify(rest)).not.toMatch(name);
+    expect(JSON.stringify(uiRest)).not.toMatch(name);
+    expect(JSON.stringify(heroRest)).not.toMatch(name);
+    for (const f of files(join(root, 'src'), ['.ts', '.tsx', '.css', '.csv']).filter((f) => !f.endsWith('portfolio.ts')))
+      expect(readFileSync(f, 'utf8'), f).not.toMatch(name);
   });
 });
 

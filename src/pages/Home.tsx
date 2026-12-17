@@ -1,6 +1,5 @@
 import { Link } from '../lib/router';
 import { useLang } from '../lib/i18n';
-import { Monogram } from '../components/Layout';
 import { Badge, TestPanel } from '../components/Cases';
 import { docutrail } from '../data/docutrail';
 import {
@@ -23,46 +22,59 @@ import {
   visibility,
 } from '../data/portfolio';
 
+function Portrait() {
+  const p = assets.portrait;
+  if (!p) return null;
+  return (
+    <picture className="hero-portrait">
+      <source srcSet={p.webp} type="image/webp" />
+      {/* Decorative: the name is right next to it. */}
+      <img src={p.jpg} alt="" width={p.size} height={p.size} decoding="async" />
+    </picture>
+  );
+}
+
 function Hero() {
   const { t, href } = useLang();
+  const proof = ui.hero.proof.filter((item) => !item.figure || visibility.personalMetrics);
   return (
-    <section className="hero" aria-labelledby="hero-name">
+    <section className="hero" aria-labelledby="hero-title">
       <div className="container hero-grid">
-        <div className="hero-copy">
-          <Monogram size={72} />
-          <h1 id="hero-name">{t(site.name)}</h1>
-          <p className="hero-role">{t(site.headline)}</p>
-          <ul className="hero-facts">
-            <li>{t(site.location)}</li>
-            <li>{t(site.certification)}</li>
-          </ul>
-          <p className="hero-line" data-testid="hero-summary">{t(site.summary)}</p>
-          <div className="actions">
-            <Link to={href('#work')} className="button button-primary">
+        <div className="hero-main">
+          <p className="hero-kicker">
+            <span className="hero-name">{t(site.name)}</span>
+            <span className="hero-sep"> · </span>
+            <span className="hero-role">{t(ui.hero.role)}</span>
+          </p>
+          <h1 id="hero-title" className="hero-title">
+            {t(ui.hero.headline)}
+          </h1>
+          <p className="hero-intro" data-testid="hero-summary">
+            {t(ui.hero.intro)}
+          </p>
+          <div className="hero-actions">
+            <Link to={href('#work')} className="btn btn-primary">
               {t(ui.hero.viewWork)}
             </Link>
-            <Link to={href('#contact')} className="button">
-              {t(ui.hero.contact)}
-            </Link>
             {visibility.cvDownload && (
-              <a href={assets.cv.path} download={assets.cv.fileName} className="button button-ghost" data-testid="cv-download">
+              <a href={assets.cv.path} download={assets.cv.fileName} className="btn btn-secondary" data-testid="cv-download">
                 {t(ui.hero.downloadCv)}
               </a>
             )}
           </div>
-          <p className="muted small">{t(ui.hero.audience)}</p>
+          <p className="hero-availability">{t(ui.hero.availability)}</p>
         </div>
-        <aside className="glance" aria-labelledby="glance-title" data-testid="hero-glance">
-          <h2 id="glance-title" className="eyebrow">{t(ui.glance.title)}</h2>
-          <dl>
-            {(['role', 'focus', 'cert', 'tools', 'languages'] as const).map((k) => (
-              <div key={k}>
-                <dt>{t(ui.glance[k])}</dt>
-                <dd>{t(ui.glance[`${k}Value` as const])}</dd>
-              </div>
+        <div className="hero-side">
+          <Portrait />
+          <ul className="hero-proof" aria-label={t(ui.hero.proofLabel)} data-testid="hero-proof">
+            {proof.map((item) => (
+              <li key={item.id}>
+                <strong>{t(item.strong)}</strong>
+                {item.rest && <> {t(item.rest)}</>}
+              </li>
             ))}
-          </dl>
-        </aside>
+          </ul>
+        </div>
       </div>
     </section>
   );
@@ -131,7 +143,7 @@ function Work() {
             <p className="muted small">{t(docutrailText.disclaimer)}</p>
             <TestPanel caseId={featuredCaseId} />
             <Link to={href('work/docutrail')} className="button button-primary">
-              {t(ui.hero.viewWork)}
+              {t(ui.viewQaWork)}
             </Link>
           </article>
         </div>
@@ -319,7 +331,7 @@ function Contact() {
         {visibility.cvDownload && (
           <p>
             <a href={assets.cv.path} download={assets.cv.fileName} className="button">
-              {t(ui.hero.downloadCv)} (PDF)
+              {t(ui.hero.downloadCv)}
             </a>
           </p>
         )}

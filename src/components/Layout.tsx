@@ -2,32 +2,33 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useRouter, href as buildHref } from '../lib/router';
 import { useLang, otherLang, LANG_KEY } from '../lib/i18n';
 import { useTheme, type ThemePref } from '../lib/theme';
-import { assets, site, ui } from '../data/portfolio';
+import { assets, site, ui, visibility, type L } from '../data/portfolio';
 
-const NAV = [
-  { id: 'work', label: ui.nav.work },
-  { id: 'experience', label: ui.nav.experience },
-  { id: 'skills', label: ui.nav.skills },
-  { id: 'contact', label: ui.nav.contact },
-] as const;
+type Current = 'page' | 'true' | undefined;
 
-export function Monogram({ size = 40 }: { size?: number }) {
-  if (assets.portrait) {
-    return <img src={assets.portrait} alt="" width={size} height={size} className="portrait" />;
-  }
-  return (
-    <span className="monogram" style={{ width: size, height: size, fontSize: size * 0.4 }} aria-hidden="true">
-      {assets.monogram}
-    </span>
-  );
-}
+/**
+ * Primary navigation (IA §4). Until the Work, QA Lab and About pages exist
+ * (Phases 05–07), Work, About and Contact point at home sections and QA Lab at DocuTrail.
+ * aria-current: "page" for the exact page, "true" for a page inside that area.
+ */
+const NAV: { id: string; label: L; to: string; current: (path: string) => Current }[] = [
+  { id: 'work', label: ui.nav.work, to: '#work', current: (p) => (p.startsWith('stories/') ? 'true' : undefined) },
+  {
+    id: 'lab',
+    label: ui.nav.lab,
+    to: 'work/docutrail',
+    current: (p) => (p === 'work/docutrail' ? 'page' : p.startsWith('work/docutrail/') || p === 'ai-workflow' ? 'true' : undefined),
+  },
+  { id: 'about', label: ui.nav.about, to: '#experience', current: () => undefined },
+  { id: 'contact', label: ui.nav.contact, to: '#contact', current: () => undefined },
+];
 
 function ThemeControl() {
   const { t } = useLang();
   const [pref, setPref] = useTheme();
   const options: ThemePref[] = ['system', 'light', 'dark'];
   return (
-    <div className="theme-control" role="group" aria-label={t(ui.theme.label)}>
+    <div className="segmented theme-control" role="group" aria-label={t(ui.theme.label)}>
       {options.map((o) => (
         <button key={o} type="button" aria-pressed={pref === o} onClick={() => setPref(o)} data-theme-option={o}>
           {t(ui.theme[o])}
@@ -46,7 +47,7 @@ function LangSwitch() {
   return (
     <a
       href={to}
-      className="lang-switch"
+      className="lang-link"
       lang={target}
       hrefLang={target}
       onClick={(e) => {
@@ -61,6 +62,16 @@ function LangSwitch() {
       }}
     >
       {t(ui.lang.switchTo)}
+    </a>
+  );
+}
+
+function CvLink({ className }: { className: string }) {
+  const { t } = useLang();
+  if (!visibility.cvDownload) return null;
+  return (
+    <a href={assets.cv.path} download={assets.cv.fileName} className={`cv-link ${className}`}>
+      {t(ui.nav.cv)}
     </a>
   );
 }
@@ -90,31 +101,30 @@ function Header() {
 
   return (
     <header className="site-header">
-      <div className="container header-inner">
-        <Link to={href('')} className="brand">
-          <Monogram size={36} />
-          <span className="brand-text">
-            <span className="brand-name">{t(site.name)}</span>
-            <span className="brand-role">{t(site.role)}</span>
-          </span>
+      <div className="container bar">
+        <Link to={href('')} className="wordmark">
+          {t(site.name)}
         </Link>
+        {/* Small screens: CV stays in the bar next to Menu. Large screens use the copy at the end of the tools. */}
+        <CvLink className="cv-link-bar" />
         <button
           ref={btnRef}
           type="button"
-          className="menu-button"
+          className="menu-btn"
           aria-expanded={open}
           aria-controls="site-menu"
           onClick={() => setOpen((o) => !o)}
         >
           <span className="menu-icon" aria-hidden="true" />
-          {open ? t(ui.nav.close) : t(ui.nav.menu)}
+          {/* Same visible label open or closed; aria-expanded carries the state, the icon turns into a cross. */}
+          {t(ui.nav.menu)}
         </button>
         <div id="site-menu" ref={panelRef} className={`menu-panel${open ? ' is-open' : ''}`}>
           <nav aria-label={t(ui.nav.primary)}>
-            <ul className="nav-list">
+            <ul className="nav">
               {NAV.map((n) => (
                 <li key={n.id}>
-                  <Link to={href(`#${n.id}`)} className="nav-link">
+                  <Link to={href(n.to)} aria-current={n.current(route.path)} data-nav={n.id}>
                     {t(n.label)}
                   </Link>
                 </li>
@@ -124,6 +134,7 @@ function Header() {
           <div className="header-tools">
             <LangSwitch />
             <ThemeControl />
+            <CvLink className="cv-link-tools" />
           </div>
         </div>
       </div>

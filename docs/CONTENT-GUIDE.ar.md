@@ -48,13 +48,15 @@ PW_CHROME_PATH=/usr/bin/google-chrome npm run test:e2e
 - `aiWorkflow`: ملخص سير العمل بمساعدة الذكاء الاصطناعي.
 - `futureProjects`: المشاريع الشخصية على GitHub. لا يظهر المشروع إلا إذا كان له رابط حقيقي و`visible: true`.
 
-### إضافة صورة شخصية
+### تغيير الصورة الشخصية
 
-1. ضع صورة مضغوطة (WebP، حوالي 400×400) في `public/images/portrait.webp`.
+الصورة الحالية موجودة في `public/images/portrait.webp` و`public/images/portrait.jpg` (400×400). لتغييرها:
+
+1. ضع الصورة الجديدة بالاسمين نفسيهما (WebP، ونسخة JPEG احتياطية)، بمقاس 400×400.
 2. تأكد أنها لا تحتوي معلومات خاصة في الخلفية، واحذف بيانات EXIF.
-3. غيّر `assets.portrait` إلى `'/images/portrait.webp'`.
+3. إذا تغيّر المقاس، عدّل `assets.portrait.size` في `src/data/portfolio.ts`.
 
-بدون صورة يظهر الشعار IN تلقائيًا.
+إذا جعلت `assets.portrait` تساوي `null` تختفي الصورة من الواجهة الرئيسية.
 
 ### إضافة مشروع جديد
 

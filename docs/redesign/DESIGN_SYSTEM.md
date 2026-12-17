@@ -154,3 +154,22 @@ Loading states: none needed today (all data is bundled at build time). If one is
 4. Direction-bearing glyphs flip (`→` becomes `←`); process diagrams (state transitions, timelines) keep their logical order and are decided per diagram, not mirrored automatically.
 5. IDs, emails, phone numbers stay LTR via `.id` / `<bdi dir="ltr">`.
 6. Numbers stay Western digits; tables keep numeric columns end-aligned in both directions.
+
+## E. Phase 04A: what is live in the app
+
+**Files and order** (`src/main.tsx`): IBM Plex font CSS (5 files) → `src/design/tokens.css` → `src/styles.css` (old layout, bridged) → `src/design/chrome.css` (buttons, header, hero). `base.css` is not imported yet (D-026).
+
+**Bridge** (top of `src/styles.css`): `--bg → --color-bg`, `--surface → --color-surface`, `--surface-2 → --color-sunken`, `--border → --color-border`, `--ink → --color-text`, `--muted → --color-text-muted`, `--blue → --color-accent`, `--blue-ink → --color-on-accent`, `--blue-soft → --color-accent-soft`, `--red → --color-danger`, `--red-soft → --color-danger-soft`, `--amber-soft → --label-fictional-bg`, `--focus → --color-focus`, `--radius → --radius-3`, `--shadow → none`, fonts → token fonts. Body size and line height use `--step-0` and `--leading-body`.
+
+**New tokens**
+
+| Token | Light | Dark | Checked pairs (unit test) |
+|---|---|---|---|
+| `--color-accent-soft` | #E2EEE9 | #16302A | accent on it 5.36 / 6.80; text on it 13.85 / 11.81 |
+| `--color-danger-soft` | #FBE9E6 | #3B201C | danger on it 5.60 / 6.05; text on it 14.05 / 12.49 |
+
+**Header**: sticky, solid background, hairline bottom rule. ≥ 1024 px: wordmark · Work, QA Lab, About, Contact · عربي/English · theme (System/Light/Dark) · CV (PDF). < 1024 px: wordmark · CV (PDF) · Menu; the menu holds the four links, language and theme. Current link: 2 px accent underline (`aria-current`). All targets ≥ 44 px high except theme buttons (32 px, above the 24 px WCAG 2.5.8 minimum).
+
+**Hero**: ≥ 900 px two columns (text | 200 px portrait with the credibility list under it). < 900 px one grid: 56 px portrait beside name and role, then headline, intro, credibility line, buttons (full width under 600 px), availability. Headline size `clamp(28px, 1.25rem + 2.1vw, 44px)`, max width 21em. Portrait: 400 × 400 source, WebP 6.9 KB with JPEG 17.8 KB fallback, no metadata, `alt=""`.
+
+**Removed from the old stylesheet**: old palettes (light, dark ×2), header and hero rules, monogram, glance card, hero glow, card lift and shadow, accent bars, gradient feature card, button glow (D-027).

@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 /**
- * Phase 03 design tokens (src/design/tokens.css).
+ * Design tokens (Phase 03, src/design/tokens.css) and how the app loads them (Phase 04A).
  * - The dark palette is declared twice (system preference and explicit choice); both must match.
  * - Every text colour must reach WCAG AA 4.5:1 on every background; control borders and focus 3:1.
  */
@@ -69,6 +69,13 @@ describe('design tokens', () => {
         ['--color-on-accent', '--color-accent-hover'],
         ['--label-fictional-fg', '--label-fictional-bg'],
         ['--color-text', '--label-notrun-bg'],
+        // Phase 04A: soft tints used by the old stylesheet (ID links, badges) and the pressed theme button.
+        ['--color-accent', '--color-accent-soft'],
+        ['--color-text', '--color-accent-soft'],
+        ['--color-danger', '--color-danger-soft'],
+        ['--color-text', '--color-danger-soft'],
+        ['--color-text', '--label-fictional-bg'],
+        ['--color-bg', '--color-text'],
       ];
       for (const [fg, bg] of pairs) {
         const r = ratio(hex(theme[fg], theme), hex(theme[bg], theme));
@@ -83,8 +90,37 @@ describe('design tokens', () => {
     });
   }
 
-  it('the app does not import the new design layer yet (Phase 03 must not restyle live pages)', () => {
+  // Phase 04A: tokens come first, the old stylesheet reads them through bridged variables,
+  // and the new chrome (header, hero) comes last so its class rules win.
+  it('the app imports tokens, then the old stylesheet, then the new chrome', () => {
     const main = readFileSync(join(__dirname, '../../src/main.tsx'), 'utf8');
-    expect(main).not.toMatch(/design\/(tokens|base)\.css/);
+    const order = ["'./design/tokens.css'", "'./styles.css'", "'./design/chrome.css'"].map((f) => main.indexOf(f));
+    expect(order.every((i) => i >= 0), order.join(',')).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+  });
+
+  it('the app does not import base.css yet (its element rules would restyle pages rebuilt in later phases)', () => {
+    const main = readFileSync(join(__dirname, '../../src/main.tsx'), 'utf8');
+    expect(main).not.toMatch(/design\/base\.css/);
+  });
+
+  it('the old stylesheet has no colour palette of its own any more', () => {
+    const old = readFileSync(join(__dirname, '../../src/styles.css'), 'utf8');
+    const rootBlock = old.slice(old.indexOf(':root {'), old.indexOf('}', old.indexOf(':root {')));
+    expect(rootBlock).not.toMatch(/#[0-9a-f]{3,6}\b/i);
+    expect(old).not.toMatch(/prefers-color-scheme/);
+    expect(old).not.toMatch(/data-theme/);
+  });
+
+  it('loads only IBM Plex weights 400 and 600, and only the Arabic subset of Plex Sans Arabic', () => {
+    const main = readFileSync(join(__dirname, '../../src/main.tsx'), 'utf8');
+    const fonts = [...main.matchAll(/@fontsource\/([\w-]+)\/([\w-]+)\.css/g)].map((m) => `${m[1]}/${m[2]}`);
+    expect(fonts.sort()).toEqual([
+      'ibm-plex-mono/latin-400',
+      'ibm-plex-sans-arabic/arabic-400',
+      'ibm-plex-sans-arabic/arabic-600',
+      'ibm-plex-sans/latin-400',
+      'ibm-plex-sans/latin-600',
+    ]);
   });
 });
