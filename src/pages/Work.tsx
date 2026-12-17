@@ -1,18 +1,22 @@
 import { Link } from '../lib/router';
 import { useLang } from '../lib/i18n';
-import { caseStudyPath, pages, stories, ui } from '../data/portfolio';
+import { CaseDiagram } from '../components/CaseDiagram';
+import { caseOrder, caseStudyPath, pages, stories, ui } from '../data/portfolio';
+
+export const ORDERED_STORIES = caseOrder.map((slug) => stories.find((s) => s.slug === slug)!).filter(Boolean);
 
 /**
- * Work overview (Phase 05A, IA §11): intro, anonymization note, then all five case studies,
- * featured first. Each item: area and technique, problem title (the link), one-line risk.
+ * Case Studies overview (Portfolio 3.0, IA v3 §1; URL stays /work/, V3-D-006).
+ * Lead case large, then a grid: each card shows the problem title, area, a small diagram
+ * where the story has one, and the outcome so far.
  */
 export function WorkPage() {
   const { t, href } = useLang();
   const w = pages.work;
-  const ordered = [...stories.filter((s) => s.featured), ...stories.filter((s) => !s.featured)];
+  const [lead, ...rest] = ORDERED_STORIES;
   return (
     <>
-      <header className="container page-head">
+      <header className="container page-head v3-page-head">
         <h1>{t(w.title)}</h1>
         <p className="page-intro">{t(w.intro)}</p>
         <p className="page-label">
@@ -21,14 +25,22 @@ export function WorkPage() {
         </p>
       </header>
       <section className="container page-body" aria-label={t(w.listLabel)}>
-        <ol className="work-list" data-testid="work-list">
-          {ordered.map((st) => (
-            <li key={st.slug} className="work-item">
-              <p className="work-area">{t(st.area)}</p>
+        <ol className="cs-grid" data-testid="work-list">
+          {[lead, ...rest].map((st, i) => (
+            <li key={st.slug} className={`cs-card${i === 0 ? ' is-lead' : ''}`}>
+              <p className="meta">{t(st.area)}</p>
               <h2>
-                <Link to={href(caseStudyPath(st.slug))}>{t(st.title)}</Link>
+                <Link to={href(caseStudyPath(st.slug))} className="stretched">
+                  {t(st.title)}
+                </Link>
               </h2>
-              <p className="work-risk">{t(st.risk)}</p>
+              {st.summary && <p className="cs-card-problem">{t(st.summary.problem)}</p>}
+              {st.diagram && <CaseDiagram diagram={st.diagram} compact />}
+              {st.summary && (
+                <p className="cs-card-out">
+                  <span className="cs-card-out-k">{t(ui.caseOutcome)}</span> {t(st.summary.outcome)}
+                </p>
+              )}
             </li>
           ))}
         </ol>

@@ -261,6 +261,7 @@ export const ui = {
     fictional: l('Fictional project', 'مشروع وهمي'),
     anonymized: l('Anonymized professional work', 'عمل مهني مُجهَّل'),
   },
+  caseOutcome: l('Outcome so far:', 'النتيجة حتى الآن:'),
   /** Portfolio 3.0 diagram controls. */
   diagram: {
     expected: l('Expected', 'المتوقع'),
@@ -412,9 +413,9 @@ export function caseStudyPath(slug: string) {
 /** Case study page strings (Phase 05B template). New wording by Claude except the labels already in `storyLabels`. */
 export const caseStudy = {
   youAreHere: l('You are here', 'أنت هنا'),
-  summary: l('Summary', 'الملخص'),
+  summary: l('In short', 'باختصار'),
   problem: l('Problem', 'المشكلة'),
-  role: l('My role', 'دوري'),
+  role: l('My part', 'دوري'),
   outcome: l('Outcome so far', 'النتيجة حتى الآن'),
   next: l('Next case study', 'دراسة الحالة التالية'),
   all: l('All case studies', 'كل دراسات الحالة'),
@@ -426,7 +427,7 @@ export const caseStudy = {
 export const pages = {
   /** Work overview (Phase 05A). Copy approved in Phase 02 (COPY_DECK §4). */
   work: {
-    title: l('Work', 'الأعمال'),
+    title: l('Case Studies', 'دراسات حالة'),
     intro: l(
       'Real problems from my current job as the only QA engineer at a B2B SaaS company. Each one shows the risk, how I tested it, what I found, and what is still open.',
       'مشكلات حقيقية من عملي الحالي كمهندس ضمان الجودة الوحيد في شركة برمجيات B2B. تعرض كل منها الخطر، وكيف اختبرته، وما وجدته، وما بقي مفتوحًا.',
@@ -436,8 +437,8 @@ export const pages = {
       'مُجهَّلة: بلا أسماء جهة العمل أو المنتجات أو العملاء، وبلا أرقام داخلية.',
     ),
     description: l(
-      'Five anonymized case studies from my work as a QA engineer: billing, bulk processing, integrations, tenant data and localization.',
-      'خمس دراسات حالة مُجهَّلة من عملي كمهندس ضمان جودة: الفوترة، والمعالجة المجمّعة، والتكامل، وبيانات المستأجرين، والتوطين.',
+      'Eight anonymized case studies from my work as a QA engineer: payments, a production issue, integrations, bulk processing, tenant data and localization.',
+      'ثماني دراسات حالة مُجهَّلة من عملي كمهندس ضمان جودة: المدفوعات، ومشكلة في الإنتاج، والتكامل، والمعالجة المجمّعة، وبيانات المستأجرين، والتوطين.',
     ),
     listLabel: l('Case studies', 'دراسات الحالة'),
   },
@@ -558,7 +559,7 @@ export const stories: Story[] = [
   {
     slug: 'payment-disabled-service',
     featured: true,
-    title: l('Payment taken for a disabled service', 'دفع مقابل خدمة موقوفة'),
+    title: l('The payment went through. The credits didn’t.', 'تمّ الدفع. ولم يُضف الرصيد.'),
     area: l('Billing and credits · Decision table testing', 'الفوترة والرصيد · اختبار جداول القرار'),
     // Three-line summary (COPY_DECK §5, Phase 05C): only what the sections below already say.
     summary: {
@@ -619,7 +620,7 @@ export const stories: Story[] = [
   {
     slug: 'bulk-splitting-ownership',
     featured: true,
-    title: l('Bulk splitting and document ownership', 'التقسيم التلقائي وملكية المستندات'),
+    title: l('A page in the wrong person’s group', 'صفحة في مجموعة الشخص الخطأ'),
     area: l('Bulk processing · Boundary and state testing', 'المعالجة المجمّعة · اختبار الحدود والحالات'),
     // Three-line summary (COPY_DECK §5, Phase 05C): only what the sections below already say.
     summary: {
@@ -683,7 +684,7 @@ export const stories: Story[] = [
   {
     slug: 'partial-external-sync',
     featured: true,
-    title: l('Partial external synchronization', 'مزامنة خارجية ناقصة'),
+    title: l('Two systems, two versions of one record', 'نظامان، ونسختان من السجل نفسه'),
     area: l('External integration · State transition testing', 'التكامل الخارجي · اختبار انتقال الحالات'),
     // Three-line summary (COPY_DECK §5, Phase 05C): only what the sections below already say.
     summary: {
@@ -752,7 +753,7 @@ export const stories: Story[] = [
   {
     slug: 'tenant-validation',
     featured: false,
-    title: l('Tenant validation across tenants', 'التحقق من البيانات عبر المستأجرين'),
+    title: l('Another tenant’s email, accepted', 'بريد مستأجر آخر، مقبول'),
     area: l('Tenant administration · Equivalence partitioning', 'إدارة المستأجرين · تقسيم فئات التكافؤ'),
     // Three-line summary (COPY_DECK §5, Phase 05C): only what the sections below already say.
     summary: {
@@ -785,7 +786,7 @@ export const stories: Story[] = [
   {
     slug: 'localization-name-parsing',
     featured: false,
-    title: l('Localization and name parsing', 'التوطين وتقسيم الأسماء'),
+    title: l('Middle names in the wrong field', 'الاسم الأوسط في الحقل الخطأ'),
     area: l('Localization · Data quality', 'التوطين · جودة البيانات'),
     // Three-line summary (COPY_DECK §5, Phase 05C): only what the sections below already say.
     summary: {
@@ -908,12 +909,30 @@ export const stories: Story[] = [
   },
 ];
 
+/** Case study order, Portfolio 3.0: the interactive lead case, then the three stories with confirmed results from the CV, then the rest. */
+export const caseOrder = [
+  'payment-disabled-service',
+  'concurrent-payments',
+  'print-hang',
+  'government-integration',
+  'bulk-splitting-ownership',
+  'partial-external-sync',
+  'tenant-validation',
+  'localization-name-parsing',
+];
+
 export const storyLabels = {
   risk: l('Risk', 'الخطر'),
   role: l('My role', 'دوري'),
   observed: l('What I observed', 'ما لاحظته'),
   approach: l('How I tested it', 'كيف اختبرته'),
   completed: l('Completed verification', 'تحقق تم تنفيذه'),
+  /** Portfolio 3.0 case page. */
+  risk3: l('Why it mattered', 'لماذا كان مهمًا'),
+  explore: l('Explore it', 'جرّبها بنفسك'),
+  found: l('What I found', 'ما وجدته'),
+  outcome: l('Confirmed result', 'نتيجة مؤكدة'),
+  detail: l('Test detail: my part and how I tested it', 'تفاصيل الاختبار: دوري وكيف اختبرت'),
   proposed: l('Proposed retest', 'إعادة اختبار مقترحة'),
   proposedNote: l('Planned steps, not claimed as completed.', 'خطوات مخطط لها، لا يُدَّعى أنها نُفذت.'),
 };

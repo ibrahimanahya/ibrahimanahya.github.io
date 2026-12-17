@@ -53,8 +53,8 @@ describe('design tokens', () => {
     expect(existsSync(join(__dirname, '../../src/lib/theme.ts'))).toBe(false);
   });
 
-  for (const [name, overrides] of [['light', {}]] as const) {
-    const theme = { ...light, ...overrides };
+  for (const name of ['light'] as const) {
+    const theme: Record<string, string> = { ...light };
     it(`${name}: text colours reach 4.5:1 on every background`, () => {
       for (const fg of texts) for (const bg of backgrounds) {
         const r = ratio(hex(theme[fg], theme), hex(theme[bg], theme));
