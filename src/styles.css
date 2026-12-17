@@ -1,21 +1,21 @@
 /* ------------------------------------------------------------------
-   Tokens: restrained blue and ink. Light = white + warm beige,
+   Tokens: restrained blue and ink. Light = white + cool blue-grey,
    dark = near-black. Red is reserved for failures.
 ------------------------------------------------------------------- */
 :root {
   --bg: #ffffff;
-  --surface: #f7f2ea;
-  --surface-2: #efe7da;
-  --border: #ddd3c3;
+  --surface: #f1f5fc;
+  --surface-2: #e5ecf8;
+  --border: #d5deec;
   --ink: #141a24;
   --muted: #4b5363;
-  --blue: #1d4fa0;
+  --blue: #1e4fd6;
   --blue-ink: #ffffff;
-  --blue-soft: #e6edf8;
+  --blue-soft: #e8eefd;
   --red: #b42318;
   --red-soft: #fdecea;
-  --amber-soft: #f6ecd7;
-  --focus: #1d4fa0;
+  --amber-soft: #fff1c9;
+  --focus: #1e4fd6;
   --radius: 10px;
   --shadow: 0 1px 2px rgb(20 26 36 / 6%);
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -32,13 +32,13 @@
     --border: #2d3139;
     --ink: #eceef2;
     --muted: #a8afbb;
-    --blue: #8db0f2;
+    --blue: #82a8ff;
     --blue-ink: #0e0f11;
     --blue-soft: #1a2436;
     --red: #f28b80;
     --red-soft: #3a1d1a;
     --amber-soft: #2e2818;
-    --focus: #8db0f2;
+    --focus: #82a8ff;
     --shadow: none;
     color-scheme: dark;
   }
@@ -50,13 +50,13 @@
   --border: #2d3139;
   --ink: #eceef2;
   --muted: #a8afbb;
-  --blue: #8db0f2;
+  --blue: #82a8ff;
   --blue-ink: #0e0f11;
   --blue-soft: #1a2436;
   --red: #f28b80;
   --red-soft: #3a1d1a;
   --amber-soft: #2e2818;
-  --focus: #8db0f2;
+  --focus: #82a8ff;
   --shadow: none;
   color-scheme: dark;
 }
@@ -1125,4 +1125,228 @@ html[lang='ar'] [lang='en'] {
 /* Anchored blocks clear the sticky header and DocuTrail sub-navigation */
 .section-block {
   scroll-margin-top: 8.5rem;
+}
+
+
+/* ------------------------------------------------------------------
+   Stronger look: ink hero with blue glow, interactive cards
+------------------------------------------------------------------- */
+:root {
+  --hero-bg: #0c1220;
+  --hero-ink: #f3f5fa;
+  --hero-muted: #b9c2d6;
+  --hero-accent: #8fb0ff;
+  --lift: 0 14px 32px -12px rgb(20 40 110 / 35%);
+}
+.hero {
+  background:
+    radial-gradient(900px 420px at 85% 10%, rgb(46 92 230 / 45%), transparent 60%),
+    radial-gradient(600px 360px at 5% 100%, rgb(46 92 230 / 22%), transparent 60%),
+    var(--hero-bg);
+  color: var(--hero-ink);
+  border-bottom: 0;
+}
+html[dir='rtl'] .hero {
+  background:
+    radial-gradient(900px 420px at 15% 10%, rgb(46 92 230 / 45%), transparent 60%),
+    radial-gradient(600px 360px at 95% 100%, rgb(46 92 230 / 22%), transparent 60%),
+    var(--hero-bg);
+}
+.hero .monogram {
+  background: var(--hero-accent);
+  color: var(--hero-bg);
+  box-shadow: 0 0 0 6px rgb(143 176 255 / 18%);
+}
+.hero-role {
+  color: var(--hero-accent);
+}
+.hero-facts li {
+  background: rgb(255 255 255 / 6%);
+  border-color: rgb(255 255 255 / 18%);
+  color: var(--hero-ink);
+}
+.hero .muted {
+  color: var(--hero-muted);
+}
+.hero .button {
+  border-color: rgb(255 255 255 / 55%);
+  color: var(--hero-ink);
+}
+.hero .button:hover {
+  background: rgb(255 255 255 / 10%);
+}
+.hero .button-primary {
+  background: var(--hero-accent);
+  border-color: var(--hero-accent);
+  color: var(--hero-bg);
+}
+.hero .button-primary:hover {
+  background: #b3caff;
+}
+.hero .button-ghost {
+  border-color: rgb(255 255 255 / 25%);
+}
+.hero :focus-visible {
+  outline-color: var(--hero-accent);
+}
+.test-panel {
+  color: var(--ink);
+  border-color: transparent;
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 60%);
+  border-top: 4px solid var(--blue);
+}
+
+/* Section titles with an accent bar */
+.section h2::after,
+.page > .subhead h1 + .badge,
+.section-block > h2::after {
+  content: none;
+}
+.section > .container > h2 {
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+.section > .container > h2::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  width: 3rem;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--blue);
+}
+
+/* Interactive cards */
+.card {
+  position: relative;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--lift);
+  border-color: var(--blue);
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 3px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: var(--origin, left);
+  transition: transform 0.22s ease;
+}
+html[dir='rtl'] .card::before {
+  --origin: right;
+}
+.card:hover::before,
+.card:focus-within::before {
+  transform: scaleX(1);
+}
+.test-panel::before {
+  content: none;
+}
+.card-link {
+  cursor: pointer;
+}
+.card-link .text-link::after,
+.card-link h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+.card-link:focus-within {
+  border-color: var(--blue);
+  box-shadow: var(--lift);
+}
+.card-link .text-link {
+  text-decoration: none;
+}
+.card-link .text-link::before {
+  content: none;
+}
+.card-link:hover .text-link {
+  text-decoration: underline;
+}
+.card-feature {
+  border: 2px solid var(--blue);
+  background: linear-gradient(135deg, var(--blue-soft), var(--bg) 60%);
+}
+.stat-row strong,
+.stat-grid strong {
+  color: var(--blue);
+}
+.chips li {
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.skill-card:hover .chips li {
+  border-color: color-mix(in srgb, var(--blue) 40%, var(--border));
+}
+.button {
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.button:hover {
+  transform: translateY(-1px);
+}
+.button-primary:hover {
+  box-shadow: 0 8px 20px -8px rgb(30 79 214 / 60%);
+}
+.contact-list a {
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+.contact-list a:hover {
+  transform: translateY(-3px);
+  border-color: var(--blue);
+  box-shadow: var(--lift);
+}
+.case-row {
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.case-row:hover {
+  border-color: var(--blue);
+  box-shadow: 0 6px 18px -10px rgb(20 40 110 / 40%);
+}
+.nav-link {
+  position: relative;
+}
+.nav-link:hover {
+  color: var(--blue);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --lift: 0 14px 32px -12px rgb(0 0 0 / 70%);
+    --hero-bg: #070a12;
+  }
+}
+:root[data-theme='dark'] {
+  --lift: 0 14px 32px -12px rgb(0 0 0 / 70%);
+  --hero-bg: #070a12;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card:hover,
+  .button:hover,
+  .contact-list a:hover {
+    transform: none;
+  }
+}
+.card-link .id-link {
+  position: relative;
+  z-index: 1;
 }

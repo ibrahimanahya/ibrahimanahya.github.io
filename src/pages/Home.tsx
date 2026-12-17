@@ -77,7 +77,7 @@ function Work() {
           <p className="muted">{t(sections.work.professionalNote)}</p>
           <ol className="story-grid">
             {featured.map((st) => (
-              <li key={st.slug} className="card story-card">
+              <li key={st.slug} className="card story-card card-link">
                 <p className="eyebrow">{t(st.area)}</p>
                 <h4>{t(st.title)}</h4>
                 <p>{t(st.risk)}</p>
@@ -104,7 +104,7 @@ function Work() {
             <h3>{t(sections.work.designProject)}</h3>
             <Badge kind="fictional">{t(ui.status.fictional)}</Badge>
           </div>
-          <article className="card docutrail-card">
+          <article className="card docutrail-card card-feature">
             <h4>{t(docutrailText.title)}</h4>
             <p>{t(docutrailText.tagline)}</p>
             <ul className="stat-row" aria-label="DocuTrail">
@@ -133,7 +133,7 @@ function Work() {
               {futureProjects
                 .filter((p) => p.visible && p.href)
                 .map((p) => (
-                  <li key={p.id} className="card story-card">
+                  <li key={p.id} className="card story-card card-link">
                     <h4>{t(p.title)}</h4>
                     <p>{t(p.summary)}</p>
                     <ul className="chips">

@@ -176,7 +176,7 @@ function Reports() {
       <p>{t(T.reports.intro)}</p>
       <ul className="report-grid">
         {illustrativeReports.map((r) => (
-          <li key={r.id} className="card report-card" data-report-id={r.id}>
+          <li key={r.id} className="card report-card card-link" data-report-id={r.id}>
             <div className="report-head">
               <Code>{r.id}</Code>
               <Badge kind="illustrative">{t(ui.status.illustrative)}</Badge>
