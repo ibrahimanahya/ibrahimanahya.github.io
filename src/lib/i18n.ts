@@ -13,7 +13,6 @@ export function useLang() {
 }
 
 export const LANG_KEY = 'in-portfolio-lang';
-export const THEME_KEY = 'in-portfolio-theme';
 
 export function otherLang(lang: Lang): Lang {
   return lang === 'en' ? 'ar' : 'en';

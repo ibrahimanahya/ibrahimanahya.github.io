@@ -11,9 +11,8 @@
     <link rel="alternate" hreflang="x-default" href="https://ibrahimanahya.github.io/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#111513" media="(prefers-color-scheme: dark)" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f4ee" />
+    <meta name="color-scheme" content="light" />
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Ibrahim Nahya" />
     <meta property="og:title" content="Ibrahim Nahya · Software QA Engineer" />
@@ -38,7 +37,7 @@
       }
     </script>
     <script>
-      // Runs before paint: language direction, saved theme, saved language.
+      // Runs before paint: language direction and saved language. One light theme since Portfolio 3.0 (V3-D-011).
       (function () {
         try {
           var p = location.pathname;
@@ -49,8 +48,7 @@
           }
           document.documentElement.lang = ar ? 'ar' : 'en';
           document.documentElement.dir = ar ? 'rtl' : 'ltr';
-          var t = localStorage.getItem('in-portfolio-theme');
-          if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+          localStorage.removeItem('in-portfolio-theme');
         } catch (e) {}
       })();
     </script>

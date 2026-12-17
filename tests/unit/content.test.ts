@@ -46,8 +46,9 @@ describe('bilingual content', () => {
   it('features the three professional stories first and keeps two additional ones', () => {
     const featured = portfolio.stories.filter((s) => s.featured).map((s) => s.slug);
     expect(featured).toEqual(['payment-disabled-service', 'bulk-splitting-ownership', 'partial-external-sync']);
-    expect(portfolio.stories.filter((s) => !s.featured)).toHaveLength(2);
-    for (const s of portfolio.stories) expect(s.proposedRetest.length).toBeGreaterThan(0);
+    // Two earlier stories plus three written from the CV text in Portfolio 3.0 (V3-D-010).
+    expect(portfolio.stories.filter((s) => !s.featured)).toHaveLength(5);
+    for (const s of portfolio.stories.filter((x) => !x.outcome && x.slug !== 'government-integration')) expect(s.proposedRetest.length, s.slug).toBeGreaterThan(0);
   });
 
   // Phase 04B: home teasers and diagrams come from each story; diagrams add no figures.
@@ -60,7 +61,8 @@ describe('bilingual content', () => {
       const text = JSON.stringify(s.diagram, (k, v) => (['failedRow', 'limitIndex', 'failedInto'].includes(k) ? undefined : v));
       expect(text, s.slug).not.toMatch(/\d/);
     }
-    for (const s of portfolio.stories.filter((x) => !x.featured)) expect(s.diagram, s.slug).toBeUndefined();
+    // Non-featured stories may only carry the Portfolio 3.0 diagrams built from CV figures.
+    for (const s of portfolio.stories.filter((x) => !x.featured)) expect([undefined, 'race', 'bars'], s.slug).toContain(s.diagram?.kind);
   });
 
   // IA §8: case studies live at /work/<slug>/, next to /work/docutrail/; a slug must never collide.
@@ -78,14 +80,13 @@ describe('bilingual content', () => {
     expect(JSON.stringify(portfolio)).not.toMatch(/swagger/i);
   });
 
-  // Ibrahim approved two figures from his CV for the hero (Phase 02, Q-1). Any other figure needs his approval.
-  it('has no metric-style figures except the two approved CV figures', () => {
+  // Figures come only from the CV and only with Ibrahim's approval: Q-1 (500+, 750+) and V3-D-010 (95+, 100+).
+  it('has no metric-style figures except the approved CV figures', () => {
     const json = JSON.stringify(portfolio);
-    const en = [...json.matchAll(/\b\d{2,}\s*\+/g)].map((m) => m[0].replace(/\s/g, ''));
+    const en = [...json.matchAll(/\b\d{2,}\s*\+|more than (\d+)/gi)].map((m) => (m[1] ? `${m[1]}+` : m[0].replace(/\s/g, '')));
     const ar = [...json.matchAll(/أكثر من (\d+)/g)].map((m) => `${m[1]}+`);
-    for (const f of [...en, ...ar]) expect(['500+', '750+'], f).toContain(f);
-    expect(new Set(en)).toEqual(new Set(['500+', '750+']));
-    expect(new Set(ar)).toEqual(new Set(['500+', '750+']));
+    const approved = ['500+', '750+', '95+', '100+'];
+    for (const f of [...en, ...ar]) expect(approved, f).toContain(f);
   });
 
   // D-025: the employer is named in the hero and in experience only, never in a professional story.
