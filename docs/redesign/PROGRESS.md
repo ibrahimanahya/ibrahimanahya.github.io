@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 04B — Selected work (home) · **Status:** Ready for review · **Approved:** No
+**Current phase:** 04C — Homepage completion · **Status:** Planning · **Approved:** No
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
@@ -9,8 +9,8 @@
 | 02 | Personal branding | Approved | Yes (2026-12-17) |
 | 03 | Design system | Approved | Yes (2026-12-17) |
 | 04A | Navigation and hero | Approved | Yes (2026-12-17) |
-| 04B | Selected work | Ready for review | No |
-| 04C | Homepage completion | Not started | No |
+| 04B | Selected work | Approved | Yes (2026-12-17) |
+| 04C | Homepage completion | Planning | No |
 | 05A | Work overview | Not started | No |
 | 05B | Case study template | Not started | No |
 | 05C | Case study migration | Not started | No |
@@ -58,13 +58,15 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Ibrahim corrected case study S-01 (D-039): a switched-off service still accepts the purchase and adds the credits; it stays off until turned on. Diagram, finding and proposed retest corrected. Selected work at 390 px now EN 1,584 px, AR 1,519 px. Ready for review.
 
+- 2026-12-17 — Phase 04B approved by Ibrahim («تم كمل»). S-01 title kept for now. Real anonymized samples deferred (B-21). Phase 04C plan presented.
+
 ## Last completed task
 
-Phase 04B selected work, ready for review (see QA_CHECKLIST "Phase 04B checks").
+Phase 04B selected work, approved (see QA_CHECKLIST "Phase 04B checks" and its two revisions).
 
 ## Next recommended action
 
-Ibrahim reviews Phase 04B (phone height decided and applied, D-037). Then the Phase 04C plan (homepage completion).
+Ibrahim approves the Phase 04C plan (QA Lab preview, About preview, contact block, footer) and decides D-040: where the full experience, skills and services go while their pages do not exist yet.
 
 ## Outstanding issues
 

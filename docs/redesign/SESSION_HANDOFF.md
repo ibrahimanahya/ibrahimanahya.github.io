@@ -4,7 +4,7 @@ _Last updated: 2026-12-17 (end of Phase 04B work)._
 
 ## Current state
 
-- **Phases 00–04A approved.** **Current:** 04B — Selected work, implemented, **ready for review** (not approved yet).
+- **Phases 00–04B approved.** **Current:** 04C — Homepage completion, plan presented, awaiting approval and decision D-040.
 - **Branch:** `redesign/phase-04b` (built on `redesign/phase-04a` → … → `redesign/phase-00`). `main` is untouched and equals the live site (commit `4f327b4`). Nothing merged, nothing deployed.
 - **Code changes in 04B:** `src/data/portfolio.ts` (teaser and diagram on S-01…S-03, `WorkDiagram` type, `sections.selectedWork`, `sections.lab`), `src/components/WorkDiagram.tsx` (new), `src/pages/Home.tsx` (new `SelectedWork` and `QaLab` sections; old stories subsection replaced), `src/design/components.css` (new: labels and `.arrow`, moved from `base.css`), `src/design/home.css` (new), `src/design/base.css` (moved rules replaced by comments), `src/main.tsx` (two imports), `docs/redesign/design-system/index.html` (links `components.css`), tests.
 - **Phase 04A changes** (approved): fonts, tokens wired in, old stylesheet bridged, new header, new hero, employer named in hero and experience. See DECISIONS D-025…D-034.
@@ -47,8 +47,8 @@ Local e2e needs: `PW_CHROME_PATH=/usr/bin/google-chrome npm run test:e2e`.
 
 ## Immediate next steps
 
-1. Wait for Ibrahim's review of Phase 04B (approve, revise, or split).
-2. If approved: present the Phase 04C plan (homepage completion: QA Lab preview, About preview, contact block, footer) on a new branch `redesign/phase-04c` from `redesign/phase-04b`.
+1. Wait for Phase 04C plan approval and the D-040 answer (holding pages `/about/` and `/contact/` now, or keep the full sections on home until 07A/07C).
+2. Then implement 04C on a new branch `redesign/phase-04c` from `redesign/phase-04b`.
 
 ## How to resume in a new session
 
