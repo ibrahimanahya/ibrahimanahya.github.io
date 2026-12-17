@@ -36,7 +36,7 @@ Local e2e needs: `PW_CHROME_PATH=/usr/bin/google-chrome npm run test:e2e`.
 
 ## Open questions for Ibrahim
 
-All Phase 00 questions answered (see DECISIONS D-006…D-009). Portrait pending upload.
+All Phase 00 questions answered (see DECISIONS D-006…D-009). Portrait received (400×400 JPEG) in project files `portfolio/redesign/assets/portrait-original.jpg`; a higher-resolution original was requested. Not added to the repo until Phase 04A.
 
 ## Immediate next steps
 
