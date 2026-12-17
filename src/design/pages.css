@@ -323,7 +323,8 @@
 .skill-detail { margin: var(--space-2) 0 0; max-width: 62ch; font-size: var(--step--1); }
 .skill-evidence { margin: var(--space-2) 0 0; font-size: var(--step--1); color: var(--color-text-muted); }
 .skill-evidence a { font-weight: var(--weight-semibold); }
-.page-block[id] { scroll-margin-top: 5.5rem; }
+.page-block[id],
+.page-block h2[id] { scroll-margin-top: 5.5rem; }
 
 /* ---- Contact (Phase 07C) ---- */
 .contact-where { color: var(--color-text-muted); }

@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 09 — Accessibility, performance and SEO · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
+**Current phase:** 10 — Full regression and documentation · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
@@ -22,8 +22,8 @@
 | 07B | Skills and expertise | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
 | 07C | Contact and services | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
 | 08 | Responsive, RTL, themes | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
-| 09 | Accessibility, performance, SEO | In progress | Approved in advance (D-045) |
-| 10 | Final QA | Not started | No |
+| 09 | Accessibility, performance, SEO | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
+| 10 | Final QA | In progress | Approved in advance (D-045) |
 | 11 | Deployment | Not started | No |
 
 Statuses: Not started · Planning · In progress · Ready for review · Revision required · Blocked · Approved.
@@ -86,13 +86,15 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 08 done (approved in advance, D-045): 15 key pages × EN/AR × light/dark at 320, 360, 390, 430, 768, 1024, 1280, 1440 and 1920 px (720 page checks) for horizontal overflow, elements outside the viewport, interactive targets under 24 px and console errors. Fixed: the Arabic header at 320 px was 1–14 px too wide (smaller CV and menu labels and gap under 360 px); "عني" in the header and footer nav was under 24 px wide (min-width); DocuTrail ID links under 24 px tall (min-height); the contact email broke mid-word at 320 px (labels above values under 480 px). Firefox and WebKit are not installed in this environment and could not be checked (B-09 stays open for that part).
 
+- 2026-12-17 — Phase 09 done (approved in advance, D-045). Fonts: each language now preloads its own two body font files (400 and 600) from `postbuild.mjs`; the Arabic case study's layout shift went from 0.127 to 0 and every measured page is at CLS 0 (D-062). Icons: favicon, Apple touch icon and the social preview image redrawn in the new palette with the same text (D-063). Old home anchors `/#experience`, `/#skills`, `/#hero-glance` and `/#personal-projects` now go to their new place on About and QA Lab (D-064, B-24). DocuTrail detail pages each have their own description, in the static page and in the app; before, 74 pages per language shared one (D-065). Sitemap keeps detail pages out (D-065, B-06). Prerendering is deferred (D-066, B-07). In-app links to a #section now wait up to 10 frames for the new page before scrolling, which removed a flaky redirect test. Keyboard: 18 pages × 2 widths tabbed through, every stop visible with a focus ring, no positive tabindex.
+
 ## Last completed task
 
-Phase 08 Responsive, RTL and dark checks (see QA_CHECKLIST "Phase 08 checks").
+Phase 09 Accessibility, performance and SEO (see QA_CHECKLIST "Phase 09 checks").
 
 ## Next recommended action
 
-Phase 09 (Accessibility, performance and SEO), approved in advance (D-045).
+Phase 10 (Full regression and documentation), approved in advance (D-045).
 
 ## Outstanding issues
 

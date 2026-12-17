@@ -12,7 +12,10 @@ import { AboutPage } from './pages/About';
 import { WorkPage } from './pages/Work';
 import { ContactPage } from './pages/Contact';
 import { NotFound } from './pages/NotFound';
-import { pageMeta } from './lib/meta';
+import { pageMeta, type DetailName } from './lib/meta';
+import { findCase, findRequirement } from './data/docutrail';
+
+const detailName: DetailName = (kind, id) => (kind === 'case' ? findCase(id)?.title : findRequirement(id)?.text);
 
 function resolve(segments: string[], lang: 'en' | 'ar') {
   const [a, b, c, d] = segments;
@@ -48,7 +51,7 @@ export function App() {
     const root = document.documentElement;
     root.lang = route.lang;
     root.dir = route.lang === 'ar' ? 'rtl' : 'ltr';
-    const meta = pageMeta(route.lang, route.path);
+    const meta = pageMeta(route.lang, route.path, detailName);
     document.title = meta.title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', meta.canonical);

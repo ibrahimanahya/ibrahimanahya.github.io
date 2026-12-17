@@ -16,7 +16,20 @@ export function canonicalFor(lang: Lang, path: string) {
   return site.url + prefix + (clean ? `${clean}/` : '');
 }
 
-export function pageMeta(lang: Lang, path: string): PageMeta {
+/**
+ * Names of DocuTrail test cases and requirements, by id. The app reads them from its data model,
+ * postbuild from the CSV files, so this module stays free of Vite-only imports.
+ */
+export type DetailName = (kind: 'case' | 'requirement', id: string) => string | undefined;
+
+/** Keeps a long requirement short enough for a search result, cutting at a word. */
+function shorten(text: string, max = 100) {
+  const t = text.trim().replace(/\.$/, '');
+  if (t.length <= max) return `${t}.`;
+  return `${t.slice(0, t.lastIndexOf(' ', max)).replace(/[,;:]$/, '')}…`;
+}
+
+export function pageMeta(lang: Lang, path: string, detailName?: DetailName): PageMeta {
   const base = `${site.name[lang]} · ${site.role[lang]}`;
   const seg = path.split('/').filter(Boolean);
   let title = base;
@@ -32,11 +45,20 @@ export function pageMeta(lang: Lang, path: string): PageMeta {
         description = (k === 'explorer' ? docutrailText.meta.cases : k === 'requirements' ? docutrailText.requirements.intro : docutrailText.reports.intro)[lang];
       }
     }
-    if (seg[2] === 'cases' && seg[3]) title = `${seg[3].toUpperCase()} · ${title}`;
-    if (seg[2] === 'requirements' && seg[3]) title = `${seg[3].toUpperCase()} · ${title}`;
+    if ((seg[2] === 'cases' || seg[2] === 'requirements') && seg[3]) {
+      const id = seg[3].toUpperCase();
+      title = `${id} · ${title}`;
+      const kind = seg[2] === 'cases' ? 'case' : 'requirement';
+      const name = detailName?.(kind, id);
+      const tail = (kind === 'case' ? docutrailText.meta.caseDetail : docutrailText.meta.requirementDetail)[lang];
+      if (name) description = `${id}: ${shorten(name)} ${tail}`;
+    }
     if (seg[2] === 'reports' && seg[3]) {
       const r = illustrativeReports.find((x) => x.id.toLowerCase() === seg[3].toLowerCase());
-      if (r) title = `${r.id} · ${r.title[lang]} · ${site.name[lang]}`;
+      if (r) {
+        title = `${r.id} · ${r.title[lang]} · ${site.name[lang]}`;
+        description = `${r.id}: ${r.title[lang]}. ${docutrailText.meta.reportDetail[lang]}`;
+      }
     }
   } else if ((seg[0] === 'stories' || seg[0] === 'work') && seg[1] && seg[1] !== 'docutrail' && !seg[2]) {
     const s = stories.find((x) => x.slug === seg[1]);

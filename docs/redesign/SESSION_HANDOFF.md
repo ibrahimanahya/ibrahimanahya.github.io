@@ -1,12 +1,12 @@
 # Session handoff
 
-_Last updated: 2026-12-17 (end of Phase 08 work)._
+_Last updated: 2026-12-17 (end of Phase 09 work)._
 
 ## Current state
 
-- **Phases 00–04C approved; 05A–10 approved in advance (D-045).** Done: 05A–08. **Current:** 09.
-- **Branch:** `redesign/phase-08` (chain from `redesign/phase-00`). `main` untouched = live site (`4f327b4`). Nothing merged or deployed.
-- **08 changes:** `chrome.css` (narrow header, nav min-width), `pages.css` (ID links, contact rows), e2e. Sweep script: `/home/user/shots05/p08.cjs` (copy into the repo to run; uses system Chrome).
+- **Phases 00–04C approved; 05A–10 approved in advance (D-045).** Done: 05A–09. **Current:** 10.
+- **Branch:** `redesign/phase-09` (chain from `redesign/phase-00`). `main` untouched = live site (`4f327b4`). Nothing merged or deployed.
+- **09 changes:** `scripts/postbuild.mjs` (font preload, detail names), `src/lib/meta.ts` (detail descriptions), `src/lib/router.tsx` (hash scroll waits for the new page), `src/pages/Home.tsx` + `homeHashMap` (old anchors), `public/` icons, e2e. Icon sources: `/home/user/shots05/og.html`, `icon.html` (render with system Chrome).
 
 ## Important locations
 
@@ -47,12 +47,12 @@ Local e2e needs: `PW_CHROME_PATH=/usr/bin/google-chrome npm run test:e2e`.
 
 ## Immediate next steps
 
-1. Phase 09 (Accessibility, performance and SEO) on a new branch from `redesign/phase-08`; all remaining phases up to 10 were approved in advance (D-045).
+1. Phase 10 (Full regression and documentation) on a new branch from `redesign/phase-09`; all remaining phases up to 10 were approved in advance (D-045).
 2. Before Phase 11 (deployment), ask Ibrahim once.
 
 ## How to resume in a new session
 
-1. Clone the repo and check out the latest `redesign/phase-*` branch (now `redesign/phase-08`).
+1. Clone the repo and check out the latest `redesign/phase-*` branch (now `redesign/phase-09`).
 2. Read `docs/redesign/MASTER_PLAN.md`, `PROGRESS.md`, this file, and `DECISIONS.md`.
 3. Run `git status`; `npm ci`; `npm run build`; `npm test`; e2e as above.
 4. Identify the next unapproved phase in PROGRESS.md, summarize the state, present that phase's plan, and wait for approval.

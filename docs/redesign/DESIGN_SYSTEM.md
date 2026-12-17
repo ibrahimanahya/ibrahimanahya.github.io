@@ -256,3 +256,8 @@ Colour is never the only signal: every marker has words next to it. Diagram text
 - `.nav a` and footer links: `min-width: 1.5rem` (24 px targets for short words).
 - `.id-link`: inline-flex, `min-height`/`min-width` 1.5rem.
 - `.contact-rows` under 480 px: label above the value.
+
+## Phase 09 adjustments
+
+- `.page-block h2[id]` gets the same `scroll-margin-top: 5.5rem` as `.page-block[id]`, so `#lab-practice` lands below the sticky header.
+- Icons: favicon circle and touch icon in `--color-ink-button` light value `#17211f`; preview image on `#f7f6f2` with accent `#176b5b` and muted `#646c68`, IBM Plex Sans 600/400.

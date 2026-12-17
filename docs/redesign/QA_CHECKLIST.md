@@ -300,3 +300,14 @@ Status values: Not run · Pass · Fail · Partial · Not applicable. "Baseline" 
 | axe | 20 scans (home, contact EN/AR, AR explorer × 390/1280 × light/dark): 0 violations |
 | Visual | 320 px: AR home, AR case study (dark), AR contact, EN explorer; 430 px AR QA Lab (dark); 1920 px home |
 | Other browsers | Firefox and WebKit not available here (only Chromium is installed; installing browsers is not allowed in this environment). Open in B-09 |
+
+## Phase 09 checks (2026-12-17)
+
+| Check | Result |
+|---|---|
+| Unit | 32/32 |
+| e2e | 81/81, twice in a row (new: old home anchors go to About/QA Lab, each language preloads its own two font files, detail-page descriptions in the static page and the app, favicon colour). The anchor test fails without the redirect (stays on `/#experience`). The redirect tests ran 8 times each with 6 workers: 32/32 |
+| axe | 24 scans (home EN/AR, QA Lab, About, TC-001, AR REQ-02 × 390/1280 × light/dark): 0 violations |
+| Lighthouse (mobile) | `/` 99/100/100/100, `/ar/` 96/100/100/100 (LCP 2.6 s), TC-001 99/100/100/100, AR case study 97/100/100/100. CLS 0 on all |
+| Keyboard | 18 pages (EN/AR home, work, case study, QA Lab, AI workflow, DocuTrail overview, explorer, case, requirements, reports, report, About, Contact, 404) at 1280 and 390 px: every tab stop visible with a focus ring, no positive tabindex, the closed phone menu takes no focus |
+| Meta | 176 route pages: 0 duplicate titles, 0 duplicate descriptions, longest description 197 characters |

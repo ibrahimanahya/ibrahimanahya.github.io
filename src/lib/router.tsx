@@ -75,13 +75,21 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     else window.history.pushState(null, '', url.pathname + url.search + url.hash);
     setRoute(current());
     const hash = url.hash.replace(/^#/, '');
-    requestAnimationFrame(() => {
+    // The new page may render a frame or two later (a redirect, a busy device): look for the
+    // target for a few frames before falling back to the top of the page.
+    let tries = 0;
+    const settle = () => {
       if (hash && scrollToHash(hash)) return;
+      if (hash && !samePage && tries++ < 10) {
+        requestAnimationFrame(settle);
+        return;
+      }
       if (!samePage && !opts?.keepScroll) {
         window.scrollTo(0, 0);
         document.getElementById('main')?.focus({ preventScroll: true });
       }
-    });
+    };
+    requestAnimationFrame(settle);
   }, []);
 
   // Scroll to a hash on first load (deep links such as /#contact).

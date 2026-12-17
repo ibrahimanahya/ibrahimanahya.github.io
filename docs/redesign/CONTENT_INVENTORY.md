@@ -310,3 +310,10 @@ Nothing was deleted from `src/data/portfolio.ts`. Added: `sections.labPreview`, 
 | Item | Where now | Status |
 |---|---|---|
 | — | — | No content change in Phase 08 |
+
+## Phase 09 status (2026-12-17)
+
+| Item | Where now | Status |
+|---|---|---|
+| Favicon, Apple touch icon, social preview image | `public/` | Redrawn in the new palette, same text (D-063) |
+| Detail-page descriptions (new text) | `docutrailText.meta.caseDetail`, `requirementDetail`, `reportDetail` | New wording, EN/AR (D-065) |

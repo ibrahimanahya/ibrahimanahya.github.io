@@ -1030,6 +1030,17 @@ export const docutrailHashMap: Record<string, string> = {
   files: `${DOCUTRAIL}/reports#files`,
 };
 
+/**
+ * Sections that left the home page in Phase 04C (B-24). An old link such as /#experience
+ * goes to the section's new place; the value is a path without language and may carry a #hash.
+ */
+export const homeHashMap: Record<string, string> = {
+  experience: 'about#experience',
+  skills: 'about#skills',
+  'hero-glance': 'about#glance',
+  'personal-projects': 'lab#lab-practice',
+};
+
 export const docutrailText = {
   title: l('DocuTrail: manual test design', 'DocuTrail: تصميم اختبارات يدوية'),
   /** Overview and its pages under /lab/docutrail/ (Phase 06B). New wording by Claude (D-045); counts come from the CSV. */
@@ -1048,6 +1059,16 @@ export const docutrailText = {
     cases: l(
       'Search and filter the 52 designed test cases of DocuTrail, a fictional project. None was executed.',
       'ابحث وصفِّ حالات الاختبار الـ52 المصممة لمشروع DocuTrail الوهمي. لم يُنفَّذ أي منها.',
+    ),
+    // Detail pages (Phase 09): the item's own name comes first, then one of these.
+    caseDetail: l('A designed test case from DocuTrail, a fictional project. Not executed.', 'حالة اختبار مصممة من مشروع DocuTrail الوهمي. لم تُنفَّذ.'),
+    requirementDetail: l(
+      'A requirement from DocuTrail, a fictional project, with the test cases designed for it.',
+      'متطلب من مشروع DocuTrail الوهمي مع حالات الاختبار المصممة له.',
+    ),
+    reportDetail: l(
+      'An illustrative bug report written for DocuTrail, a fictional project. Not from a real test run.',
+      'تقرير خطأ توضيحي كُتب لمشروع DocuTrail الوهمي، وليس من تنفيذ حقيقي.',
     ),
   },
   tagline: l(

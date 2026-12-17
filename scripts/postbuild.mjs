@@ -6,7 +6,7 @@
  *  - writes sitemap.xml.
  * Route IDs come from the same CSV files and portfolio.ts the app uses.
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Papa from 'papaparse';
@@ -19,8 +19,15 @@ const template = readFileSync(join(dist, 'index.html'), 'utf8');
 
 const csv = (p) =>
   Papa.parse(readFileSync(join(root, p), 'utf8').replace(/^\uFEFF/, ''), { header: true, skipEmptyLines: 'greedy' }).data;
-const caseIds = csv('src/content/docutrail/test-cases.csv').map((r) => r['TC ID']);
-const reqIds = csv('src/content/docutrail/rtm.csv').map((r) => r['Requirement ID']);
+const caseRows = csv('src/content/docutrail/test-cases.csv');
+const reqRows = csv('src/content/docutrail/rtm.csv');
+const caseIds = caseRows.map((r) => r['TC ID']);
+const reqIds = reqRows.map((r) => r['Requirement ID']);
+// Same names the app reads from its data model (src/App.tsx), for per-page descriptions.
+const detailName = (kind, id) =>
+  kind === 'case'
+    ? caseRows.find((r) => r['TC ID'] === id)?.['Test Case']
+    : reqRows.find((r) => r['Requirement ID'] === id)?.['Requirement'];
 
 // DocuTrail moved from /work/docutrail/ to /lab/docutrail/ in Phase 06B (IA §8); old paths get redirect pages below.
 const docutrailPaths = [
@@ -46,8 +53,26 @@ export const routes = [
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
+/*
+ * Font preload per language (Phase 09, B-14): the body (400) and heading (600) files of the
+ * page's script, so text renders in IBM Plex sooner and re-wraps less when the font swaps in.
+ * English pages never preload the Arabic files (they are not used there).
+ */
+const assetFiles = readdirSync(join(dist, 'assets'));
+const fontFile = (re) => {
+  const f = assetFiles.find((n) => re.test(n));
+  if (!f) throw new Error(`postbuild: font file not found for ${re}`);
+  return `/assets/${f}`;
+};
+const PRELOAD = {
+  en: [fontFile(/^ibm-plex-sans-latin-400-normal-.*\.woff2$/), fontFile(/^ibm-plex-sans-latin-600-normal-.*\.woff2$/)],
+  ar: [fontFile(/^ibm-plex-sans-arabic-arabic-400-normal-.*\.woff2$/), fontFile(/^ibm-plex-sans-arabic-arabic-600-normal-.*\.woff2$/)],
+};
+const preloadTags = (lang) =>
+  PRELOAD[lang].map((f) => `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>`).join('\n    ');
+
 function render(lang, path) {
-  const m = pageMeta(lang, path);
+  const m = pageMeta(lang, path, detailName);
   const en = canonicalFor('en', path);
   const ar = canonicalFor('ar', path);
   let html = template
@@ -61,6 +86,7 @@ function render(lang, path) {
     .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${esc(m.title)}"`)
     .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${esc(m.description)}"`)
     .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${m.canonical}"`);
+  html = html.replace('<script type="module"', `${preloadTags(lang)}\n    <script type="module"`);
   if (lang === 'ar') html = html.replace('content="en_US"', 'content="ar_JO"').replace('content="ar_JO" />\n    <meta name="twitter', 'content="en_US" />\n    <meta name="twitter');
   return html;
 }

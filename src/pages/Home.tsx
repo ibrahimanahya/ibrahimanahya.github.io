@@ -1,4 +1,5 @@
-import { Link } from '../lib/router';
+import { useEffect } from 'react';
+import { Link, useRouter } from '../lib/router';
 import { useLang } from '../lib/i18n';
 import { WorkDiagram } from '../components/WorkDiagram';
 import { docutrail } from '../data/docutrail';
@@ -10,6 +11,7 @@ import {
   docutrailText,
   experience,
   futureProjects,
+  homeHashMap,
   pages,
   sections,
   site,
@@ -284,7 +286,20 @@ function ContactBlock() {
   );
 }
 
+/** Old links to sections that moved off the home page (B-24) go to their new place. */
+function useMovedSections() {
+  const { route, navigate } = useRouter();
+  const { href } = useLang();
+  const moved = route.hash && Object.prototype.hasOwnProperty.call(homeHashMap, route.hash) ? homeHashMap[route.hash].split('#') : null;
+  const query = route.search.toString();
+  const target = moved ? href(moved[0]) + (query ? `?${query}` : '') + `#${moved[1]}` : '';
+  useEffect(() => {
+    if (target) navigate(target, { replace: true });
+  }, [target, navigate]);
+}
+
 export function Home() {
+  useMovedSections();
   return (
     <>
       <Hero />

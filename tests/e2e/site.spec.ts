@@ -799,3 +799,56 @@ for (const [lang, path, scheme] of [
     await ctx.close();
   });
 }
+
+// Phase 09: old home anchors (B-24), font preload (B-14), icons in the new palette (B-16).
+test.describe('phase 09', () => {
+  test('old home anchors for moved sections go to their new place', async ({ page }) => {
+    for (const [from, to, target] of [
+      ['/#experience', /\/about\/#experience$/, '#experience'],
+      ['/ar/#skills', /\/ar\/about\/#skills$/, '#skills'],
+      ['/#hero-glance', /\/about\/#glance$/, '#glance'],
+      ['/#personal-projects', /\/lab\/#lab-practice$/, '#lab-practice'],
+    ] as const) {
+      await page.goto(from);
+      await expect(page, from).toHaveURL(to);
+      await expect(page.locator(target), from).toBeInViewport();
+    }
+    // Anchors that still exist on the home page stay there.
+    await page.goto('/#contact');
+    await expect(page).toHaveURL(/\/#contact$/);
+    await expect(page.locator('#contact')).toBeInViewport();
+  });
+
+  test('each language preloads its own two body font files', async ({ request }) => {
+    const en = await (await request.get('/about/')).text();
+    const ar = await (await request.get('/ar/about/')).text();
+    const preloads = (html: string) => [...html.matchAll(/<link rel="preload" href="([^"]+)" as="font"/g)].map((m) => m[1]);
+    expect(preloads(en)).toHaveLength(2);
+    expect(preloads(en).every((f) => /ibm-plex-sans-latin-(400|600)-normal/.test(f))).toBe(true);
+    expect(preloads(ar)).toHaveLength(2);
+    expect(preloads(ar).every((f) => /ibm-plex-sans-arabic-arabic-(400|600)-normal/.test(f))).toBe(true);
+    for (const f of [...preloads(en), ...preloads(ar)]) expect((await request.get(f)).status(), f).toBe(200);
+  });
+
+  test('DocuTrail detail pages have their own description, in the static page and in the app', async ({ page, request }) => {
+    const description = page.locator('meta[name="description"]');
+    for (const [path, start] of [
+      ['/lab/docutrail/cases/TC-001/', 'TC-001: Create user with an email not used on the platform.'],
+      ['/ar/lab/docutrail/requirements/REQ-02/', 'REQ-02: '],
+      ['/lab/docutrail/reports/BUG-002/', 'BUG-002: '],
+    ] as const) {
+      const html = await (await request.get(path)).text();
+      const staticText = html.match(/<meta name="description" content="([^"]*)"/)![1];
+      expect(staticText.startsWith(start), path).toBe(true);
+      await page.goto(path);
+      const live = await description.getAttribute('content');
+      expect(live!.startsWith(start), path).toBe(true);
+      expect(live!.length, path).toBeLessThanOrEqual(200);
+    }
+  });
+
+  test('the favicon uses the site ink colour', async ({ request }) => {
+    const svg = await (await request.get('/favicon.svg')).text();
+    expect(svg).toContain('#17211f');
+  });
+});
