@@ -171,7 +171,8 @@ test.describe('selected work', () => {
     await expect(dt.getByRole('link', { name: 'Open DocuTrail' })).toHaveAttribute('href', '/work/docutrail/');
     await expect(lab.locator('.label-practice')).toHaveText('Practice project');
     await expect(lab.getByTestId('personal-projects').locator(':scope > li')).toHaveCount(4);
-    await expect(lab.locator('a[href="/ai-workflow/"]')).toHaveCount(1);
+    await expect(lab.locator('a[href="/lab/ai-workflow/"]')).toHaveCount(1);
+    await expect(lab.getByTestId('all-lab')).toHaveAttribute('href', '/lab/');
   });
 
   test('About preview and contact block on home; full sections live on their pages', async ({ page }) => {
@@ -219,8 +220,12 @@ test.describe('header', () => {
   test('current section is marked on QA Lab and Work pages', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     const nav = page.getByRole('navigation', { name: 'Main navigation' });
-    await page.goto('/work/docutrail/');
+    await page.goto('/lab/');
     await expect(nav.getByRole('link', { name: 'QA Lab' })).toHaveAttribute('aria-current', 'page');
+    await page.goto('/work/docutrail/');
+    await expect(nav.getByRole('link', { name: 'QA Lab' })).toHaveAttribute('aria-current', 'true');
+    await page.goto('/lab/ai-workflow/');
+    await expect(nav.getByRole('link', { name: 'QA Lab' })).toHaveAttribute('aria-current', 'true');
     await page.goto('/work/docutrail/cases/TC-021/');
     await expect(nav.getByRole('link', { name: 'QA Lab' })).toHaveAttribute('aria-current', 'true');
     await page.goto('/work/payment-disabled-service/');
@@ -285,18 +290,14 @@ for (const lang of ['en', 'ar'] as const) {
     await page.keyboard.press('Escape');
     await expect(page.locator('#site-menu')).toBeHidden();
     await expect(menu).toBeFocused();
-    // Work (05A), About and Contact (04C, D-040) are pages.
-    for (const nav of ['work', 'about', 'contact']) {
+    // Work (05A), QA Lab (06A), About and Contact (04C, D-040) are pages.
+    for (const nav of ['work', 'lab', 'about', 'contact']) {
       await menu.click();
       await page.locator(`#site-menu a[data-nav="${nav}"]`).click();
       await expect(page).toHaveURL(new RegExp(`${lang === 'ar' ? '/ar' : ''}/${nav}/$`));
       await expect(page.locator(`#site-menu a[data-nav="${nav}"]`)).toHaveAttribute('aria-current', 'page');
       await expect(page.locator('#site-menu')).toBeHidden();
     }
-    await menu.click();
-    await page.locator('#site-menu a[data-nav="lab"]').click();
-    await expect(page).toHaveURL(new RegExp(`${lang === 'ar' ? '/ar' : ''}/work/docutrail/$`));
-    await expect(page.locator('#site-menu')).toBeHidden();
   });
 }
 
@@ -324,6 +325,59 @@ test.describe('Work page', () => {
     await expect(page.locator('.site-header a[data-nav="work"]')).toHaveAttribute('aria-current', 'true');
     await page.getByRole('navigation', { name: 'You are here' }).getByRole('link', { name: 'Work' }).click();
     await expect(page).toHaveURL(/\/work\/$/);
+  });
+});
+
+// Phase 06A: QA Lab landing and the AI workflow under it.
+test.describe('QA Lab page', () => {
+  for (const lang of ['en', 'ar'] as const) {
+    test(`DocuTrail with its limits, four labelled practice projects, the AI workflow (${lang})`, async ({ page }) => {
+      const p = lang === 'ar' ? '/ar' : '';
+      await page.goto(`${p}/lab/`);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(lang === 'ar' ? 'مختبر الجودة' : 'QA Lab');
+      await expect(page).toHaveTitle(lang === 'ar' ? 'مختبر الجودة · ابراهيم نهيا' : 'QA Lab · Ibrahim Nahya');
+      const dt = page.getByTestId('lab-docutrail');
+      await expect(dt.locator('.label-fictional')).toBeVisible();
+      await expect(page.getByTestId('lab-counts')).toContainText(lang === 'ar' ? '52 حالة اختبار مصممة' : '52 test cases designed');
+      await expect(page.getByTestId('lab-counts')).toContainText(lang === 'ar' ? '0 منفذة' : '0 executed');
+      await expect(page.getByTestId('lab-limits')).toBeVisible();
+      await expect(dt.getByRole('link')).toHaveAttribute('href', `${p}/work/docutrail/`);
+      const projects = page.getByTestId('lab-projects').locator(':scope > li');
+      await expect(projects).toHaveCount(4);
+      for (let i = 0; i < 4; i++) {
+        await expect(projects.nth(i).locator('.label-practice')).toBeVisible();
+        await expect(projects.nth(i).locator('a')).toHaveAttribute('href', /^https:\/\/github\.com\/ibrahimanahya\//);
+      }
+      await expect(page.getByTestId('lab-ai').getByRole('link')).toHaveAttribute('href', `${p}/lab/ai-workflow/`);
+      await expect(page.locator('main').locator('.card, .badge, .eyebrow')).toHaveCount(0);
+    });
+  }
+
+  test('AI workflow lives under QA Lab, keeps its nine steps and guardrails, and links back', async ({ page }) => {
+    await page.goto('/lab/ai-workflow/');
+    await expect(page.getByTestId('ai-workflow').locator('.aiw-steps > li')).toHaveCount(9);
+    await expect(page.locator('.aiw-guardrails li')).toHaveCount(4);
+    await expect(page.locator('main').locator('.card')).toHaveCount(0);
+    await page.getByRole('navigation', { name: 'You are here' }).getByRole('link', { name: 'QA Lab' }).click();
+    await expect(page).toHaveURL(/\/lab\/$/);
+  });
+
+  test('old /ai-workflow/ URL redirects to /lab/ai-workflow/ and keeps the query and hash', async ({ page, request }) => {
+    for (const [from, to] of [
+      ['/ai-workflow/', '/lab/ai-workflow/'],
+      ['/ar/ai-workflow/', '/ar/lab/ai-workflow/'],
+    ]) {
+      await page.goto(from + '?ref=old#top');
+      await expect(page).toHaveURL(new RegExp(`${to.replace(/\//g, '\\/')}\\?ref=old#top$`));
+      await expect(page.getByTestId('ai-workflow')).toBeVisible();
+      const html = await (await request.get(from)).text();
+      expect(html).toContain(`<meta http-equiv="refresh" content="0; url=${to}">`);
+      expect(html).toContain('noindex');
+    }
+    const xml = await (await request.get('/sitemap.xml')).text();
+    expect(xml).toContain('https://ibrahimanahya.github.io/lab/');
+    expect(xml).toContain('https://ibrahimanahya.github.io/ar/lab/ai-workflow/');
+    expect(xml).not.toContain('https://ibrahimanahya.github.io/ai-workflow/');
   });
 });
 
@@ -471,7 +525,7 @@ test.describe('linking', () => {
   });
 
   test('deep links load directly in both languages', async ({ page }) => {
-    for (const url of ['/ar/work/docutrail/cases/TC-011/', '/work/partial-external-sync/', '/ar/work/tenant-validation/', '/ar/ai-workflow/']) {
+    for (const url of ['/ar/work/docutrail/cases/TC-011/', '/work/partial-external-sync/', '/ar/work/tenant-validation/', '/ar/lab/ai-workflow/', '/lab/']) {
       const res = await page.goto(url);
       expect(res?.status()).toBe(200);
       await expect(page.getByTestId('not-found')).toHaveCount(0);
@@ -563,7 +617,7 @@ test.describe('downloads', () => {
 });
 
 test('no broken internal links, and only approved external links', async ({ page, request }) => {
-  const pages = ['/', '/ar/', '/work/', '/work/docutrail/', '/ar/work/docutrail/', '/ai-workflow/', '/work/tenant-validation/', '/about/', '/ar/contact/'];
+  const pages = ['/', '/ar/', '/work/', '/lab/', '/ar/lab/', '/work/docutrail/', '/ar/work/docutrail/', '/lab/ai-workflow/', '/work/tenant-validation/', '/about/', '/ar/contact/'];
   const internal = new Set<string>();
   for (const p of pages) {
     await page.goto(p);
@@ -597,6 +651,8 @@ for (const [lang, path, scheme] of [
   ['en', '/about/', 'light'],
   ['ar', '/ar/contact/', 'dark'],
   ['ar', '/ar/work/', 'light'],
+  ['en', '/lab/', 'dark'],
+  ['ar', '/ar/lab/ai-workflow/', 'light'],
 ] as const) {
   test(`accessibility: ${path} (${scheme})`, async ({ browser }) => {
     const ctx = await browser.newContext({ colorScheme: scheme });

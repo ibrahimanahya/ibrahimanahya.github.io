@@ -206,3 +206,9 @@ Colour is never the only signal: every marker has words next to it. Diagram text
 **Holding pages** (`components.css` `.page-title`): h1 at `--step-4` above the old sections, which keep the old card styling until 07A/07C.
 
 **Removed old CSS** (`styles.css`): story grid/card/list, DocuTrail card, stat row, AI card, mini steps, subsection, feature card, DocuTrail test-panel spacing, old footer. Footer rules left `base.css` for `chrome.css`.
+
+## QA Lab and AI workflow (Phase 06A)
+
+- `.lab-block`: strong top rule, label + h2 in `.lab-block-head`, content in `.lab-block-body`; from 900 px a 15rem / 1fr grid like `.work-item`.
+- `.lab-counts` (tabular numbers, semibold figures), `.lab-limits` (small muted, always visible), `.lab-projects` (hairline per item, own label, `.lab-where` muted note, `.lab-tools` LTR).
+- `.aiw-steps`: native numbered list with muted markers, strong rule on the first item and hairlines after each, two rows per step (dt muted, 9rem column from 700 px). `.aiw-guardrails` plain bullets. The page reuses `.cs`, `.crumbs`, `.cs-head`, `.cs-note`.

@@ -420,6 +420,37 @@ export const pages = {
     ),
     listLabel: l('Case studies', 'دراسات الحالة'),
   },
+  /** QA Lab landing (Phase 06A). Copy approved in Phase 02 (COPY_DECK §6) except `description` and `homeLink` (Claude, D-045). */
+  lab: {
+    title: l('QA Lab', 'مختبر الجودة'),
+    intro: l(
+      'Everything here was done outside paid work. Each item says what it is: a fictional project, a practice project, or an illustrative example.',
+      'كل ما هنا أُنجز خارج العمل المدفوع. ويوضح كل عنصر طبيعته: مشروع وهمي، أو مشروع تدريبي، أو مثال توضيحي.',
+    ),
+    docutrailIntro: l(
+      'A fictional document-processing SaaS that I specified so I could show my full test design process: risks, requirements, 52 test cases, traceability and example bug reports.',
+      'منصة SaaS وهمية لمعالجة المستندات، وضعت مواصفاتها لأعرض طريقتي الكاملة في تصميم الاختبارات: المخاطر، والمتطلبات، و52 حالة اختبار، والتتبع، وتقارير أخطاء نموذجية.',
+    ),
+    docutrailLimits: l(
+      'There is no running application. No test was executed, so there is no pass rate. Data is synthetic.',
+      'لا يوجد تطبيق فعلي. لم يُنفَّذ أي اختبار، لذلك لا توجد نسبة نجاح. البيانات مصطنعة.',
+    ),
+    practiceIntro: l(
+      'Automation and API projects I built to learn, against public practice sites.',
+      'مشاريع أتمتة واختبار API بنيتها للتعلم، على مواقع تدريبية عامة.',
+    ),
+    /** COPY_DECK §6 AI teaser without its "How I use AI in QA:" lead-in, which is the heading right above it. */
+    aiTeaser: l(
+      'The assistant drafts, I decide, and nothing is marked passed without evidence.',
+      'المساعد يصوغ، وأنا أقرر، ولا تُعلَّم أي حالة ناجحة دون دليل.',
+    ),
+    onGithub: l('on GitHub', 'على GitHub'),
+    description: l(
+      'Work Ibrahim Nahya did outside paid work: DocuTrail, a fictional test design project, practice automation and API projects, and how he uses AI in QA.',
+      'أعمال أنجزها ابراهيم نهيا خارج العمل المدفوع: DocuTrail، مشروع وهمي لتصميم الاختبارات، ومشاريع تدريبية في الأتمتة واختبار API، وطريقته في استخدام الذكاء الاصطناعي في الاختبار.',
+    ),
+    homeLink: l('See the whole QA Lab', 'اطّلع على مختبر الجودة كاملًا'),
+  },
   about: {
     title: l('About', 'عني'),
     description: l(

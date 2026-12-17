@@ -9,6 +9,7 @@ import {
   docutrailText,
   experience,
   futureProjects,
+  pages,
   sections,
   site,
   stories,
@@ -156,7 +157,7 @@ function QaLabPreview() {
               </Link>
             </article>
             <p className="hp-ai">
-              <Link to={href('ai-workflow')} className="arrow">
+              <Link to={href('lab/ai-workflow')} className="arrow">
                 {t(sections.ai.title)}
               </Link>
             </p>
@@ -186,6 +187,11 @@ function QaLabPreview() {
             </div>
           )}
         </div>
+        <p className="sw-all">
+          <Link to={href('lab')} className="arrow sw-link" data-testid="all-lab">
+            {t(pages.lab.homeLink)}
+          </Link>
+        </p>
       </div>
     </section>
   );

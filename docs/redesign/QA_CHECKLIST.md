@@ -214,3 +214,16 @@ Status values: Not run · Pass · Fail · Partial · Not applicable. "Baseline" 
 | Overflow | 178 routes at 360/1280: clean. 13 key pages × EN/AR × 5 widths × 2 themes: no overflow, no console errors. Nav current state correct (Work = page on `/work/`, true on case studies; QA Lab true on DocuTrail and AI workflow) |
 | Lighthouse mobile | `/work/` 99/100/100/100; `/work/payment-disabled-service/` 98/100/100/100; `/work/partial-external-sync/` 98; `/ar/work/payment-disabled-service/` 97; `/ar/work/partial-external-sync/` 91–93 with CLS 0.127 (Arabic font swap re-wraps the summary; see B-14, Phase 09) |
 | Visual | `/ar/work/partial-external-sync/` at 390 light and `/work/payment-disabled-service/` at 1440 dark checked by screenshot |
+
+## Phase 06A checks (2026-12-17)
+
+| Check | Result |
+|---|---|
+| Typecheck, build | Pass (170 route pages, 12 redirect pages, sitemap 24 URLs; `/ai-workflow/` left the sitemap, `/lab/` and `/lab/ai-workflow/` joined) |
+| Unit | 32/32 |
+| e2e | 66/66 (new: QA Lab page EN/AR, AI workflow under QA Lab with 9 steps and 4 guardrails, `/ai-workflow/` redirect keeps query and hash; nav current state; mobile menu QA Lab goes to `/lab/`; link check and axe lists include `/lab/`) |
+| axe | 20 scans (`/`, `/lab/`, `/ar/lab/`, `/lab/ai-workflow/`, `/ar/lab/ai-workflow/` × 390/1280 × light/dark): 0 violations |
+| Overflow | `/`, `/lab/`, `/lab/ai-workflow/`, `/work/docutrail/` × EN/AR × 5 widths × 2 themes: clean, no console errors |
+| Lighthouse mobile | `/lab/` 98/100/100/100; `/ar/lab/ai-workflow/` 98/100/100/100 |
+| Home height at 390 px | 4,681 px (was 4,832) |
+| Unused CSS | `.workflow`, `.step-num`, `.who`, `.h3-size`, `.story` removed from `styles.css` |

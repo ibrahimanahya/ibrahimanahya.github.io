@@ -36,9 +36,12 @@ export function pageMeta(lang: Lang, path: string): PageMeta {
       title = `${s.title[lang]} · ${site.name[lang]}`;
       description = s.risk[lang];
     }
-  } else if (seg[0] === 'ai-workflow') {
+  } else if (seg[0] === 'ai-workflow' || (seg[0] === 'lab' && seg[1] === 'ai-workflow' && !seg[2])) {
     title = `${aiWorkflow.title[lang]} · ${site.name[lang]}`;
     description = aiWorkflow.intro[lang];
+  } else if (seg[0] === 'lab' && !seg[1]) {
+    title = `${pages.lab.title[lang]} · ${site.name[lang]}`;
+    description = pages.lab.description[lang];
   } else if (seg[0] === 'work' && !seg[1]) {
     title = `${pages.work.title[lang]} · ${site.name[lang]}`;
     description = pages.work.description[lang];

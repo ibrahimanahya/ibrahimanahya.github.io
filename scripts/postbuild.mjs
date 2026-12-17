@@ -26,7 +26,8 @@ export const routes = [
   '',
   'work',
   'work/docutrail',
-  'ai-workflow',
+  'lab',
+  'lab/ai-workflow',
   'about',
   'contact',
   ...stories.map((s) => `work/${s.slug}`),
@@ -70,7 +71,10 @@ for (const lang of ['en', 'ar']) {
  * noindex, a script that keeps ?query and #hash (and can map an old #hash to a new page), and a
  * visible link in the page language. Later phases add DocuTrail entries.
  */
-export const redirects = [...stories.map((s) => ({ from: `stories/${s.slug}`, to: `work/${s.slug}` }))];
+export const redirects = [
+  ...stories.map((s) => ({ from: `stories/${s.slug}`, to: `work/${s.slug}` })),
+  { from: 'ai-workflow', to: 'lab/ai-workflow' },
+];
 
 const MOVED = { en: 'This page moved to', ar: 'نُقلت هذه الصفحة إلى' };
 function redirectPage(lang, to, hashMap) {

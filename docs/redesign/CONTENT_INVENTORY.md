@@ -242,3 +242,12 @@ Nothing was deleted from `src/data/portfolio.ts`. Added: `sections.labPreview`, 
 |---|---|---|
 | S-01…S-05 | `/work/<slug>/` | Migrated: summary added (COPY_DECK §5), titles and sections unchanged |
 | New case studies (print hang, concurrent payments) | — | Waiting for Ibrahim's anonymized details (B-10) |
+
+## Phase 06A status (2026-12-17)
+
+| Item | Where now | Status |
+|---|---|---|
+| G-01…G-04 practice projects | `/lab/` (full: label, title link, summary, tools); home keeps the list, summaries hidden on phones | Moved / shown in full (06A) |
+| D-01 DocuTrail intro and limits | `/lab/` DocuTrail block (COPY_DECK §6) | New wording approved in Phase 02 |
+| AI-01 AI workflow | `/lab/ai-workflow/` (was `/ai-workflow/`, redirect kept) | Moved, text unchanged |
+| AI teaser | `/lab/` | COPY_DECK §6, lead-in dropped (D-050) |

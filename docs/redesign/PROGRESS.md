@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 06A — QA Lab landing · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
+**Current phase:** 06B — DocuTrail overview move · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
@@ -14,8 +14,8 @@
 | 05A | Work overview | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
 | 05B | Case study template | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
 | 05C | Case study migration | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
-| 06A | QA Lab overview | In progress | Approved in advance (D-045) |
-| 06B | DocuTrail overview | Not started | No |
+| 06A | QA Lab overview | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
+| 06B | DocuTrail overview | In progress | Approved in advance (D-045) |
 | 06C | Test case explorer | Not started | No |
 | 06D | Reports and documentation | Not started | No |
 | 07A | About and experience | Not started | No |
@@ -70,13 +70,15 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 05C done (approved in advance, D-045): the three-line summary (Problem, My role, Outcome so far) from COPY_DECK §5 added to all five case studies in EN and AR; each line checked against the story text. Story titles and body text unchanged. New case studies (B-10) and real samples (B-21) still wait for Ibrahim's details. Full axe, overflow and Lighthouse run for 05A–05C.
 
+- 2026-12-17 — Phase 06A done (approved in advance, D-045): new QA Lab page `/lab/` (intro, DocuTrail with label, counts and always-visible limits, four practice projects each labelled, AI teaser), AI workflow moved to `/lab/ai-workflow/` with a redirect from `/ai-workflow/`, rebuilt without cards and with a "You are here" trail to QA Lab (B-27 half done). Nav QA Lab now goes to `/lab/`. Home QA Lab block links to `/lab/` and hides project summaries on phones (B-25).
+
 ## Last completed task
 
-Phase 05C Case study migration (see QA_CHECKLIST "Phase 05C checks").
+Phase 06A QA Lab landing (see QA_CHECKLIST "Phase 06A checks").
 
 ## Next recommended action
 
-Phase 06A (QA Lab landing), approved in advance (D-045).
+Phase 06B (DocuTrail overview move), approved in advance (D-045).
 
 ## Outstanding issues
 

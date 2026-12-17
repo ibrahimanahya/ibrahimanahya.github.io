@@ -1,12 +1,12 @@
 # Session handoff
 
-_Last updated: 2026-12-17 (end of Phase 05C work)._
+_Last updated: 2026-12-17 (end of Phase 06A work)._
 
 ## Current state
 
-- **Phases 00–04C approved; 05A–10 approved in advance (D-045).** Done: 05A, 05B, 05C. **Current:** 06A.
-- **Branch:** `redesign/phase-05c` (chain from `redesign/phase-00`). `main` untouched = live site (`4f327b4`). Nothing merged or deployed.
-- **05C changes:** `portfolio.ts` (`summary` on all five stories), e2e test for the summaries. 05B: `CaseStudy.tsx`, redirects in `postbuild.mjs`. 05A: `Work.tsx`, `pages.css`.
+- **Phases 00–04C approved; 05A–10 approved in advance (D-045).** Done: 05A, 05B, 05C, 06A. **Current:** 06B.
+- **Branch:** `redesign/phase-06a` (chain from `redesign/phase-00`). `main` untouched = live site (`4f327b4`). Nothing merged or deployed.
+- **06A changes:** `src/pages/Lab.tsx` (new), `Other.tsx` (AI workflow rebuilt), `App.tsx` (`lab`, `lab/ai-workflow`, `/ai-workflow/` alias), `Layout.tsx` (QA Lab → `/lab/`), `meta.ts`, `postbuild.mjs` (routes and redirect), `pages.css`, `home.css`, `styles.css` (unused rules removed), `portfolio.ts` (`pages.lab`).
 
 ## Important locations
 
@@ -47,12 +47,12 @@ Local e2e needs: `PW_CHROME_PATH=/usr/bin/google-chrome npm run test:e2e`.
 
 ## Immediate next steps
 
-1. Phase 06A (QA Lab landing) on a new branch from `redesign/phase-05c`; all remaining phases up to 10 were approved in advance (D-045).
+1. Phase 06B (DocuTrail overview move) on a new branch from `redesign/phase-06a`; all remaining phases up to 10 were approved in advance (D-045).
 2. Before Phase 11 (deployment), ask Ibrahim once.
 
 ## How to resume in a new session
 
-1. Clone the repo and check out the latest `redesign/phase-*` branch (now `redesign/phase-05c`).
+1. Clone the repo and check out the latest `redesign/phase-*` branch (now `redesign/phase-06a`).
 2. Read `docs/redesign/MASTER_PLAN.md`, `PROGRESS.md`, this file, and `DECISIONS.md`.
 3. Run `git status`; `npm ci`; `npm run build`; `npm test`; e2e as above.
 4. Identify the next unapproved phase in PROGRESS.md, summarize the state, present that phase's plan, and wait for approval.

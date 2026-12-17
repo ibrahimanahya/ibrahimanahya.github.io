@@ -7,8 +7,8 @@ import { assets, contact, site, ui, visibility, type L } from '../data/portfolio
 type Current = 'page' | 'true' | undefined;
 
 /**
- * Primary navigation (IA §4). Work goes to the Work page (05A). Until the QA Lab page exists (06A),
- * QA Lab points at DocuTrail. About and Contact go to their pages (holding pages since 04C, D-040). aria-current: "page" for the exact page, "true" for a page inside that area.
+ * Primary navigation (IA §4). Work goes to the Work page (05A), QA Lab to the QA Lab page (06A);
+ * DocuTrail and the AI workflow count as inside QA Lab. About and Contact go to their pages (holding pages since 04C, D-040). aria-current: "page" for the exact page, "true" for a page inside that area.
  */
 const NAV: { id: string; label: L; to: string; current: (path: string) => Current }[] = [
   {
@@ -20,8 +20,8 @@ const NAV: { id: string; label: L; to: string; current: (path: string) => Curren
   {
     id: 'lab',
     label: ui.nav.lab,
-    to: 'work/docutrail',
-    current: (p) => (p === 'work/docutrail' ? 'page' : p.startsWith('work/docutrail/') || p === 'ai-workflow' ? 'true' : undefined),
+    to: 'lab',
+    current: (p) => (p === 'lab' ? 'page' : p.startsWith('lab/') || p === 'work/docutrail' || p.startsWith('work/docutrail/') || p === 'ai-workflow' ? 'true' : undefined),
   },
   { id: 'about', label: ui.nav.about, to: 'about', current: (p) => (p === 'about' ? 'page' : undefined) },
   { id: 'contact', label: ui.nav.contact, to: 'contact', current: (p) => (p === 'contact' ? 'page' : undefined) },

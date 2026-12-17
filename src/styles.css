@@ -75,8 +75,7 @@ h1 {
 h2 {
   font-size: clamp(1.5rem, 3vw, 2rem);
 }
-h3,
-.h3-size {
+h3 {
   font-size: 1.2rem;
 }
 h4 {
@@ -748,53 +747,14 @@ html[lang='ar'] [lang='en'] {
   font-size: 0.7em;
 }
 
-/* Story & workflow */
-.story section {
-  margin-top: 1.5rem;
-}
-.story h2,
+/* Old story page styles were removed with the 05B case study template. */
 .page h2 {
   font-size: 1.25rem;
 }
 .proposed {
   border-style: dashed;
 }
-.workflow {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 0.75rem;
-}
-.step-num {
-  display: inline-grid;
-  place-items: center;
-  width: 1.8rem;
-  height: 1.8rem;
-  border-radius: 50%;
-  background: var(--blue);
-  color: var(--blue-ink);
-  font-size: 0.9rem;
-  margin-inline-end: 0.6rem;
-}
-.who {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin: 0.5rem 0 0;
-}
-.who dt {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--muted);
-}
-.who dd {
-  margin: 0;
-}
-@media (max-width: 600px) {
-  .who {
-    grid-template-columns: 1fr;
-  }
-}
+/* AI workflow steps: moved to src/design/pages.css (.aiw-*) in Phase 06A. */
 
 /* Footer: moved to src/design/chrome.css in Phase 04C. */
 
