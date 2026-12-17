@@ -505,6 +505,21 @@ test.describe('linking', () => {
     });
   }
 
+  // Phase 05C: every migrated case study opens with the three-line summary (COPY_DECK §5).
+  test('all five case studies show the problem, role and outcome summary in both languages', async ({ page }) => {
+    const slugs = ['payment-disabled-service', 'bulk-splitting-ownership', 'partial-external-sync', 'tenant-validation', 'localization-name-parsing'];
+    for (const lang of ['en', 'ar'] as const) {
+      for (const slug of slugs) {
+        await page.goto(`${lang === 'ar' ? '/ar' : ''}/work/${slug}/`);
+        const summary = page.getByTestId('case-summary');
+        await expect(summary.locator('dt')).toHaveText(lang === 'ar' ? ['المشكلة', 'دوري', 'النتيجة حتى الآن'] : ['Problem', 'My role', 'Outcome so far']);
+        const dd = summary.locator('dd');
+        await expect(dd).toHaveCount(3);
+        for (let i = 0; i < 3; i++) await expect(dd.nth(i)).not.toBeEmpty();
+      }
+    }
+  });
+
   test('old /stories/ URLs redirect to /work/ and keep the query and hash', async ({ page, request }) => {
     for (const [from, to] of [
       ['/stories/payment-disabled-service/', '/work/payment-disabled-service/'],

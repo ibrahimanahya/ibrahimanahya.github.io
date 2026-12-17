@@ -474,6 +474,12 @@ export const stories: Story[] = [
     featured: true,
     title: l('Payment taken for a disabled service', 'دفع مقابل خدمة موقوفة'),
     area: l('Billing and credits · Decision table testing', 'الفوترة والرصيد · اختبار جداول القرار'),
+    // Three-line summary (COPY_DECK §5, Phase 05C): only what the sections below already say.
+    summary: {
+      problem: l('A tenant could pay for credits of a disabled service and receive nothing.', 'قد يدفع المستأجر ثمن رصيد لخدمة موقوفة دون أن يحصل على شيء.'),
+      role: l('I found it, built the negative scenario from the acceptance criteria, ran it on staging, and reported it.', 'اكتشفت المشكلة، وبنيت السيناريو السلبي من معايير القبول، ونفذته على بيئة الاختبار، وأبلغت عنه.'),
+      outcome: l('Reported as one defect; retest planned, not yet claimed as done.', 'أُبلغ عنه كخلل واحد؛ إعادة الاختبار مخطط لها ولا يُدَّعى أنها نُفذت.'),
+    },
     teaser: l(
       'A tenant could pay for credits of a switched-off service and receive nothing. I found it, reported it, and planned the retest.',
       'كان يمكن للمستأجر أن يدفع ثمن رصيد لخدمة موقوفة دون أن يحصل على شيء. اكتشفت المشكلة وأبلغت عنها وخططت لإعادة الاختبار.',
@@ -529,6 +535,12 @@ export const stories: Story[] = [
     featured: true,
     title: l('Bulk splitting and document ownership', 'التقسيم التلقائي وملكية المستندات'),
     area: l('Bulk processing · Boundary and state testing', 'المعالجة المجمّعة · اختبار الحدود والحالات'),
+    // Three-line summary (COPY_DECK §5, Phase 05C): only what the sections below already say.
+    summary: {
+      problem: l('Pages could end up in the wrong owner\'s group, and some failures had no clear status.', 'قد تنتهي صفحات في مجموعة المالك الخطأ، وبعض الإخفاقات بلا حالة واضحة.'),
+      role: l('I found the splitting and ownership issues with boundary and bulk tests, and reported each as its own defect.', 'اكتشفت مشكلتَي التقسيم والملكية باختبارات الحدود والرفع المجمّع، وأبلغت عن كل منهما كخلل مستقل.'),
+      outcome: l('Developer confirmed a backend cause from my evidence; retest proposed.', 'أكد المطوّر أن السبب في الخادم بناءً على أدلتي؛ إعادة الاختبار مقترحة.'),
+    },
     teaser: l(
       'In large uploads, a page could stay attached to the wrong person’s group. Boundary tests at the group limit exposed it.',
       'في الرفع المجمّع الكبير، قد تبقى صفحة مرتبطة بمجموعة الشخص الخطأ. كشفتها اختبارات القيم الحدية عند حد المجموعة.',
@@ -587,6 +599,12 @@ export const stories: Story[] = [
     featured: true,
     title: l('Partial external synchronization', 'مزامنة خارجية ناقصة'),
     area: l('External integration · State transition testing', 'التكامل الخارجي · اختبار انتقال الحالات'),
+    // Three-line summary (COPY_DECK §5, Phase 05C): only what the sections below already say.
+    summary: {
+      problem: l('The platform and an external system could disagree about a record.', 'قد تختلف المنصة ونظام خارجي حول السجل نفسه.'),
+      role: l('I tested and retested integration flows on staging, checked production through the UI, and wrote the defect reports.', 'اختبرت مسارات التكامل وأعدت اختبارها على بيئة الاختبار، وتحققت من الإنتاج عبر الواجهة، وكتبت تقارير الأخطاء.'),
+      outcome: l('One fix retested: partly fixed, the remaining failure reported. Other retests proposed.', 'أُعيد اختبار إصلاح واحد: نجح جزئيًا وأُبلغ عن الجزء المتبقي. وإعادات الاختبار الأخرى مقترحة.'),
+    },
     teaser: l(
       'The platform and an external system disagreed about the same record. I modelled each record as a state machine and retested the fixes.',
       'اختلفت المنصة ونظام خارجي حول السجل نفسه. نمذجت كل سجل كآلة حالات، وأعدت اختبار الإصلاحات.',
@@ -650,6 +668,12 @@ export const stories: Story[] = [
     featured: false,
     title: l('Tenant validation across tenants', 'التحقق من البيانات عبر المستأجرين'),
     area: l('Tenant administration · Equivalence partitioning', 'إدارة المستأجرين · تقسيم فئات التكافؤ'),
+    // Three-line summary (COPY_DECK §5, Phase 05C): only what the sections below already say.
+    summary: {
+      problem: l('Duplicate identifiers across tenants and silently changed values.', 'معرّفات مكررة بين المستأجرين وقيم تتغير بصمت.'),
+      role: l('I set up two test tenants and reported frontend and backend parts as separate defects.', 'أعددت مستأجرَين للاختبار، وأبلغت عن أجزاء الواجهة والخادم كأخطاء منفصلة.'),
+      outcome: l('Reported; retest proposed.', 'أُبلغ عنها؛ إعادة الاختبار مقترحة.'),
+    },
     risk: l(
       'Duplicate identifiers across tenants and silently changed values make login and support unpredictable.',
       'تكرار المعرّفات بين المستأجرين وتغيير القيم بصمت يجعلان تسجيل الدخول والدعم غير متوقَّعين.',
@@ -677,6 +701,12 @@ export const stories: Story[] = [
     featured: false,
     title: l('Localization and name parsing', 'التوطين وتقسيم الأسماء'),
     area: l('Localization · Data quality', 'التوطين · جودة البيانات'),
+    // Three-line summary (COPY_DECK §5, Phase 05C): only what the sections below already say.
+    summary: {
+      problem: l('Wrong name fields and half-translated screens lead to rejections and manual fixes.', 'حقول أسماء خاطئة وشاشات مترجمة جزئيًا تؤدي إلى الرفض وتصحيحات يدوية.'),
+      role: l('I found the name parsing issues and checked every screen and report in both languages.', 'اكتشفت مشكلات تقسيم الأسماء، وفحصت كل شاشة وتقرير باللغتين.'),
+      outcome: l('Reported; retest proposed.', 'أُبلغ عنها؛ إعادة الاختبار مقترحة.'),
+    },
     risk: l(
       'Wrong name fields or wrong-language documents lead to rejections by external platforms and manual corrections.',
       'حقول الأسماء الخاطئة أو المستندات بلغة غير صحيحة تؤدي إلى رفض من منصات خارجية وتصحيحات يدوية.',

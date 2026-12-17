@@ -235,3 +235,10 @@ Nothing was deleted from `src/data/portfolio.ts`. Added: `sections.labPreview`, 
 | S-01…S-05 case study pages | `/work/<slug>/` with the new template; all text unchanged | Moved (05B) |
 | Old `/stories/<slug>/` | Redirect pages | Redirect (05B) |
 | "Back to work" link on case studies | Replaced by the breadcrumb and the "All case studies" link | Changed (05B) |
+
+## Phase 05C status (2026-12-17)
+
+| Item | Where now | Status |
+|---|---|---|
+| S-01…S-05 | `/work/<slug>/` | Migrated: summary added (COPY_DECK §5), titles and sections unchanged |
+| New case studies (print hang, concurrent payments) | — | Waiting for Ibrahim's anonymized details (B-10) |

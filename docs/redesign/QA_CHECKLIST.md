@@ -202,3 +202,15 @@ Status values: Not run · Pass · Fail · Partial · Not applicable. "Baseline" 
 | unit | 32/32 (new: slug guard) |
 | e2e (Chrome) | 59/59. New: template in EN/AR (breadcrumb, label, diagram, labelled proposed retest, next case link, email, no cards); old `/stories/` URLs land on `/work/` with `?query#hash` kept, and the static page has meta refresh, canonical and noindex; sitemap has new URLs only. Changed: tests that used `/stories/` now use `/work/<slug>/`. |
 | Visual check | `/work/partial-external-sync/` at 390 light, `/ar/work/payment-disabled-service/` at 1440 dark: no overflow, no console errors |
+
+## Phase 05C checks (2026-12-17)
+
+| Check | Result |
+|---|---|
+| Typecheck, build | Pass (168 route pages, 10 redirect pages, sitemap 22 URLs) |
+| Unit | 32/32 |
+| e2e | 60/60 (new: every case study shows Problem, My role, Outcome so far in EN and AR) |
+| axe (WCAG 2.2 AA) | 56 scans (14 pages incl. `/work/`, `/ar/work/`, three case studies, `/about/`, `/ar/contact/` × 390/1280 × light/dark): 0 violations |
+| Overflow | 178 routes at 360/1280: clean. 13 key pages × EN/AR × 5 widths × 2 themes: no overflow, no console errors. Nav current state correct (Work = page on `/work/`, true on case studies; QA Lab true on DocuTrail and AI workflow) |
+| Lighthouse mobile | `/work/` 99/100/100/100; `/work/payment-disabled-service/` 98/100/100/100; `/work/partial-external-sync/` 98; `/ar/work/payment-disabled-service/` 97; `/ar/work/partial-external-sync/` 91–93 with CLS 0.127 (Arabic font swap re-wraps the summary; see B-14, Phase 09) |
+| Visual | `/ar/work/partial-external-sync/` at 390 light and `/work/payment-disabled-service/` at 1440 dark checked by screenshot |

@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 05C — Case study migration · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
+**Current phase:** 06A — QA Lab landing · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
@@ -13,8 +13,8 @@
 | 04C | Homepage completion | Approved | Yes (2026-12-17) |
 | 05A | Work overview | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
 | 05B | Case study template | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
-| 05C | Case study migration | In progress | Approved in advance (D-045) |
-| 06A | QA Lab overview | Not started | No |
+| 05C | Case study migration | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
+| 06A | QA Lab overview | In progress | Approved in advance (D-045) |
 | 06B | DocuTrail overview | Not started | No |
 | 06C | Test case explorer | Not started | No |
 | 06D | Reports and documentation | Not started | No |
@@ -68,13 +68,15 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 05B done on `redesign/phase-05b`: case study template (`src/pages/CaseStudy.tsx`) with a you-are-here line, label and area, title, optional summary, diagram, risk, role, approach, observations, completed verification, labelled proposed retest, attribution, next case study and contact line. Case studies moved to `/work/<slug>/`; `/stories/<slug>/` (EN, AR) now are static redirect pages (meta refresh, canonical, noindex, query and hash kept) plus an in-app alias. Sitemap lists only the new URLs.
 
+- 2026-12-17 — Phase 05C done (approved in advance, D-045): the three-line summary (Problem, My role, Outcome so far) from COPY_DECK §5 added to all five case studies in EN and AR; each line checked against the story text. Story titles and body text unchanged. New case studies (B-10) and real samples (B-21) still wait for Ibrahim's details. Full axe, overflow and Lighthouse run for 05A–05C.
+
 ## Last completed task
 
-Phase 05B Case study template (see QA_CHECKLIST "Phase 05B checks").
+Phase 05C Case study migration (see QA_CHECKLIST "Phase 05C checks").
 
 ## Next recommended action
 
-Phase 05C (Case study migration), approved in advance (D-045).
+Phase 06A (QA Lab landing), approved in advance (D-045).
 
 ## Outstanding issues
 
