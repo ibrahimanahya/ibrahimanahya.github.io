@@ -179,7 +179,9 @@ test.describe('selected work', () => {
     await page.goto('/');
     const about = page.locator('#about');
     await expect(about.getByRole('heading', { level: 2 })).toHaveText('About');
-    await expect(about).toContainText('from a sports management degree');
+    await expect(about).toContainText('I started as a QA trainee');
+    // Ibrahim asked to drop the degree from the introductions (D-068); it stays under Education on /about/.
+    await expect(about).not.toContainText('sports');
     await expect(page.getByTestId('about-facts').locator('dd')).toHaveText([
       'QA Engineer, Fekra for Artificial Intelligence',
       'QA Trainee',

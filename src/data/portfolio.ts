@@ -363,8 +363,8 @@ export const sections = {
   aboutPreview: {
     title: l('About', 'عني'),
     body: l(
-      'I moved into software testing from a sports management degree, trained as a QA trainee, earned the ISTQB Foundation certificate, and now own QA alone at a SaaS company.',
-      'انتقلت إلى اختبار البرمجيات بعد دراسة الإدارة الرياضية، وتدربت كمتدرب ضمان جودة، وحصلت على شهادة ISTQB التأسيسية، وأتولى الآن ضمان الجودة وحدي في شركة SaaS.',
+      'I started as a QA trainee, earned the ISTQB Foundation certificate, and now own QA alone at a SaaS company.',
+      'بدأت كمتدرب ضمان جودة، وحصلت على شهادة ISTQB التأسيسية، وأتولى الآن ضمان الجودة وحدي في شركة SaaS.',
     ),
     now: l('Now', 'الآن'),
     before: l('Before', 'قبل ذلك'),
@@ -463,8 +463,8 @@ export const pages = {
     ),
     intro: [
       l(
-        "I'm a Software QA Engineer in Amman. I studied sports management, then moved into software testing: a QA trainee role, the ISTQB Foundation certificate, and since July 2026 my first full-time QA job.",
-        'أنا مهندس ضمان جودة برمجيات في عمّان. درست الإدارة الرياضية ثم انتقلت إلى اختبار البرمجيات: تدريب في ضمان الجودة، ثم شهادة ISTQB التأسيسية، ومنذ تموز 2026 أول وظيفة بدوام كامل في ضمان الجودة.',
+        "I'm a Software QA Engineer in Amman. My path into software testing: a QA trainee role, the ISTQB Foundation certificate, and since July 2026 my first full-time QA job.",
+        'أنا مهندس ضمان جودة برمجيات في عمّان. طريقي إلى اختبار البرمجيات: تدريب في ضمان الجودة، ثم شهادة ISTQB التأسيسية، ومنذ تموز 2026 أول وظيفة بدوام كامل في ضمان الجودة.',
       ),
       l(
         "I'm the only QA engineer there, across a B2B SaaS platform, a messaging and marketing platform, and the company website. I owned the integration testing with an external government platform: individual and group registration, invoice and status sync, and data consistency between the two systems.",

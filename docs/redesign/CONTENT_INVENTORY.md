@@ -323,3 +323,9 @@ Nothing was deleted from `src/data/portfolio.ts`. Added: `sections.labPreview`, 
 | Item | Where now | Status |
 |---|---|---|
 | All content from `main` | See Phases 04A–09 tables above | Kept; no bilingual string removed since 04C (script check) |
+
+## After Phase 10 (2026-12-17)
+
+| Item | Where now | Status |
+|---|---|---|
+| "Studied sports management" in the introductions | Removed from the home About preview and About intro (D-068, Ibrahim's request) | Degree still listed under Education and in the CV |
