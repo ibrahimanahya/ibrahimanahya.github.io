@@ -463,3 +463,25 @@
   .lab-who td::before { content: attr(data-label); display: block; font-size: 0.75rem; color: var(--color-text-muted); }
 }
 @media (forced-colors: active) { .lab-code pre, .lab-project { border: 1px solid CanvasText; } }
+
+/* ------------------------------------------------------------------ */
+/* Contact page (09E)                                                  */
+/* ------------------------------------------------------------------ */
+.contact-page { padding-bottom: var(--space-9, 6rem); }
+.contact-cards { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.contact-card { display: flex; flex-direction: column; gap: var(--space-1); height: 100%; padding: var(--space-4) var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-4); background: var(--color-surface); color: var(--color-text); text-decoration: none; transition: transform var(--dur-base) var(--ease-out-back), border-color var(--dur-base), box-shadow var(--dur-base); }
+.contact-card:hover { border-color: var(--color-text); transform: translateY(-2px); box-shadow: var(--shadow-note); }
+.contact-card:focus-visible { outline: 3px solid var(--color-focus, currentColor); outline-offset: 3px; }
+.contact-card-label { font-size: 0.8125rem; color: var(--color-text-muted); }
+.contact-card-value { font-weight: var(--weight-semibold); font-size: 1.0625rem; overflow-wrap: anywhere; }
+.contact-card-cv { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); }
+.contact-card-cv .contact-card-label { color: var(--color-bg); opacity: 0.85; }
+.contact-secondary { margin-top: var(--space-4); color: var(--color-text-muted); font-size: 0.9375rem; }
+.contact-services { margin-top: var(--space-8, 4.5rem); padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
+.contact-services .service-list { list-style: none; padding: 0; margin: var(--space-5) 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.contact-services .service-list h3 { font-size: 1.0625rem; margin: 0 0 var(--space-1); }
+.contact-services .service-list p { margin: 0; color: var(--color-text-muted); }
+.contact-services .contact-actions { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); align-items: center; }
+@media (prefers-reduced-motion: reduce) { .contact-card:hover { transform: none; } }
+@media (forced-colors: active) { .contact-card { border: 1px solid CanvasText; } }
+.contact-secondary bdi { white-space: nowrap; }

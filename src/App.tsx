@@ -8,7 +8,6 @@ import { AiWorkflowPage } from './pages/Other';
 import { LabPage } from './pages/Lab';
 import { CaseStudyPage, Redirect } from './pages/CaseStudy';
 import { href } from './lib/router';
-import { AboutPage } from './pages/About';
 import { WorkPage } from './pages/Work';
 import { ContactPage } from './pages/Contact';
 import { NotFound } from './pages/NotFound';
@@ -39,7 +38,8 @@ function resolve(segments: string[], lang: 'en' | 'ar') {
   if (a === 'lab' && b === 'ai-workflow' && !c) return <AiWorkflowPage />;
   // Old AI workflow URL (IA §8): /ai-workflow/ → /lab/ai-workflow/.
   if (a === 'ai-workflow' && !b) return <Redirect to={href(lang, 'lab/ai-workflow')} />;
-  if (a === 'about' && !b) return <AboutPage />;
+  // Portfolio 3.0 (V3-D-006): /about/ retires; the home page is the About experience.
+  if (a === 'about' && !b) return <Redirect to={href(lang, '')} hash="about" />;
   if (a === 'contact' && !b) return <ContactPage />;
   return <NotFound />;
 }

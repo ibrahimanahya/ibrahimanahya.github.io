@@ -1205,9 +1205,10 @@ export const docutrailHashMap: Record<string, string> = {
  * goes to the section's new place; the value is a path without language and may carry a #hash.
  */
 export const homeHashMap: Record<string, string> = {
-  experience: 'about#experience',
-  skills: 'about#skills',
-  'hero-glance': 'about#glance',
+  experience: '#about',
+  skills: '#about',
+  'hero-glance': '#about',
+  work: '#case-studies',
   'personal-projects': 'lab#lab-practice',
 };
 
