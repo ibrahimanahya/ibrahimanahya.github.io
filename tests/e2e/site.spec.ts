@@ -485,6 +485,21 @@ test.describe('DocuTrail explorer', () => {
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   });
 
+  // Phase 06C: explorer and case page use labels and hairlines, not badges, pills or cards.
+  test('explorer page: trail, labels, rows without pills; a row links to its case page', async ({ page }) => {
+    await page.goto('/lab/docutrail/cases/?q=TC-046');
+    await expect(page.getByRole('navigation', { name: 'You are here' }).getByRole('link')).toHaveText(['QA Lab', 'DocuTrail']);
+    await expect(page.locator('main').locator('.badge, .tag, .card, .chevron')).toHaveCount(0);
+    await expect(page.getByTestId('case-row').locator('.case-tags')).toHaveText('Negative · Highest');
+    await page.getByTestId('case-row').getByRole('button').click();
+    await page.getByTestId('case-row').getByRole('link', { name: 'Link to this case' }).click();
+    await expect(page).toHaveURL(/\/lab\/docutrail\/cases\/TC-046\/$/);
+    const cp = page.getByTestId('case-page');
+    await expect(cp.locator('.label-fictional')).toBeVisible();
+    await expect(cp.locator('.cs-meta .label-notrun')).toHaveText('Not Run');
+    await expect(cp.locator('.badge, .notice')).toHaveCount(0);
+  });
+
   test('Arabic explorer works and keeps IDs LTR', async ({ page }) => {
     await page.goto('/ar/lab/docutrail/cases/');
     await page.getByLabel('الفئة').selectOption('Localization');

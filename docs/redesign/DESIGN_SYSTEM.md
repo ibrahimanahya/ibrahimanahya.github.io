@@ -219,3 +219,10 @@ Colour is never the only signal: every marker has words next to it. Diagram text
 - `.dt-section`: strong top rule, h2 at step 2. `.dt-inside`: three links, one muted line each, in three columns from 900 px. `.dt-stats`: rows with the figure at the end (tabular numbers), muted note under the label. `.dt-sample` reuses `CaseFields`.
 - Wide tables keep `min-width: 46rem` and scroll in their focusable region; `.id-link` never wraps.
 - `.dt [id]` has a scroll margin for the sticky header.
+
+## Explorer and case page (Phase 06C)
+
+- `.filters`: grid on the page, bottom hairline; inputs with a strong border and 4px radius, 44px tall.
+- `.case-list`: strong top rule, hairline per `.case-row`; `.case-toggle` grid (ID 4.5rem / title + meta / marker); hover tints the row with `--color-sunken`; `.case-marker` plus/minus.
+- `.label-neutral`, `.label-template` (hollow marker), `.label-fail` (danger colour).
+- `.case-fields .meta-grid` between hairlines; `.execution-fields` with a dashed side rule (fields empty because nothing ran).

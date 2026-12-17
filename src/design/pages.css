@@ -153,3 +153,72 @@
 .dt-stats dt::first-letter { text-transform: uppercase; }
 /* Anchored blocks (#why, #files, #bug-template) clear the sticky header. */
 .dt [id] { scroll-margin-top: 5.5rem; }
+
+/* ---- Test case explorer and case page (Phase 06C) ---- */
+.label-neutral { color: var(--color-text-muted); padding-inline: 0; }
+.label-template { color: var(--color-text-muted); padding-inline: 0; }
+.label-template::before { background: transparent; border: 1.5px solid currentColor; }
+.label-fail { color: var(--color-danger); padding-inline: 0; }
+
+.filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: end; margin: 0; padding-bottom: var(--space-5); border-bottom: var(--rule); }
+@media (min-width: 600px) {
+  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .field-search { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) {
+  .filters { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)) auto; }
+  .field-search { grid-column: auto; }
+}
+.field { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.field label { font-size: var(--step--1); font-weight: var(--weight-semibold); }
+.field input, .field select {
+  font: inherit; min-height: var(--target-min); padding: 0.45rem 0.65rem; min-width: 0; max-width: 100%;
+  border: 1px solid var(--color-border-strong); border-radius: var(--radius-2); background: var(--color-bg); color: var(--color-text);
+}
+.field input:hover, .field select:hover { border-color: var(--color-text-muted); }
+.results-count { margin: var(--space-4) 0 var(--space-1); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+.explorer-note { margin: 0 0 var(--space-4); font-size: var(--step--1); color: var(--color-text-muted); }
+
+.case-list { list-style: none; margin: 0; padding: 0; border-top: var(--rule-strong); }
+.case-row { border-bottom: var(--rule); }
+.case-row-head { margin: 0; font-size: var(--step-0); }
+.case-toggle {
+  width: 100%; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: var(--space-1) var(--space-3); align-items: baseline;
+  font: inherit; text-align: start; background: transparent; color: var(--color-text); border: 0; padding: var(--space-3) var(--space-1); cursor: pointer; min-height: var(--target-min);
+}
+.case-toggle:hover { background: var(--color-sunken); }
+.case-toggle:hover .case-title { text-decoration: underline; text-underline-offset: 0.18em; }
+.case-toggle .code { color: var(--color-accent); font-weight: var(--weight-semibold); }
+.case-title { font-weight: var(--weight-semibold); grid-column: 2; }
+.case-tags { grid-column: 2; grid-row: 2; font-size: var(--step--1); font-weight: var(--weight-regular); color: var(--color-text-muted); }
+.case-priority-highest { color: var(--color-text); font-weight: var(--weight-semibold); }
+/* Disclosure marker: plus that turns into a minus; follows the text direction. */
+.case-marker { grid-column: 3; grid-row: 1; width: 0.8rem; height: 0.8rem; position: relative; align-self: center; }
+.case-marker::before, .case-marker::after { content: ''; position: absolute; inset-inline-start: 0; top: 50%; width: 100%; height: 2px; margin-top: -1px; background: var(--color-text-muted); }
+.case-marker::after { transform: rotate(90deg); transition: transform var(--dur-fast, 0.15s) var(--ease, ease); }
+.is-open .case-marker::after { transform: rotate(0deg); }
+.case-body { padding: 0 var(--space-1) var(--space-5); padding-inline-start: calc(4.5rem + var(--space-3) + var(--space-1)); }
+@media (max-width: 599px) {
+  .case-toggle { grid-template-columns: minmax(0, 1fr) auto; }
+  .case-toggle .code { grid-column: 1; grid-row: 1; }
+  .case-title { grid-column: 1; grid-row: 2; }
+  .case-tags { grid-column: 1; grid-row: 3; }
+  .case-marker { grid-column: 2; grid-row: 1 / span 3; }
+  .case-body { padding-inline-start: var(--space-1); }
+}
+.empty-state { padding-block: var(--space-6); border-bottom: var(--rule); }
+.empty-title { margin: 0 0 var(--space-2); font-weight: var(--weight-semibold); font-size: var(--step-1); }
+.empty-state p { margin: 0 0 var(--space-4); }
+
+/* Case fields: rows with hairlines; empty execution fields marked with a dashed side rule. */
+.case-fields .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--space-3) var(--space-4); margin: 0 0 var(--space-4); padding-block: var(--space-3); border-block: var(--rule); }
+.meta-grid dt { font-size: var(--step--1); color: var(--color-text-muted); font-weight: var(--weight-semibold); }
+.meta-grid dd { margin: var(--space-1) 0 0; }
+.source-text h4 { margin: var(--space-4) 0 var(--space-1); font-size: var(--step--1); font-weight: var(--weight-semibold); color: var(--color-text-muted); }
+.source-text section:first-child h4 { margin-top: 0; }
+.execution-fields { margin-top: var(--space-4); padding-inline-start: var(--space-3); border-inline-start: 2px dashed var(--color-border-strong); }
+.dt-detail > * { max-width: 46rem; }
+.dt-detail .cs-meta { gap: var(--space-1) var(--space-4); }
+.case-h1 { font-size: var(--step-3) !important; }
+.case-h1 .code { display: block; font-size: 0.6em; color: var(--color-accent); margin-bottom: var(--space-1); }
+.dt-related { margin-top: var(--space-5); padding-top: var(--space-3); border-top: var(--rule); }

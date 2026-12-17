@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 06C — Test case explorer · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
+**Current phase:** 06D — Requirements, reports and downloads · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
@@ -16,8 +16,8 @@
 | 05C | Case study migration | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
 | 06A | QA Lab overview | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
 | 06B | DocuTrail overview | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
-| 06C | Test case explorer | In progress | Approved in advance (D-045) |
-| 06D | Reports and documentation | Not started | No |
+| 06C | Test case explorer | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
+| 06D | Reports and documentation | In progress | Approved in advance (D-045) |
 | 07A | About and experience | Not started | No |
 | 07B | Skills and expertise | Not started | No |
 | 07C | Contact and services | Not started | No |
@@ -74,13 +74,15 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 06B done (approved in advance, D-045): DocuTrail moved to `/lab/docutrail/` (D-011 option A). The old one-page overview became an overview plus three pages: `/lab/docutrail/cases/` (explorer), `/lab/docutrail/requirements/`, `/lab/docutrail/reports/` (reports, templates, files). 74 old paths per language get redirect pages (160 redirect pages in total, as planned in IA §8); old anchors (#explorer, #requirements, #reports, #bug-template, #files) go to their new pages and keep the query. Every DocuTrail page has a "You are here" trail through QA Lab (B-27 done). Sample case TC-021 shown on the overview (B-23 done).
 
+- 2026-12-17 — Phase 06C done (approved in advance, D-045): `/lab/docutrail/cases/` and the 52 case pages restyled. Filters sit on the page (no boxed panel), rows are hairline-separated with ID, title and "Category · Priority" as plain text, a plus/minus disclosure marker, and the case page has the Fictional and Not Run labels in its meta line and the honesty line under the title. Status badges across DocuTrail now render as design-system labels. Search, filters, URL state, keyboard toggling and the empty state work as before.
+
 ## Last completed task
 
-Phase 06B DocuTrail overview move (see QA_CHECKLIST "Phase 06B checks").
+Phase 06C Test case explorer (see QA_CHECKLIST "Phase 06C checks").
 
 ## Next recommended action
 
-Phase 06C (Test case explorer), approved in advance (D-045).
+Phase 06D (Requirements, reports and downloads), approved in advance (D-045).
 
 ## Outstanding issues
 

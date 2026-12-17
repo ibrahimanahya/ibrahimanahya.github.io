@@ -401,17 +401,23 @@ export function CasePage({ id }: { id: string }) {
   if (!c) return <NotFound />;
   const reports = illustrativeReports.filter((r) => r.cases.includes(c.id));
   return (
-    <div className="container page narrow">
+    <article className="container dt dt-detail" data-testid="case-page">
       <Trail items={[DT_ITEM, { to: `${DOCUTRAIL}/cases`, label: t(T.tabs.explorer) }]} current={<Code>{c.id}</Code>} />
-      <h1 className="case-h1">
-        <Code>{c.id}</Code> <span lang="en" dir="ltr">{c.title}</span>
-      </h1>
-      <p className="notice" role="note">
-        {t(ui.panel.note)}
-      </p>
+      <header className="dt-head">
+        <p className="cs-meta">
+          <span className="label label-fictional">{t(ui.status.fictional)}</span>
+          <ExecutionBadge value={c.execution} />
+        </p>
+        <h1 className="case-h1">
+          <Code>{c.id}</Code> <span lang="en" dir="ltr">{c.title}</span>
+        </h1>
+        <p className="dt-limits" role="note">
+          {t(ui.panel.note)}
+        </p>
+      </header>
       <CaseFields c={c} />
       {reports.length > 0 && (
-        <p>
+        <p className="dt-related">
           {t(T.tabs.reports)}:{' '}
           {reports.map((r) => (
             <Link key={r.id} to={href(`${DOCUTRAIL}/reports/${r.id}`)} className="id-link" dir="ltr">
@@ -420,7 +426,7 @@ export function CasePage({ id }: { id: string }) {
           ))}
         </p>
       )}
-    </div>
+    </article>
   );
 }
 

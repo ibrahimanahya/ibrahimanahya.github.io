@@ -238,3 +238,13 @@ Status values: Not run · Pass · Fail · Partial · Not applicable. "Baseline" 
 | axe | 28 scans (overview EN/AR, cases, AR requirements, reports, TC-021, AR BUG-001 × 390/1280 × light/dark): 0 violations |
 | Visual | Overview at 1440 light and 390 dark (AR); explorer at 390; reports at 1440; TC-021 at 390 |
 | Unused CSS | `.eyebrow`, `.back-link`, `.test-panel`, `.panel-*`, `.stat-grid`, `.subnav`, `.section-block` removed from `styles.css` (helper `prune_css.py`) |
+
+## Phase 06C checks (2026-12-17)
+
+| Check | Result |
+|---|---|
+| Typecheck, build | Pass |
+| e2e | 74/74 (new: explorer page has the trail, no badge/tag/card/chevron, row meta reads "Negative · Highest", row permalink opens the case page with Fictional and Not Run labels; existing filter, search, URL, empty-state, keyboard and Arabic tests pass on the new page) |
+| axe | 24 scans (explorer EN, AR filtered, TC-021, AR TC-046, overview, reports × 390/1280 × light/dark): 0 violations |
+| Visual | Explorer at 1440 light and 390 dark (AR); TC-021 at 1440 |
+| Unused CSS | Old `.badge*`, `.tag*`, `.chevron`, `.case-row` card styles, boxed `.filters`, `.empty-state`, `.execution-fields`, `.case-h1` removed from `styles.css`; new rules in `pages.css` |

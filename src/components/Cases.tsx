@@ -4,19 +4,18 @@ import { useLang } from '../lib/i18n';
 import { docutrail, type TestCase } from '../data/docutrail';
 import { DOCUTRAIL, docutrailText, ui } from '../data/portfolio';
 
+/**
+ * Status and honesty labels. Since Phase 06C they use the design-system label (text first,
+ * small square marker, no pills) instead of the old rounded badge.
+ */
 export function Badge({ kind, children }: { kind: 'notrun' | 'illustrative' | 'template' | 'fictional' | 'anon' | 'priority' | 'neutral' | 'fail'; children: React.ReactNode }) {
-  return <span className={`badge badge-${kind}`}>{children}</span>;
+  return <span className={`label label-${kind === 'priority' ? 'neutral' : kind}`}>{children}</span>;
 }
 
 export function ExecutionBadge({ value }: { value: string }) {
   const { v } = useLang();
   const kind = value === 'Fail' ? 'fail' : value === 'Not Run' ? 'notrun' : 'neutral';
-  return (
-    <Badge kind={kind}>
-      <span className="dot" aria-hidden="true" />
-      {v(value)}
-    </Badge>
-  );
+  return <Badge kind={kind}>{v(value)}</Badge>;
 }
 
 /** Code-like identifiers always render left-to-right, even in Arabic. */
@@ -144,17 +143,16 @@ function CaseRow({ c, open, onToggle }: { c: TestCase; open: boolean; onToggle: 
             {c.title}
           </span>
           <span className="case-tags">
-            <span className="tag">{v(c.category)}</span>
-            <span className={`tag tag-${c.priority.toLowerCase()}`}>{v(c.priority)}</span>
+            {v(c.category)} · <span className={`case-priority case-priority-${c.priority.toLowerCase()}`}>{v(c.priority)}</span>
           </span>
-          <span className="chevron" aria-hidden="true" />
+          <span className="case-marker" aria-hidden="true" />
         </button>
       </h3>
       <div id={regionId} role="region" aria-label={c.id} hidden={!open} className="case-body">
         {open && (
           <>
             <CaseFields c={c} />
-            <Link to={href(`${DOCUTRAIL}/cases/${c.id}`)} className="text-link">
+            <Link to={href(`${DOCUTRAIL}/cases/${c.id}`)} className="arrow dt-link">
               {t(docutrailText.explorer.permalink)}
             </Link>
           </>
@@ -248,19 +246,19 @@ export function TestExplorer() {
             ))}
           </select>
         </div>
-        <button type="button" className="button button-ghost" onClick={reset} disabled={!filtered}>
+        <button type="button" className="btn btn-secondary" onClick={reset} disabled={!filtered}>
           {t(docutrailText.explorer.reset)}
         </button>
       </form>
       <p id={ids.status} className="results-count" role="status" aria-live="polite" data-testid="results-count">
         {fmt(docutrailText.explorer.results, { n: results.length, total })}
       </p>
-      <p className="muted small">{t(ui.sourceLanguageNote)}</p>
+      <p className="explorer-note">{t(ui.sourceLanguageNote)}</p>
       {results.length === 0 ? (
         <div className="empty-state" data-testid="empty-state">
           <p className="empty-title">{t(docutrailText.explorer.emptyTitle)}</p>
           <p>{t(docutrailText.explorer.emptyBody)}</p>
-          <button type="button" className="button" onClick={reset}>
+          <button type="button" className="btn btn-secondary" onClick={reset}>
             {t(docutrailText.explorer.reset)}
           </button>
         </div>
