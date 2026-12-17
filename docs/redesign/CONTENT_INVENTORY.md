@@ -20,7 +20,7 @@ Status key: Baseline (not migrated) · Planned · Migrated · Needs revision · 
 | C-07 | Unused hero line "I test what happens when a payment goes through, a sync stops halfway, or a tenant's permissions change." | B | `ui.hero.line` (defined, not rendered) | Candidate for Phase 02 hero copy | Baseline |
 | C-08 | Audience line "Open to QA roles with GCC and remote teams, and to freelance test work." | B | `ui.hero.audience` | Split: recruiter line on Home/About; freelance line on Contact/Services | Planned |
 | C-09 | At-a-glance: current role (Sole QA Engineer, B2B SaaS, Jul 2026–Present), focus, ISTQB CTFL 4.0.1, tools, languages | B | `ui.glance`; hero aside | Hero credibility indicators + About | Needs revision (M-7: Selenium/TestNG qualifier) |
-| C-10 | Monogram "IN"; portrait slot (`assets.portrait` = null) | B | `assets` | Wordmark + real portrait (Phase 02/04A) | Portrait received 2026-12-17: 400×400 JPEG, dark grey studio background, stored in project files `portfolio/redesign/assets/portrait-original.jpg` (not yet in repo). Higher resolution requested. |
+| C-10 | Monogram "IN"; portrait slot (`assets.portrait` = null) | B | `assets` | Wordmark + real portrait (Phase 02/04A) | Portrait received 2026-12-17: 400×400 JPEG, dark grey studio background, stored in project files `portfolio/redesign/assets/portrait-original.jpg` (not yet in repo). Ibrahim confirmed: use this version (D-010). |
 | C-11 | Meta description, OG title/description, JSON-LD Person, OG image | UI | `index.html`, `site.description`, `lib/meta.ts`, `public/og-image.png` | Keep; review in Phase 09 | Baseline |
 
 ## Professional stories (anonymized) — `stories[]`, pages `/stories/<slug>/`

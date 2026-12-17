@@ -11,3 +11,4 @@
 | D-007 | 2026-12-17 | Phone and WhatsApp stay public. | Ibrahim's choice. | Email + LinkedIn only | Approved by Ibrahim |
 | D-008 | 2026-12-17 | Recruitment is the homepage's primary goal; freelance is secondary and separate. | Ibrahim confirmed. | Freelance-first | Approved by Ibrahim |
 | D-009 | 2026-12-17 | Reword the "Led QA for an integration with an external government platform" line in Phase 02; context: he was the sole QA engineer. | Ibrahim asked Claude to improve it. | Keep as is | Approved direction; final copy in Phase 02 |
+| D-010 | 2026-12-17 | Use the supplied 400×400 portrait; size it for small/medium display (max ~200 CSS px at 2x). | No higher-resolution original available. | Wait for a larger photo | Approved by Ibrahim |
