@@ -1,14 +1,14 @@
 # Progress
 
-**Current phase:** 03 — Design system · **Status:** Ready for review · **Approved:** No
+**Current phase:** 04A — Navigation and hero · **Status:** Planning · **Approved:** No
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
 | 00 | Baseline audit | Approved | Yes (2026-12-17) |
 | 01 | UX strategy | Approved | Yes (2026-12-17) |
 | 02 | Personal branding | Approved | Yes (2026-12-17) |
-| 03 | Design system | Ready for review | No |
-| 04A | Navigation and hero | Not started | No |
+| 03 | Design system | Approved | Yes (2026-12-17) |
+| 04A | Navigation and hero | Planning | No |
 | 04B | Selected work | Not started | No |
 | 04C | Homepage completion | Not started | No |
 | 05A | Work overview | Not started | No |
@@ -44,13 +44,15 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 03 plan approved. Delivered tokens, base components, preview, token tests, A-1 fix on `redesign/phase-03`. D-021 decided: IBM Plex (option A).
 
+- 2026-12-17 — Phase 03 approved. Ibrahim allows naming his employer, FekraAI, on the site (D-025; placement pending). Phase 04A plan presented.
+
 ## Last completed task
 
 Phase 03 design system (tokens, components, preview, tests).
 
 ## Next recommended action
 
-Ibrahim reviews the preview and approves Phase 03. Then present the Phase 04A plan.
+Ibrahim approves the Phase 04A plan and decides where the employer name appears (D-025).
 
 ## Outstanding issues
 
