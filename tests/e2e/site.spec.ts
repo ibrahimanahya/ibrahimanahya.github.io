@@ -88,6 +88,64 @@ test.describe('first screen', () => {
   }
 });
 
+test.describe('selected work', () => {
+  const featured = [
+    ['payment-disabled-service', 'Payment taken for a disabled service', 'دفع مقابل خدمة موقوفة'],
+    ['bulk-splitting-ownership', 'Bulk splitting and document ownership', 'التقسيم التلقائي وملكية المستندات'],
+    ['partial-external-sync', 'Partial external synchronization', 'مزامنة خارجية ناقصة'],
+  ];
+
+  for (const lang of ['en', 'ar'] as const) {
+    test(`three case studies in order, each with a diagram and a link (${lang})`, async ({ page }) => {
+      await page.goto(lang === 'ar' ? '/ar/' : '/');
+      const section = page.locator('#work');
+      await expect(section.getByRole('heading', { level: 2 })).toHaveText(lang === 'ar' ? 'أعمال مختارة' : 'Selected work');
+      // The anonymization label is always visible, never collapsed.
+      await expect(section.locator('.label-anon')).toBeVisible();
+      const cases = page.getByTestId('selected-work').locator(':scope > li');
+      await expect(cases).toHaveCount(3);
+      await expect(cases.locator('h3')).toHaveText(featured.map((f) => (lang === 'ar' ? f[2] : f[1])));
+      for (const [i, [slug]] of featured.entries()) {
+        const item = cases.nth(i);
+        await expect(item.getByTestId('work-diagram')).toBeVisible();
+        const link = item.getByRole('link');
+        await expect(link).toHaveCount(1);
+        await expect(link).toHaveAttribute('href', `${lang === 'ar' ? '/ar' : ''}/stories/${slug}/`);
+      }
+      // Where the defect showed up is marked in words, not by colour alone.
+      await expect(cases.nth(0).locator('.wd-defect')).toHaveText(lang === 'ar' ? 'وجدت: تمّ الدفع ولم يُضف أي رصيد.' : 'Found: the payment went through and no credits were added.');
+      await expect(cases.nth(2).locator('.wd-fail')).toBeVisible();
+      // The two other case studies stay linked from home until the Work page exists (05A).
+      await expect(page.getByTestId('more-case-studies').getByRole('link')).toHaveCount(2);
+      // No template cards in this section.
+      await expect(section.locator('.card, .badge, .eyebrow')).toHaveCount(0);
+    });
+  }
+
+  test('decision table is a real table with row and column headers', async ({ page }) => {
+    await page.goto('/');
+    const table = page.locator('#work .wd-table');
+    await expect(table.getByRole('columnheader')).toHaveText(['Service state', 'Expected result']);
+    await expect(table.getByRole('rowheader')).toHaveText(['Off', 'On']);
+  });
+
+  test('state arrows point the reading direction in Arabic', async ({ page }) => {
+    await page.goto('/ar/');
+    const arrow = await page.locator('#work .wd-states li').nth(1).evaluate((el) => getComputedStyle(el, '::before').content);
+    expect(arrow).toContain('←');
+  });
+
+  test('QA Lab block keeps DocuTrail, the practice projects and the AI workflow on home', async ({ page }) => {
+    await page.goto('/');
+    const lab = page.locator('#lab');
+    await expect(lab.getByRole('heading', { level: 2 })).toHaveText('QA Lab');
+    await expect(lab.getByTestId('hero-panel')).toBeVisible();
+    await expect(lab.getByRole('link', { name: 'View QA Work' })).toHaveAttribute('href', '/work/docutrail/');
+    await expect(lab.getByTestId('personal-projects').locator(':scope > li')).toHaveCount(4);
+    await expect(lab.locator('a[href="/ai-workflow/"]')).toHaveCount(1);
+  });
+});
+
 test.describe('header', () => {
   test('desktop: wordmark, four links, language, theme and CV', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });

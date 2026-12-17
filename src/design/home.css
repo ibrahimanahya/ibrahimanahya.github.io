@@ -1,0 +1,124 @@
+/* ==================================================================
+   Home page sections — Phase 04B: Selected work.
+   Hairline rules instead of cards; one lead case study and two smaller ones.
+   Uses tokens.css and components.css. Imported after the old stylesheet.
+   ================================================================== */
+
+.sw { padding-block: var(--space-section); border-bottom: var(--rule); }
+.sw-head { margin-bottom: var(--space-6); }
+.sw-head h2 {
+  font-size: var(--step-3); line-height: var(--leading-heading); letter-spacing: var(--tracking-tight);
+  font-weight: var(--weight-semibold); margin: 0 0 var(--space-3);
+}
+.sw-intro { font-size: var(--step-0); color: var(--color-text-muted); margin: 0 0 var(--space-3); max-width: 58ch; }
+.sw-label { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-4); }
+.sw-note { font-size: var(--step--1); color: var(--color-text-muted); }
+
+.sw-list { list-style: none; margin: 0; padding: 0; display: grid; row-gap: var(--space-5); }
+.sw-case article { border-top: var(--rule-strong); padding-top: var(--space-5); }
+.sw-area { font-size: var(--step--1); font-weight: var(--weight-semibold); color: var(--color-text-muted); margin: 0 0 var(--space-2); }
+.sw-case h3 {
+  font-size: var(--step-2); line-height: var(--leading-heading); letter-spacing: var(--tracking-tight);
+  font-weight: var(--weight-semibold); margin: 0 0 var(--space-3);
+}
+
+.sw-teaser { margin: 0 0 var(--space-4); max-width: 60ch; }
+
+.sw-link { display: inline-flex; align-items: center; min-height: var(--target-min); font-weight: var(--weight-semibold); }
+
+.sw-more { margin-top: var(--space-6); padding-top: var(--space-5); border-top: var(--rule); }
+.sw-more h3 { font-size: var(--step-1); font-weight: var(--weight-semibold); margin: 0 0 var(--space-3); }
+.sw-more ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3) var(--grid-gap); }
+.sw-more li { display: flex; flex-direction: column; }
+.sw-more-area { font-size: var(--step--1); color: var(--color-text-muted); }
+
+@media (min-width: 900px) {
+  /* Lead case across the full width (text beside its diagram); the other two side by side below. */
+  .sw-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .sw-lead { grid-column: 1 / -1; }
+  .sw-lead article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: 'area diagram' 'title diagram' 'teaser diagram' 'link diagram';
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+  .sw-lead .sw-area { grid-area: area; }
+  .sw-lead h3 { grid-area: title; }
+  .sw-lead .sw-teaser { grid-area: teaser; }
+  .sw-lead .wd { grid-area: diagram; align-self: start; margin: 0; }
+  .sw-lead .sw-link { grid-area: link; align-self: start; }
+  .sw-more ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sw-head { margin-bottom: var(--space-7); }
+  .sw-list { row-gap: var(--space-7); }
+  .sw-teaser { margin-bottom: var(--space-5); }
+  .sw-more { margin-top: var(--space-7); }
+  .sw-intro { font-size: var(--step-1); }
+  .sw-lead .sw-teaser { font-size: var(--step-1); }
+  .sw-lead h3 { font-size: var(--step-3); }
+  .wd { padding: var(--space-4); margin-bottom: var(--space-4); }
+}
+
+/* ---- Work diagrams (built from each case study's own text) ---- */
+.wd {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-sunken);
+  border-radius: var(--radius-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.wd-title { font-weight: var(--weight-semibold); margin: 0 0 var(--space-3); }
+
+/* Decision table */
+.wd-table { width: 100%; border-collapse: collapse; font-size: inherit; }
+.wd-table th, .wd-table td {
+  text-align: start; vertical-align: top;
+  padding: var(--space-2) var(--space-3); padding-inline-start: 0;
+  border-bottom: var(--rule); background: none;
+}
+.wd-table thead th { font-size: var(--step--1); font-weight: var(--weight-semibold); color: var(--color-text-muted); border-bottom: 1px solid var(--color-border-strong); }
+.wd-table tbody th { font-weight: var(--weight-semibold); white-space: nowrap; }
+.wd-table tbody tr:last-child > * { border-bottom: 0; }
+/* Row where the defect showed up: dashed marker plus words */
+.wd-defect {
+  display: flex; align-items: baseline; gap: var(--space-2); margin-top: var(--space-1);
+  font-size: var(--step--1); font-weight: var(--weight-semibold); color: var(--color-danger);
+}
+.wd-defect::before { content: ''; flex: none; width: 0.8em; height: 0.8em; border: 2px dashed var(--color-danger); align-self: center; }
+
+/* Boundary scale: a line with four marks; the limit itself is filled */
+.wd-scale {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  position: relative;
+}
+.wd-scale::before { content: ''; position: absolute; inset-inline: 0; top: 6px; border-top: 2px solid var(--color-border-strong); }
+.wd-scale li { position: relative; padding-top: var(--space-5); padding-inline-end: var(--space-2); font-size: var(--step--1); line-height: 1.35; }
+.wd-scale li::before {
+  content: ''; position: absolute; top: 0; inset-inline-start: 0;
+  width: 14px; height: 14px; background: var(--color-sunken); border: 2px solid var(--color-text);
+}
+.wd-scale li.is-limit { font-weight: var(--weight-semibold); }
+.wd-scale li.is-limit::before { background: var(--color-text); }
+
+/* State chain: the state where the failure happened is dashed, and the note below says what failed */
+.wd-states { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) 0; }
+.wd-states li { display: inline-flex; align-items: center; }
+.wd-states li + li::before { content: '\2192'; content: '\2192' / ''; margin-inline: var(--space-2); color: var(--color-text-muted); }
+[dir='rtl'] .wd-states li + li::before { content: '\2190'; content: '\2190' / ''; }
+.wd-state {
+  padding: 2px var(--space-2); font-size: var(--step--1);
+  border: 1px solid var(--color-border-strong); border-radius: var(--radius-1);
+  background: var(--color-surface);
+}
+.wd-states li.is-failed .wd-state { border: 2px dashed var(--color-danger); color: var(--color-danger); font-weight: var(--weight-semibold); }
+.wd-fail { margin: var(--space-3) 0 0; display: flex; gap: var(--space-2); }
+.wd-fail::before {
+  content: ''; flex: none; width: 0.8em; height: 0.8em; margin-top: 0.35em;
+  border: 2px dashed var(--color-danger);
+}

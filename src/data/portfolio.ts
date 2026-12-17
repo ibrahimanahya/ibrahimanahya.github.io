@@ -273,6 +273,30 @@ export const ui = {
 export const featuredCaseId = 'TC-021';
 
 export const sections = {
+  /** Home "Selected work" (Phase 04B). Copy approved in Phase 02 (COPY_DECK §3). */
+  selectedWork: {
+    title: l('Selected work', 'أعمال مختارة'),
+    intro: l(
+      'Three problems from my current job. Names, products and internal figures are removed.',
+      'ثلاث مشكلات من عملي الحالي، بعد حذف الأسماء والمنتجات والأرقام الداخلية.',
+    ),
+    readCase: l('Read the case study', 'اقرأ دراسة الحالة'),
+    more: l('More case studies', 'دراسات حالة أخرى'),
+    diagramNote: l('Each diagram is simplified from its case study.', 'كل رسم مبسّط من دراسة الحالة الخاصة به.'),
+  },
+  /** Home "QA Lab" block (Phase 04B moved it out of Work; rebuilt in 04C). Copy approved in Phase 02. */
+  lab: {
+    title: l('QA Lab', 'مختبر الجودة'),
+    intro: l(
+      'Work I did outside my job: a full test design for a fictional product, and practice automation and API projects on GitHub.',
+      'أعمال أنجزتها خارج وظيفتي: تصميم اختبارات كامل لمنتج وهمي، ومشاريع تدريبية في الأتمتة واختبار API على GitHub.',
+    ),
+  },
+  /**
+   * Earlier home "Work" copy. Since Phase 04B the home page uses `selectedWork`; kept for the
+   * Work page (05A), which has its own approved copy (COPY_DECK §4). `designProject`,
+   * `personalProjects`, `personalNote` and `viewCode` are still used by the QA Lab block.
+   */
   work: {
     title: l('Work', 'الأعمال'),
     intro: l(
@@ -333,7 +357,17 @@ export interface Story {
   /** Retest steps that were planned or requested. Not claimed as done. */
   proposedRetest: L[];
   attribution?: L;
+  /** Home teaser (Phase 02 copy, COPY_DECK §3). Featured stories only. */
+  teaser?: L;
+  /** Small home diagram built only from this story's own text: no new facts, no numbers. */
+  diagram?: WorkDiagram;
 }
+
+/** Home "Selected work" diagrams (Phase 04B). Plain HTML, readable by screen readers, mirrored in Arabic. */
+export type WorkDiagram =
+  | { kind: 'decision'; title: L; head: [L, L]; rows: [L, L][]; failedRow: number; failNote: L }
+  | { kind: 'boundary'; title: L; points: L[]; limitIndex: number }
+  | { kind: 'states'; title: L; states: L[]; failedInto: number; failNote: L };
 
 export const stories: Story[] = [
   {
@@ -341,6 +375,21 @@ export const stories: Story[] = [
     featured: true,
     title: l('Payment taken for a disabled service', 'دفع مقابل خدمة موقوفة'),
     area: l('Billing and credits · Decision table testing', 'الفوترة والرصيد · اختبار جداول القرار'),
+    teaser: l(
+      'A tenant could pay for credits of a switched-off service and receive nothing. I found it, reported it, and planned the retest.',
+      'كان يمكن للمستأجر أن يدفع ثمن رصيد لخدمة موقوفة دون أن يحصل على شيء. اكتشفت المشكلة وأبلغت عنها وخططت لإعادة الاختبار.',
+    ),
+    diagram: {
+      kind: 'decision',
+      title: l('Decision table: service state × purchase', 'جدول قرار: حالة الخدمة × الشراء'),
+      head: [l('Service state', 'حالة الخدمة'), l('Expected result', 'النتيجة المتوقعة')],
+      rows: [
+        [l('Off', 'موقوفة'), l('Purchase refused before payment', 'يُرفض الشراء قبل الدفع')],
+        [l('On', 'مفعّلة'), l('Purchase succeeds and credits are added', 'ينجح الشراء ويُضاف الرصيد')],
+      ],
+      failedRow: 0,
+      failNote: l('Found: the payment went through and no credits were added.', 'وجدت: تمّ الدفع ولم يُضف أي رصيد.'),
+    },
     risk: l(
       'A tenant could pay for credits of a service that was switched off for them and receive nothing.',
       'قد يدفع المستأجر ثمن رصيد لخدمة موقوفة عنه ولا يحصل على شيء.',
@@ -379,6 +428,21 @@ export const stories: Story[] = [
     featured: true,
     title: l('Bulk splitting and document ownership', 'التقسيم التلقائي وملكية المستندات'),
     area: l('Bulk processing · Boundary and state testing', 'المعالجة المجمّعة · اختبار الحدود والحالات'),
+    teaser: l(
+      'In large uploads, a page could stay attached to the wrong person’s group. Boundary tests at the group limit exposed it.',
+      'في الرفع المجمّع الكبير، قد تبقى صفحة مرتبطة بمجموعة الشخص الخطأ. كشفتها اختبارات القيم الحدية عند حد المجموعة.',
+    ),
+    diagram: {
+      kind: 'boundary',
+      title: l('Boundary values around the group limit', 'قيم حدّية حول حد المجموعة'),
+      points: [
+        l('Below the limit', 'تحت الحد'),
+        l('At the limit', 'عند الحد'),
+        l('Above the limit', 'فوق الحد'),
+        l('About twice the limit', 'ضعف الحد تقريبًا'),
+      ],
+      limitIndex: 1,
+    },
     risk: l(
       'In large uploads, a document page could end up attached to the wrong person, or files could fail without a clear status.',
       'في الرفع المجمّع الكبير، قد تُربط صفحة مستند بالشخص الخطأ، أو تفشل ملفات دون حالة واضحة.',
@@ -422,6 +486,26 @@ export const stories: Story[] = [
     featured: true,
     title: l('Partial external synchronization', 'مزامنة خارجية ناقصة'),
     area: l('External integration · State transition testing', 'التكامل الخارجي · اختبار انتقال الحالات'),
+    teaser: l(
+      'The platform and an external system disagreed about the same record. I modelled each record as a state machine and retested the fixes.',
+      'اختلفت المنصة ونظام خارجي حول السجل نفسه. نمذجت كل سجل كآلة حالات، وأعدت اختبار الإصلاحات.',
+    ),
+    diagram: {
+      kind: 'states',
+      title: l('States of one record, on both sides', 'حالات السجل الواحد على الطرفين'),
+      states: [
+        l('Not sent', 'غير مرسل'),
+        l('Sent', 'مرسل'),
+        l('Accepted', 'مقبول'),
+        l('Deleted on one side or both', 'محذوف من طرف أو من الطرفين'),
+        l('Re-sent', 'أُعيد إرساله'),
+      ],
+      failedInto: 4,
+      failNote: l(
+        'Re-sending after a delete on the external side failed on the first attempt and worked on the second.',
+        'إعادة الإرسال بعد الحذف في النظام الخارجي فشلت في المحاولة الأولى ونجحت في الثانية.',
+      ),
+    },
     risk: l(
       'The platform and an external registration system could disagree about a record, so customers retry actions or wait for missing invoice data.',
       'قد تختلف المنصة ونظام تسجيل خارجي حول السجل نفسه، فيعيد العملاء المحاولة أو ينتظرون بيانات فاتورة ناقصة.',

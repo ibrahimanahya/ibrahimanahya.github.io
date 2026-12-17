@@ -183,3 +183,17 @@ Nothing was deleted from `src/data/portfolio.ts` except interface strings that n
 | New: figures 500+ / 750+ | Hero credibility list (Q-1, D-030), guarded by a unit test | Live (04A) |
 | U-01 Nav labels | Work · QA Lab · About · Contact; CV (PDF); language link "عربي" / "English" | Live (04A) |
 | Hero "Contact" button | Removed from the hero (IA §5: at most two calls to action). Contact stays in the nav and the home Contact section. | Changed (04A) |
+
+## Phase 04B status (2026-12-17)
+
+Nothing was deleted from `src/data/portfolio.ts`. Added: `teaser` and `diagram` on S-01…S-03, `sections.selectedWork`, `sections.lab`. The old `sections.work` strings (title, intro, professional stories heading, "Read story" link) are no longer shown on the home page but stay in the data until the Work page is built in 05A.
+
+| ID | Where it is now | Status |
+|---|---|---|
+| S-01 | Home "Selected work", lead case: teaser, decision-table diagram, link to `/stories/payment-disabled-service/`. Case study page unchanged. | Live (04B) |
+| S-02 | Home "Selected work": teaser, boundary diagram, link to its case study. Case study page unchanged. | Live (04B) |
+| S-03 | Home "Selected work": teaser, state-chain diagram, link to its case study. Case study page unchanged. | Live (04B) |
+| S-04, S-05 | Home "More case studies" list (title + area · technique), links to their case studies | Live (04B); full list on `/work/` in 05A |
+| Old short story summaries (`summary` on S-01…S-05) | Not shown on the home page any more; still used by the case study pages and kept in data | Kept |
+| G-01… DocuTrail block, D-01… personal projects, AI-01 workflow teaser | Moved unchanged from the old Work section into the new "QA Lab" section (`#lab`) on the home page (D-036) | Moved (04B); rebuilt in 04C |
+| Honesty label "Anonymized professional work" | Under the Selected work intro, with the diagram note | Live (04B) |

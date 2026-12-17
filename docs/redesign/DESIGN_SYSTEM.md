@@ -173,3 +173,23 @@ Loading states: none needed today (all data is bundled at build time). If one is
 **Hero**: ≥ 900 px two columns (text | 200 px portrait with the credibility list under it). < 900 px one grid: 56 px portrait beside name and role, then headline, intro, credibility line, buttons (full width under 600 px), availability. Headline size `--step-4` (32–56px), max width 18em (D-033; was a smaller clamp for the long H-B headline). Portrait: 400 × 400 source, WebP 6.9 KB with JPEG 17.8 KB fallback, no metadata, `alt=""`.
 
 **Removed from the old stylesheet**: old palettes (light, dark ×2), header and hero rules, monogram, glance card, hero glow, card lift and shadow, accent bars, gradient feature card, button glow (D-027).
+
+## F. Phase 04B: Selected work on the home page
+
+**Files and order** (`src/main.tsx`): … → `chrome.css` → `src/design/components.css` (honesty labels, `.arrow` link; moved from `base.css`) → `src/design/home.css` (home sections). `base.css` is still not imported as a whole (D-026, D-038).
+
+**Section** (`#work`, class `sw`): h2 "Selected work", one intro line, the "Anonymized professional work" label with the note "Each diagram is simplified from its case study." Then an ordered list of the three featured case studies. Each item: hairline-topped block (strong rule), area · technique line (`--step--1`, muted), h3, teaser, diagram, one "Read the case study" link (≥ 44 px target, arrow flips in Arabic). Then "More case studies": two links with their area line. No cards, badges, pills or eyebrows (an e2e test checks for `.card`, `.badge`, `.eyebrow` inside the section).
+
+**Layout**: < 900 px one column, `--space-5` between cases. ≥ 900 px the lead case spans both columns with text left and diagram right (right and left in Arabic); the other two sit side by side; "More case studies" in two columns; `--space-7` between rows.
+
+**Diagrams** (`src/components/WorkDiagram.tsx`, class `wd`): sunken background, `--radius-2`, 15 px text, title in semibold. Three kinds, all real HTML (readable by screen readers, no images):
+
+| Kind | Markup | Failure marker |
+|---|---|---|
+| Decision table (S-01) | `<table>` with column and row headers | Dashed danger square + "Found: …" text in the failing row |
+| Boundary scale (S-02) | `<ol>` of four points on a line | The limit point is filled and bold (no failure marker; the case study names the limit as where it showed) |
+| State chain (S-03) | `<ol>` of states with arrows (← in Arabic) | Failing state has a dashed danger border; a note below says what failed |
+
+Colour is never the only signal: every marker has words next to it. Diagram text is in `portfolio.ts` beside each story (`teaser`, `diagram`), in both languages.
+
+**QA Lab** (`#lab`): the old DocuTrail, personal projects and AI workflow blocks, moved unchanged under an h2 "QA Lab" and one intro line (D-036). Rebuilt in 04C.

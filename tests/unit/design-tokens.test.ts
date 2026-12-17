@@ -92,9 +92,9 @@ describe('design tokens', () => {
 
   // Phase 04A: tokens come first, the old stylesheet reads them through bridged variables,
   // and the new chrome (header, hero) comes last so its class rules win.
-  it('the app imports tokens, then the old stylesheet, then the new chrome', () => {
+  it('the app imports tokens, then the old stylesheet, then the new layers (chrome, components, home)', () => {
     const main = readFileSync(join(__dirname, '../../src/main.tsx'), 'utf8');
-    const order = ["'./design/tokens.css'", "'./styles.css'", "'./design/chrome.css'"].map((f) => main.indexOf(f));
+    const order = ["'./design/tokens.css'", "'./styles.css'", "'./design/chrome.css'", "'./design/components.css'", "'./design/home.css'"].map((f) => main.indexOf(f));
     expect(order.every((i) => i >= 0), order.join(',')).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });

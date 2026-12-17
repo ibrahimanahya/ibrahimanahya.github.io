@@ -50,6 +50,19 @@ describe('bilingual content', () => {
     for (const s of portfolio.stories) expect(s.proposedRetest.length).toBeGreaterThan(0);
   });
 
+  // Phase 04B: home teasers and diagrams come from each story; diagrams add no figures.
+  it('gives each featured story an approved teaser and a diagram without numbers', () => {
+    const featured = portfolio.stories.filter((s) => s.featured);
+    expect(featured.map((s) => s.diagram?.kind)).toEqual(['decision', 'boundary', 'states']);
+    for (const s of featured) {
+      expect(s.teaser, s.slug).toBeTruthy();
+      // Only the visible text counts: failedRow, limitIndex and failedInto are positions, not figures.
+      const text = JSON.stringify(s.diagram, (k, v) => (['failedRow', 'limitIndex', 'failedInto'].includes(k) ? undefined : v));
+      expect(text, s.slug).not.toMatch(/\d/);
+    }
+    for (const s of portfolio.stories.filter((x) => !x.featured)) expect(s.diagram, s.slug).toBeUndefined();
+  });
+
   it('has no Swagger claim', () => {
     expect(JSON.stringify(portfolio)).not.toMatch(/swagger/i);
   });

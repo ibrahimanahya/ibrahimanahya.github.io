@@ -41,14 +41,18 @@ Alternative headlines (if H-B is not chosen):
 
 | Element | English | Arabic | Source |
 |---|---|---|---|
-| Selected work: heading | Selected work | أعمال مختارة | |
-| Selected work: intro | Three problems from my current job. Names, products and internal figures are removed. | ثلاث مشكلات من عملي الحالي، بعد حذف الأسماء والمنتجات والأرقام الداخلية. | SITE S-06 |
-| Teaser S-01 | **Payment taken for a disabled service.** A tenant could pay for credits of a switched-off service and receive nothing. I found it, reported it, and planned the retest. | **دفع مقابل خدمة موقوفة.** كان يمكن للمستأجر أن يدفع ثمن رصيد لخدمة موقوفة دون أن يحصل على شيء. اكتشفت المشكلة وأبلغت عنها وخططت لإعادة الاختبار. | SITE S-01 |
-| Teaser S-02 | **Bulk splitting and document ownership.** In large uploads, a page could stay attached to the wrong person's group. Boundary tests at the group limit exposed it. | **التقسيم التلقائي وملكية المستندات.** في الرفع المجمّع الكبير، قد تبقى صفحة مرتبطة بمجموعة الشخص الخطأ. كشفتها اختبارات القيم الحدية عند حد المجموعة. | SITE S-02 |
-| Teaser S-03 | **Partial external synchronization.** The platform and an external system disagreed about the same record. I modelled each record as a state machine and retested the fixes. | **مزامنة خارجية ناقصة.** اختلفت المنصة ونظام خارجي حول السجل نفسه. نمذجت كل سجل كآلة حالات، وأعدت اختبار الإصلاحات. | SITE S-03 |
-| Link | All 5 case studies | كل دراسات الحالة الخمس | |
-| QA Lab preview: heading | QA Lab | مختبر الجودة | |
-| QA Lab preview: intro | Work I did outside my job: a full test design for a fictional product, and practice automation and API projects on GitHub. | أعمال أنجزتها خارج وظيفتي: تصميم اختبارات كامل لمنتج وهمي، ومشاريع تدريبية في الأتمتة واختبار API على GitHub. | SITE G, D |
+| Selected work: heading — **live (04B)** | Selected work | أعمال مختارة | |
+| Selected work: intro — **live (04B)** | Three problems from my current job. Names, products and internal figures are removed. | ثلاث مشكلات من عملي الحالي، بعد حذف الأسماء والمنتجات والأرقام الداخلية. | SITE S-06 |
+| Teaser S-01 — **live (04B)**, title and text shown separately | **Payment taken for a disabled service.** A tenant could pay for credits of a switched-off service and receive nothing. I found it, reported it, and planned the retest. | **دفع مقابل خدمة موقوفة.** كان يمكن للمستأجر أن يدفع ثمن رصيد لخدمة موقوفة دون أن يحصل على شيء. اكتشفت المشكلة وأبلغت عنها وخططت لإعادة الاختبار. | SITE S-01 |
+| Teaser S-02 — **live (04B)** | **Bulk splitting and document ownership.** In large uploads, a page could stay attached to the wrong person's group. Boundary tests at the group limit exposed it. | **التقسيم التلقائي وملكية المستندات.** في الرفع المجمّع الكبير، قد تبقى صفحة مرتبطة بمجموعة الشخص الخطأ. كشفتها اختبارات القيم الحدية عند حد المجموعة. | SITE S-02 |
+| Teaser S-03 — **live (04B)** | **Partial external synchronization.** The platform and an external system disagreed about the same record. I modelled each record as a state machine and retested the fixes. | **مزامنة خارجية ناقصة.** اختلفت المنصة ونظام خارجي حول السجل نفسه. نمذجت كل سجل كآلة حالات، وأعدت اختبار الإصلاحات. | SITE S-03 |
+| Link | All 5 case studies | كل دراسات الحالة الخمس | Waits for the `/work/` page (05A). Until then the two rows below are used. |
+| Per-case link — **new, live (04B)** | Read the case study | اقرأ دراسة الحالة | Screen readers also hear the case title |
+| Other case studies — **new, live (04B)** | More case studies (links to S-04 and S-05 with their area line) | دراسات حالة أخرى | |
+| Diagram note — **new, live (04B)** | Each diagram is simplified from its case study. | كل رسم مبسّط من دراسة الحالة الخاصة به. | D-035 |
+| Diagram text — **new, live (04B)** | See `diagram` beside each featured story in `src/data/portfolio.ts` (titles, table rows, boundary points, states, failure notes) | Same place, Arabic | Only facts from each case study; no figures (D-035) |
+| QA Lab preview: heading — **live (04B)** | QA Lab | مختبر الجودة | |
+| QA Lab preview: intro — **live (04B)**; the blocks under it are unchanged until 04C | Work I did outside my job: a full test design for a fictional product, and practice automation and API projects on GitHub. | أعمال أنجزتها خارج وظيفتي: تصميم اختبارات كامل لمنتج وهمي، ومشاريع تدريبية في الأتمتة واختبار API على GitHub. | SITE G, D |
 | DocuTrail line | DocuTrail · Fictional project · 52 test cases designed, 0 executed | DocuTrail · مشروع وهمي · 52 حالة اختبار مصممة، 0 منفذة | CSV |
 | About preview | I moved into software testing from a sports management degree, trained as a QA trainee, earned the ISTQB Foundation certificate, and now own QA alone at a SaaS company. | انتقلت إلى اختبار البرمجيات بعد دراسة الإدارة الرياضية، وتدربت كمتدرب ضمان جودة، وحصلت على شهادة ISTQB التأسيسية، وأتولى الآن ضمان الجودة وحدي في شركة SaaS. | SITE E-01…E-04 |
 | About preview link | More about me | المزيد عني | |

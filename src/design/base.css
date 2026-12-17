@@ -2,7 +2,7 @@
    Foundation styles and core components — Phase 03.
    Depends on tokens.css. Not imported by the app yet: its element rules would
    restyle pages that are rebuilt in later phases. Header, buttons and the hero
-   moved to chrome.css, which the app imports from Phase 04A.
+   moved to chrome.css (Phase 04A); labels and arrow links to components.css (04B).
    Principles: hairline rules instead of boxes, few radii, no shadows,
    accent used for links, focus and small markers only.
    ================================================================== */
@@ -62,10 +62,7 @@ a:hover { color: var(--color-accent-hover); text-decoration-thickness: 2px; }
 a:active { color: var(--color-text); }
 .link-quiet { color: inherit; text-decoration-color: var(--color-border-strong); }
 .link-quiet:hover { color: var(--color-accent); text-decoration-color: currentColor; }
-.arrow::after { content: '\2192'; display: inline-block; margin-inline-start: 0.35em; transition: transform var(--dur-fast) var(--ease); }
-[dir='rtl'] .arrow::after { content: '\2190'; }
-.arrow:hover::after { transform: translateX(3px); }
-[dir='rtl'] .arrow:hover::after { transform: translateX(-3px); }
+/* .arrow: moved to components.css in Phase 04B. */
 
 /* ---- Focus (one rule for everything) ---- */
 :focus-visible {
@@ -86,22 +83,7 @@ a:active { color: var(--color-text); }
 
 /* Buttons: moved to chrome.css in Phase 04A. */
 
-/* ---- Honesty labels (text first, small square marker, no pills) ---- */
-.label {
-  display: inline-flex; align-items: center; gap: 0.45em;
-  font-size: var(--step--1); font-weight: var(--weight-semibold); line-height: 1.3;
-  padding: 0.2em 0.5em; border-radius: var(--radius-1);
-  color: var(--color-text);
-}
-.label::before { content: ''; width: 0.55em; height: 0.55em; background: currentColor; flex: none; }
-.label-anon { color: var(--label-anon-fg); padding-inline: 0; }
-.label-fictional { color: var(--label-fictional-fg); background: var(--label-fictional-bg); }
-.label-notrun { color: var(--label-notrun-fg); background: var(--label-notrun-bg); }
-.label-notrun::before { background: transparent; border: 1.5px solid currentColor; }
-.label-illustrative { color: var(--label-illustrative-fg); padding-inline: 0; }
-.label-practice { color: var(--color-text-muted); padding-inline: 0; }
-.label-proposed { color: var(--color-warning); padding-inline: 0; }
-.label-proposed::before { background: transparent; border: 1.5px dashed currentColor; }
+/* Honesty labels: moved to components.css in Phase 04B. */
 
 /* Site header and theme control: moved to chrome.css in Phase 04A. */
 

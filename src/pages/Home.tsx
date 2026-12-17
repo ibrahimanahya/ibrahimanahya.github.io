@@ -1,6 +1,7 @@
 import { Link } from '../lib/router';
 import { useLang } from '../lib/i18n';
 import { Badge, TestPanel } from '../components/Cases';
+import { WorkDiagram } from '../components/WorkDiagram';
 import { docutrail } from '../data/docutrail';
 import {
   aiWorkflow,
@@ -80,46 +81,63 @@ function Hero() {
   );
 }
 
-function Work() {
+function SelectedWork() {
   const { t, href } = useLang();
   const featured = stories.filter((s) => s.featured);
   const more = stories.filter((s) => !s.featured);
-  const s = docutrail.stats;
+  const sw = sections.selectedWork;
   return (
-    <section id="work" className="section" aria-labelledby="work-title">
+    <section id="work" className="sw" aria-labelledby="work-title">
       <div className="container">
-        <h2 id="work-title">{t(sections.work.title)}</h2>
-        <p className="lead">{t(sections.work.intro)}</p>
-
-        <div className="subsection">
-          <div className="subhead">
-            <h3>{t(sections.work.professional)}</h3>
-            <Badge kind="anon">{t(ui.status.anonymized)}</Badge>
-          </div>
-          <p className="muted">{t(sections.work.professionalNote)}</p>
-          <ol className="story-grid">
-            {featured.map((st) => (
-              <li key={st.slug} className="card story-card card-link">
-                <p className="eyebrow">{t(st.area)}</p>
-                <h4>{t(st.title)}</h4>
-                <p>{t(st.risk)}</p>
-                <Link to={href(`stories/${st.slug}`)} className="text-link">
-                  {t(ui.readStory)}
+        <div className="sw-head">
+          <h2 id="work-title">{t(sw.title)}</h2>
+          <p className="sw-intro">{t(sw.intro)}</p>
+          <p className="sw-label">
+            <span className="label label-anon">{t(ui.status.anonymized)}</span>
+            <span className="sw-note">{t(sw.diagramNote)}</span>
+          </p>
+        </div>
+        <ol className="sw-list" data-testid="selected-work">
+          {featured.map((st, i) => (
+            <li key={st.slug} className={`sw-case${i === 0 ? ' sw-lead' : ''}`}>
+              <article aria-labelledby={`sw-${st.slug}`}>
+                <p className="sw-area">{t(st.area)}</p>
+                <h3 id={`sw-${st.slug}`}>{t(st.title)}</h3>
+                <p className="sw-teaser">{t(st.teaser ?? st.risk)}</p>
+                {st.diagram && <WorkDiagram diagram={st.diagram} id={`sw-${st.slug}`} />}
+                <Link to={href(`stories/${st.slug}`)} className="arrow sw-link">
+                  {t(sw.readCase)}
                   <span className="sr-only">: {t(st.title)}</span>
                 </Link>
-              </li>
-            ))}
-          </ol>
-          <h4 className="small-head">{t(sections.work.more)}</h4>
-          <ul className="story-list">
+              </article>
+            </li>
+          ))}
+        </ol>
+        <div className="sw-more">
+          <h3>{t(sw.more)}</h3>
+          <ul data-testid="more-case-studies">
             {more.map((st) => (
               <li key={st.slug}>
                 <Link to={href(`stories/${st.slug}`)}>{t(st.title)}</Link>
-                <span className="muted"> · {t(st.area)}</span>
+                <span className="sw-more-area">{t(st.area)}</span>
               </li>
             ))}
           </ul>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/** QA Lab block: moved out of Work unchanged in Phase 04B; rebuilt in 04C. */
+function QaLab() {
+  const { t, href } = useLang();
+  const s = docutrail.stats;
+  return (
+    <section id="lab" className="section" aria-labelledby="lab-title">
+      <div className="container">
+        <h2 id="lab-title">{t(sections.lab.title)}</h2>
+        <p className="lead">{t(sections.lab.intro)}</p>
 
         <div className="subsection">
           <div className="subhead">
@@ -344,7 +362,8 @@ export function Home() {
   return (
     <>
       <Hero />
-      <Work />
+      <SelectedWork />
+      <QaLab />
       <Experience />
       <Skills />
       <Contact />

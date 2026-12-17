@@ -1,0 +1,29 @@
+/* ==================================================================
+   Shared components that are live in the app (moved out of base.css as
+   each one is first used). Phase 04B: honesty labels, arrow links.
+   ================================================================== */
+
+/* ---- Arrow links: the arrow flips in Arabic. The second `content` hides the
+   arrow from screen readers; browsers that do not support it keep the first. ---- */
+.arrow::after { content: '\2192'; content: '\2192' / ''; display: inline-block; margin-inline-start: 0.35em; transition: transform var(--dur-fast) var(--ease); }
+[dir='rtl'] .arrow::after { content: '\2190'; content: '\2190' / ''; }
+.arrow:hover::after { transform: translateX(3px); }
+[dir='rtl'] .arrow:hover::after { transform: translateX(-3px); }
+
+/* ---- Honesty labels (text first, small square marker, no pills) ---- */
+.label {
+  display: inline-flex; align-items: center; gap: 0.45em;
+  font-size: var(--step--1); font-weight: var(--weight-semibold); line-height: 1.3;
+  padding: 0.2em 0.5em; border-radius: var(--radius-1);
+  color: var(--color-text);
+}
+.label::before { content: ''; width: 0.55em; height: 0.55em; background: currentColor; flex: none; }
+.label-anon { color: var(--label-anon-fg); padding-inline: 0; }
+.label-fictional { color: var(--label-fictional-fg); background: var(--label-fictional-bg); }
+.label-notrun { color: var(--label-notrun-fg); background: var(--label-notrun-bg); }
+.label-notrun::before { background: transparent; border: 1.5px solid currentColor; }
+.label-illustrative { color: var(--label-illustrative-fg); padding-inline: 0; }
+.label-practice { color: var(--color-text-muted); padding-inline: 0; }
+.label-proposed { color: var(--color-warning); padding-inline: 0; }
+.label-proposed::before { background: transparent; border: 1.5px dashed currentColor; }
+

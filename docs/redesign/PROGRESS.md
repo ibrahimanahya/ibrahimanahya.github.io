@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 04B — Selected work (home) · **Status:** Planning · **Approved:** No
+**Current phase:** 04B — Selected work (home) · **Status:** Ready for review · **Approved:** No
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
@@ -9,7 +9,7 @@
 | 02 | Personal branding | Approved | Yes (2026-12-17) |
 | 03 | Design system | Approved | Yes (2026-12-17) |
 | 04A | Navigation and hero | Approved | Yes (2026-12-17) |
-| 04B | Selected work | Planning | No |
+| 04B | Selected work | Ready for review | No |
 | 04C | Homepage completion | Not started | No |
 | 05A | Work overview | Not started | No |
 | 05B | Case study template | Not started | No |
@@ -52,19 +52,29 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 04A approved by Ibrahim («بلش»). Repeated "Arabic and English" removed from the hero intro (D-034). Phase 04B plan presented.
 
+- 2026-12-17 — Phase 04B plan approved («موافق»). Implemented on `redesign/phase-04b`: "Selected work" section with the three featured case studies, approved teasers, one simplified diagram each (built only from the case study text, D-035), one "Read the case study" link each, and a short "More case studies" list. The DocuTrail, personal projects and AI workflow blocks moved unchanged into a new "QA Lab" section (D-036; rebuilt in 04C). Phone height target only partly met (D-037). Ready for review.
+
 ## Last completed task
 
-Phase 04A navigation and hero, approved (see QA_CHECKLIST "Phase 04A checks").
+Phase 04B selected work, ready for review (see QA_CHECKLIST "Phase 04B checks").
 
 ## Next recommended action
 
-Ibrahim approves the Phase 04B plan (selected work on the home page).
+Ibrahim reviews Phase 04B, and decides on the phone height (D-037): keep as is, or show diagrams only for the lead case on phones. Then the Phase 04C plan (homepage completion).
 
 ## Outstanding issues
 
 See AUDIT.md §6 (5 High, 8 Medium, 7 Low; no Critical) and BACKLOG.md.
 
-## Latest verification results (2026-12-17, Phase 04A, branch `redesign/phase-04a`)
+## Latest verification results (2026-12-17, Phase 04B, branch `redesign/phase-04b`)
+
+- typecheck: pass · build: pass · unit: 31/31 · e2e: 35/35 (Chrome, desktop + Pixel 7 projects)
+- No horizontal overflow and no console errors: all 162 route pages at 360 and 1280 px; 7 key pages × EN/AR × 5 widths × 2 themes; Selected work × EN/AR × 390/1440 × 2 themes
+- axe (WCAG 2.0/2.1/2.2 A+AA tags, all impacts): 0 violations in 36 scans (9 pages × light/dark × 390/1280, menu open on phones)
+- Lighthouse lab (local, one run each): home mobile 98/100/100/100 (LCP 2.1 s), Arabic home mobile 97/100/100/100 (LCP 2.2 s), home desktop 100s
+- Selected work height: phone 390 px EN 1,902 px, AR 1,795 px (target ≤1,688 px, partly met); desktop 1440 px EN 1,321 px, AR 1,273 px
+
+## Phase 04A verification results (2026-12-17, branch `redesign/phase-04a`)
 
 - typecheck: pass · build: pass · unit: 30/30 · e2e: 30/30 (Chrome, desktop + Pixel 7 projects)
 - No horizontal overflow and no console errors: all 162 route pages at 360 and 1280 px; 7 key pages × EN/AR × 5 widths × 2 themes

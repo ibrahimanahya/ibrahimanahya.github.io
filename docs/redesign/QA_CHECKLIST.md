@@ -120,3 +120,23 @@ Status values: Not run · Pass · Fail · Partial · Not applicable. "Baseline" 
 | axe, all impacts, 36 scans | 0 violations |
 | Overflow, 7 key pages × EN/AR × 5 widths × 2 themes | None; no console errors |
 | Lighthouse (one run each) | Home mobile 98 (LCP 2.0 s, CLS 0); Arabic home mobile 97 (LCP 2.2 s); home desktop 100 |
+
+## Phase 04B checks (2026-12-17)
+
+| Check | Result |
+|---|---|
+| `npm run typecheck` | Pass |
+| `npm run build` | Pass; 162 route pages, 404, sitemap (16 URLs). CSS 31.2 kB (7.0 kB gzip), JS 294.0 kB (93.9 kB gzip). No new dependency. |
+| `npm test` (unit) | Pass 31/31. New: each featured story has a teaser and a diagram of the expected kind, diagram text has no digits, non-featured stories have no diagram. Changed: CSS import order includes `components.css` and `home.css`. The no-digit guard was checked by adding a digit to a diagram row on purpose: the test failed, then the data was restored. |
+| e2e (Chrome) | Pass 35/35. New (EN and AR): three cases in order with their titles; one diagram each; one link each to `/stories/<slug>/` (with `/ar/`); the defect marker and failure note are visible; two "More case studies" links; no card, badge or eyebrow classes in the section; decision table has column and row headers; Arabic arrow points left; QA Lab block still holds DocuTrail, its button, four personal projects and the AI workflow link. |
+| Selected work height | Phone 390 px: EN 1,902 px, AR 1,795 px. Target ≤ 1,688 px: **partly met** (D-037). Old Work section: 4,531 / 4,455 px (it also held the QA Lab block). Desktop 1440 px: EN 1,321 px, AR 1,273 px. |
+| Horizontal overflow | None: 162 route pages at 360 and 1280 px; 7 key pages × EN/AR × 360/390/768/1024/1440 × light/dark; Selected work × EN/AR × 390/1440 × light/dark |
+| Console errors | None in any of the runs above |
+| axe, all impacts, WCAG 2.0/2.1/2.2 A+AA | 0 violations, 36 scans (same pages as 04A; home includes the new section) |
+| Keyboard order (390 px, EN and AR) | Hero CV button → three "Read the case study" links → two "More case studies" links → QA Lab; 2 px focus ring, each in view when focused. Diagrams have no focusable parts. |
+| Lighthouse mobile, home EN (one run) | 98 / 100 / 100 / 100; LCP 2.1 s; CLS 0; TBT 10 ms |
+| Lighthouse mobile, home AR | 97 / 100 / 100 / 100; LCP 2.2 s; CLS 0.003 |
+| Lighthouse desktop, home EN | 100 / 100 / 100 / 100; LCP 0.5 s; CLS 0.001 |
+| Arrows hidden from screen readers | CSS `content: '→' / ''`, with a plain `content` first for browsers that do not support the alt-text form (checked that both survive the build). Added after the full runs; unit 31/31 and the 5 Selected work e2e tests re-run and pass. |
+| Browsers | Chrome only (headless). Firefox, WebKit and real devices not tested. |
+| Screen reader | Not tested with a real screen reader; structure checked by axe and by the e2e role queries (table headers, list, links). |
