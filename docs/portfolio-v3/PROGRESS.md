@@ -8,25 +8,25 @@
 | 01 | Content strategy | Done | Approved in advance (V3-D-002) |
 | 02 | Information architecture | Done | Approved in advance |
 | 03 | Creative direction | Ready for review | **Direction choice needs Ibrahim** |
-| 04A | Navigation design | Not started | Approved in advance |
-| 04B | Motion prototype | Not started | Approved in advance |
-| 04C | Global design system | Not started | Approved in advance |
-| 05 | High-fidelity homepage | Not started | Approved in advance |
-| 06A | Case Studies overview | Not started | Approved in advance |
-| 06B | Interactive flagship case | Not started | Approved in advance |
-| 06C | Case study design patterns | Not started | Approved in advance |
-| 07A | QA Lab landing | Not started | Approved in advance |
-| 07B | DocuTrail experience | Not started | Approved in advance |
-| 07C | Supporting projects | Not started | Approved in advance |
-| 08 | English and Arabic content | Not started | Approved in advance |
-| 09A | Global implementation | Not started | Approved in advance |
-| 09B | Homepage implementation | Not started | Approved in advance |
-| 09C | Case Studies implementation | Not started | Approved in advance |
-| 09D | QA Lab implementation | Not started | Approved in advance |
-| 09E | Content migration | Not started | Approved in advance |
-| 09F | Motion refinement | Not started | Approved in advance |
-| 10 | Independent visual review | Not started | Approved in advance |
-| 11 | Final QA | Not started | Approved in advance |
+| 04A | Navigation design | Done in code (V3-D-008) | Approved in advance |
+| 04B | Motion prototype | Done in code: CSS + Web Animations only (V3-D-009) | Approved in advance |
+| 04C | Global design system | Done in code: one light theme (V3-D-011) | Approved in advance |
+| 05 | High-fidelity homepage | Done in code | Approved in advance |
+| 06A | Case Studies overview | Done in code | Approved in advance |
+| 06B | Interactive flagship case | Done: payment simulator on home and case page | Approved in advance |
+| 06C | Case study design patterns | Done: decision, boundary, states, race, bars diagrams | Approved in advance |
+| 07A | QA Lab landing | Done in code | Approved in advance |
+| 07B | DocuTrail experience | Kept as is; inherits the light tokens | Approved in advance |
+| 07C | Supporting projects | Done: two verbatim excerpts from public repos (V3-D-013) | Approved in advance |
+| 08 | English and Arabic content | Done: every new string in EN and AR; Arabic screens checked | Approved in advance |
+| 09A | Global implementation | Done | Approved in advance |
+| 09B | Homepage implementation | Done | Approved in advance |
+| 09C | Case Studies implementation | Done | Approved in advance |
+| 09D | QA Lab implementation | Done | Approved in advance |
+| 09E | Content migration | Done: /about/ redirects to /#about | Approved in advance |
+| 09F | Motion refinement | Done: entrance, trace line, tabs, simulator, explorer; reduced motion respected | Approved in advance |
+| 10 | Independent visual review | Screenshots taken; waiting on Ibrahim's eye | Approved in advance |
+| 11 | Final QA | Done: unit 29/29, e2e 78/78, axe clean on 17 pages | Approved in advance |
 | 12 | Deployment | Not started | **Needs Ibrahim's explicit go-ahead** |
 
 ## Log

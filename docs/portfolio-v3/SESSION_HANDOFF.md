@@ -1,30 +1,25 @@
-# Portfolio 3.0 · Session handoff
+# Session handoff: Portfolio 3.0
 
-_Last updated: 2026-12-17, end of Phase 00._
+Updated 2026-12-17, branch `claude/project-thread-slwcut`. Nothing is deployed; live is still main `431dc1d`.
 
-## State
+## Where things stand
 
-- Live site = the earlier redesign (`main`, deployed `431dc1d`). Nothing from Portfolio 3.0 is live.
-- Working branch: `claude/project-thread-slwcut` (docs only so far).
-- Phase 00 done. Phase 01 next. All phases approved in advance (V3-D-002); deployment still needs Ibrahim's explicit go-ahead.
+- Phases 00 to 11 are done in code (see PROGRESS.md). Phase 12 (deployment) waits for Ibrahim's explicit go-ahead.
+- Creative direction: built as "A Trace + B's Lab panel" (V3-D-007). Ibrahim has not picked yet; switching to "A only" means removing the dark lab board styling, about an hour.
+- Checks: `npx tsc --noEmit -p .`, `npx vitest run` (29), `PW_CHROME_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome npx playwright test --trace off` (78, includes axe on 17 pages).
+- Rollback for the old design: commit `4f327b4`.
 
-## Files changed in Phase 00
+## What changed
 
-- Added `docs/portfolio-v3/` : `PORTFOLIO_V3_MASTER_PLAN.md`, `PROGRESS.md`, `DECISIONS.md`, `BACKLOG.md`, `SESSION_HANDOFF.md`, `phase-00/BASELINE_REVIEW.md`, `phase-00/screenshots/*.png` (6).
-- No site code changed.
+- One light theme (V3-D-011), new header (About · Case Studies · QA Lab, language, CV, Contact button).
+- Home = About experience: hero, My approach tabs, payment simulator, three case cards, QA Lab board with a risk explorer, contact.
+- Eight case studies (three new from the CV, V3-D-010), new overview and case page layout.
+- QA Lab landing with DocuTrail as flagship and real repo excerpts (V3-D-013).
+- /about/ retired: static and in-app redirect to /#about; old home anchors re-pointed.
+- Contact: email, LinkedIn, GitHub, CV first; phone and WhatsApp after; services.
 
-## Verification
+## Open items
 
-`npm ci`, `npm run build` (176 route pages, 160 redirects), `npx tsc -b`, `npx vitest run` 32/32. Rendered checks with Playwright at 1440 and 390 px on 11 pages.
-
-## Waiting on Ibrahim
-
-V3-B-01 personal narrative, V3-B-02 portrait, V3-B-03 case-study details, V3-B-04 freelance, V3-B-05 Postman.
-
-## How to resume
-
-1. Clone, check out `claude/project-thread-slwcut`.
-2. Read this folder: MASTER_PLAN, PROGRESS, DECISIONS, BACKLOG, then `phase-00/BASELINE_REVIEW.md`.
-3. Earlier history: `docs/redesign/SESSION_HANDOFF.md` and `DECISIONS.md`.
-4. `npm ci && npm run build && npx vitest run`; e2e: `PW_CHROME_PATH=/usr/bin/google-chrome npm run test:e2e` (or the pre-installed Playwright Chromium).
-5. Continue from PROGRESS "Next action".
+- Ibrahim's direction pick (card in the thread).
+- Old About strings and old home CSS are still in the codebase but unused; safe to remove in a cleanup pass.
+- Deployment: manual workflow_dispatch with deploy=true after merge to main, only on Ibrahim's word.
