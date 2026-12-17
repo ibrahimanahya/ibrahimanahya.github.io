@@ -190,24 +190,26 @@ export function PaymentSimulator() {
         </div>
       </div>
       <div className="sim-cols" aria-live="polite">
-        <dl className="sim-col">
+        <div className="sim-col">
           <p className="sim-col-head">{t(m.expected)}</p>
-          {row(t(m.payment), t(m.accepted), 'ok')}
-          {row(t(m.credits), t(m.added), 'ok')}
-          {row(t(m.service), off ? t(m.staysOff) : t(m.usable))}
-        </dl>
-        <dl className="sim-col" key={off ? 'off' : 'on'}>
+          <dl>
+            {row(t(m.payment), t(m.accepted), 'ok')}
+            {row(t(m.credits), t(m.added), 'ok')}
+            {row(t(m.service), off ? t(m.staysOff) : t(m.usable))}
+          </dl>
+        </div>
+        <div className="sim-col" key={off ? 'off' : 'on'}>
           <p className="sim-col-head">{t(m.observed)}</p>
           {off ? (
-            <>
+            <dl>
               {row(t(m.payment), t(m.accepted), 'ok')}
               {row(t(m.credits), t(m.notAdded), 'bad flash')}
               {row(t(m.service), t(m.off2))}
-            </>
+            </dl>
           ) : (
             <p className="sim-none">{t(m.noFinding)}</p>
           )}
-        </dl>
+        </div>
       </div>
       {off && <p className="finding">{t(m.finding)}</p>}
       <p className="sim-note">{t(m.simplified)}</p>

@@ -271,7 +271,7 @@
 .race-lanes { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-bottom: var(--space-3); }
 .race-lanes span { height: 8px; border-radius: 4px; background: var(--color-text); opacity: 0.75; }
 @media (prefers-reduced-motion: no-preference) {
-  .race-lanes span { animation: lane 1.6s var(--ease) infinite; animation-delay: calc(var(--i) * 25ms); }
+  .race-lanes span { animation: lane 1.6s var(--ease) 3; animation-delay: calc(var(--i) * 25ms); }
 }
 @keyframes lane { 0%, 100% { transform: scaleX(0.5); transform-origin: left; } 50% { transform: scaleX(1); } }
 .cd-vs { margin: 0; display: grid; gap: var(--space-2); }
@@ -399,7 +399,8 @@
   .cs-side { grid-column: 2; grid-row: 1; position: sticky; top: 5.5rem; }
   .cs-body { grid-column: 1; grid-row: 1; }
 }
-.cs-side .cs-summary { margin: 0; padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-4); background: var(--color-surface); }
+.cs-side .cs-summary { margin: 0; }
+.cs-side { padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-4); background: var(--color-surface); }
 .cs-side-title { margin: 0 0 var(--space-2); font: 500 0.75rem var(--font-mono); color: var(--color-accent); }
 [dir='rtl'] .cs-side-title { font-family: var(--font-sans); }
 .cs-side .cs-summary > div { grid-template-columns: minmax(0, 1fr) !important; }
@@ -485,3 +486,4 @@
 @media (prefers-reduced-motion: reduce) { .contact-card:hover { transform: none; } }
 @media (forced-colors: active) { .contact-card { border: 1px solid CanvasText; } }
 .contact-secondary bdi { white-space: nowrap; }
+.sim-col dl { margin: 0; }

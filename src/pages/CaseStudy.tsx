@@ -44,8 +44,10 @@ export function CaseStudyPage({ slug }: { slug: string }) {
       <div className="cs-layout">
         {st.summary && (
           <aside className="cs-side">
+            <p className="cs-side-title" aria-hidden="true">
+              {t(C.summary)}
+            </p>
             <dl className="cs-summary" aria-label={t(C.summary)} data-testid="case-summary">
-              <p className="cs-side-title">{t(C.summary)}</p>
               <div>
                 <dt>{t(C.problem)}</dt>
                 <dd>{t(st.summary.problem)}</dd>
