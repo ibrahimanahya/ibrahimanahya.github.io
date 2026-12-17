@@ -171,11 +171,11 @@ Nothing was deleted from `src/data/portfolio.ts` except interface strings that n
 |---|---|---|
 | C-01 Name | Header wordmark, line above the hero headline, page title, footer | Live (04A) |
 | C-02 Role | Hero line "Software QA Engineer, Amman"; page title and meta unchanged | Live (04A) |
-| C-03 Old headline "Software QA Engineer · API & Integration Testing" | Not shown. Kept in `site.headline`. Replaced by the approved headline H-B (C-07 rewritten). | Kept in data; About decides in 07A |
+| C-03 Old headline "Software QA Engineer · API & Integration Testing" | Not shown. Kept in `site.headline`. Replaced by the headline Ibrahim chose in the 04A review (D-033). | Kept in data; About decides in 07A |
 | C-04 Location | Hero line (Amman), experience, footer | Live |
 | C-05 "ISTQB Certified" pill | Replaced by "ISTQB CTFL 4.0.1" in the hero credibility list. `site.certification` kept. | Live (04A) |
 | C-06 Summary (incl. external government platform line) | Not shown on home. Kept in `site.summary`. Reworded version goes to About intro (COPY_DECK §7, D-009). | Kept in data → 07A |
-| C-07 Unused hero line | Rewritten into the approved headline H-B (`ui.hero.headline`) | Live (04A) |
+| C-07 Unused hero line | Rewritten as headline H-B in Phase 02, shown in 04A, then replaced by Ibrahim's choice "Software QA for SaaS products in Arabic and English." (D-033). H-B text stays in COPY_DECK; its three problems remain the featured case studies. | Replaced (04A review) |
 | C-08 Audience line | Recruiter half: hero availability line (new approved copy). Freelance half: kept in `ui.hero.audience`; the home page still shows the "Freelance QA services" block; moves to Contact. | Recruiter half live; freelance half → 07C |
 | C-09 At-a-glance card | Not shown. Kept in `ui.glance` (role, focus, certification, tools, languages). Role and focus are now covered by the hero intro; certification by the credibility list. | Kept in data → 07A (About facts; B-03 qualifier) |
 | C-10 Portrait / monogram | Portrait in the hero (`public/images/portrait.webp`, `.jpg`). Monogram component removed; "IN" remains in the favicon (B-16). | Live (04A) |

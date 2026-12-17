@@ -172,13 +172,10 @@ export const ui = {
   },
   /** Button on the home DocuTrail block (unchanged until Phase 04B). */
   viewQaWork: l('View QA Work', 'شاهد أعمال الاختبار'),
-  /** Home hero: copy approved in Phase 02 (COPY_DECK §1, headline H-B), employer per D-025. */
+  /** Home hero: copy approved in Phase 02 (COPY_DECK §1); headline chosen by Ibrahim in the 04A review (D-033); employer per D-025. */
   hero: {
     role: l('Software QA Engineer, Amman', 'مهندس ضمان جودة البرمجيات، عمّان'),
-    headline: l(
-      'I test what happens when a payment goes through, a sync stops halfway, or a document ends up with the wrong owner.',
-      'أختبر ما يحدث عندما تمر عملية دفع، أو تتوقف مزامنة في منتصفها، أو ينتهي مستند عند المالك الخطأ.',
-    ),
+    headline: l('Software QA for SaaS products in Arabic and English.', 'ضمان جودة لمنتجات SaaS بالعربية والإنجليزية.'),
     intro: l(
       'I’m the only QA engineer at Fekra for Artificial Intelligence, a B2B SaaS company in Amman. I test from the requirement to the release: APIs and integrations, payments, permissions between tenants, and how the product behaves in Arabic and English.',
       'أعمل مهندس ضمان الجودة الوحيد في شركة فكرة للذكاء الاصطناعي، وهي شركة برمجيات B2B في عمّان. أختبر من المتطلب حتى الإطلاق: واجهات API والتكامل، والمدفوعات، والصلاحيات بين المستأجرين، وسلوك المنتج بالعربية والإنجليزية.',

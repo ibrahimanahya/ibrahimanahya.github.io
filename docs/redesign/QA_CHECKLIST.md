@@ -99,7 +99,7 @@ Status values: Not run · Pass · Fail · Partial · Not applicable. "Baseline" 
 | `npm run build` | Pass; 162 route pages, 404, sitemap (16 URLs). CSS 24.8 kB (6.0 kB gzip), JS 289.8 kB (92.8 kB gzip). Fonts: Plex Sans latin 400/600 (22.6 + 24.3 kB woff2), Plex Mono latin 400 (14.7 kB), Plex Sans Arabic arabic 400/600 (42.9 + 45.7 kB). |
 | `npm test` (unit) | Pass 30/30. New or changed: token import order, base.css still not imported, old stylesheet has no palette, only five font files, soft-tint contrast pairs, approved figures only (500+, 750+), employer named only in hero intro and experience. Guards were checked by breaking them on purpose (a story naming the employer, a third figure): both tests failed as expected, then the data was restored. |
 | e2e (Chrome) | Pass 30/30. New: hero fits 390 × 844 with the header (EN, AR); desktop header contents; `aria-current` on QA Lab and Work; English pages do not request the Arabic font. Changed: hero text, language link name "عربي", menu selectors and targets, dark background `rgb(17, 21, 19)`. |
-| Hero height at 390 × 844 (header + hero) | EN 815 px, AR 809 px (≤ 844) |
+| Hero height at 390 × 844 (header + hero) | EN 815 px, AR 809 px with H-B; after the new headline (D-033): EN 771 px, AR 751 px (≤ 844) |
 | Horizontal overflow | None: 162 route pages at 360 and 1280 px; key pages at 360/390/768/1024/1440, EN/AR, light/dark. One regression found and fixed: Arabic DocuTrail filters at 360 px (long option labels in the new font). |
 | Console errors | None in any of the runs above |
 | axe, all impacts, WCAG 2.0/2.1/2.2 A+AA | 0 violations, 36 scans (home, DocuTrail, case, requirement, two stories, AI workflow; EN/AR; light/dark; 390/1280; menu open on phones). The Phase 00 failure A-1 is gone. |
@@ -110,3 +110,13 @@ Status values: Not run · Pass · Fail · Partial · Not applicable. "Baseline" 
 | Lighthouse mobile, home AR | 100 → 97; LCP 1.5 → 2.3 s; CLS 0.003; 98 → 254 KB |
 | Lighthouse mobile, DocuTrail EN | 99 → 98; LCP 1.6 → 2.0 s; CLS 0.019 |
 | Browsers | Chrome only (headless). Firefox, WebKit and real devices not tested. |
+
+### Phase 04A revision: new headline (D-033), 2026-12-17
+
+| Check | Result |
+|---|---|
+| typecheck, unit | Pass; 30/30 |
+| e2e (Chrome) | Pass 30/30 (headline constants updated) |
+| axe, all impacts, 36 scans | 0 violations |
+| Overflow, 7 key pages × EN/AR × 5 widths × 2 themes | None; no console errors |
+| Lighthouse (one run each) | Home mobile 98 (LCP 2.0 s, CLS 0); Arabic home mobile 97 (LCP 2.2 s); home desktop 100 |

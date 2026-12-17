@@ -8,7 +8,8 @@ Status: **Proposed, not approved.** Not wired into `src/` yet. Source codes: CV,
 | Element | English | Arabic | Source |
 |---|---|---|---|
 | Name + role line (small, above headline) | Ibrahim Nahya · Software QA Engineer, Amman | ابراهيم نهيا · مهندس ضمان جودة البرمجيات، عمّان | SITE, IB |
-| Headline (H-B) — **approved by Ibrahim** | I test what happens when a payment goes through, a sync stops halfway, or a document ends up with the wrong owner. | أختبر ما يحدث عندما تمر عملية دفع، أو تتوقف مزامنة في منتصفها، أو ينتهي مستند عند المالك الخطأ. | SITE S-01, S-02, S-03 |
+| Headline — **chosen by Ibrahim in the 04A review (D-033), live** | Software QA for SaaS products in Arabic and English. | ضمان جودة لمنتجات SaaS بالعربية والإنجليزية. | IB |
+| Headline (H-B) — approved in Phase 02, **replaced in 04A review** (too long on screen) | I test what happens when a payment goes through, a sync stops halfway, or a document ends up with the wrong owner. | أختبر ما يحدث عندما تمر عملية دفع، أو تتوقف مزامنة في منتصفها، أو ينتهي مستند عند المالك الخطأ. | SITE S-01, S-02, S-03 |
 | Intro | I'm the only QA engineer at a B2B SaaS company. I test from the requirement to the release: APIs and integrations, payments, permissions between tenants, and how the product behaves in Arabic and English. | أعمل مهندس ضمان الجودة الوحيد في شركة برمجيات B2B. أختبر من المتطلب حتى الإطلاق: واجهات API والتكامل، والمدفوعات، والصلاحيات بين المستأجرين، وسلوك المنتج بالعربية والإنجليزية. | CV, SITE E-01 |
 | Credibility line (without figures) | ISTQB CTFL 4.0.1 · Sole QA since Jul 2026 · Arabic (native) and English | ISTQB CTFL 4.0.1 · مهندس الجودة الوحيد منذ تموز 2026 · العربية (اللغة الأم) والإنجليزية | SITE, CV |
 | Credibility line (with figures) — **approved by Ibrahim (Q-1)** | ISTQB CTFL 4.0.1 · 500+ bilingual defect reports · 750+ tickets verified | ISTQB CTFL 4.0.1 · أكثر من 500 تقرير خلل ثنائي اللغة · أكثر من 750 تذكرة تحققت منها | CV |

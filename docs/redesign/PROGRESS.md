@@ -48,6 +48,8 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 04A plan approved (Arabic employer name «فكرة للذكاء الاصطناعي» confirmed). Implemented on `redesign/phase-04a`: IBM Plex fonts, tokens wired into the app, old stylesheet bridged, new header and mobile menu, new hero with portrait and approved copy, employer named in hero and experience, privacy denylist updated, tests updated and added. Ready for review.
 
+- 2026-12-17 — Revision requested by Ibrahim: the headline. He chose "Software QA for SaaS products in Arabic and English." (D-033). Applied, tests re-run. Ready for review again.
+
 ## Last completed task
 
 Phase 04A navigation and hero (see QA_CHECKLIST "Phase 04A checks").

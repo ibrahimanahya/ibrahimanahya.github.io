@@ -170,6 +170,6 @@ Loading states: none needed today (all data is bundled at build time). If one is
 
 **Header**: sticky, solid background, hairline bottom rule. ≥ 1024 px: wordmark · Work, QA Lab, About, Contact · عربي/English · theme (System/Light/Dark) · CV (PDF). < 1024 px: wordmark · CV (PDF) · Menu; the menu holds the four links, language and theme. Current link: 2 px accent underline (`aria-current`). All targets ≥ 44 px high except theme buttons (32 px, above the 24 px WCAG 2.5.8 minimum).
 
-**Hero**: ≥ 900 px two columns (text | 200 px portrait with the credibility list under it). < 900 px one grid: 56 px portrait beside name and role, then headline, intro, credibility line, buttons (full width under 600 px), availability. Headline size `clamp(28px, 1.25rem + 2.1vw, 44px)`, max width 21em. Portrait: 400 × 400 source, WebP 6.9 KB with JPEG 17.8 KB fallback, no metadata, `alt=""`.
+**Hero**: ≥ 900 px two columns (text | 200 px portrait with the credibility list under it). < 900 px one grid: 56 px portrait beside name and role, then headline, intro, credibility line, buttons (full width under 600 px), availability. Headline size `--step-4` (32–56px), max width 18em (D-033; was a smaller clamp for the long H-B headline). Portrait: 400 × 400 source, WebP 6.9 KB with JPEG 17.8 KB fallback, no metadata, `alt=""`.
 
 **Removed from the old stylesheet**: old palettes (light, dark ×2), header and hero rules, monogram, glance card, hero glow, card lift and shadow, accent bars, gradient feature card, button glow (D-027).

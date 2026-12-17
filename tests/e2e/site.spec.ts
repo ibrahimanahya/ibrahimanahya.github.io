@@ -19,8 +19,9 @@ async function caseCount(page: Page) {
   return page.getByTestId('case-row').count();
 }
 
-const HEADLINE_EN = 'I test what happens when a payment goes through, a sync stops halfway, or a document ends up with the wrong owner.';
-const HEADLINE_AR = 'أختبر ما يحدث عندما تمر عملية دفع، أو تتوقف مزامنة في منتصفها، أو ينتهي مستند عند المالك الخطأ.';
+// Headline chosen by Ibrahim in the Phase 04A review (DECISIONS D-033).
+const HEADLINE_EN = 'Software QA for SaaS products in Arabic and English.';
+const HEADLINE_AR = 'ضمان جودة لمنتجات SaaS بالعربية والإنجليزية.';
 
 test.describe('first screen', () => {
   test('English hero: headline, employer, credibility line, two actions; Not Run panel in Work', async ({ page }) => {
