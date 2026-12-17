@@ -4,7 +4,7 @@ _Last updated: 2026-12-17 (end of Phase 01 work)._
 
 ## Current state
 
-- **Phase:** 00 approved. **Current:** 01 — UX strategy and IA, **Ready for review** (branch `redesign/phase-01`, built on `redesign/phase-00`).
+- **Phases 00 and 01 approved.** **Current:** 02 — Personal branding and content, plan presented, awaiting approval. Latest branch: `redesign/phase-01`.
 - **Branch:** `redesign/phase-00` (docs only). `main` is untouched and equals the live site (commit `4f327b4`).
 - **Code changes:** none. Only `docs/redesign/**` was added.
 
@@ -42,8 +42,8 @@ All Phase 00 questions answered (see DECISIONS D-006…D-010). D-011 decided: Do
 
 ## Immediate next steps
 
-1. Ibrahim reviews `IA.md`, the migration matrix in `CONTENT_INVENTORY.md`, and `wireframes/`.
-2. On approval: mark 01 Approved; present the Phase 02 plan; wait.
+1. Wait for Ibrahim to approve the Phase 02 plan.
+2. Then write `CONTENT_STRATEGY.md` and the copy deck on branch `redesign/phase-02` (docs only).
 
 ## How to resume in a new session
 

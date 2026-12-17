@@ -1,12 +1,12 @@
 # Progress
 
-**Current phase:** 01 — UX strategy and IA · **Status:** Ready for review · **Approved:** No
+**Current phase:** 02 — Personal branding and content · **Status:** Planning · **Approved:** No
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
 | 00 | Baseline audit | Approved | Yes (2026-12-17) |
-| 01 | UX strategy | Ready for review | No |
-| 02 | Personal branding | Not started | No |
+| 01 | UX strategy | Approved | Yes (2026-12-17) |
+| 02 | Personal branding | Planning | No |
 | 03 | Design system | Not started | No |
 | 04A | Navigation and hero | Not started | No |
 | 04B | Selected work | Not started | No |
@@ -36,13 +36,15 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 01 plan approved by Ibrahim. Delivered IA.md, migration matrix (CONTENT_INVENTORY), 15 wireframes on branch `redesign/phase-01`. D-011 decided: option A (`/lab/docutrail/`).
 
+- 2026-12-17 — Phase 01 approved by Ibrahim. Phase 02 plan presented.
+
 ## Last completed task
 
 Phase 01 IA, journeys, route strategy, migration matrix and wireframes.
 
 ## Next recommended action
 
-Ibrahim reviews Phase 01. Then present the Phase 02 (personal branding and content) plan.
+Ibrahim approves the Phase 02 plan.
 
 ## Outstanding issues
 
