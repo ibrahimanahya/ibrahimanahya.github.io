@@ -270,3 +270,12 @@ Status values: Not run · Pass · Fail · Partial · Not applicable. "Baseline" 
 | Lighthouse mobile `/ar/about/` | 94/100/100/100 (CLS 0.05; LCP is the portrait plus the Arabic font, see B-14 in Phase 09) |
 | Visual | `/about/` at 1440 light (full), `/ar/about/` at 390 dark |
 | Unused CSS | `.timeline*`, `.two-col`, `.plain-list`, `.skill-grid`, `.chips`, `.bullets`, `.dates`, `.small` removed |
+
+## Phase 07B checks (2026-12-17)
+
+| Check | Result |
+|---|---|
+| Build | Pass |
+| e2e | 76/76 (new: no progress/meter/chips in `#skills`; evidence links `/work/`, `/lab/docutrail/`, `/lab/`, `/lab/ai-workflow/`; Playwright line text; "Not used in production work." kept) |
+| axe | 8 scans (`/about/`, `/ar/about/` × 390/1280 × light/dark): 0 violations |
+| Visual | `#skills` at 1280 light and 390 AR |

@@ -10,6 +10,7 @@ import {
   sections,
   site,
   skillGroups,
+  skillsText,
   ui,
   visibility,
 } from '../data/portfolio';
@@ -90,8 +91,9 @@ function Experience() {
   );
 }
 
+/** Skills (Phase 07B): grouped plain text, no bars or chips; each group links to where it is shown. */
 function Skills() {
-  const { t } = useLang();
+  const { t, href } = useLang();
   return (
     <Block id="skills" title={t(sections.skills.title)}>
       <div className="skill-groups">
@@ -100,6 +102,18 @@ function Skills() {
             <h3>{t(g.title)}</h3>
             {g.note && <p className="skill-note">{t(g.note)}</p>}
             <p className="skill-items">{g.items.map((it) => t(it)).join(t({ en: ', ', ar: '، ' }))}</p>
+            {g.detail && <p className="skill-detail">{t(g.detail)}</p>}
+            {g.evidence && (
+              <p className="skill-evidence">
+                <span>{t(skillsText.seeIt)}</span>{' '}
+                {g.evidence.map((e, i) => (
+                  <span key={e.to}>
+                    {i > 0 && <span aria-hidden="true"> · </span>}
+                    <Link to={href(e.to)}>{t(e.label)}</Link>
+                  </span>
+                ))}
+              </p>
+            )}
           </div>
         ))}
       </div>

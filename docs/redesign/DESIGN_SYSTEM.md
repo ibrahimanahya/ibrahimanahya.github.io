@@ -239,3 +239,7 @@ Colour is never the only signal: every marker has words next to it. Diagram text
 - `.page-block` (was `.lab-block`): strong top rule, heading column 15rem from 900 px.
 - `.about-head`: intro column + 13rem portrait from 900 px; portrait 6rem above the text on phones.
 - `.about-facts` rows (10rem label column from 700 px); `.about-timeline` entries separated by a hairline; `.about-list` rows with muted second line; `.skill-groups` two columns from 700 px.
+
+## Skills (Phase 07B)
+
+- `.skill-group`: h3, optional muted note, comma list, optional `.skill-detail` sentence, `.skill-evidence` (muted lead-in, semibold links separated by middle dots).

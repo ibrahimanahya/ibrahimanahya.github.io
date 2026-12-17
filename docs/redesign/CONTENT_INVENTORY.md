@@ -289,3 +289,9 @@ Nothing was deleted from `src/data/portfolio.ts`. Added: `sections.labPreview`, 
 | E-06 skills | `/about/#skills` | Plain grouped text (07B adds evidence links) |
 | At a glance | `/about/` | Tools fixed (I-1), practice row added (B-03) |
 | C-10 portrait | `/about/` and home hero | Reused |
+
+## Phase 07B status (2026-12-17)
+
+| Item | Where now | Status |
+|---|---|---|
+| E-06 skill groups | `/about/#skills` | Items unchanged; evidence links and Playwright line added |

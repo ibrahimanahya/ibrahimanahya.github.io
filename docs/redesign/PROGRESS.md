@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 07B — Skills · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
+**Current phase:** 07C — Contact page · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
@@ -19,8 +19,8 @@
 | 06C | Test case explorer | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
 | 06D | Reports and documentation | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
 | 07A | About and experience | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
-| 07B | Skills and expertise | In progress | Approved in advance (D-045) |
-| 07C | Contact and services | Not started | No |
+| 07B | Skills and expertise | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
+| 07C | Contact and services | In progress | Approved in advance (D-045) |
 | 08 | Responsive, RTL, themes | Not started | No |
 | 09 | Accessibility, performance, SEO | Not started | No |
 | 10 | Final QA | Not started | No |
@@ -80,13 +80,15 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 07A done (approved in advance, D-045): `/about/` rebuilt from the holding page. Order (IA §11): portrait and the two intro paragraphs (COPY_DECK §7), At a glance (role, focus, certification, tools fixed to Jira, Postman, Chrome DevTools, a separate Practice projects line for Selenium/TestNG etc. per B-03, languages), Experience `#experience`, Education, Certificates and training, Languages, Skills `#skills` (plain grouped text, no chips; evidence links in 07B), How I work (with a link to the AI workflow), CV download. Experience bullets, education, certificates and languages keep their text.
 
+- 2026-12-17 — Phase 07B done (approved in advance, D-045): `/about/#skills` shows the five existing groups as plain text (no bars, meters or chips). Four groups link to where the skill is shown on this site (case studies and DocuTrail; practice projects in the QA Lab; the AI workflow). The approved Playwright line (COPY_DECK §7, Q-2, B-11) sits under Currently learning. Skill items themselves are unchanged.
+
 ## Last completed task
 
-Phase 07A About page (see QA_CHECKLIST "Phase 07A checks").
+Phase 07B Skills (see QA_CHECKLIST "Phase 07B checks").
 
 ## Next recommended action
 
-Phase 07B (Skills), approved in advance (D-045).
+Phase 07C (Contact page), approved in advance (D-045).
 
 ## Outstanding issues
 

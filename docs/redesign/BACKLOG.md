@@ -14,7 +14,7 @@ Items found outside the current phase's scope. Nothing here is approved work.
 | B-08 | Hover effects only on interactive cards. | AUDIT M-1 | 03 | Medium |
 | B-09 | Responsive checks still missing at 320, 430 and 1280 px, and Firefox/WebKit. | QA_CHECKLIST | 08 / 10 | Medium |
 | B-10 | Possible new case studies from the CV: print-hang production issue (30 → 5 min) and concurrent-payments race condition. Approved (D-020); needs Ibrahim's anonymized details. | CONTENT_STRATEGY §2.3, Q-4 | 05C | High |
-| B-11 | Apply Playwright wording (learning; used at work with Claude for a concurrency test). | Q-2 answered | 07B | Medium |
+| B-11 | ~~Apply Playwright wording.~~ Done in 07B: COPY_DECK §7 line under Currently learning. | Q-2 answered | 07B | Done |
 | B-12 | ~~Remove unused strings~~ **Done in Phase 04A.** Remove the now-unused `ui.lang.switchLabel` and `ui.nav.home` strings when the header is rebuilt. | D-024 | 04A | Low |
 | B-13 | ~~Hero empty area~~ **Done in Phase 04A** (portrait and credibility list share the right column). Hero composition at ≥ 1280px leaves a large empty area right of the text (portrait is small by design, D-018). Resolve in 04A with the grid, not by enlarging the 400px photo. | Phase 03 preview review | 04A | Medium |
 | B-14 | Font loading adds ~0.4 s (EN) and ~0.8 s (AR) to lab LCP on mobile (Lighthouse 98 / 97, was 99 / 100). Try `<link rel="preload">` for the 600-weight file per language in `postbuild.mjs`, and a metric-matched fallback to reduce swap. Phase 05C: `/ar/work/partial-external-sync/` shows CLS 0.127 on mobile from the Arabic font swap (performance 91–93). | Phase 04A Lighthouse | 09 | Medium |

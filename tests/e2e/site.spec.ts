@@ -417,6 +417,23 @@ test.describe('About and Contact pages', () => {
     });
   }
 
+  // Phase 07B: skills are grouped text with links to where they are shown; no bars, meters or chips.
+  test('skills link to evidence and carry the approved Playwright line', async ({ page }) => {
+    await page.goto('/about/#skills');
+    const skills = page.locator('#skills');
+    await expect(skills.locator('progress, meter, [role="progressbar"], .chips, .skill-bar')).toHaveCount(0);
+    expect(await skills.locator('.skill-evidence a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual([
+      '/work/',
+      '/lab/docutrail/',
+      '/lab/',
+      '/lab/ai-workflow/',
+    ]);
+    await expect(skills.locator('[data-skill-group="learning"] .skill-detail')).toHaveText(
+      "Playwright: learning; used at work, with Claude's help, for a concurrent-payments stress test.",
+    );
+    await expect(skills.locator('[data-skill-group="training"]')).toContainText('Not used in production work.');
+  });
+
   test('the freelance link opens the services on the contact page', async ({ page }) => {
     await page.goto('/');
     await page.locator('#contact').getByRole('link', { name: /Need testing for your product/ }).click();

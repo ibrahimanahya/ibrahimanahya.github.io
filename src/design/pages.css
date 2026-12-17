@@ -319,3 +319,8 @@
 @media (min-width: 700px) {
   .skill-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 4vw, 4rem); }
 }
+/* Skills (Phase 07B): one sentence of detail and the pages that show the skill. */
+.skill-detail { margin: var(--space-2) 0 0; max-width: 62ch; font-size: var(--step--1); }
+.skill-evidence { margin: var(--space-2) 0 0; font-size: var(--step--1); color: var(--color-text-muted); }
+.skill-evidence a { font-weight: var(--weight-semibold); }
+.page-block[id] { scroll-margin-top: 5.5rem; }

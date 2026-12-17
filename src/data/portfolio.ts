@@ -834,7 +834,16 @@ export interface SkillGroup {
   title: L;
   note?: L;
   items: L[];
+  /** One extra sentence under the items (Phase 07B), e.g. the approved Playwright line (B-11). */
+  detail?: L;
+  /** Pages on this site that show the skill in use (Phase 07B). Paths without language prefix. */
+  evidence?: { to: string; label: L }[];
 }
+
+/** Skills block strings (Phase 07B, new wording by Claude). */
+export const skillsText = {
+  seeIt: l('Where to see it:', 'أين تراها:'),
+};
 
 export const skillGroups: SkillGroup[] = [
   {
@@ -848,6 +857,10 @@ export const skillGroups: SkillGroup[] = [
       l('Localization and RTL', 'التوطين والاتجاه من اليمين لليسار'),
       l('Test design: EP, BVA, decision tables, state transitions', 'تصميم الاختبارات: فئات التكافؤ، القيم الحدية، جداول القرار، انتقال الحالات'),
       l('Requirements traceability', 'تتبع المتطلبات'),
+    ],
+    evidence: [
+      { to: 'work', label: l('Case studies', 'دراسات الحالة') },
+      { to: 'lab/docutrail', label: l('DocuTrail test design', 'تصميم اختبارات DocuTrail') },
     ],
   },
   {
@@ -866,17 +879,24 @@ export const skillGroups: SkillGroup[] = [
       l('Performance testing (introductory)', 'اختبار الأداء (مستوى تمهيدي)'),
       l('Mobile testing (introductory exposure)', 'اختبار تطبيقات الجوال (اطلاع تمهيدي)'),
     ],
+    evidence: [{ to: 'lab', label: l('Practice projects in the QA Lab', 'المشاريع التدريبية في مختبر الجودة') }],
   },
   {
     id: 'learning',
     title: l('Currently learning', 'أتعلمها حاليًا'),
     items: [l('TypeScript', 'TypeScript'), l('Playwright', 'Playwright'), l('n8n', 'n8n')],
+    // COPY_DECK §7, Q-2 answered by Ibrahim (B-11).
+    detail: l(
+      "Playwright: learning; used at work, with Claude's help, for a concurrent-payments stress test.",
+      'Playwright: أتعلمه حاليًا، واستخدمته في العمل بمساعدة Claude لاختبار ضغط على مدفوعات متزامنة.',
+    ),
   },
   {
     id: 'ai',
     title: l('AI-assisted documentation', 'التوثيق بمساعدة الذكاء الاصطناعي'),
     note: l('Drafting support under my review.', 'دعم في الصياغة تحت مراجعتي.'),
     items: [l('Claude', 'Claude'), l('ChatGPT', 'ChatGPT')],
+    evidence: [{ to: 'lab/ai-workflow', label: l('How I use AI in QA', 'كيف أستخدم الذكاء الاصطناعي في الاختبار') }],
   },
 ];
 
