@@ -26,6 +26,8 @@ export const routes = [
   '',
   'work/docutrail',
   'ai-workflow',
+  'about',
+  'contact',
   ...stories.map((s) => `stories/${s.slug}`),
   ...caseIds.map((id) => `work/docutrail/cases/${id}`),
   ...reqIds.map((id) => `work/docutrail/requirements/${id}`),

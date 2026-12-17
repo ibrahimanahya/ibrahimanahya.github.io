@@ -260,10 +260,16 @@ export const ui = {
   backToDocutrail: l('Back to DocuTrail', 'العودة إلى DocuTrail'),
   backToWork: l('Back to work', 'العودة إلى الأعمال'),
   readStory: l('Read the story', 'اقرأ القصة'),
-  footer: l(
-    'Built with React, TypeScript and Vite. No tracking, no backend.',
-    'مبني بـ React وTypeScript وVite. بلا تتبع وبلا خادم.',
-  ),
+  /** Footer (Phase 04C, COPY_DECK §2). Replaces the developer line (AUDIT L-4). */
+  footer: {
+    line: l('Ibrahim Nahya · Software QA Engineer · Amman, Jordan', 'ابراهيم نهيا · مهندس ضمان جودة البرمجيات · عمّان، الأردن'),
+    honesty: l(
+      'Professional stories are anonymized. DocuTrail is a fictional project.',
+      'القصص المهنية مُجهَّلة، وDocuTrail مشروع وهمي.',
+    ),
+    contactLabel: l('Contact links', 'روابط التواصل'),
+    navLabel: l('Site', 'الموقع'),
+  },
 };
 
 /* ------------------------------------------------------------------ */
@@ -330,11 +336,65 @@ export const sections = {
     title: l('How I use AI in QA', 'كيف أستخدم الذكاء الاصطناعي في الاختبار'),
     more: l('See the full workflow', 'شاهد سير العمل كاملًا'),
   },
+  /** Used on the holding /contact/ page (04C) until Phase 07C rebuilds it. */
   contact: {
     title: l('Contact', 'التواصل'),
+    /** COPY_DECK §8 (approved in Phase 02); the page title already says "Contact". */
+    hiringTitle: l('Hiring for a QA role', 'توظيف لوظيفة ضمان جودة'),
     intro: l(
       'The fastest way to reach me is email or WhatsApp. I reply in Arabic or English.',
       'أسرع طريقة للتواصل هي البريد الإلكتروني أو واتساب. أرد بالعربية أو الإنجليزية.',
+    ),
+  },
+  /** Home QA Lab preview (Phase 04C). DocuTrail line from COPY_DECK §3; label from §9. */
+  labPreview: {
+    designed: l('test cases designed', 'حالة اختبار مصممة'),
+    executed: l('executed', 'منفذة'),
+    open: l('Open DocuTrail', 'افتح DocuTrail'),
+    practiceTitle: l('Practice projects', 'مشاريع تدريبية'),
+    practiceLabel: l('Practice project', 'مشروع تدريبي'),
+  },
+  /** Home About preview (Phase 04C). Text and link approved in Phase 02 (COPY_DECK §3). */
+  aboutPreview: {
+    title: l('About', 'عني'),
+    body: l(
+      'I moved into software testing from a sports management degree, trained as a QA trainee, earned the ISTQB Foundation certificate, and now own QA alone at a SaaS company.',
+      'انتقلت إلى اختبار البرمجيات بعد دراسة الإدارة الرياضية، وتدربت كمتدرب ضمان جودة، وحصلت على شهادة ISTQB التأسيسية، وأتولى الآن ضمان الجودة وحدي في شركة SaaS.',
+    ),
+    now: l('Now', 'الآن'),
+    before: l('Before', 'قبل ذلك'),
+    certificate: l('Certificate', 'الشهادة'),
+    more: l('More about me', 'المزيد عني'),
+  },
+  /** Home contact block (Phase 04C). Heading, intro and freelance line approved in Phase 02 (COPY_DECK §3). */
+  contactBlock: {
+    title: l("Let's talk", 'لنتحدث'),
+    intro: l(
+      'Email is the fastest way to reach me. I reply in Arabic or English.',
+      'البريد الإلكتروني أسرع طريقة للتواصل معي. أرد بالعربية أو الإنجليزية.',
+    ),
+    email: l('Email me', 'راسلني بالبريد'),
+    freelance: l(
+      'Need testing for your product? See what I can do for your team.',
+      'تحتاج اختبارًا لمنتجك؟ اطّلع على ما أستطيع تقديمه لفريقك.',
+    ),
+  },
+};
+
+/** Holding pages (Phase 04C, D-040): they carry the old home sections unchanged until 07A and 07C. */
+export const pages = {
+  about: {
+    title: l('About', 'عني'),
+    description: l(
+      'Experience, education, certificates, languages and skills of Ibrahim Nahya, Software QA Engineer in Amman.',
+      'خبرة ابراهيم نهيا، مهندس ضمان جودة البرمجيات في عمّان، وتعليمه وشهاداته ولغاته ومهاراته.',
+    ),
+  },
+  contact: {
+    title: l('Contact', 'التواصل'),
+    description: l(
+      'How to reach Ibrahim Nahya for QA roles or freelance testing: email, LinkedIn, WhatsApp and phone.',
+      'طرق التواصل مع ابراهيم نهيا لوظائف ضمان الجودة أو الاختبار المستقل: البريد الإلكتروني ولينكدإن وواتساب والهاتف.',
     ),
   },
 };

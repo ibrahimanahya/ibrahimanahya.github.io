@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 04C — Homepage completion · **Status:** Planning · **Approved:** No
+**Current phase:** 04C — Homepage completion · **Status:** Ready for review · **Approved:** No
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
@@ -10,7 +10,7 @@
 | 03 | Design system | Approved | Yes (2026-12-17) |
 | 04A | Navigation and hero | Approved | Yes (2026-12-17) |
 | 04B | Selected work | Approved | Yes (2026-12-17) |
-| 04C | Homepage completion | Planning | No |
+| 04C | Homepage completion | Ready for review | No |
 | 05A | Work overview | Not started | No |
 | 05B | Case study template | Not started | No |
 | 05C | Case study migration | Not started | No |
@@ -60,19 +60,29 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 04B approved by Ibrahim («تم كمل»). S-01 title kept for now. Real anonymized samples deferred (B-21). Phase 04C plan presented.
 
+- 2026-12-17 — D-040 answered (holding pages). Phase 04C plan approved («موافق»). Implemented on `redesign/phase-04c`: QA Lab preview, About preview and contact block on home; new footer on every page; holding pages `/about/` and `/contact/` with the old sections unchanged; About and Contact nav links go to them; unused old CSS removed. Home at 390 px: EN 4,936 px, AR 4,922 px (was 10,506 / 10,520; target ≤ 4,600 px, partly met, D-044). Ready for review.
+
 ## Last completed task
 
-Phase 04B selected work, approved (see QA_CHECKLIST "Phase 04B checks" and its two revisions).
+Phase 04C homepage completion, ready for review (see QA_CHECKLIST "Phase 04C checks").
 
 ## Next recommended action
 
-Ibrahim approves the Phase 04C plan (QA Lab preview, About preview, contact block, footer) (D-040 answered: option A, holding pages `/about/` and `/contact/`).
+Ibrahim reviews Phase 04C. Then the Phase 05A plan (Work overview page).
 
 ## Outstanding issues
 
 See AUDIT.md §6 (5 High, 8 Medium, 7 Low; no Critical) and BACKLOG.md.
 
-## Latest verification results (2026-12-17, Phase 04B, branch `redesign/phase-04b`)
+## Latest verification results (2026-12-17, Phase 04C, branch `redesign/phase-04c`)
+
+- typecheck: pass · build: pass (166 route pages, sitemap 20 URLs) · unit: 31/31 · e2e: 51/51 (Chrome, desktop + Pixel 7 projects)
+- No horizontal overflow and no console errors: all 166 route pages at 360 and 1280 px; 9 key pages (incl. `/about/`, `/contact/`) × EN/AR × 5 widths × 2 themes
+- axe (WCAG 2.0/2.1/2.2 A+AA tags, all impacts): 0 violations in 52 scans (13 pages × light/dark × 390/1280)
+- Lighthouse lab (one run each): home mobile 98/100/100/100 (LCP 2.0 s), Arabic home mobile 98 (LCP 2.2 s), home desktop 100s, `/about/` mobile 98, `/ar/contact/` mobile 98
+- Home page height at 390 px: EN 4,936 px, AR 4,922 px (was 10,506 / 10,520); at 1440 px: EN 4,055 px, AR 4,196 px (was 6,790 / 7,085)
+
+## Phase 04B verification results (2026-12-17, branch `redesign/phase-04b`)
 
 - typecheck: pass · build: pass · unit: 31/31 · e2e: 37/37 after the D-037 revision (35/35 before it) (Chrome, desktop + Pixel 7 projects)
 - No horizontal overflow and no console errors: all 162 route pages at 360 and 1280 px; 7 key pages × EN/AR × 5 widths × 2 themes; Selected work × EN/AR × 390/1440 × 2 themes

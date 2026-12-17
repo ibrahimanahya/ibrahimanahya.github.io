@@ -317,9 +317,6 @@ html[dir='rtl'] .back-link::before {
   background: var(--surface);
   border-block: 1px solid var(--border);
 }
-.subsection {
-  margin-top: 2.5rem;
-}
 .subhead {
   display: flex;
   align-items: center;
@@ -345,7 +342,6 @@ html[dir='rtl'] .back-link::before {
 .section-alt .card {
   background: var(--bg);
 }
-.story-grid,
 .service-grid,
 .report-grid,
 .skill-grid,
@@ -356,44 +352,8 @@ html[dir='rtl'] .back-link::before {
   padding: 0;
   margin: 1rem 0 0;
 }
-.story-grid {
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-}
-.story-card {
-  display: flex;
-  flex-direction: column;
-}
-.story-card .text-link {
-  margin-top: auto;
-}
-.story-list {
-  padding-inline-start: 1.2rem;
-}
-.story-list li {
-  margin-bottom: 0.35rem;
-}
-.docutrail-card h4 {
-  font-size: 1.25rem;
-}
-.stat-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  list-style: none;
-  padding: 0;
-  margin: 0 0 0.75rem;
-}
-.stat-row strong {
-  font-size: 1.4rem;
-  font-variant-numeric: tabular-nums;
-}
-.ai-card {
-  margin-top: 2.5rem;
-}
-.mini-steps {
-  columns: 2 220px;
-  padding-inline-start: 1.4rem;
-}
+/* Phase 04C removed rules for the old home blocks (story grid and list, DocuTrail card, stat row,
+   AI card, mini steps, subsection): no element uses them any more. */
 .timeline {
   list-style: none;
   padding: 0;
@@ -836,15 +796,7 @@ html[lang='ar'] [lang='en'] {
   }
 }
 
-/* Footer */
-.site-footer {
-  border-top: 1px solid var(--border);
-  padding: 2rem 0;
-  font-size: 0.9rem;
-}
-.footer-inner p {
-  margin: 0.2rem 0;
-}
+/* Footer: moved to src/design/chrome.css in Phase 04C. */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -905,9 +857,6 @@ html[lang='ar'] [lang='en'] {
   position: relative;
   z-index: 1;
 }
-.card-feature {
-  border-color: var(--color-border-strong);
-}
 .contact-list a {
   transition: border-color var(--dur-fast) var(--ease);
 }
@@ -931,8 +880,4 @@ html[lang='ar'] [lang='en'] {
 }
 .report-full section {
   margin-top: 0.5rem;
-}
-.docutrail-card .test-panel {
-  margin: 1rem 0 1.25rem;
-  max-width: 640px;
 }

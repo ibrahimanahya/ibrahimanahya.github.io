@@ -34,8 +34,8 @@ Alternative headlines (if H-B is not chosen):
 | CV link | CV (PDF) | السيرة الذاتية (PDF) | |
 | Language link (visible text = accessible name) | عربي | English | Fixes A-1 |
 | Theme control label | Theme | المظهر | unchanged options |
-| Footer line 1 | Ibrahim Nahya · Software QA Engineer · Amman, Jordan | ابراهيم نهيا · مهندس ضمان جودة البرمجيات · عمّان، الأردن | |
-| Footer line 2 (replaces developer note) | Professional stories are anonymized. DocuTrail is a fictional project. | القصص المهنية مُجهَّلة، وDocuTrail مشروع وهمي. | Keeps honesty visible site-wide |
+| Footer line 1 — **live (04C)** | Ibrahim Nahya · Software QA Engineer · Amman, Jordan | ابراهيم نهيا · مهندس ضمان جودة البرمجيات · عمّان، الأردن | |
+| Footer line 2 (replaces developer note) — **live (04C)** | Professional stories are anonymized. DocuTrail is a fictional project. | القصص المهنية مُجهَّلة، وDocuTrail مشروع وهمي. | Keeps honesty visible site-wide |
 
 ## 3. Home sections
 
@@ -51,14 +51,14 @@ Alternative headlines (if H-B is not chosen):
 | Other case studies — **new, live (04B)** | More case studies (links to S-04 and S-05 with their area line) | دراسات حالة أخرى | |
 | Diagram note — **new, live (04B)** | Each diagram is simplified from its case study. | كل رسم مبسّط من دراسة الحالة الخاصة به. | D-035 |
 | Diagram text — **new, live (04B)** | See `diagram` beside each featured story in `src/data/portfolio.ts` (titles, table rows, boundary points, states, failure notes) | Same place, Arabic | Only facts from each case study; no figures (D-035) |
-| QA Lab preview: heading — **live (04B)** | QA Lab | مختبر الجودة | |
-| QA Lab preview: intro — **live (04B)**; the blocks under it are unchanged until 04C | Work I did outside my job: a full test design for a fictional product, and practice automation and API projects on GitHub. | أعمال أنجزتها خارج وظيفتي: تصميم اختبارات كامل لمنتج وهمي، ومشاريع تدريبية في الأتمتة واختبار API على GitHub. | SITE G, D |
-| DocuTrail line | DocuTrail · Fictional project · 52 test cases designed, 0 executed | DocuTrail · مشروع وهمي · 52 حالة اختبار مصممة، 0 منفذة | CSV |
-| About preview | I moved into software testing from a sports management degree, trained as a QA trainee, earned the ISTQB Foundation certificate, and now own QA alone at a SaaS company. | انتقلت إلى اختبار البرمجيات بعد دراسة الإدارة الرياضية، وتدربت كمتدرب ضمان جودة، وحصلت على شهادة ISTQB التأسيسية، وأتولى الآن ضمان الجودة وحدي في شركة SaaS. | SITE E-01…E-04 |
-| About preview link | More about me | المزيد عني | |
-| Contact block heading | Let's talk | لنتحدث | |
-| Contact block intro | Email is the fastest way to reach me. I reply in Arabic or English. | البريد الإلكتروني أسرع طريقة للتواصل معي. أرد بالعربية أو الإنجليزية. | SITE K-02 |
-| Freelance line | Need testing for your product? See what I can do for your team. | تحتاج اختبارًا لمنتجك؟ اطّلع على ما أستطيع تقديمه لفريقك. | links to `/contact/#services` |
+| QA Lab preview: heading — **live (04B, 04C)** | QA Lab | مختبر الجودة | |
+| QA Lab preview: intro — **live (04B, 04C)** | Work I did outside my job: a full test design for a fictional product, and practice automation and API projects on GitHub. | أعمال أنجزتها خارج وظيفتي: تصميم اختبارات كامل لمنتج وهمي، ومشاريع تدريبية في الأتمتة واختبار API على GitHub. | SITE G, D |
+| DocuTrail line — **live (04C)**, label shown as a marker and counts read from the CSV | DocuTrail · Fictional project · 52 test cases designed, 0 executed | DocuTrail · مشروع وهمي · 52 حالة اختبار مصممة، 0 منفذة | CSV |
+| About preview — **live (04C)** | I moved into software testing from a sports management degree, trained as a QA trainee, earned the ISTQB Foundation certificate, and now own QA alone at a SaaS company. | انتقلت إلى اختبار البرمجيات بعد دراسة الإدارة الرياضية، وتدربت كمتدرب ضمان جودة، وحصلت على شهادة ISTQB التأسيسية، وأتولى الآن ضمان الجودة وحدي في شركة SaaS. | SITE E-01…E-04 |
+| About preview link — **live (04C)** | More about me | المزيد عني | |
+| Contact block heading — **live (04C)** | Let's talk | لنتحدث | |
+| Contact block intro — **live (04C)** | Email is the fastest way to reach me. I reply in Arabic or English. | البريد الإلكتروني أسرع طريقة للتواصل معي. أرد بالعربية أو الإنجليزية. | SITE K-02 |
+| Freelance line — **live (04C)** | Need testing for your product? See what I can do for your team. | تحتاج اختبارًا لمنتجك؟ اطّلع على ما أستطيع تقديمه لفريقك. | links to `/contact/#services` |
 
 ## 4. Work page `/work/`
 
@@ -117,7 +117,7 @@ Experience bullets, education, certificates, languages: unchanged text for now; 
 | Element | English | Arabic |
 |---|---|---|
 | Heading | Contact | التواصل |
-| Hiring block heading | Hiring for a QA role | توظيف لوظيفة ضمان جودة |
+| Hiring block heading — **live on the holding page (04C)** | Hiring for a QA role | توظيف لوظيفة ضمان جودة |
 | Hiring block text | Email or LinkedIn works best. My CV is a one-page PDF (verified: 1 page). | البريد الإلكتروني أو لينكدإن هما الأفضل. سيرتي الذاتية ملف PDF من صفحة واحدة. |
 | Services heading | Testing for your product | اختبار منتجك |
 | Services intro | For startups and product teams that need a careful second look before a release. | للشركات الناشئة وفرق المنتجات التي تحتاج مراجعة دقيقة قبل الإطلاق. (unchanged) |
@@ -129,3 +129,16 @@ Experience bullets, education, certificates, languages: unchanged text for now; 
 
 Anonymized professional work · Fictional project · Practice project (new) · Illustrative · Template · Not Run · Proposed retest ("Planned steps, not claimed as completed").
 Arabic: عمل مهني مُجهَّل · مشروع وهمي · مشروع تدريبي · توضيحي · قالب · لم يُنفَّذ · إعادة اختبار مقترحة.
+
+## Strings added in Phase 04C (not in the Phase 02 deck; written by Claude, Ibrahim may revise)
+
+| Element | English | Arabic |
+|---|---|---|
+| DocuTrail link (IA §5 CTA) | Open DocuTrail | افتح DocuTrail |
+| Contact button (IA §5 CTA) | Email me | راسلني بالبريد |
+| About facts | Now · Before · Certificate | الآن · قبل ذلك · الشهادة |
+| DocuTrail counts | test cases designed · executed | حالة اختبار مصممة · منفذة |
+| Practice heading and label (from §6 and §9) | Practice projects · Practice project | مشاريع تدريبية · مشروع تدريبي |
+| `/about/` description | Experience, education, certificates, languages and skills of Ibrahim Nahya, Software QA Engineer in Amman. | خبرة ابراهيم نهيا، مهندس ضمان جودة البرمجيات في عمّان، وتعليمه وشهاداته ولغاته ومهاراته. |
+| `/contact/` description | How to reach Ibrahim Nahya for QA roles or freelance testing: email, LinkedIn, WhatsApp and phone. | طرق التواصل مع ابراهيم نهيا لوظائف ضمان الجودة أو الاختبار المستقل: البريد الإلكتروني ولينكدإن وواتساب والهاتف. |
+| Footer landmark names | Site · Contact links | الموقع · روابط التواصل |

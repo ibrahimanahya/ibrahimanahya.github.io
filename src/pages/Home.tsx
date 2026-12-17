@@ -1,23 +1,15 @@
 import { Link } from '../lib/router';
 import { useLang } from '../lib/i18n';
-import { Badge, TestPanel } from '../components/Cases';
 import { WorkDiagram } from '../components/WorkDiagram';
 import { docutrail } from '../data/docutrail';
 import {
-  aiWorkflow,
   assets,
-  certificates,
   contact,
   docutrailText,
-  education,
   experience,
-  featuredCaseId,
   futureProjects,
-  languages,
   sections,
-  services,
   site,
-  skillGroups,
   stories,
   ui,
   visibility,
@@ -129,228 +121,160 @@ function SelectedWork() {
   );
 }
 
-/** QA Lab block: moved out of Work unchanged in Phase 04B; rebuilt in 04C. */
-function QaLab() {
+/**
+ * QA Lab preview (Phase 04C, IA §6 block 3): DocuTrail in a few lines with its label and
+ * counts from the CSV, a compact list of the practice projects, and the AI workflow link.
+ * The sample test case panel lives on its own case page (and returns to DocuTrail in 06B).
+ */
+function QaLabPreview() {
   const { t, href } = useLang();
   const s = docutrail.stats;
+  const lp = sections.labPreview;
+  const projects = visibility.futureProjects ? futureProjects.filter((p) => p.visible && p.href) : [];
   return (
-    <section id="lab" className="section" aria-labelledby="lab-title">
+    <section id="lab" className="hp hp-lab" aria-labelledby="lab-title">
       <div className="container">
-        <h2 id="lab-title">{t(sections.lab.title)}</h2>
-        <p className="lead">{t(sections.lab.intro)}</p>
-
-        <div className="subsection">
-          <div className="subhead">
-            <h3>{t(sections.work.designProject)}</h3>
-            <Badge kind="fictional">{t(ui.status.fictional)}</Badge>
-          </div>
-          <article className="card docutrail-card card-feature">
-            <h4>{t(docutrailText.title)}</h4>
-            <p>{t(docutrailText.tagline)}</p>
-            <ul className="stat-row" aria-label="DocuTrail">
-              <li>
-                <strong>{s.caseCount}</strong> {t(docutrailText.stats.cases)}
-              </li>
-              <li>
-                <strong>{s.requirementCount}</strong> {t(docutrailText.stats.requirements)}
-              </li>
-              <li>
-                <strong>{s.executedCount}</strong> {t(docutrailText.stats.executed)}
-              </li>
-            </ul>
-            <p className="muted small">{t(docutrailText.disclaimer)}</p>
-            <TestPanel caseId={featuredCaseId} />
-            <Link to={href('work/docutrail')} className="button button-primary">
-              {t(ui.viewQaWork)}
-            </Link>
-          </article>
+        <div className="hp-head">
+          <h2 id="lab-title">{t(sections.lab.title)}</h2>
+          <p className="hp-intro">{t(sections.lab.intro)}</p>
         </div>
-
-        {visibility.futureProjects && futureProjects.some((p) => p.visible && p.href) && (
-          <div className="subsection">
-            <h3>{t(sections.work.personalProjects)}</h3>
-            <p className="muted">{t(sections.work.personalNote)}</p>
-            <ul className="story-grid" data-testid="personal-projects">
-              {futureProjects
-                .filter((p) => p.visible && p.href)
-                .map((p) => (
-                  <li key={p.id} className="card story-card card-link">
-                    <h4>{t(p.title)}</h4>
-                    <p>{t(p.summary)}</p>
-                    <ul className="chips">
-                      {p.tools.map((tool) => (
-                        <li key={tool} dir="ltr">
-                          {tool}
-                        </li>
-                      ))}
-                    </ul>
-                    <p />
-                    <a href={p.href!} target="_blank" rel="noopener noreferrer" className="text-link">
-                      {t(sections.work.viewCode)}
-                      <span className="sr-only">: {t(p.title)}</span>
-                    </a>
+        <div className="hp-lab-grid">
+          <div className="hp-lab-main">
+            <article className="hp-docutrail" aria-labelledby="lab-docutrail" data-testid="lab-docutrail">
+              <p className="hp-labels">
+                <span className="label label-fictional">{t(ui.status.fictional)}</span>
+              </p>
+              <h3 id="lab-docutrail">DocuTrail</h3>
+              <p className="hp-counts">
+                <span>
+                  <strong>{s.caseCount}</strong> {t(lp.designed)}
+                </span>
+                <span aria-hidden="true"> · </span>
+                <span>
+                  <strong>{s.executedCount}</strong> {t(lp.executed)}
+                </span>
+              </p>
+              <p>{t(docutrailText.tagline)}</p>
+              <p className="hp-note">{t(docutrailText.disclaimer)}</p>
+              <Link to={href('work/docutrail')} className="arrow hp-link">
+                {t(lp.open)}
+              </Link>
+            </article>
+            <p className="hp-ai">
+              <Link to={href('ai-workflow')} className="arrow">
+                {t(sections.ai.title)}
+              </Link>
+            </p>
+          </div>
+          {projects.length > 0 && (
+            <div className="hp-practice">
+              {/* One label for the group: every item here is a practice project (built to learn, outside paid work). */}
+              <p className="hp-labels">
+                <span className="label label-practice">{t(lp.practiceLabel)}</span>
+              </p>
+              <h3>{t(lp.practiceTitle)}</h3>
+              <ul className="hp-projects" data-testid="personal-projects">
+                {projects.map((p) => (
+                  <li key={p.id}>
+                    <p className="hp-project-title">
+                      <a href={p.href!} target="_blank" rel="noopener noreferrer">
+                        {t(p.title)}
+                      </a>
+                    </p>
+                    <p className="hp-project-summary">{t(p.summary)}</p>
+                    <p className="hp-tools" dir="ltr">
+                      {p.tools.join(' · ')}
+                    </p>
                   </li>
                 ))}
-            </ul>
-          </div>
-        )}
+              </ul>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
 
-        <div className="subsection card ai-card">
-          <h3>{t(sections.ai.title)}</h3>
-          <p>{t(aiWorkflow.intro)}</p>
-          <ol className="mini-steps">
-            {aiWorkflow.steps.map((st, i) => (
-              <li key={i}>{t(st.title)}</li>
-            ))}
-          </ol>
-          <Link to={href('ai-workflow')} className="text-link">
-            {t(sections.ai.more)}
+/** About preview (Phase 04C, IA §6 block 4). The full experience, skills and education are on /about/ (D-040). */
+function AboutPreview() {
+  const { t, href, lang } = useLang();
+  const ap = sections.aboutPreview;
+  const [now, before] = experience;
+  return (
+    <section id="about" className="hp hp-about" aria-labelledby="about-title">
+      <div className="container hp-about-grid">
+        <div>
+          <h2 id="about-title">{t(ap.title)}</h2>
+          <p className="hp-body">{t(ap.body)}</p>
+          <Link to={href('about')} className="arrow hp-link">
+            {t(ap.more)}
           </Link>
         </div>
-      </div>
-    </section>
-  );
-}
-
-function Experience() {
-  const { t } = useLang();
-  return (
-    <section id="experience" className="section section-alt" aria-labelledby="exp-title">
-      <div className="container">
-        <h2 id="exp-title">{t(sections.experience.title)}</h2>
-        <ol className="timeline">
-          {experience.map((e) => (
-            <li key={e.id} className="card">
-              <div className="timeline-head">
-                <h3>{t(e.title)}</h3>
-                <p className="muted">
-                  {t(e.org)} · {t(e.location)}
-                </p>
-                <p className="dates">{t(e.dates)}</p>
-              </div>
-              <ul className="bullets">
-                {e.bullets.map((b, i) => (
-                  <li key={i}>{t(b)}</li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
-
-        <div className="two-col">
-          {visibility.education && (
-            <div>
-              <h3>{t(sections.education.title)}</h3>
-              <ul className="plain-list">
-                {education.map((ed) => (
-                  <li key={ed.id}>
-                    <strong>{t(ed.degree)}</strong>
-                    <br />
-                    <span className="muted">
-                      {t(ed.school)} · {t(ed.dates)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <h3>{t(sections.languages.title)}</h3>
-              <ul className="plain-list">
-                {languages.map((lg) => (
-                  <li key={lg.id}>
-                    <strong>{t(lg.name)}</strong> · <span className="muted">{t(lg.level)}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {visibility.certificates && (
-            <div>
-              <h3>{t(sections.certificates.title)}</h3>
-              <ul className="plain-list">
-                {certificates.map((c) => (
-                  <li key={c.id}>
-                    <strong>{t(c.title)}</strong>
-                    <br />
-                    <span className="muted">{t(c.date)}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Skills() {
-  const { t } = useLang();
-  return (
-    <section id="skills" className="section" aria-labelledby="skills-title">
-      <div className="container">
-        <h2 id="skills-title">{t(sections.skills.title)}</h2>
-        <div className="skill-grid">
-          {skillGroups.map((g) => (
-            <div key={g.id} className="card skill-card" data-skill-group={g.id}>
-              <h3>{t(g.title)}</h3>
-              {g.note && <p className="muted small">{t(g.note)}</p>}
-              <ul className="chips">
-                {g.items.map((it, i) => (
-                  <li key={i}>{t(it)}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        {visibility.services && (
-          <div className="subsection">
-            <h2 className="h3-size">{t(sections.services.title)}</h2>
-            <p className="muted">{t(sections.services.intro)}</p>
-            <ul className="service-grid">
-              {services.map((s) => (
-                <li key={s.id} className="card">
-                  <h3>{t(s.title)}</h3>
-                  <p>{t(s.body)}</p>
-                </li>
-              ))}
-            </ul>
+        <dl className="hp-facts" data-testid="about-facts">
+          <div>
+            <dt>{t(ap.now)}</dt>
+            <dd>
+              {t(now.title)}
+              {lang === 'ar' ? '، ' : ', '}
+              {t(now.org)}
+            </dd>
           </div>
-        )}
+          <div>
+            <dt>{t(ap.before)}</dt>
+            <dd>{t(before.title)}</dd>
+          </div>
+          <div>
+            <dt>{t(ap.certificate)}</dt>
+            <dd>ISTQB CTFL 4.0.1</dd>
+          </div>
+        </dl>
       </div>
     </section>
   );
 }
 
-function Contact() {
-  const { t } = useLang();
+/** Contact block (Phase 04C, IA §5 "Home end": Email me, LinkedIn). Phone, WhatsApp and services are on /contact/. */
+function ContactBlock() {
+  const { t, href } = useLang();
+  const cb = sections.contactBlock;
+  const email = contact.links.find((c) => c.id === 'email')!;
+  const linkedin = contact.links.find((c) => c.id === 'linkedin')!;
   return (
-    <section id="contact" className="section section-alt" aria-labelledby="contact-title">
+    <section id="contact" className="hp hp-contact" aria-labelledby="contact-title">
       <div className="container">
-        <h2 id="contact-title">{t(sections.contact.title)}</h2>
-        <p className="lead">{t(sections.contact.intro)}</p>
-        <ul className="contact-list">
-          {contact.links.map((c) => {
-            const external = c.href.startsWith('http');
-            return (
-              <li key={c.id}>
-                <a
-                  href={c.href}
-                  data-contact={c.id}
-                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                >
-                  <span className="contact-label">{t(c.label)}</span>
-                  <bdi dir="ltr" className="contact-value">
-                    {c.value}
-                  </bdi>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-        {visibility.cvDownload && (
-          <p>
-            <a href={assets.cv.path} download={assets.cv.fileName} className="button">
-              {t(ui.hero.downloadCv)}
-            </a>
+        <h2 id="contact-title">{t(cb.title)}</h2>
+        <p className="hp-intro">{t(cb.intro)}</p>
+        <div className="hp-actions">
+          <a href={email.href} className="btn btn-primary" data-contact="email">
+            {t(cb.email)}
+          </a>
+          <a
+            href={linkedin.href}
+            className="btn btn-secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-contact="linkedin"
+          >
+            {t(linkedin.label)}
+          </a>
+        </div>
+        <p className="hp-direct">
+          <bdi dir="ltr">{email.value}</bdi>
+          {visibility.cvDownload && (
+            <>
+              <span aria-hidden="true"> · </span>
+              <a href={assets.cv.path} download={assets.cv.fileName} data-testid="contact-cv">
+                {t(ui.hero.downloadCv)}
+              </a>
+            </>
+          )}
+        </p>
+        {visibility.services && (
+          <p className="hp-freelance">
+            <Link to={href('contact#services')} className="arrow">
+              {t(cb.freelance)}
+            </Link>
           </p>
         )}
       </div>
@@ -363,10 +287,9 @@ export function Home() {
     <>
       <Hero />
       <SelectedWork />
-      <QaLab />
-      <Experience />
-      <Skills />
-      <Contact />
+      <QaLabPreview />
+      <AboutPreview />
+      <ContactBlock />
     </>
   );
 }

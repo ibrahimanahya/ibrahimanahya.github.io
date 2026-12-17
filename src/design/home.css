@@ -128,3 +128,62 @@
   content: ''; flex: none; width: 0.8em; height: 0.8em; margin-top: 0.35em;
   border: 2px dashed var(--color-danger);
 }
+
+/* ==================================================================
+   Phase 04C: QA Lab preview, About preview, Contact block.
+   Same rhythm as Selected work: hairline rules, no cards, no chips.
+   ================================================================== */
+.hp { padding-block: var(--space-section); border-bottom: var(--rule); }
+.hp h2 {
+  font-size: var(--step-3); line-height: var(--leading-heading); letter-spacing: var(--tracking-tight);
+  font-weight: var(--weight-semibold); margin: 0 0 var(--space-3);
+}
+.hp h3 { font-size: var(--step-1); line-height: var(--leading-heading); font-weight: var(--weight-semibold); margin: 0 0 var(--space-2); }
+.hp-head { margin-bottom: var(--space-5); }
+.hp-intro { color: var(--color-text-muted); margin: 0; max-width: 58ch; }
+.hp-link { display: inline-flex; align-items: center; min-height: var(--target-min); font-weight: var(--weight-semibold); }
+
+/* QA Lab preview */
+.hp-lab-grid { display: grid; gap: var(--space-6); }
+.hp-docutrail { border-top: var(--rule-strong); padding-top: var(--space-5); }
+.hp-docutrail p { margin: 0 0 var(--space-3); max-width: 60ch; }
+.hp-labels { margin-bottom: var(--space-2) !important; }
+.hp-counts { font-variant-numeric: tabular-nums; }
+.hp-counts strong { font-size: var(--step-1); font-weight: var(--weight-semibold); }
+.hp-note { font-size: var(--step--1); color: var(--color-text-muted); }
+.hp-practice { border-top: var(--rule-strong); padding-top: var(--space-5); }
+.hp-practice .hp-labels { margin: 0 0 var(--space-2); }
+.hp-projects { list-style: none; margin: 0; padding: 0; }
+.hp-projects li { padding-block: var(--space-3); border-top: var(--rule); }
+.hp-projects li:first-child { border-top: 0; padding-top: 0; }
+.hp-projects p { margin: 0; }
+.hp-project-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); font-weight: var(--weight-semibold); }
+.hp-project-summary { font-size: var(--step--1); margin-top: var(--space-1) !important; max-width: 62ch; }
+.hp-tools { font-size: var(--step--1); color: var(--color-text-muted); margin-top: var(--space-1) !important; text-align: start; }
+[dir='rtl'] .hp-tools { text-align: end; }
+.hp-ai { margin: var(--space-5) 0 0; padding-top: var(--space-3); border-top: var(--rule); }
+.hp-ai a { display: inline-flex; align-items: center; min-height: var(--target-min); font-weight: var(--weight-semibold); }
+
+/* About preview */
+.hp-about-grid { display: grid; gap: var(--space-5); }
+.hp-body { margin: 0 0 var(--space-3); max-width: 60ch; }
+.hp-facts { margin: 0; border-top: var(--rule-strong); }
+.hp-facts > div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--space-3); padding-block: var(--space-3); border-bottom: var(--rule); }
+.hp-facts dt { color: var(--color-text-muted); font-size: var(--step--1); padding-top: 0.15em; }
+.hp-facts dd { margin: 0; font-weight: var(--weight-semibold); }
+
+/* Contact block */
+.hp-contact { border-bottom: 0; }
+.hp-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+.hp-direct { margin: var(--space-4) 0 0; color: var(--color-text-muted); }
+.hp-direct a { font-weight: var(--weight-semibold); }
+.hp-freelance { margin: var(--space-4) 0 0; }
+/* A sentence-long link: inline, so the arrow follows the last word when it wraps (inline links are exempt from WCAG 2.5.8). */
+.hp-freelance a { display: inline; line-height: 1.75; }
+
+@media (min-width: 900px) {
+  .hp-lab-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 4rem); align-items: start; }
+  .hp-about-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 4rem); align-items: start; }
+  .hp-intro { font-size: var(--step-1); }
+  .hp-head { margin-bottom: var(--space-7); }
+}

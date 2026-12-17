@@ -27,3 +27,10 @@
 .label-proposed { color: var(--color-warning); padding-inline: 0; }
 .label-proposed::before { background: transparent; border: 1.5px dashed currentColor; }
 
+
+/* ---- Page title for the holding pages (Phase 04C: /about/, /contact/) ---- */
+.page-title { padding-block: var(--space-7) var(--space-5); }
+.page-title h1 {
+  margin: 0; font-size: var(--step-4); line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-tight); font-weight: var(--weight-semibold);
+}

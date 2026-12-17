@@ -194,6 +194,41 @@
   .hero-proof li { padding-block: var(--space-3); border-bottom: var(--rule); }
 }
 
+/* ==================================================================
+   Footer (Phase 04C): on every page. Name line, honesty line, nav and
+   language link, contact links, year. Hairline rule, no background block.
+   ================================================================== */
+.site-footer {
+  border-top: var(--rule-strong);
+  padding-block: var(--space-6) var(--space-5);
+  font-size: var(--step--1);
+  color: var(--color-text-muted);
+}
+.footer-grid { display: grid; gap: var(--space-5); }
+.footer-grid p { margin: 0; }
+.footer-line { color: var(--color-text); font-weight: var(--weight-semibold); }
+.footer-honesty { margin-top: var(--space-2) !important; max-width: 46ch; }
+.footer-nav ul, .footer-contact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
+.footer-nav a, .footer-contact a {
+  display: inline-flex; align-items: center; min-height: var(--target-min);
+  color: var(--color-text); text-decoration-color: var(--color-border-strong);
+}
+.footer-nav a:hover, .footer-contact a:hover { color: var(--color-accent); text-decoration-color: currentColor; }
+/* Language link in the footer uses the system Arabic font like the header one (not the Plex Arabic subset on English pages). */
+.footer-lang[lang='ar'] { font-family: 'Segoe UI', Tahoma, 'Geeza Pro', 'Noto Sans Arabic', sans-serif; }
+
+@media (min-width: 900px) {
+  .footer-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+  .footer-nav ul, .footer-contact { flex-direction: column; }
+  .footer-nav a, .footer-contact a { min-height: 2rem; }
+  .footer-copy { grid-column: 1 / -1; }
+  .site-footer { padding-block: var(--space-7) var(--space-6); }
+}
+
 @media print {
   .site-header, .btn, .menu-btn { display: none; }
 }

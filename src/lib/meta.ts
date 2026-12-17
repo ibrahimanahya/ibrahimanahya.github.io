@@ -2,7 +2,7 @@
  * Page titles and descriptions. Pure data (no imports other than portfolio.ts
  * and the DocuTrail model) so scripts/postbuild.mjs can reuse the same logic.
  */
-import { illustrativeReports, site, stories, aiWorkflow, docutrailText, type Lang } from '../data/portfolio.ts';
+import { illustrativeReports, site, stories, aiWorkflow, docutrailText, pages, type Lang } from '../data/portfolio.ts';
 
 export interface PageMeta {
   title: string;
@@ -39,6 +39,10 @@ export function pageMeta(lang: Lang, path: string): PageMeta {
   } else if (seg[0] === 'ai-workflow') {
     title = `${aiWorkflow.title[lang]} · ${site.name[lang]}`;
     description = aiWorkflow.intro[lang];
+  } else if ((seg[0] === 'about' || seg[0] === 'contact') && !seg[1]) {
+    const pg = pages[seg[0]];
+    title = `${pg.title[lang]} · ${site.name[lang]}`;
+    description = pg.description[lang];
   }
   return { title, description, canonical: canonicalFor(lang, path) };
 }

@@ -4,6 +4,8 @@ import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
 import { CasePage, DocuTrailPage, ReportPage, RequirementPage } from './pages/DocuTrail';
 import { AiWorkflowPage, StoryPage } from './pages/Other';
+import { AboutPage } from './pages/About';
+import { ContactPage } from './pages/Contact';
 import { NotFound } from './pages/NotFound';
 import { pageMeta } from './lib/meta';
 
@@ -16,6 +18,8 @@ function resolve(segments: string[]) {
   if (a === 'work' && b === 'docutrail' && c === 'reports' && d) return <ReportPage id={d} />;
   if (a === 'stories' && b && !c) return <StoryPage slug={b} />;
   if (a === 'ai-workflow' && !b) return <AiWorkflowPage />;
+  if (a === 'about' && !b) return <AboutPage />;
+  if (a === 'contact' && !b) return <ContactPage />;
   return <NotFound />;
 }
 

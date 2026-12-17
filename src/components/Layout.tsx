@@ -2,14 +2,14 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useRouter, href as buildHref } from '../lib/router';
 import { useLang, otherLang, LANG_KEY } from '../lib/i18n';
 import { useTheme, type ThemePref } from '../lib/theme';
-import { assets, site, ui, visibility, type L } from '../data/portfolio';
+import { assets, contact, site, ui, visibility, type L } from '../data/portfolio';
 
 type Current = 'page' | 'true' | undefined;
 
 /**
- * Primary navigation (IA §4). Until the Work, QA Lab and About pages exist
- * (Phases 05–07), Work, About and Contact point at home sections and QA Lab at DocuTrail.
- * aria-current: "page" for the exact page, "true" for a page inside that area.
+ * Primary navigation (IA §4). Until the Work and QA Lab pages exist (Phases 05–06), Work points
+ * at the home section and QA Lab at DocuTrail. About and Contact go to their pages (holding
+ * pages since 04C, D-040). aria-current: "page" for the exact page, "true" for a page inside that area.
  */
 const NAV: { id: string; label: L; to: string; current: (path: string) => Current }[] = [
   { id: 'work', label: ui.nav.work, to: '#work', current: (p) => (p.startsWith('stories/') ? 'true' : undefined) },
@@ -19,8 +19,8 @@ const NAV: { id: string; label: L; to: string; current: (path: string) => Curren
     to: 'work/docutrail',
     current: (p) => (p === 'work/docutrail' ? 'page' : p.startsWith('work/docutrail/') || p === 'ai-workflow' ? 'true' : undefined),
   },
-  { id: 'about', label: ui.nav.about, to: '#experience', current: () => undefined },
-  { id: 'contact', label: ui.nav.contact, to: '#contact', current: () => undefined },
+  { id: 'about', label: ui.nav.about, to: 'about', current: (p) => (p === 'about' ? 'page' : undefined) },
+  { id: 'contact', label: ui.nav.contact, to: 'contact', current: (p) => (p === 'contact' ? 'page' : undefined) },
 ];
 
 function ThemeControl() {
@@ -38,7 +38,7 @@ function ThemeControl() {
   );
 }
 
-function LangSwitch() {
+function LangSwitch({ className = 'lang-link' }: { className?: string }) {
   const { lang, t } = useLang();
   const { route, navigate } = useRouter();
   const target = otherLang(lang);
@@ -47,7 +47,7 @@ function LangSwitch() {
   return (
     <a
       href={to}
-      className="lang-link"
+      className={className}
       lang={target}
       hrefLang={target}
       onClick={(e) => {
@@ -142,6 +142,68 @@ function Header() {
   );
 }
 
+/**
+ * Footer on every page (Phase 04C, IA §4): name, role and city; the honesty line; the four
+ * nav links and the language link (on phones this is the only language link outside the menu);
+ * email, LinkedIn, GitHub and CV. Replaces the developer line (AUDIT L-4).
+ */
+function Footer() {
+  const { t, href } = useLang();
+  const links = ['email', 'linkedin', 'github']
+    .map((id) => contact.links.find((c) => c.id === id))
+    .filter((c): c is (typeof contact.links)[number] => Boolean(c));
+  return (
+    <footer className="site-footer">
+      <div className="container footer-grid">
+        <div className="footer-id">
+          <p className="footer-line">{t(ui.footer.line)}</p>
+          <p className="footer-honesty" data-testid="footer-honesty">
+            {t(ui.footer.honesty)}
+          </p>
+        </div>
+        <nav className="footer-nav" aria-label={t(ui.footer.navLabel)}>
+          <ul>
+            {NAV.map((n) => (
+              <li key={n.id}>
+                <Link to={href(n.to)} data-footer-nav={n.id}>
+                  {t(n.label)}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <LangSwitch className="footer-lang" />
+            </li>
+          </ul>
+        </nav>
+        <ul className="footer-contact" aria-label={t(ui.footer.contactLabel)}>
+          {links.map((c) => {
+            const external = c.href.startsWith('http');
+            return (
+              <li key={c.id}>
+                <a
+                  href={c.href}
+                  data-footer-contact={c.id}
+                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  {t(c.label)}
+                </a>
+              </li>
+            );
+          })}
+          {visibility.cvDownload && (
+            <li>
+              <a href={assets.cv.path} download={assets.cv.fileName} data-footer-contact="cv">
+                {t(ui.nav.cv)}
+              </a>
+            </li>
+          )}
+        </ul>
+        <p className="footer-copy">© {new Date().getFullYear()}</p>
+      </div>
+    </footer>
+  );
+}
+
 export function Layout({ children }: { children: ReactNode }) {
   const { t } = useLang();
   return (
@@ -153,14 +215,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <main id="main" tabIndex={-1}>
         {children}
       </main>
-      <footer className="site-footer">
-        <div className="container footer-inner">
-          <p>
-            © {new Date().getFullYear()} {t(site.name)} · {t(site.location)}
-          </p>
-          <p className="muted">{t(ui.footer)}</p>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

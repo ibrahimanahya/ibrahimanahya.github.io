@@ -199,3 +199,23 @@ Nothing was deleted from `src/data/portfolio.ts`. Added: `teaser` and `diagram` 
 | Honesty label "Anonymized professional work" | Under the Selected work intro, with the diagram note | Live (04B) |
 
 **Correction (D-039, from Ibrahim):** S-01's rule was wrong in the baseline text and in the first 04B diagram. Correct behaviour: buying credits for a switched-off service succeeds and adds the credits; the service stays off until turned on. Corrected in the diagram, the third finding and the proposed retest. Title and teaser unchanged.
+
+## Phase 04C status (2026-12-17)
+
+Nothing was deleted from `src/data/portfolio.ts`. Added: `sections.labPreview`, `sections.aboutPreview`, `sections.contactBlock`, `sections.contact.hiringTitle`, `pages.about`, `pages.contact`; `ui.footer` became `{ line, honesty, contactLabel, navLabel }`. Removed from display only: the footer developer line (approved replacement, D-042).
+
+| Item | Where it is now | Status |
+|---|---|---|
+| E-01, E-02 Experience (all bullets) | `/about/#experience` (unchanged); home shows title and employer of E-01 and title of E-02 in the About preview | Moved (04C, D-040); About rebuilt in 07A |
+| E-03 Education, E-05 Languages | `/about/` (unchanged) | Moved (04C) |
+| E-04 Certificates | `/about/` (unchanged); ISTQB CTFL 4.0.1 also in the hero and About preview | Moved (04C) |
+| E-06 Skills | `/about/#skills` (unchanged) | Moved (04C) |
+| K-01 Services | `/contact/#services` (unchanged, now its own section) | Moved (04C); Contact rebuilt in 07C |
+| K-02 Contact links (email, LinkedIn, GitHub, WhatsApp, phone) | All five on `/contact/` (unchanged); home block: email, LinkedIn; footer: email, LinkedIn, GitHub | Moved (04C) |
+| K-04 CV | Header, hero, home contact block, `/contact/`, footer | Live |
+| D-01, D-02 DocuTrail summary and counts | Home QA Lab preview (designed and executed counts, tagline, disclaimer); requirement count on the DocuTrail page | Changed (04C) |
+| D-03 Sample test case panel (TC-021) | Not on home any more. Case content stays on `/work/docutrail/cases/TC-021/`; the panel component waits for the DocuTrail overview (06B) | Moved (04C) |
+| G-01…G-04 Practice projects | Home QA Lab preview as a list (title link, summary, tools); "View on GitHub" link text replaced by the title link | Changed (04C); full entries on `/lab/` in 06A |
+| AI-01 AI workflow | Home: one link "How I use AI in QA"; the steps list is on `/ai-workflow/` | Changed (04C) |
+| U-02 Footer | New footer on every page (D-042) | Live (04C) |
+| `ui.viewQaWork`, `sections.work.*`, `sections.ai.more` | Not shown any more; kept in data for later pages | Kept |

@@ -193,3 +193,16 @@ Loading states: none needed today (all data is bundled at build time). If one is
 Colour is never the only signal: every marker has words next to it. Diagram text is in `portfolio.ts` beside each story (`teaser`, `diagram`), in both languages.
 
 **QA Lab** (`#lab`): the old DocuTrail, personal projects and AI workflow blocks, moved unchanged under an h2 "QA Lab" and one intro line (D-036). Rebuilt in 04C.
+
+## G. Phase 04C: home previews, footer, holding pages
+
+**Home sections** (`home.css`, class `hp`): same rhythm as Selected work. Section padding `--space-section`, hairline bottom rule, h2 at `--step-3`, intro muted (≤ 58ch).
+- *QA Lab preview*: two columns from 900 px (DocuTrail and the AI link | practice projects), one column below. Each column starts with a strong rule. Labels: "Fictional project" (tinted), "Practice project" (text + square marker). Counts use tabular numbers. Project titles are the links; tools are plain text in one line (`dir="ltr"`), no chips.
+- *About preview*: text and "More about me" | a three-row fact list (`dl`: Now, Before, Certificate) with hairline rows. In Arabic the comma is «،».
+- *Contact block*: h2 "Let's talk", intro, two buttons (Email me = primary, LinkedIn = secondary), then the email address as text and the CV link, then the freelance link (inline, so its arrow follows the last word).
+
+**Footer** (`chrome.css`): strong top rule, `--step--1` text. Phones: stacked (identity, nav + language, contact links, year), links ≥ 44 px tall. From 900 px: three columns (identity | nav | contact), year below.
+
+**Holding pages** (`components.css` `.page-title`): h1 at `--step-4` above the old sections, which keep the old card styling until 07A/07C.
+
+**Removed old CSS** (`styles.css`): story grid/card/list, DocuTrail card, stat row, AI card, mini steps, subsection, feature card, DocuTrail test-panel spacing, old footer. Footer rules left `base.css` for `chrome.css`.

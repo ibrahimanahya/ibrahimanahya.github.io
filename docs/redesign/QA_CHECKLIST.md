@@ -164,3 +164,21 @@ Status values: Not run · Pass · Fail · Partial · Not applicable. "Baseline" 
 | axe, 36 scans (includes the S-01 case study page) | 0 violations |
 | Selected work height at 390 px | EN 1,584 px, AR 1,519 px (≤ 1,688 px); desktop unchanged (EN 1,321 px, AR 1,273 px); no overflow, no console errors |
 | Not re-run | Lighthouse and the all-routes overflow scan (text change only) |
+
+## Phase 04C checks (2026-12-17)
+
+| Check | Result |
+|---|---|
+| `npm run typecheck` | Pass |
+| `npm run build` | Pass; 166 route pages (+ `/about/`, `/contact/` in EN and AR), 404, sitemap 20 URLs. No new dependency. |
+| `npm test` (unit) | Pass 31/31 (no unit change needed: no new figures; employer still named only in hero intro and `experience[0]`, which the About preview reads) |
+| e2e (Chrome) | Pass 51/51. New: QA Lab preview (label, CSV counts, "no test was executed", Open DocuTrail, practice label, 4 projects, AI link); About preview (text, three facts, link to `/about/`); contact block (Email me, LinkedIn, CV, freelance link to `/contact/#services`); no `#experience`, `#skills`, `#services` on home; no card, badge, chip or eyebrow classes in the new sections; About and Contact pages in EN/AR (h1, title, experience, skills, five contact links, CV, four services, `aria-current`); the freelance link lands on `#services`; footer on 5 pages (honesty line, 4 nav links, language link, contact links, no developer line); TC-021 case page still shows the sample case. Changed: language switch clicks are scoped to the header (the footer has a second language link); mobile nav About/Contact go to pages; link and axe page lists include the new pages. |
+| Moved code unchanged | Experience, Skills and Contact components compared line by line with the 04B home page: identical, except the contact h2 text (approved "Hiring for a QA role") and the services block, now its own `#services` section |
+| Home height | 390 px: EN 4,936 px, AR 4,922 px (was 10,506 / 10,520). Target ≤ 4,600 px: **partly met** (D-044). 1440 px: EN 4,055 px, AR 4,196 px (was 6,790 / 7,085). |
+| Horizontal overflow and console errors | None: 166 route pages at 360 and 1280 px; 9 key pages × EN/AR × 360/390/768/1024/1440 × light/dark |
+| axe, all impacts, WCAG 2.0/2.1/2.2 A+AA | 0 violations, 52 scans (13 pages incl. `/about/`, `/ar/about/`, `/contact/`, `/ar/contact/`; light/dark; 390/1280; menu open on phones for home) |
+| Keyboard order (1280 EN, 390 AR) | … More case studies → Open DocuTrail → AI workflow → 4 project links → More about me → Email me → LinkedIn → CV → freelance link → footer (4 nav, language, email, LinkedIn, GitHub, CV) → back to skip link. 2 px focus ring on each; each in view when focused. |
+| Lighthouse mobile (one run each) | Home EN 98/100/100/100, LCP 2.0 s, CLS 0, 156 KB; home AR 98, LCP 2.2 s; `/about/` 98, LCP 1.8 s; `/ar/contact/` 98, LCP 2.1 s |
+| Lighthouse desktop, home EN | 100/100/100/100; LCP 0.4 s; CLS 0.001 |
+| Browsers | Chrome only (headless). Firefox, WebKit and real devices not tested. |
+| Screen reader | Not tested with a real screen reader. |

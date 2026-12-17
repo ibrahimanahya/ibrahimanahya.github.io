@@ -1,13 +1,13 @@
 # Session handoff
 
-_Last updated: 2026-12-17 (end of Phase 04B work)._
+_Last updated: 2026-12-17 (end of Phase 04C work)._
 
 ## Current state
 
-- **Phases 00–04B approved.** **Current:** 04C — Homepage completion, plan presented, awaiting approval and decision D-040.
-- **Branch:** `redesign/phase-04b` (built on `redesign/phase-04a` → … → `redesign/phase-00`). `main` is untouched and equals the live site (commit `4f327b4`). Nothing merged, nothing deployed.
-- **Code changes in 04B:** `src/data/portfolio.ts` (teaser and diagram on S-01…S-03, `WorkDiagram` type, `sections.selectedWork`, `sections.lab`), `src/components/WorkDiagram.tsx` (new), `src/pages/Home.tsx` (new `SelectedWork` and `QaLab` sections; old stories subsection replaced), `src/design/components.css` (new: labels and `.arrow`, moved from `base.css`), `src/design/home.css` (new), `src/design/base.css` (moved rules replaced by comments), `src/main.tsx` (two imports), `docs/redesign/design-system/index.html` (links `components.css`), tests.
-- **Phase 04A changes** (approved): fonts, tokens wired in, old stylesheet bridged, new header, new hero, employer named in hero and experience. See DECISIONS D-025…D-034.
+- **Phases 00–04B approved.** **Current:** 04C — Homepage completion, implemented, **ready for review** (not approved yet).
+- **Branch:** `redesign/phase-04c` (built on `redesign/phase-04b` → … → `redesign/phase-00`). `main` is untouched and equals the live site (commit `4f327b4`). Nothing merged, nothing deployed.
+- **Code changes in 04C:** `src/pages/Home.tsx` (QA Lab preview, About preview, contact block; old sections removed from home), `src/pages/About.tsx` and `src/pages/Contact.tsx` (new holding pages with the old sections, D-040/D-043), `src/App.tsx` (two routes), `src/lib/meta.ts`, `scripts/postbuild.mjs` (two routes), `src/components/Layout.tsx` (nav targets, new footer, `LangSwitch` class prop), `src/data/portfolio.ts` (new strings, `pages`, `ui.footer` object), `src/design/home.css`, `chrome.css` (footer), `components.css` (`.page-title`), `base.css` (footer moved out), `src/styles.css` (unused rules removed), e2e tests.
+- **Earlier phases:** 04A header, hero, fonts, tokens; 04B Selected work with diagrams (D-035…D-039).
 
 ## Important locations
 
@@ -29,30 +29,31 @@ _Last updated: 2026-12-17 (end of Phase 04B work)._
 | CI and manual deploy | `.github/workflows/ci.yml` |
 | Audit, IA, copy | `docs/redesign/baseline/AUDIT.md`, `IA.md`, `COPY_DECK.md` |
 | Phase 04B screenshots | `docs/redesign/phase-04b/screenshots/`; 2× versions and before/after in project files `portfolio/redesign/docs-phase-04b/` |
+| Phase 04C screenshots | `docs/redesign/phase-04c/screenshots/`; 2× versions and before/after in project files `portfolio/redesign/docs-phase-04c/` |
+| Holding pages | `src/pages/About.tsx`, `src/pages/Contact.tsx` |
 
-## Tests executed (Phase 04B)
+## Tests executed (Phase 04C)
 
-typecheck pass · build pass · unit 31/31 · e2e 37/37 (after the D-037 revision) · overflow: 162 routes at 360/1280 + key pages at 5 widths × 2 themes, clean · axe 36 scans, 0 violations · keyboard order checked at 390 px (EN, AR) · Lighthouse mobile home 98 (AR 97), desktop 100. Details: QA_CHECKLIST "Phase 04B checks".
+typecheck pass · build pass (166 route pages, sitemap 20 URLs) · unit 31/31 · e2e 51/51 · overflow: 166 routes at 360/1280 + 9 key pages at 5 widths × 2 themes, clean · axe 52 scans, 0 violations · keyboard order checked · Lighthouse mobile home 98 (AR 98), desktop 100, `/about/` 98, `/ar/contact/` 98. Details: QA_CHECKLIST "Phase 04C checks".
 
 Local e2e needs: `PW_CHROME_PATH=/usr/bin/google-chrome npm run test:e2e`.
 
 ## Open questions for Ibrahim
 
-- D-037 answered and applied: on phones only the lead diagram shows (Selected work EN 1,584 px, AR 1,519 px after D-039).
-- D-039: Ibrahim corrected S-01 (a switched-off service still sells credits and adds them). New wording is Claude's; he may revise. Is the title "Payment taken for a disabled service" still right? Asked.
+- D-044: home is 4,936 px on phones vs the 4,600 px target; keep, or hide practice project summaries on phones after 06A (B-25).
+- New short strings in 04C (COPY_DECK "Strings added in Phase 04C") were Claude's wording.
+- D-039: S-01 title ("Payment taken for a disabled service") kept for now; he may change it later.
 - B-21: he may send real test cases and bug reports to anonymize (05C or 06D).
-- D-035 diagram contents and D-036 (QA Lab block moved unchanged) were Claude's calls inside the plan; he may revise.
-- D-029 (Menu label) and D-031 (Plex Sans for Latin words on Arabic pages) were Claude's calls; he may revise.
 - Two new case studies (print hang, concurrent payments) still need his anonymized details before 05C (B-10).
 
 ## Immediate next steps
 
-1. Wait for Phase 04C plan approval and the D-040 answer (holding pages `/about/` and `/contact/` now, or keep the full sections on home until 07A/07C).
-2. Then implement 04C on a new branch `redesign/phase-04c` from `redesign/phase-04b`.
+1. Wait for Ibrahim's review of Phase 04C (approve, revise, or split).
+2. If approved: present the Phase 05A plan (Work overview page `/work/`) on a new branch `redesign/phase-05a` from `redesign/phase-04c`.
 
 ## How to resume in a new session
 
-1. Clone the repo and check out the latest `redesign/phase-*` branch (now `redesign/phase-04b`).
+1. Clone the repo and check out the latest `redesign/phase-*` branch (now `redesign/phase-04c`).
 2. Read `docs/redesign/MASTER_PLAN.md`, `PROGRESS.md`, this file, and `DECISIONS.md`.
 3. Run `git status`; `npm ci`; `npm run build`; `npm test`; e2e as above.
 4. Identify the next unapproved phase in PROGRESS.md, summarize the state, present that phase's plan, and wait for approval.
