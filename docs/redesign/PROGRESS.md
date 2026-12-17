@@ -66,7 +66,7 @@ Phase 04B selected work, approved (see QA_CHECKLIST "Phase 04B checks" and its t
 
 ## Next recommended action
 
-Ibrahim approves the Phase 04C plan (QA Lab preview, About preview, contact block, footer) and decides D-040: where the full experience, skills and services go while their pages do not exist yet.
+Ibrahim approves the Phase 04C plan (QA Lab preview, About preview, contact block, footer) (D-040 answered: option A, holding pages `/about/` and `/contact/`).
 
 ## Outstanding issues
 
