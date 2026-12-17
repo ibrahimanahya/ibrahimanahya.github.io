@@ -38,7 +38,7 @@ Local e2e needs: `PW_CHROME_PATH=/usr/bin/google-chrome npm run test:e2e`.
 
 ## Open questions for Ibrahim
 
-- **D-037:** Selected work is taller than planned on phones (EN 1,902 px, AR 1,795 px vs ~1,688 px). Keep as is, or show only the lead diagram on phones?
+- D-037 answered: Ibrahim keeps all three diagrams on phones (Selected work EN 1,902 px, AR 1,795 px).
 - D-035 diagram contents and D-036 (QA Lab block moved unchanged) were Claude's calls inside the plan; he may revise.
 - D-029 (Menu label) and D-031 (Plex Sans for Latin words on Arabic pages) were Claude's calls; he may revise.
 - Two new case studies (print hang, concurrent payments) still need his anonymized details before 05C (B-10).
