@@ -243,5 +243,5 @@ Two clear blocks: "Hiring for a QA role" (email, LinkedIn, phone/WhatsApp, CV, l
 
 ## 13. Open questions for Ibrahim
 
-1. **D-011:** move DocuTrail to `/lab/docutrail/` (recommended) or keep `/work/docutrail/`?
+1. ~~D-011~~ decided: move to `/lab/docutrail/`.
 2. Work preferences for the recruiter line: today's text says "Open to QA roles with GCC and remote teams". Still accurate? On-site in Amman too? (Can be answered in Phase 02.)

@@ -38,11 +38,11 @@ Local e2e needs: `PW_CHROME_PATH=/usr/bin/google-chrome npm run test:e2e`.
 
 ## Open questions for Ibrahim
 
-All Phase 00 questions answered (see DECISIONS D-006…D-010). Open: **D-011** DocuTrail location (A `/lab/docutrail/` recommended, or B keep `/work/docutrail/`); work-preference wording for recruiters (Phase 02). Portrait received (400×400 JPEG) in project files `portfolio/redesign/assets/portrait-original.jpg`; Ibrahim confirmed using this version (D-010). Not added to the repo until Phase 04A.
+All Phase 00 questions answered (see DECISIONS D-006…D-010). D-011 decided: DocuTrail moves to `/lab/docutrail/`. Open: work-preference wording for recruiters (Phase 02). Portrait received (400×400 JPEG) in project files `portfolio/redesign/assets/portrait-original.jpg`; Ibrahim confirmed using this version (D-010). Not added to the repo until Phase 04A.
 
 ## Immediate next steps
 
-1. Ibrahim reviews `IA.md`, the migration matrix in `CONTENT_INVENTORY.md`, and `wireframes/`; decides D-011.
+1. Ibrahim reviews `IA.md`, the migration matrix in `CONTENT_INVENTORY.md`, and `wireframes/`.
 2. On approval: mark 01 Approved; present the Phase 02 plan; wait.
 
 ## How to resume in a new session

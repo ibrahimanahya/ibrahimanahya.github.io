@@ -34,7 +34,7 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 00 approved by Ibrahim. Answers: name "ابراهيم نهيا"; phone/WhatsApp stay public; reword the government-integration line (he worked as sole QA); portrait coming; recruitment is the homepage goal. Phase 01 plan presented.
 
-- 2026-12-17 — Phase 01 plan approved by Ibrahim. Delivered IA.md, migration matrix (CONTENT_INVENTORY), 15 wireframes on branch `redesign/phase-01`. D-011 (DocuTrail location) awaiting Ibrahim.
+- 2026-12-17 — Phase 01 plan approved by Ibrahim. Delivered IA.md, migration matrix (CONTENT_INVENTORY), 15 wireframes on branch `redesign/phase-01`. D-011 decided: option A (`/lab/docutrail/`).
 
 ## Last completed task
 
@@ -42,7 +42,7 @@ Phase 01 IA, journeys, route strategy, migration matrix and wireframes.
 
 ## Next recommended action
 
-Ibrahim reviews Phase 01 and decides D-011. Then present the Phase 02 (personal branding and content) plan.
+Ibrahim reviews Phase 01. Then present the Phase 02 (personal branding and content) plan.
 
 ## Outstanding issues
 
