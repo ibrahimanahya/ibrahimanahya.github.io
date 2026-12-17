@@ -153,3 +153,14 @@ Status values: Not run · Pass · Fail · Partial · Not applicable. "Baseline" 
 | Overflow and console errors | None: 7 key pages × EN/AR × 5 widths × 2 themes; Selected work × EN/AR × 390/1440 × 2 themes |
 | Lighthouse mobile, home EN (one run) | 98 / 100 / 100 / 100; LCP 2.0 s; CLS 0 |
 | Not re-run | All-routes overflow scan (CSS change only affects the home page) and Lighthouse for the Arabic home and desktop |
+
+### Phase 04B revision: S-01 expected result corrected by Ibrahim (D-039), 2026-12-17
+
+| Check | Result |
+|---|---|
+| Change | `portfolio.ts` only: S-01 diagram rows, third finding, proposed retest (one step added). No layout change. |
+| typecheck, build, unit | Pass; unit 31/31 (no digits in diagram text) |
+| e2e (Chrome) | Pass 37/37 (row headers "Off"/"On" and the defect note are unchanged) |
+| axe, 36 scans (includes the S-01 case study page) | 0 violations |
+| Selected work height at 390 px | EN 1,584 px, AR 1,519 px (≤ 1,688 px); desktop unchanged (EN 1,321 px, AR 1,273 px); no overflow, no console errors |
+| Not re-run | Lighthouse and the all-routes overflow scan (text change only) |

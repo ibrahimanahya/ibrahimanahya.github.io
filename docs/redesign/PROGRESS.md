@@ -56,6 +56,8 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — D-037 answered by Ibrahim: on phones only the lead case keeps its diagram (his first tap, "keep all three", was a mistake). Applied: Selected work at 390 px is now EN 1,562 px, AR 1,477 px. New e2e test; checks re-run. Ready for review.
 
+- 2026-12-17 — Ibrahim corrected case study S-01 (D-039): a switched-off service still accepts the purchase and adds the credits; it stays off until turned on. Diagram, finding and proposed retest corrected. Selected work at 390 px now EN 1,584 px, AR 1,519 px. Ready for review.
+
 ## Last completed task
 
 Phase 04B selected work, ready for review (see QA_CHECKLIST "Phase 04B checks").
@@ -74,7 +76,7 @@ See AUDIT.md §6 (5 High, 8 Medium, 7 Low; no Critical) and BACKLOG.md.
 - No horizontal overflow and no console errors: all 162 route pages at 360 and 1280 px; 7 key pages × EN/AR × 5 widths × 2 themes; Selected work × EN/AR × 390/1440 × 2 themes
 - axe (WCAG 2.0/2.1/2.2 A+AA tags, all impacts): 0 violations in 36 scans (9 pages × light/dark × 390/1280, menu open on phones)
 - Lighthouse lab (local, one run each): home mobile 98/100/100/100 (LCP 2.1 s; 2.0 s after the revision), Arabic home mobile 97/100/100/100 (LCP 2.2 s), home desktop 100s
-- Selected work height: phone 390 px EN 1,562 px, AR 1,477 px after the D-037 revision (was 1,902 / 1,795; target ≤1,688 px, now met); desktop 1440 px EN 1,321 px, AR 1,273 px (unchanged)
+- Selected work height: phone 390 px EN 1,584 px, AR 1,519 px after the D-037 and D-039 revisions (was 1,902 / 1,795; target ≤1,688 px, now met); desktop 1440 px EN 1,321 px, AR 1,273 px (unchanged)
 
 ## Phase 04A verification results (2026-12-17, branch `redesign/phase-04a`)
 

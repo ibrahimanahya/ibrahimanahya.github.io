@@ -384,8 +384,9 @@ export const stories: Story[] = [
       title: l('Decision table: service state × purchase', 'جدول قرار: حالة الخدمة × الشراء'),
       head: [l('Service state', 'حالة الخدمة'), l('Expected result', 'النتيجة المتوقعة')],
       rows: [
-        [l('Off', 'موقوفة'), l('Purchase refused before payment', 'يُرفض الشراء قبل الدفع')],
-        [l('On', 'مفعّلة'), l('Purchase succeeds and credits are added', 'ينجح الشراء ويُضاف الرصيد')],
+        // Corrected by Ibrahim (D-039): a switched-off service still accepts the purchase and adds the credits; it stays off until turned on.
+        [l('Off', 'موقوفة'), l('Credits are added; the service stays off until it is turned on', 'يُضاف الرصيد، وتبقى الخدمة موقوفة حتى تُفعَّل')],
+        [l('On', 'مفعّلة'), l('Credits are added and the service can be used', 'يُضاف الرصيد وتعمل الخدمة')],
       ],
       failedRow: 0,
       failNote: l('Found: the payment went through and no credits were added.', 'وجدت: تمّ الدفع ولم يُضف أي رصيد.'),
@@ -408,8 +409,8 @@ export const stories: Story[] = [
         'ظهر النمط نفسه في خدمة مدفوعة ثانية، وبقي الرصيد ناقصًا حتى بعد إعادة تفعيل الخدمة.',
       ),
       l(
-        'Both symptoms pointed to one missing check before payment, so I reported them as one defect that cited the acceptance criteria.',
-        'أشار العَرَضان إلى فحص واحد مفقود قبل الدفع، فأبلغت عنهما كخلل واحد يستند إلى معايير القبول.',
+        'Both symptoms pointed to the same gap: buying credits while a service was switched off did not add them. I reported them as one defect that cited the acceptance criteria.',
+        'أشار العَرَضان إلى الثغرة نفسها: شراء الرصيد أثناء إيقاف الخدمة لا يضيفه إلى الحساب، فأبلغت عنهما كخلل واحد يستند إلى معايير القبول.',
       ),
     ],
     approach: [
@@ -418,8 +419,9 @@ export const stories: Story[] = [
     ],
     completedVerification: [],
     proposedRetest: [
-      l('Service off: purchase refused before payment.', 'الخدمة موقوفة: يُرفض الشراء قبل الدفع.'),
+      l('Service off: purchase succeeds, credits are added, and the service stays off until it is turned on.', 'الخدمة موقوفة: ينجح الشراء ويُضاف الرصيد، وتبقى الخدمة موقوفة حتى تُفعَّل.'),
       l('Service on: purchase succeeds and credits are added.', 'الخدمة مفعّلة: ينجح الشراء ويُضاف الرصيد.'),
+      l('Service turned on after a purchase: it works with the credits already added.', 'تفعيل الخدمة بعد الشراء: تعمل بالرصيد المضاف سابقًا.'),
       l('Repeat for every paid service.', 'التكرار لكل خدمة مدفوعة.'),
     ],
   },

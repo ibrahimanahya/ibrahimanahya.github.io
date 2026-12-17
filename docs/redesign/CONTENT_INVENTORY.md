@@ -197,3 +197,5 @@ Nothing was deleted from `src/data/portfolio.ts`. Added: `teaser` and `diagram` 
 | Old short story summaries (`summary` on S-01…S-05) | Not shown on the home page any more; still used by the case study pages and kept in data | Kept |
 | G-01… DocuTrail block, D-01… personal projects, AI-01 workflow teaser | Moved unchanged from the old Work section into the new "QA Lab" section (`#lab`) on the home page (D-036) | Moved (04B); rebuilt in 04C |
 | Honesty label "Anonymized professional work" | Under the Selected work intro, with the diagram note | Live (04B) |
+
+**Correction (D-039, from Ibrahim):** S-01's rule was wrong in the baseline text and in the first 04B diagram. Correct behaviour: buying credits for a switched-off service succeeds and adds the credits; the service stays off until turned on. Corrected in the diagram, the third finding and the proposed retest. Title and teaser unchanged.
