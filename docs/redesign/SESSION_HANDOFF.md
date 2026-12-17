@@ -4,7 +4,7 @@ _Last updated: 2026-12-17 (end of Phase 03 work)._
 
 ## Current state
 
-- **Phases 00–03 approved.** **Current:** 04A — Navigation and hero, plan presented, awaiting approval. Employer name FekraAI allowed (D-025), placement pending. Latest branch: `redesign/phase-03`.
+- **Phases 00–03 approved.** **Current:** 04A — Navigation and hero, plan presented, awaiting approval. Employer name allowed: "Fekra for Artificial Intelligence" (D-025); Arabic form and placement pending. Latest branch: `redesign/phase-03`.
 - **Branch:** `redesign/phase-00` (docs only). `main` is untouched and equals the live site (commit `4f327b4`).
 - **Code changes:** none. Only `docs/redesign/**` was added.
 
