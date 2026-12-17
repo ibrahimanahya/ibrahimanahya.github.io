@@ -1350,3 +1350,15 @@ html[dir='rtl'] .card::before {
   position: relative;
   z-index: 1;
 }
+.template-fields {
+  padding-inline-start: 1.4rem;
+  columns: 2 320px;
+  column-gap: 2rem;
+}
+.template-fields li {
+  break-inside: avoid;
+  margin-bottom: 0.4rem;
+}
+.report-full section {
+  margin-top: 0.5rem;
+}

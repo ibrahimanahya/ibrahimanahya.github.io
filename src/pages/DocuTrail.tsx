@@ -4,6 +4,7 @@ import { Badge, CaseFields, CaseLink, Code, ExecutionBadge, RequirementLink, Tes
 import { docutrail, findCase, findRequirement } from '../data/docutrail';
 import { assets, decisionTable, docutrailText as T, illustrativeReports, riskMatrix, ui } from '../data/portfolio';
 import { NotFound } from './NotFound';
+import { bugReports } from '../data/bugReports';
 
 function Stats() {
   const { t } = useLang();
@@ -198,6 +199,31 @@ function Reports() {
           </li>
         ))}
       </ul>
+      <div className="card template-card" id="bug-template" data-testid="bug-template">
+        <div className="subhead">
+          <h3>{t(T.bugTemplate.title)}</h3>
+          <Badge kind="template">{t(ui.status.template)}</Badge>
+        </div>
+        <p>{t(T.bugTemplate.intro)}</p>
+        <ol className="template-fields">
+          {T.bugTemplate.fields.map((f, i) => (
+            <li key={i}>
+              <strong>{t(f.name)}</strong> <span className="muted">· {t(f.hint)}</span>
+            </li>
+          ))}
+        </ol>
+        <h4>{t(T.bugTemplate.severityTitle)}</h4>
+        <dl className="meta-grid">
+          {bugReports.severityGuide.map((g) => (
+            <div key={g.level}>
+              <dt>{v(g.level)}</dt>
+              <dd lang="en" dir="ltr" className="source-inline small">
+                {g.meaning}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
       <div className="card template-card">
         <div className="subhead">
           <h3>{t(T.summaryTemplate.title)}</h3>
@@ -345,9 +371,11 @@ export function RequirementPage({ id }: { id: string }) {
 }
 
 export function ReportPage({ id }: { id: string }) {
-  const { t, v, href } = useLang();
+  const { t, v, href, lang } = useLang();
   const r = illustrativeReports.find((x) => x.id.toLowerCase() === id.toLowerCase());
-  if (!r) return <NotFound />;
+  const full = bugReports.reports.find((x) => x.id.toLowerCase() === id.toLowerCase());
+  if (!r || !full) return <NotFound />;
+  const P = T.reportPage;
   return (
     <div className="container page narrow">
       <p>
@@ -359,7 +387,10 @@ export function ReportPage({ id }: { id: string }) {
         <Code>{r.id}</Code>
         <Badge kind="illustrative">{t(ui.status.illustrative)}</Badge>
       </div>
-      <h1>{t(r.title)}</h1>
+      <h1>{lang === 'ar' ? full.titleAr : full.titleEn}</h1>
+      <p className="muted" lang={lang === 'ar' ? 'en' : 'ar'} dir={lang === 'ar' ? 'ltr' : 'rtl'}>
+        {lang === 'ar' ? full.titleEn : full.titleAr}
+      </p>
       <p className="notice" role="note">
         {t(T.reports.intro)}
       </p>
@@ -382,18 +413,58 @@ export function ReportPage({ id }: { id: string }) {
           <dt>{t(ui.fields.linkedCases)}</dt>
           <dd>
             <span className="id-group">
-              {r.cases.map((id) => (
-                <CaseLink key={id} id={id} />
+              {r.cases.map((cid) => (
+                <CaseLink key={cid} id={cid} />
               ))}
             </span>
           </dd>
         </div>
       </dl>
-      <h2>{t(ui.fields.expected)}</h2>
-      <p>{t(r.expected)}</p>
-      <h2 className="fail-head">{t(ui.fields.actual)}</h2>
-      <p>{t(r.actual)}</p>
-      <p className="muted">{t(r.impact)}</p>
+      <p className="muted small">{t(P.sourceNote)}</p>
+      <div className="source-text report-full" lang="en" dir="ltr" data-testid="full-report">
+        <section>
+          <h4>{t(ui.fields.severity)}</h4>
+          <p>{full.fields.Severity}</p>
+          <h4>{t(ui.fields.priority)}</h4>
+          <p>{full.fields.Priority}</p>
+          <h4>{t(P.reproducibility)}</h4>
+          <p>{full.fields.Reproducibility}</p>
+          <h4>{t(P.environment)}</h4>
+          <p>{bugReports.environment}</p>
+        </section>
+        <section>
+          <h4>{t(P.description)}</h4>
+          <p>{full.description}</p>
+        </section>
+        <section>
+          <h4>{t(P.preconditions)}</h4>
+          <p>{full.preconditions}</p>
+        </section>
+        <section>
+          <h4>{t(P.steps)}</h4>
+          <ol className="steps">
+            {full.steps.map((st, i) => (
+              <li key={i}>{st}</li>
+            ))}
+          </ol>
+        </section>
+        <section>
+          <h4>{t(ui.fields.expected)}</h4>
+          <p>{full.expected}</p>
+        </section>
+        <section>
+          <h4 className="fail-head">{t(ui.fields.actual)}</h4>
+          <p>{full.actual}</p>
+        </section>
+        <section>
+          <h4>{t(P.impact)}</h4>
+          <p>{full.impact}</p>
+        </section>
+        <section>
+          <h4>{t(P.evidence)}</h4>
+          <p className="muted">{full.evidence}</p>
+        </section>
+      </div>
     </div>
   );
 }

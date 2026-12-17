@@ -187,7 +187,14 @@ test.describe('linking', () => {
     const cards = page.locator('[data-report-id]');
     await expect(cards).toHaveCount(6);
     for (let i = 0; i < 6; i++) await expect(cards.nth(i)).toContainText('Illustrative');
-    await expect(page.locator('.template-card')).toContainText('Template');
+    await expect(page.getByTestId('bug-template')).toContainText('Bug report template');
+    await expect(page.getByTestId('bug-template')).toContainText('Steps to reproduce');
+    await page.goto('/work/docutrail/reports/BUG-006/');
+    const full = page.getByTestId('full-report');
+    await expect(full).toContainText('AHMAD BIN YUSOF RAHMAN');
+    await expect(full.locator('.steps li')).toHaveCount(2);
+    await page.goto('/ar/work/docutrail/reports/BUG-001/');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('شراء الرصيد');
   });
 
   test('deep links load directly in both languages', async ({ page }) => {
