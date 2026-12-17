@@ -13,5 +13,5 @@ Items found outside the current phase's scope. Nothing here is approved work.
 | B-07 | Consider prerendering body content for key pages (no-JS and crawlers). | AUDIT L-2 | 09 | Low |
 | B-08 | Hover effects only on interactive cards. | AUDIT M-1 | 03 | Medium |
 | B-09 | Responsive checks still missing at 320, 430 and 1280 px, and Firefox/WebKit. | QA_CHECKLIST | 08 / 10 | Medium |
-| B-10 | Possible new case studies from the CV: print-hang production issue (30 → 5 min) and concurrent-payments race condition. Only with Ibrahim's anonymized details. | CONTENT_STRATEGY §2.3, Q-4 | 05C | Medium |
-| B-11 | Resolve Playwright inconsistency between site ("learning") and CV (used at work). | CONTENT_STRATEGY I-2, Q-2 | 07B | Medium |
+| B-10 | Possible new case studies from the CV: print-hang production issue (30 → 5 min) and concurrent-payments race condition. Approved (D-020); needs Ibrahim's anonymized details. | CONTENT_STRATEGY §2.3, Q-4 | 05C | High |
+| B-11 | Apply Playwright wording (learning; used at work with Claude for a concurrency test). | Q-2 answered | 07B | Medium |

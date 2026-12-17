@@ -11,8 +11,8 @@ Status: **Proposed, not approved.** Not wired into `src/` yet. Source codes: CV,
 | Headline (H-B, recommended) **[Q-5]** | I test what happens when a payment goes through, a sync stops halfway, or a document ends up with the wrong owner. | أختبر ما يحدث عندما تمر عملية دفع، أو تتوقف مزامنة في منتصفها، أو ينتهي مستند عند المالك الخطأ. | SITE S-01, S-02, S-03 |
 | Intro | I'm the only QA engineer at a B2B SaaS company. I test from the requirement to the release: APIs and integrations, payments, permissions between tenants, and how the product behaves in Arabic and English. | أعمل مهندس ضمان الجودة الوحيد في شركة برمجيات B2B. أختبر من المتطلب حتى الإطلاق: واجهات API والتكامل، والمدفوعات، والصلاحيات بين المستأجرين، وسلوك المنتج بالعربية والإنجليزية. | CV, SITE E-01 |
 | Credibility line (without figures) | ISTQB CTFL 4.0.1 · Sole QA since Jul 2026 · Arabic (native) and English | ISTQB CTFL 4.0.1 · مهندس الجودة الوحيد منذ تموز 2026 · العربية (اللغة الأم) والإنجليزية | SITE, CV |
-| Credibility line (with figures) **[Q-1]** | ISTQB CTFL 4.0.1 · 500+ bilingual defect reports · 750+ tickets verified | ISTQB CTFL 4.0.1 · أكثر من 500 تقرير خلل ثنائي اللغة · أكثر من 750 تذكرة تحققت منها | CV |
-| Availability **[Q-3]** | Open to QA roles with GCC and remote teams. | متاح لوظائف ضمان الجودة مع فرق خليجية وفرق عن بُعد. | SITE C-08 (recruiter half only) |
+| Credibility line (with figures) — **approved by Ibrahim (Q-1)** | ISTQB CTFL 4.0.1 · 500+ bilingual defect reports · 750+ tickets verified | ISTQB CTFL 4.0.1 · أكثر من 500 تقرير خلل ثنائي اللغة · أكثر من 750 تذكرة تحققت منها | CV |
+| Availability (Q-3 answered) | Open to QA roles in Amman, remote, or with relocation, including the GCC. | متاح لوظائف ضمان الجودة في عمّان، أو عن بُعد، أو مع الانتقال إلى بلد آخر، بما في ذلك دول الخليج. | IB |
 | Primary CTA | View selected work | شاهد أعمالًا مختارة | — |
 | Secondary CTA | Download CV (PDF) | تحميل السيرة الذاتية (PDF) | — |
 
@@ -103,7 +103,7 @@ Story titles: unchanged (they already name problems, as the brief asks).
 | How I work | I start from what could hurt a customer, design tests from the requirement, and keep "found", "fixed" and "verified" separate. AI helps me draft; I decide and I verify. | أبدأ مما قد يضر العميل، وأصمم الاختبارات من المتطلب، وأفصل دائمًا بين "اكتُشف" و"أُصلح" و"تم التحقق منه". يساعدني الذكاء الاصطناعي في الصياغة، والقرار والتحقق لي. | SITE AI-01, stories |
 | Glance tools (fix I-1) | Jira, Postman, Chrome DevTools | Jira، Postman، Chrome DevTools | SITE E-06 |
 | Practice tools line | Practice projects: Selenium WebDriver, Java, TestNG, Maven, Newman, Jenkins | مشاريع تدريبية: Selenium WebDriver، Java، TestNG، Maven، Newman، Jenkins | SITE G, CV |
-| Playwright line **[Q-2]** | Playwright: learning; used once at work for an AI-assisted concurrency test | Playwright: أتعلمه حاليًا، واستخدمته مرة في العمل لاختبار ضغط متزامن بمساعدة الذكاء الاصطناعي | CV vs SITE |
+| Playwright line (Q-2 answered) | Playwright: learning; used at work, with Claude's help, for a concurrent-payments stress test | Playwright: أتعلمه حاليًا، واستخدمته في العمل بمساعدة Claude لاختبار ضغط على مدفوعات متزامنة | IB, CV |
 
 Experience bullets, education, certificates, languages: unchanged text for now; layout changes in 07A. Additional CV bullets (figures, payments, print issue) wait for Q-1 and Q-4.
 
