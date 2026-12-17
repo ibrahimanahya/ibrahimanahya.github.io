@@ -4,7 +4,7 @@ _Last updated: 2026-12-17 (end of Phase 03 work)._
 
 ## Current state
 
-- **Phases 00–03 approved.** **Current:** 04A — Navigation and hero, plan presented, awaiting approval. Employer name allowed: "Fekra for Artificial Intelligence" (D-025); Arabic form and placement pending. Latest branch: `redesign/phase-03`.
+- **Phases 00–03 approved.** **Current:** 04A — Navigation and hero, plan presented, awaiting approval. Employer name allowed: "Fekra for Artificial Intelligence" (D-025); placement: hero and experience only, not in case studies; Arabic form to confirm. Latest branch: `redesign/phase-03`.
 - **Branch:** `redesign/phase-00` (docs only). `main` is untouched and equals the live site (commit `4f327b4`).
 - **Code changes:** none. Only `docs/redesign/**` was added.
 
@@ -45,7 +45,7 @@ All Phase 00 questions answered (see DECISIONS D-006…D-010). D-011 decided: Do
 
 ## Immediate next steps
 
-1. Wait for Phase 04A plan approval and the employer-name placement choice.
+1. Wait for Phase 04A plan approval.
 2. Then implement 04A on `redesign/phase-04a`.
 
 ## How to resume in a new session

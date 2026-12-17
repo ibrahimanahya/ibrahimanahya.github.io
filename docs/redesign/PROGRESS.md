@@ -44,7 +44,7 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 03 plan approved. Delivered tokens, base components, preview, token tests, A-1 fix on `redesign/phase-03`. D-021 decided: IBM Plex (option A).
 
-- 2026-12-17 — Phase 03 approved. Ibrahim allows naming his employer, FekraAI, on the site (D-025; placement pending). Phase 04A plan presented.
+- 2026-12-17 — Phase 03 approved. Ibrahim allows naming his employer, FekraAI, on the site (D-025; hero and experience only). Phase 04A plan presented.
 
 ## Last completed task
 
@@ -52,7 +52,7 @@ Phase 03 design system (tokens, components, preview, tests).
 
 ## Next recommended action
 
-Ibrahim approves the Phase 04A plan and decides where the employer name appears (D-025).
+Ibrahim approves the Phase 04A plan.
 
 ## Outstanding issues
 
