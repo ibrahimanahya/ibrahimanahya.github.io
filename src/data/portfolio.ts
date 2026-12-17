@@ -479,8 +479,20 @@ export const pages = {
     cvTitle: l('CV', 'السيرة الذاتية'),
     cvNote: l('One page, PDF.', 'صفحة واحدة، بصيغة PDF.'),
   },
+  /** Contact (Phase 07C). Copy approved in Phase 02 (COPY_DECK §8) except `examples` (Claude, D-045). */
   contact: {
     title: l('Contact', 'التواصل'),
+    hiringText: l(
+      'Email or LinkedIn works best. My CV is a one-page PDF.',
+      'البريد الإلكتروني أو لينكدإن هما الأفضل. سيرتي الذاتية ملف PDF من صفحة واحدة.',
+    ),
+    servicesTitle: l('Testing for your product', 'اختبار منتجك'),
+    examples: l('Examples of how I test:', 'أمثلة على طريقتي في الاختبار:'),
+    startTitle: l('How to start', 'كيف نبدأ'),
+    start: l(
+      'Send me a short message: what the product does, what is about to change, and your deadline. Email or WhatsApp.',
+      'أرسل لي رسالة قصيرة: ماذا يفعل المنتج، وما الذي سيتغير قريبًا، وما موعدك النهائي. عبر البريد الإلكتروني أو واتساب.',
+    ),
     description: l(
       'How to reach Ibrahim Nahya for QA roles or freelance testing: email, LinkedIn, WhatsApp and phone.',
       'طرق التواصل مع ابراهيم نهيا لوظائف ضمان الجودة أو الاختبار المستقل: البريد الإلكتروني ولينكدإن وواتساب والهاتف.',

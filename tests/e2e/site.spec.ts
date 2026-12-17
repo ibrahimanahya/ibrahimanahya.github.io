@@ -412,7 +412,8 @@ test.describe('About and Contact pages', () => {
       const ids = await page.locator('#contact [data-contact]').evaluateAll((as) => as.map((a) => a.getAttribute('data-contact')));
       expect(ids).toEqual(['email', 'linkedin', 'github', 'whatsapp', 'phone']);
       await expect(page.locator('#contact a[download]')).toHaveCount(1);
-      await expect(page.locator('#services .service-grid > li')).toHaveCount(4);
+      await expect(page.locator('#services .service-list > li')).toHaveCount(4);
+      await expect(page.locator('main').locator('.card, .section-alt')).toHaveCount(0);
       await expect(page.locator('.site-header a[data-nav="contact"]')).toHaveAttribute('aria-current', 'page');
     });
   }

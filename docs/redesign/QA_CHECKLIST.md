@@ -279,3 +279,14 @@ Status values: Not run · Pass · Fail · Partial · Not applicable. "Baseline" 
 | e2e | 76/76 (new: no progress/meter/chips in `#skills`; evidence links `/work/`, `/lab/docutrail/`, `/lab/`, `/lab/ai-workflow/`; Playwright line text; "Not used in production work." kept) |
 | axe | 8 scans (`/about/`, `/ar/about/` × 390/1280 × light/dark): 0 violations |
 | Visual | `#skills` at 1280 light and 390 AR |
+
+## Phase 07C checks (2026-12-17)
+
+| Check | Result |
+|---|---|
+| Typecheck, build | Pass |
+| e2e | 76/76 (contact test now checks `.service-list` and no card/section-alt classes; freelance link still opens `#services`) |
+| axe | 60 scans (15 pages incl. home, Work, a case study, QA Lab, DocuTrail pages, AI workflow, About, Contact EN/AR, 404 × 390/1280 × light/dark): 0 violations |
+| Overflow | All 176 route pages at 360 and 1280: clean, no console errors |
+| Visual | `/contact/` at 1440 light, `/ar/contact/` at 390 dark, 404 at 390, home at 1440 dark (after the CSS pruning) |
+| Unused CSS | `.card`, `.section*`, `.button*`, `.text-link`, `.lead`, `.muted`, `.page`, `.narrow`, `.contact-list`, `.service-grid`, `.contact-value`, `.actions`, `.small-head`, old `.contact-label` removed |

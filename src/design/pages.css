@@ -324,3 +324,24 @@
 .skill-evidence { margin: var(--space-2) 0 0; font-size: var(--step--1); color: var(--color-text-muted); }
 .skill-evidence a { font-weight: var(--weight-semibold); }
 .page-block[id] { scroll-margin-top: 5.5rem; }
+
+/* ---- Contact (Phase 07C) ---- */
+.contact-where { color: var(--color-text-muted); }
+.contact-rows { list-style: none; margin: var(--space-4) 0 var(--space-5); padding: 0; border-top: var(--rule); max-width: 40rem; }
+.contact-rows li { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: var(--space-3); align-items: center; min-height: var(--target-min); padding-block: var(--space-1); border-bottom: var(--rule); }
+.contact-label { font-size: var(--step--1); font-weight: var(--weight-semibold); color: var(--color-text-muted); }
+.contact-rows a { display: inline-flex; align-items: center; min-height: var(--target-min); font-weight: var(--weight-semibold); overflow-wrap: anywhere; }
+[dir='rtl'] .contact-rows a { justify-self: start; }
+.service-list { list-style: none; margin: var(--space-4) 0; padding: 0; display: grid; gap: var(--space-4); }
+.service-list li { padding-top: var(--space-3); border-top: var(--rule); }
+.service-list h3 { margin: 0 0 var(--space-1); font-size: var(--step-0); font-weight: var(--weight-semibold); }
+.service-list p { margin: 0; max-width: 56ch; }
+@media (min-width: 700px) {
+  .service-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 4vw, 4rem); }
+}
+.contact-examples { font-size: var(--step--1); color: var(--color-text-muted); }
+.contact-examples a { font-weight: var(--weight-semibold); }
+.contact-start-title { margin: var(--space-6) 0 var(--space-2); font-size: var(--step-1); font-weight: var(--weight-semibold); }
+.contact-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+.not-found { padding-bottom: var(--space-section); }
+.execution-fields p { color: var(--color-text-muted); }

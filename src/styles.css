@@ -125,17 +125,6 @@ main:focus,
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
-.narrow {
-  max-width: 760px;
-}
-.muted {
-  color: var(--muted);
-}
-.lead {
-  font-size: 1.15rem;
-  color: var(--muted);
-  max-width: 62ch;
-}
 .prewrap {
   white-space: pre-line;
 }
@@ -165,117 +154,10 @@ main:focus,
   gap: 0.15rem;
 }
 
-/* ---------------- Buttons ---------------- */
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin: 1.5rem 0 1rem;
-}
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 46px;
-  padding: 0.6rem 1.15rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--ink);
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-}
-.button:hover {
-  background: var(--surface);
-}
-.button-primary {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: var(--blue-ink);
-}
-.button-primary:hover {
-  background: color-mix(in srgb, var(--blue) 88%, var(--ink));
-}
-.button-ghost {
-  border-color: var(--border);
-}
-.button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-.text-link {
-  font-weight: 600;
-}
-
-/* ---------------- Badges ---------------- */
-
-/* Test case panel (home DocuTrail block) */
-
-/* ---------------- Sections ---------------- */
-.section {
-  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
-}
-.section-alt {
-  background: var(--surface);
-  border-block: 1px solid var(--border);
-}
-.small-head {
-  margin-top: 1.75rem;
-}
-.card {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  box-shadow: var(--shadow);
-}
-.section-alt .card {
-  background: var(--bg);
-}
-.service-grid {
-  display: grid;
-  gap: 1rem;
-  list-style: none;
-  padding: 0;
-  margin: 1rem 0 0;
-}
 /* Phase 04C removed rules for the old home blocks (story grid and list, DocuTrail card, stat row,
    AI card, mini steps, subsection): no element uses them any more. */
-.service-grid {
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-}
-.contact-list {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 0.75rem;
-  margin: 1rem 0 1.5rem;
-}
-.contact-list a {
-  display: flex;
-  flex-direction: column;
-  padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg);
-  text-decoration: none;
-  min-height: 44px;
-}
-.contact-label {
-  font-weight: 700;
-  color: var(--ink);
-}
-.contact-value {
-  color: var(--blue);
-}
 
 /* ---------------- DocuTrail ---------------- */
-.page {
-  padding-block: 2rem 4rem;
-}
 .technique-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -346,12 +228,6 @@ html[lang='ar'] [lang='en'] {
 }
 
 /* Old story page styles were removed with the 05B case study template. */
-.page h2 {
-  font-size: 1.25rem;
-}
-.proposed {
-  border-style: dashed;
-}
 /* AI workflow steps: moved to src/design/pages.css (.aiw-*) in Phase 06A. */
 
 /* Footer: moved to src/design/chrome.css in Phase 04C. */
@@ -379,16 +255,6 @@ html[lang='ar'] [lang='en'] {
    dark hero with radial glows, hover lift and shadows, accent bars on
    cards and section titles, gradient feature card, button glow.
 ------------------------------------------------------------------- */
-.card {
-  position: relative;
-  transition: border-color var(--dur-fast) var(--ease);
-}
-.contact-list a {
-  transition: border-color var(--dur-fast) var(--ease);
-}
-.contact-list a:hover {
-  border-color: var(--blue);
-}
 .report-full section {
   margin-top: 0.5rem;
 }

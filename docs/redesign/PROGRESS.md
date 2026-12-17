@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 07C — Contact page · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
+**Current phase:** 08 — Responsive, RTL and dark checks · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
@@ -20,8 +20,8 @@
 | 06D | Reports and documentation | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
 | 07A | About and experience | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
 | 07B | Skills and expertise | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
-| 07C | Contact and services | In progress | Approved in advance (D-045) |
-| 08 | Responsive, RTL, themes | Not started | No |
+| 07C | Contact and services | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
+| 08 | Responsive, RTL, themes | In progress | Approved in advance (D-045) |
 | 09 | Accessibility, performance, SEO | Not started | No |
 | 10 | Final QA | Not started | No |
 | 11 | Deployment | Not started | No |
@@ -82,13 +82,15 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 07B done (approved in advance, D-045): `/about/#skills` shows the five existing groups as plain text (no bars, meters or chips). Four groups link to where the skill is shown on this site (case studies and DocuTrail; practice projects in the QA Lab; the AI workflow). The approved Playwright line (COPY_DECK §7, Q-2, B-11) sits under Currently learning. Skill items themselves are unchanged.
 
+- 2026-12-17 — Phase 07C done (approved in advance, D-045): `/contact/` rebuilt with two split blocks. Hiring for a QA role (`#contact`): approved line, where I can work (the approved availability line), every contact link as a labelled row (email, LinkedIn, GitHub, WhatsApp, phone), CV download. Testing for your product (`#services`): intro, the four services unchanged, links to case studies and DocuTrail as examples, How to start (approved text) with Email and WhatsApp buttons. No form. The 404 view uses the new page head. Legacy card, section, button and contact-list CSS removed (`styles.css` 394 → 270 lines).
+
 ## Last completed task
 
-Phase 07B Skills (see QA_CHECKLIST "Phase 07B checks").
+Phase 07C Contact page (see QA_CHECKLIST "Phase 07C checks").
 
 ## Next recommended action
 
-Phase 07C (Contact page), approved in advance (D-045).
+Phase 08 (Responsive, RTL and dark checks), approved in advance (D-045).
 
 ## Outstanding issues
 

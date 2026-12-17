@@ -243,3 +243,9 @@ Colour is never the only signal: every marker has words next to it. Diagram text
 ## Skills (Phase 07B)
 
 - `.skill-group`: h3, optional muted note, comma list, optional `.skill-detail` sentence, `.skill-evidence` (muted lead-in, semibold links separated by middle dots).
+
+## Contact (Phase 07C)
+
+- `.contact-rows`: 8rem label column, value is the link (44px target), hairlines.
+- `.service-list`: hairline items, two columns from 700 px. `.contact-examples` muted lead-in with semibold links. `.contact-actions` button row.
+- 404 uses `.page-head` with a secondary button.

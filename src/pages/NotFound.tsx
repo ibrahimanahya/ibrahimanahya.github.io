@@ -5,12 +5,14 @@ import { ui } from '../data/portfolio';
 export function NotFound() {
   const { t, href } = useLang();
   return (
-    <div className="container page narrow" data-testid="not-found">
+    <header className="container page-head not-found" data-testid="not-found">
       <h1>{t(ui.notFound.title)}</h1>
-      <p>{t(ui.notFound.body)}</p>
-      <Link to={href('')} className="button">
-        {t(ui.notFound.home)}
-      </Link>
-    </div>
+      <p className="page-intro">{t(ui.notFound.body)}</p>
+      <p>
+        <Link to={href('')} className="btn btn-secondary">
+          {t(ui.notFound.home)}
+        </Link>
+      </p>
+    </header>
   );
 }

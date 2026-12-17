@@ -29,5 +29,5 @@ Items found outside the current phase's scope. Nothing here is approved work.
 | B-23 | ~~`TestPanel` no longer rendered.~~ Done in 06B: it is the "A sample test case" section on the DocuTrail overview. | Phase 04C | 06B | Done |
 | B-24 | Old in-page links `/#experience` and `/#skills` now land on the top of the home page (those sections moved to `/about/`). No link inside the site uses them; external old links might. Consider a small redirect from these hashes to `/about/#…`. | Phase 04C | 09 | Low |
 | B-25 | ~~Home is 4,936 px (EN) / 4,922 px (AR) on a 390 px phone, above the 4,600 px target (D-044).~~ Done in 06A (D-051): summaries hidden on phones, home 4,681 px. | Phase 04C | 06A | Done |
-| B-26 | Holding pages `/about/` and `/contact/` still use the old card style, chips and section bands until 07A and 07C. | Phase 04C | 07A, 07C | Medium |
+| B-26 | ~~Holding pages still use cards, chips and bands.~~ Done: About rebuilt in 07A/07B, Contact in 07C. | Phase 04C | 07A, 07C | Done |
 | B-27 | ~~"Back to work" links on the AI workflow and DocuTrail pages.~~ Done: "You are here" trails through QA Lab (06A, 06B). | Phase 05B | 06A, 06B | Done |
