@@ -14,6 +14,7 @@ import './styles.css';
 import './design/chrome.css';
 import './design/components.css';
 import './design/home.css';
+import './design/pages.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

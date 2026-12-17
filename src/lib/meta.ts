@@ -39,6 +39,9 @@ export function pageMeta(lang: Lang, path: string): PageMeta {
   } else if (seg[0] === 'ai-workflow') {
     title = `${aiWorkflow.title[lang]} · ${site.name[lang]}`;
     description = aiWorkflow.intro[lang];
+  } else if (seg[0] === 'work' && !seg[1]) {
+    title = `${pages.work.title[lang]} · ${site.name[lang]}`;
+    description = pages.work.description[lang];
   } else if ((seg[0] === 'about' || seg[0] === 'contact') && !seg[1]) {
     const pg = pages[seg[0]];
     title = `${pg.title[lang]} · ${site.name[lang]}`;

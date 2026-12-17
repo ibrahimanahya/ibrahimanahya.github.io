@@ -120,8 +120,9 @@ test.describe('selected work', () => {
       // Where the defect showed up is marked in words, not by colour alone.
       await expect(cases.nth(0).locator('.wd-defect')).toHaveText(lang === 'ar' ? 'وجدت: تمّ الدفع ولم يُضف أي رصيد.' : 'Found: the payment went through and no credits were added.');
       await expect(cases.nth(2).locator('.wd-fail')).toBeVisible();
-      // The two other case studies stay linked from home until the Work page exists (05A).
-      await expect(page.getByTestId('more-case-studies').getByRole('link')).toHaveCount(2);
+      // The other case studies are on the Work page (05A); home links to it once.
+      await expect(page.getByTestId('all-case-studies')).toHaveText(lang === 'ar' ? 'كل دراسات الحالة الخمس' : 'All 5 case studies');
+      await expect(page.getByTestId('all-case-studies')).toHaveAttribute('href', lang === 'ar' ? '/ar/work/' : '/work/');
       // No template cards in this section.
       await expect(section.locator('.card, .badge, .eyebrow')).toHaveCount(0);
     });
@@ -284,13 +285,8 @@ for (const lang of ['en', 'ar'] as const) {
     await page.keyboard.press('Escape');
     await expect(page.locator('#site-menu')).toBeHidden();
     await expect(menu).toBeFocused();
-    // Work is a home section until the Work page exists (05A); About and Contact are pages (04C, D-040).
-    await menu.click();
-    await page.locator('#site-menu a[data-nav="work"]').click();
-    await expect(page).toHaveURL(/#work$/);
-    await expect(page.locator('#work')).toBeInViewport();
-    await expect(page.locator('#site-menu')).toBeHidden();
-    for (const nav of ['about', 'contact']) {
+    // Work (05A), About and Contact (04C, D-040) are pages.
+    for (const nav of ['work', 'about', 'contact']) {
       await menu.click();
       await page.locator(`#site-menu a[data-nav="${nav}"]`).click();
       await expect(page).toHaveURL(new RegExp(`${lang === 'ar' ? '/ar' : ''}/${nav}/$`));
@@ -303,6 +299,33 @@ for (const lang of ['en', 'ar'] as const) {
     await expect(page.locator('#site-menu')).toBeHidden();
   });
 }
+
+// Phase 05A: Work overview page.
+test.describe('Work page', () => {
+  for (const lang of ['en', 'ar'] as const) {
+    test(`lists all five case studies, featured first, each linked (${lang})`, async ({ page }) => {
+      await page.goto(lang === 'ar' ? '/ar/work/' : '/work/');
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(lang === 'ar' ? 'الأعمال' : 'Work');
+      await expect(page).toHaveTitle(lang === 'ar' ? 'الأعمال · ابراهيم نهيا' : 'Work · Ibrahim Nahya');
+      await expect(page.locator('main .label-anon')).toBeVisible();
+      const items = page.getByTestId('work-list').locator(':scope > li');
+      await expect(items).toHaveCount(5);
+      const slugs = await items.getByRole('link').evaluateAll((as) => as.map((a) => a.getAttribute('href')!.replace(/^\/ar/, '').split('/').filter(Boolean).pop()));
+      expect(slugs).toEqual(['payment-disabled-service', 'bulk-splitting-ownership', 'partial-external-sync', 'tenant-validation', 'localization-name-parsing']);
+      for (let i = 0; i < 5; i++) await expect(items.nth(i).locator('.work-risk')).not.toBeEmpty();
+      await expect(page.locator('main').locator('.card, .badge, .eyebrow')).toHaveCount(0);
+      await expect(page.locator('.site-header a[data-nav="work"]')).toHaveAttribute('aria-current', 'page');
+    });
+  }
+
+  test('a case study links back to the Work page and marks Work as the current area', async ({ page }) => {
+    await page.goto('/work/');
+    await page.getByTestId('work-list').getByRole('link').nth(3).click();
+    await expect(page.locator('.site-header a[data-nav="work"]')).toHaveAttribute('aria-current', 'true');
+    await page.getByRole('link', { name: 'Back to work' }).click();
+    await expect(page).toHaveURL(/\/work\/$/);
+  });
+});
 
 // Phase 04C (D-040): holding pages carry the old home sections unchanged until 07A and 07C.
 test.describe('About and Contact pages', () => {
@@ -485,7 +508,7 @@ test.describe('downloads', () => {
 });
 
 test('no broken internal links, and only approved external links', async ({ page, request }) => {
-  const pages = ['/', '/ar/', '/work/docutrail/', '/ar/work/docutrail/', '/ai-workflow/', '/stories/tenant-validation/', '/about/', '/ar/contact/'];
+  const pages = ['/', '/ar/', '/work/', '/work/docutrail/', '/ar/work/docutrail/', '/ai-workflow/', '/stories/tenant-validation/', '/about/', '/ar/contact/'];
   const internal = new Set<string>();
   for (const p of pages) {
     await page.goto(p);
@@ -518,6 +541,7 @@ for (const [lang, path, scheme] of [
   ['ar', '/ar/work/docutrail/', 'light'],
   ['en', '/about/', 'light'],
   ['ar', '/ar/contact/', 'dark'],
+  ['ar', '/ar/work/', 'light'],
 ] as const) {
   test(`accessibility: ${path} (${scheme})`, async ({ browser }) => {
     const ctx = await browser.newContext({ colorScheme: scheme });

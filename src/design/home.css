@@ -32,11 +32,7 @@
   .sw-case:not(.sw-lead) .wd { display: none; }
 }
 
-.sw-more { margin-top: var(--space-6); padding-top: var(--space-5); border-top: var(--rule); }
-.sw-more h3 { font-size: var(--step-1); font-weight: var(--weight-semibold); margin: 0 0 var(--space-3); }
-.sw-more ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3) var(--grid-gap); }
-.sw-more li { display: flex; flex-direction: column; }
-.sw-more-area { font-size: var(--step--1); color: var(--color-text-muted); }
+.sw-all { margin: var(--space-6) 0 0; padding-top: var(--space-4); border-top: var(--rule); }
 
 @media (min-width: 900px) {
   /* Lead case across the full width (text beside its diagram); the other two side by side below. */
@@ -58,11 +54,10 @@
   .sw-lead .sw-teaser { grid-area: teaser; }
   .sw-lead .wd { grid-area: diagram; align-self: start; margin: 0; }
   .sw-lead .sw-link { grid-area: link; align-self: start; }
-  .sw-more ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sw-head { margin-bottom: var(--space-7); }
   .sw-list { row-gap: var(--space-7); }
+  .sw-all { margin-top: var(--space-7); }
   .sw-teaser { margin-bottom: var(--space-5); }
-  .sw-more { margin-top: var(--space-7); }
   .sw-intro { font-size: var(--step-1); }
   .sw-lead .sw-teaser { font-size: var(--step-1); }
   .sw-lead h3 { font-size: var(--step-3); }

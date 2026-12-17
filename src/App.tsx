@@ -5,6 +5,7 @@ import { Home } from './pages/Home';
 import { CasePage, DocuTrailPage, ReportPage, RequirementPage } from './pages/DocuTrail';
 import { AiWorkflowPage, StoryPage } from './pages/Other';
 import { AboutPage } from './pages/About';
+import { WorkPage } from './pages/Work';
 import { ContactPage } from './pages/Contact';
 import { NotFound } from './pages/NotFound';
 import { pageMeta } from './lib/meta';
@@ -12,6 +13,7 @@ import { pageMeta } from './lib/meta';
 function resolve(segments: string[]) {
   const [a, b, c, d] = segments;
   if (!a) return <Home />;
+  if (a === 'work' && !b) return <WorkPage />;
   if (a === 'work' && b === 'docutrail' && !c) return <DocuTrailPage />;
   if (a === 'work' && b === 'docutrail' && c === 'cases' && d) return <CasePage id={d} />;
   if (a === 'work' && b === 'docutrail' && c === 'requirements' && d) return <RequirementPage id={d} />;

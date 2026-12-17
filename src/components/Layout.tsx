@@ -7,12 +7,11 @@ import { assets, contact, site, ui, visibility, type L } from '../data/portfolio
 type Current = 'page' | 'true' | undefined;
 
 /**
- * Primary navigation (IA §4). Until the Work and QA Lab pages exist (Phases 05–06), Work points
- * at the home section and QA Lab at DocuTrail. About and Contact go to their pages (holding
- * pages since 04C, D-040). aria-current: "page" for the exact page, "true" for a page inside that area.
+ * Primary navigation (IA §4). Work goes to the Work page (05A). Until the QA Lab page exists (06A),
+ * QA Lab points at DocuTrail. About and Contact go to their pages (holding pages since 04C, D-040). aria-current: "page" for the exact page, "true" for a page inside that area.
  */
 const NAV: { id: string; label: L; to: string; current: (path: string) => Current }[] = [
-  { id: 'work', label: ui.nav.work, to: '#work', current: (p) => (p.startsWith('stories/') ? 'true' : undefined) },
+  { id: 'work', label: ui.nav.work, to: 'work', current: (p) => (p === 'work' ? 'page' : p.startsWith('stories/') ? 'true' : undefined) },
   {
     id: 'lab',
     label: ui.nav.lab,

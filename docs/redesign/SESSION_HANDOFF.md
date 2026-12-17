@@ -1,13 +1,12 @@
 # Session handoff
 
-_Last updated: 2026-12-17 (end of Phase 04C work)._
+_Last updated: 2026-12-17 (end of Phase 05A work)._
 
 ## Current state
 
-- **Phases 00–04B approved.** **Current:** 04C — Homepage completion, implemented, **ready for review** (not approved yet).
-- **Branch:** `redesign/phase-04c` (built on `redesign/phase-04b` → … → `redesign/phase-00`). `main` is untouched and equals the live site (commit `4f327b4`). Nothing merged, nothing deployed.
-- **Code changes in 04C:** `src/pages/Home.tsx` (QA Lab preview, About preview, contact block; old sections removed from home), `src/pages/About.tsx` and `src/pages/Contact.tsx` (new holding pages with the old sections, D-040/D-043), `src/App.tsx` (two routes), `src/lib/meta.ts`, `scripts/postbuild.mjs` (two routes), `src/components/Layout.tsx` (nav targets, new footer, `LangSwitch` class prop), `src/data/portfolio.ts` (new strings, `pages`, `ui.footer` object), `src/design/home.css`, `chrome.css` (footer), `components.css` (`.page-title`), `base.css` (footer moved out), `src/styles.css` (unused rules removed), e2e tests.
-- **Earlier phases:** 04A header, hero, fonts, tokens; 04B Selected work with diagrams (D-035…D-039).
+- **Phases 00–04C approved; 05A–10 approved in advance (D-045).** Done: 05A (Work page). **Current:** 05B.
+- **Branch:** `redesign/phase-05a` (chain from `redesign/phase-00`). `main` untouched = live site (`4f327b4`). Nothing merged or deployed.
+- **05A changes:** `src/pages/Work.tsx` (new), `src/design/pages.css` (new), `App.tsx`, `meta.ts`, `postbuild.mjs`, `Layout.tsx` (Work nav), `Home.tsx` (All 5 link), `Other.tsx` (back link), `portfolio.ts` (`pages.work`, `caseStudyPath`), tests.
 
 ## Important locations
 
@@ -48,12 +47,12 @@ Local e2e needs: `PW_CHROME_PATH=/usr/bin/google-chrome npm run test:e2e`.
 
 ## Immediate next steps
 
-1. Wait for Ibrahim's review of Phase 04C (approve, revise, or split).
-2. If approved: present the Phase 05A plan (Work overview page `/work/`) on a new branch `redesign/phase-05a` from `redesign/phase-04c`.
+1. Phase 05B (Case study template) on a new branch from `redesign/phase-05a`; all remaining phases up to 10 were approved in advance (D-045).
+2. Before Phase 11 (deployment), ask Ibrahim once.
 
 ## How to resume in a new session
 
-1. Clone the repo and check out the latest `redesign/phase-*` branch (now `redesign/phase-04c`).
+1. Clone the repo and check out the latest `redesign/phase-*` branch (now `redesign/phase-05a`).
 2. Read `docs/redesign/MASTER_PLAN.md`, `PROGRESS.md`, this file, and `DECISIONS.md`.
 3. Run `git status`; `npm ci`; `npm run build`; `npm test`; e2e as above.
 4. Identify the next unapproved phase in PROGRESS.md, summarize the state, present that phase's plan, and wait for approval.

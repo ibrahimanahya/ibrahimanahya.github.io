@@ -24,6 +24,7 @@ const reqIds = csv('src/content/docutrail/rtm.csv').map((r) => r['Requirement ID
 
 export const routes = [
   '',
+  'work',
   'work/docutrail',
   'ai-workflow',
   'about',

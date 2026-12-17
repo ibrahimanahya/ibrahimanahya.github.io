@@ -219,3 +219,11 @@ Nothing was deleted from `src/data/portfolio.ts`. Added: `sections.labPreview`, 
 | AI-01 AI workflow | Home: one link "How I use AI in QA"; the steps list is on `/ai-workflow/` | Changed (04C) |
 | U-02 Footer | New footer on every page (D-042) | Live (04C) |
 | `ui.viewQaWork`, `sections.work.*`, `sections.ai.more` | Not shown any more; kept in data for later pages | Kept |
+
+## Phase 05A status (2026-12-17)
+
+| Item | Where | Status |
+|---|---|---|
+| S-04, S-05 links | Off the home page; listed on `/work/` with all five | Moved (05A) |
+| `sections.selectedWork.more` ("More case studies") | Not shown; kept in data | Kept |
+| Work page copy (COPY_DECK §4) | `/work/` | Live (05A) |

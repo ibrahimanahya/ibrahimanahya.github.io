@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 05A — Work overview · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
+**Current phase:** 05B — Case study template · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
@@ -11,8 +11,8 @@
 | 04A | Navigation and hero | Approved | Yes (2026-12-17) |
 | 04B | Selected work | Approved | Yes (2026-12-17) |
 | 04C | Homepage completion | Approved | Yes (2026-12-17) |
-| 05A | Work overview | Not started | No |
-| 05B | Case study template | Not started | No |
+| 05A | Work overview | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
+| 05B | Case study template | In progress | Approved in advance (D-045) |
 | 05C | Case study migration | Not started | No |
 | 06A | QA Lab overview | Not started | No |
 | 06B | DocuTrail overview | Not started | No |
@@ -64,13 +64,15 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 04C approved by Ibrahim («موافق عكل اشي»). He then asked Claude to finish all remaining phases without stopping for plans or reviews («ترسلش اشي، خلص كل اشي يلا», «موافق عكل الي حتعمله بالبورتفوليو»), D-045. Deployment (Phase 11) will still be confirmed once before it happens.
 
+- 2026-12-17 — Phase 05A done on `redesign/phase-05a`: Work page `/work/` (EN/AR) with the approved intro and anonymization note and all five case studies, featured first (area · technique, title link, one-line risk). Nav Work → `/work/` (`aria-current` page; case studies true). Home "More case studies" list replaced by the approved "All 5 case studies" link (IA §6). Case study back links go to `/work/`.
+
 ## Last completed task
 
-Phase 04C homepage completion, ready for review (see QA_CHECKLIST "Phase 04C checks").
+Phase 05A Work overview (see QA_CHECKLIST "Phase 05A checks").
 
 ## Next recommended action
 
-Ibrahim reviews Phase 04C. Then the Phase 05A plan (Work overview page).
+Phase 05B (Case study template), approved in advance (D-045).
 
 ## Outstanding issues
 

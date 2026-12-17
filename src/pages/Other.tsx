@@ -11,7 +11,7 @@ export function StoryPage({ slug }: { slug: string }) {
   return (
     <article className="container page narrow story">
       <p>
-        <Link to={href('#work')} className="text-link back-link">
+        <Link to={href('work')} className="text-link back-link">
           {t(ui.backToWork)}
         </Link>
       </p>

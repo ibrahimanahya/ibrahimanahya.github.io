@@ -289,6 +289,8 @@ export const sections = {
     readCase: l('Read the case study', 'اقرأ دراسة الحالة'),
     more: l('More case studies', 'دراسات حالة أخرى'),
     diagramNote: l('Each diagram is simplified from its case study.', 'كل رسم مبسّط من دراسة الحالة الخاصة به.'),
+    /** COPY_DECK §3 link to the Work page (Phase 05A). */
+    all: l('All 5 case studies', 'كل دراسات الحالة الخمس'),
   },
   /** Home "QA Lab" block (Phase 04B moved it out of Work; rebuilt in 04C). Copy approved in Phase 02. */
   lab: {
@@ -381,8 +383,30 @@ export const sections = {
   },
 };
 
+/** Path of a case study page (without language prefix). Phase 05B moves case studies to /work/<slug>/. */
+export function caseStudyPath(slug: string) {
+  return `stories/${slug}`;
+}
+
 /** Holding pages (Phase 04C, D-040): they carry the old home sections unchanged until 07A and 07C. */
 export const pages = {
+  /** Work overview (Phase 05A). Copy approved in Phase 02 (COPY_DECK §4). */
+  work: {
+    title: l('Work', 'الأعمال'),
+    intro: l(
+      'Real problems from my current job as the only QA engineer at a B2B SaaS company. Each one shows the risk, how I tested it, what I found, and what is still open.',
+      'مشكلات حقيقية من عملي الحالي كمهندس ضمان الجودة الوحيد في شركة برمجيات B2B. تعرض كل منها الخطر، وكيف اختبرته، وما وجدته، وما بقي مفتوحًا.',
+    ),
+    anonNote: l(
+      'Anonymized: no employer, product or customer names, and no internal figures.',
+      'مُجهَّلة: بلا أسماء جهة العمل أو المنتجات أو العملاء، وبلا أرقام داخلية.',
+    ),
+    description: l(
+      'Five anonymized case studies from my work as a QA engineer: billing, bulk processing, integrations, tenant data and localization.',
+      'خمس دراسات حالة مُجهَّلة من عملي كمهندس ضمان جودة: الفوترة، والمعالجة المجمّعة، والتكامل، وبيانات المستأجرين، والتوطين.',
+    ),
+    listLabel: l('Case studies', 'دراسات الحالة'),
+  },
   about: {
     title: l('About', 'عني'),
     description: l(

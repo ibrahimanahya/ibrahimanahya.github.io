@@ -4,6 +4,7 @@ import { WorkDiagram } from '../components/WorkDiagram';
 import { docutrail } from '../data/docutrail';
 import {
   assets,
+  caseStudyPath,
   contact,
   docutrailText,
   experience,
@@ -76,7 +77,6 @@ function Hero() {
 function SelectedWork() {
   const { t, href } = useLang();
   const featured = stories.filter((s) => s.featured);
-  const more = stories.filter((s) => !s.featured);
   const sw = sections.selectedWork;
   return (
     <section id="work" className="sw" aria-labelledby="work-title">
@@ -97,7 +97,7 @@ function SelectedWork() {
                 <h3 id={`sw-${st.slug}`}>{t(st.title)}</h3>
                 <p className="sw-teaser">{t(st.teaser ?? st.risk)}</p>
                 {st.diagram && <WorkDiagram diagram={st.diagram} id={`sw-${st.slug}`} />}
-                <Link to={href(`stories/${st.slug}`)} className="arrow sw-link">
+                <Link to={href(caseStudyPath(st.slug))} className="arrow sw-link">
                   {t(sw.readCase)}
                   <span className="sr-only">: {t(st.title)}</span>
                 </Link>
@@ -105,17 +105,12 @@ function SelectedWork() {
             </li>
           ))}
         </ol>
-        <div className="sw-more">
-          <h3>{t(sw.more)}</h3>
-          <ul data-testid="more-case-studies">
-            {more.map((st) => (
-              <li key={st.slug}>
-                <Link to={href(`stories/${st.slug}`)}>{t(st.title)}</Link>
-                <span className="sw-more-area">{t(st.area)}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {/* Phase 05A: the other two case studies are listed on the Work page (IA §6). */}
+        <p className="sw-all">
+          <Link to={href('work')} className="arrow sw-link" data-testid="all-case-studies">
+            {t(sw.all)}
+          </Link>
+        </p>
       </div>
     </section>
   );

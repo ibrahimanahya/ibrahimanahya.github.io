@@ -182,3 +182,14 @@ Status values: Not run · Pass · Fail · Partial · Not applicable. "Baseline" 
 | Lighthouse desktop, home EN | 100/100/100/100; LCP 0.4 s; CLS 0.001 |
 | Browsers | Chrome only (headless). Firefox, WebKit and real devices not tested. |
 | Screen reader | Not tested with a real screen reader. |
+
+## Phase 05A checks (2026-12-17)
+
+| Check | Result |
+|---|---|
+| typecheck, build | Pass; 168 route pages, sitemap 22 URLs |
+| unit | 31/31 (import-order test now includes `pages.css`) |
+| e2e (Chrome) | 55/55. New: Work page EN/AR (h1, title, label, 5 items in order, risk lines, no cards, `aria-current`), case study → back to Work, home "All 5 case studies" link. Changed: mobile nav Work goes to `/work/`; link check and axe include `/work/`, `/ar/work/`. |
+| Visual check | `/work/` at 390 (EN, light) and 1440 (AR, dark): no overflow, no console errors |
+| Home height at 390 px | EN 4,832 px (was 4,936) |
+| Full axe, all-routes overflow, Lighthouse | Run at the end of 05C for 05A–05C together |
