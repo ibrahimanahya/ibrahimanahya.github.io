@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction B · Workbench (mockup)</title>
+<style>
+@font-face{font-family:Readex;src:url(fonts/readex-pro-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Readex;src:url(fonts/readex-pro-latin-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:Readex;src:url(fonts/readex-pro-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:Readex;src:url(fonts/readex-pro-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:Readex;src:url(fonts/readex-pro-arabic-400-normal.woff2) format('woff2');font-weight:400;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Readex;src:url(fonts/readex-pro-arabic-500-normal.woff2) format('woff2');font-weight:500;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Readex;src:url(fonts/readex-pro-arabic-600-normal.woff2) format('woff2');font-weight:600;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Readex;src:url(fonts/readex-pro-arabic-700-normal.woff2) format('woff2');font-weight:700;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Mono;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Mono;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');font-weight:500}
+:root{
+  --canvas:#EEF0EC; --surface:#FFFFFF; --ink:#101816; --ink-2:#56605C; --line:#DADFDA;
+  --forest:#0E4A3D; --forest-2:#16624F; --lime:#C9F27A; --sky:#DDEBFF; --rose:#FFE1DA; --red:#B3261E;
+  --sans:Readex, system-ui, sans-serif; --mono:Mono, ui-monospace, monospace; --r:22px;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--canvas);color:var(--ink);font:400 16px/1.6 var(--sans)}
+[dir=rtl] .mono{font-family:var(--sans)}
+.mono{font-family:var(--mono);font-size:12.5px}
+.layout{display:grid;grid-template-columns:360px 1fr;gap:20px;padding:20px;min-height:100vh}
+
+/* PROFILE RAIL: persistent identity + navigation */
+.rail{position:sticky;top:20px;height:calc(100vh - 40px);background:var(--forest);color:#fff;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;overflow:hidden}
+.wm{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px}
+.wm i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--lime);color:var(--forest);font-weight:700;font-size:15px;letter-spacing:-.04em}
+.pic{margin:18px 0 16px;border-radius:16px;overflow:hidden;aspect-ratio:1/1;background:#0a2f27;position:relative}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.status{position:absolute;inset-inline-start:12px;bottom:12px;display:flex;gap:8px;align-items:center;background:#0E4A3Dcc;backdrop-filter:blur(6px);padding:6px 10px;border-radius:999px;font-size:13px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px #c9f27a44}
+.who b{display:block;font-size:22px;font-weight:600;letter-spacing:-.01em}
+.who span{color:#cfe1da;font-size:14px}
+.rnav{margin-top:22px;display:flex;flex-direction:column;gap:4px}
+.rnav a{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:12px;color:#d8e8e1;text-decoration:none;font-weight:500}
+.rnav a.on{background:#ffffff17;color:#fff}
+.rnav a.on::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.rail-foot{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none}
+.pill.lime{background:var(--lime);color:var(--forest)}
+.pill.ghost{border:1.5px solid #ffffff55;color:#fff}
+
+/* WORKBENCH: content panels */
+.bench{display:flex;flex-direction:column;gap:20px;min-width:0}
+.panel{background:var(--surface);border-radius:var(--r);padding:44px}
+.hello{display:grid;grid-template-columns:1fr;gap:18px;padding:56px 52px}
+.hello .mono{color:var(--forest-2)}
+h1{font-size:clamp(38px,4.6vw,70px);line-height:1.04;letter-spacing:-.03em;font-weight:600;max-width:15ch}
+[dir=rtl] h1{letter-spacing:0;line-height:1.3}
+h1 u{text-decoration:none;background:var(--lime);border-radius:10px;padding:0 .12em;box-decoration-break:clone}
+.intro{font-size:19px;color:var(--ink-2);max-width:36em}
+.slot{display:block;padding-inline-start:14px;border-inline-start:3px solid var(--lime);color:var(--ink);font-size:17px;font-weight:500;max-width:36em}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.dark{background:var(--ink);color:#fff}.btn.soft{background:var(--canvas);color:var(--ink)}
+h2{font-size:30px;letter-spacing:-.02em;font-weight:600;line-height:1.15}
+[dir=rtl] h2{letter-spacing:0}
+.sub{color:var(--ink-2);margin-top:6px}
+
+/* APPROACH as tabs with a live example */
+.tabs{display:flex;gap:8px;margin:24px 0 18px;flex-wrap:wrap}
+.tab{padding:10px 16px;border-radius:999px;background:var(--canvas);font-weight:500;font-size:15px;display:flex;gap:8px;align-items:center}
+.tab b{font:500 12px var(--mono);opacity:.6}
+.tab.on{background:var(--ink);color:#fff}
+.tabbody{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.box{border-radius:16px;padding:22px}
+.box.sky{background:var(--sky)}.box.line{border:1.5px solid var(--line)}
+.box h3{font-size:19px;font-weight:600;margin-bottom:6px}
+.q{font-size:22px;line-height:1.35;font-weight:500}
+
+/* CASES: bento of problems */
+.cases{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:auto auto;gap:20px}
+.case{border-radius:var(--r);padding:30px;background:var(--surface);display:flex;flex-direction:column;gap:12px}
+.case.big{grid-row:span 2}
+.case .mono{color:var(--ink-2)}
+.case h3{font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
+.anon{align-self:flex-start;font-size:12.5px;font-weight:500;padding:4px 10px;border-radius:999px;background:#E6F2EE;color:var(--forest-2)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.vs > div{border-radius:14px;padding:14px 16px}
+.exp{background:#EAF6F0}.obs{background:var(--rose)}
+.vs h4{font:500 12px var(--mono);margin-bottom:8px;color:var(--ink-2)}
+.vs p{display:flex;justify-content:space-between;font-size:14.5px;padding:3px 0}
+.vs .x{color:var(--red);font-weight:600}.vs .v{color:var(--forest-2);font-weight:600}
+.seg{display:inline-flex;background:var(--canvas);border-radius:999px;padding:4px}
+.seg span{padding:6px 14px;border-radius:999px;font-weight:500;font-size:14px}
+.seg span.on{background:var(--surface);box-shadow:0 1px 3px #0002}
+.boundary{display:flex;gap:6px;margin-top:auto}
+.boundary span{flex:1;text-align:center;padding:12px 4px;border-radius:12px;background:var(--canvas);font:500 12px var(--mono)}
+.boundary span.hit{background:var(--ink);color:#fff}
+.states{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.states span{padding:7px 11px;border-radius:10px;border:1.5px solid var(--line);font-size:13px}
+.states span.bad{border-color:var(--red);color:var(--red);border-style:dashed}
+
+/* LAB: dark-forest panel */
+.lab{background:var(--forest);color:#fff;padding:44px;border-radius:var(--r)}
+.lab .sub{color:#cfe1da}
+.labgrid{display:grid;grid-template-columns:1fr 1.4fr;gap:20px;margin-top:26px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stat div{background:#ffffff12;border-radius:14px;padding:14px}
+.stat b{display:block;font-size:30px;font-weight:600;line-height:1.1}
+.stat span{font-size:12.5px;color:#cfe1da}
+.fict{display:inline-block;font-size:12.5px;font-weight:500;padding:4px 10px;border-radius:999px;background:#FFE7A8;color:#5b4100}
+.term{background:#071f19;border-radius:16px;overflow:hidden;font-family:var(--mono);font-size:13px}
+.term-top{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid #ffffff14;align-items:center}
+.term-top input{flex:1;background:#ffffff10;border:0;border-radius:8px;color:#fff;padding:8px 10px;font:inherit}
+.f{padding:5px 9px;border-radius:8px;background:#ffffff10;color:#d8e8e1}
+.f.on{background:var(--lime);color:var(--forest)}
+.trow{display:grid;grid-template-columns:72px 1fr auto;gap:10px;padding:11px 14px;border-bottom:1px solid #ffffff0f;color:#e6efeb}
+.trow .id{color:var(--lime)}
+.trow .nr{font-size:11px;padding:2px 8px;border-radius:6px;border:1px dashed #ffffff55;color:#cfe1da}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.proj{background:#ffffff0d;border-radius:16px;padding:20px}
+.proj h4{font-size:17px;font-weight:600}
+.proj pre{margin-top:10px;background:#071f19;border-radius:10px;padding:12px;font:12px/1.55 var(--mono);color:#d8e8e1;overflow:hidden;direction:ltr;text-align:left}
+.proj .tools{font-size:12.5px;color:#cfe1da;margin-top:8px}
+
+/* CONTACT */
+.contact{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;background:var(--lime);border-radius:var(--r);padding:40px 44px}
+.contact h2{font-size:38px;color:var(--forest)}
+
+.badge-mock{position:absolute;top:auto;inset-inline-end:12px;bottom:12px;font:500 11px var(--mono);background:var(--ink);color:#fff;padding:6px 10px;border-radius:6px;z-index:9}
+
+/* Phone: rail becomes a compact profile header with a horizontal nav */
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;padding:10px;gap:10px}
+  .rail{position:relative;top:0;height:auto;padding:16px;display:grid;grid-template-columns:72px 1fr;gap:4px 14px;align-items:center}
+  .wm{grid-column:1/-1;justify-content:space-between}
+  .wm::after{content:"العربية";font-weight:500;font-size:14px;color:#d8e8e1}
+  [dir=rtl] .wm::after{content:"English"}
+  .pic{margin:10px 0 0;width:72px;border-radius:14px}.status{display:none}
+  .who b{font-size:18px}
+  .rnav{grid-column:1/-1;flex-direction:row;overflow-x:auto;margin-top:12px;gap:6px}
+  .rnav a{white-space:nowrap;padding:8px 12px;background:#ffffff10}
+  .rnav a.on::after{display:none}.rnav a.on{background:var(--lime);color:var(--forest)}
+  .rail-foot{display:none}
+  .panel,.lab{padding:24px;border-radius:18px}.hello{padding:28px 22px}
+  .tabbody,.cases,.labgrid,.projects,.vs{grid-template-columns:minmax(0,1fr)}
+  .proj pre{font-size:11px;overflow-x:auto}
+  .case.big{grid-row:auto}
+  .contact{padding:26px}
+  .contact h2{font-size:28px}
+  .stat b{font-size:24px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="rail">
+    <div class="wm"><i>in</i><span data-ar="ابراهيم نهيا">Ibrahim Nahya</span></div>
+    <div class="pic"><img src="portrait.jpg" alt="Ibrahim Nahya"><span class="status"><i></i><span data-ar="متاح لوظائف ضمان الجودة">Open to QA roles</span></span></div>
+    <div class="who"><b data-ar="مهندس ضمان جودة البرمجيات">Software QA Engineer</b><span data-ar="عمّان · عن بُعد · مستعد للانتقال">Amman · remote · relocation</span></div>
+    <nav class="rnav" aria-label="Main">
+      <a class="on" href="#" data-ar="عني">About</a>
+      <a href="#" data-ar="دراسات حالة">Case Studies</a>
+      <a href="#" data-ar="مختبر الجودة">QA Lab</a>
+      <a href="#" data-ar="تواصل">Contact</a>
+    </nav>
+    <div class="rail-foot">
+      <a class="pill lime" href="#" data-ar="السيرة الذاتية ↓">CV ↓</a>
+      <a class="pill ghost" href="#" data-ar="English">العربية</a>
+    </div>
+  </aside>
+
+  <main class="bench">
+    <section class="panel hello">
+      <span class="mono" data-ar="مرحبًا، أنا ابراهيم">Hi, I’m Ibrahim —</span>
+      <h1 data-ar="أختبر ما يحدث عندما يسير شيء ما بشكل خاطئ قليلًا.">I test what happens when things go <u>slightly wrong</u>.</h1>
+      <p class="intro" data-ar="مهندس ضمان الجودة الوحيد في شركة فكرة للذكاء الاصطناعي. أبدأ مما قد يضرّ العميل، وأفصل بين ما اكتُشف وما أُصلح وما تحقّقت منه.">The only QA engineer at Fekra for Artificial Intelligence. I start from what could hurt a customer, and I keep “found”, “fixed” and “verified” apart.</p>
+      <span class="slot" data-ar="ما يهمّني أن يخرج المنتج بأفضل جودة، وبأقل مشاكل ممكنة.">What I care about: that what ships is the best it can be, with as few problems as possible.</span>
+      <div class="cta"><a class="btn dark" href="#" data-ar="شاهد دراسات الحالة →">See the case studies →</a><a class="btn soft" href="#" data-ar="ادخل مختبر الجودة">Enter the QA Lab</a></div>
+    </section>
+
+    <section class="panel">
+      <h2 data-ar="كيف أفكّر في الجودة">How I think about quality</h2>
+      <p class="sub" data-ar="أربع عادات. كل واحدة مرتبطة بعمل حقيقي.">Four habits, each tied to real work.</p>
+      <div class="tabs">
+        <span class="tab on"><b>1</b><span data-ar="اسأل ما الذي قد يضرّ">Ask what could hurt</span></span>
+        <span class="tab"><b>2</b><span data-ar="اقرأ القاعدة">Read the rule</span></span>
+        <span class="tab"><b>3</b><span data-ar="ادفع الحدود">Push the edges</span></span>
+        <span class="tab"><b>4</b><span data-ar="افصل الحقيقة">Keep the truth separate</span></span>
+      </div>
+      <div class="tabbody">
+        <div class="box sky"><p class="q" data-ar="«هل يمكن أن يتحرك المال دون أن تصل الخدمة؟»">“Can money move without the service being delivered?”</p></div>
+        <div class="box line"><h3 data-ar="أين ظهر ذلك">Where it showed up</h3><p data-ar="في نظام الرصيد، كان الجواب نعم: تمّ الدفع ولم يُضف الرصيد. وجدته وأبلغت عنه.">On a credits system the answer was yes: the payment went through and no credits were added. I found it and reported it.</p></div>
+      </div>
+    </section>
+
+    <div class="cases">
+      <article class="case big">
+        <span class="anon" data-ar="عمل مهني مُجهَّل">Anonymized professional work</span>
+        <span class="mono" data-ar="الفوترة · جدول قرار">Billing · decision table</span>
+        <h3 data-ar="تمّ الدفع. ولم يُضف الرصيد.">The payment went through. The credits didn’t.</h3>
+        <div><span class="seg"><span class="on" data-ar="الخدمة موقوفة">Service off</span><span data-ar="الخدمة مفعّلة">Service on</span></span></div>
+        <div class="vs">
+          <div class="exp"><h4 data-ar="المتوقع">expected</h4><p><span data-ar="الدفع">Payment</span><span class="v">✓</span></p><p><span data-ar="الرصيد">Credits</span><span class="v" data-ar="يُضاف">added</span></p><p><span data-ar="الخدمة">Service</span><span data-ar="موقوفة">stays off</span></p></div>
+          <div class="obs"><h4 data-ar="ما لاحظته">observed</h4><p><span data-ar="الدفع">Payment</span><span class="v">✓</span></p><p><span data-ar="الرصيد">Credits</span><span class="x" data-ar="لم يُضف">not added</span></p><p><span data-ar="الخدمة">Service</span><span data-ar="موقوفة">off</span></p></div>
+        </div>
+        <p style="color:var(--ink-2)" data-ar="أُبلغ عنه كخلل واحد. إعادة الاختبار مخطط لها ولم تُنفذ بعد.">Reported as one defect. Retest planned, not yet done.</p>
+      </article>
+      <article class="case">
+        <span class="mono" data-ar="المعالجة الجماعية · قيم حدّية">Bulk processing · boundary values</span>
+        <h3 data-ar="صفحة في مجموعة الشخص الخطأ">A page in the wrong person’s group</h3>
+        <div class="boundary"><span data-ar="تحت">below</span><span class="hit" data-ar="عند الحد">at limit</span><span data-ar="فوق">above</span><span data-ar="ضعفه">2×</span></div>
+      </article>
+      <article class="case">
+        <span class="mono" data-ar="تكامل خارجي · انتقال الحالات">External integration · state transitions</span>
+        <h3 data-ar="نظامان، ونسختان من السجل نفسه">Two systems, two versions of one record</h3>
+        <div class="states"><span data-ar="لم يُرسل">Not sent</span><span data-ar="أُرسل">Sent</span><span data-ar="مقبول">Accepted</span><span data-ar="حُذف">Deleted</span><span class="bad" data-ar="أُعيد الإرسال">Re-sent</span></div>
+      </article>
+    </div>
+
+    <section class="lab">
+      <h2 data-ar="مختبر الجودة">QA Lab</h2>
+      <p class="sub" data-ar="مساحة تقنية لما أبنيه خارج العمل.">A technical space for what I build outside work.</p>
+      <div class="labgrid">
+        <div>
+          <span class="fict" data-ar="مشروع وهمي">Fictional project</span>
+          <h3 style="font-size:26px;font-weight:600;margin-top:10px">DocuTrail</h3>
+          <p style="color:#cfe1da" data-ar="تصميم اختبارات كامل لمنتج غير موجود، حتى يظهر كل قرار.">A full test design for a product that doesn’t exist, so every decision is visible.</p>
+          <div class="stat"><div><b>52</b><span data-ar="حالة مصممة">cases designed</span></div><div><b>15/15</b><span data-ar="متطلبات مربوطة">reqs traced</span></div><div><b>0</b><span data-ar="منفذة">executed</span></div></div>
+        </div>
+        <div class="term">
+          <div class="term-top"><input value="disabled service" aria-label="Search"><span class="f on">Negative</span><span class="f">High</span></div>
+          <div class="trow"><span class="id">TC-021</span><span>Buy credits for a disabled service</span><span class="nr">not run</span></div>
+          <div class="trow"><span class="id">TC-046</span><span>Service disabled during checkout</span><span class="nr">not run</span></div>
+          <div class="trow"><span class="id">TC-022</span><span>Buy credits for an enabled service</span><span class="nr">not run</span></div>
+        </div>
+      </div>
+      <div class="projects">
+        <div class="proj"><h4 data-ar="إطار AutomationExercise بنمط POM">AutomationExercise POM framework</h4><pre>@Test
+public void loginWithValidUser() {
+  loginPage.login(user.email(), user.password());
+  Assert.assertTrue(home.isLoggedIn());
+}</pre><p class="tools">Java · Selenium · TestNG · Extent</p></div>
+        <div class="proj"><h4 data-ar="اختبار API باستخدام Postman">Postman API testing</h4><pre>pm.test("status is 200", () =&gt;
+  pm.response.to.have.status(200));
+pm.environment.set("token",
+  pm.response.json().token);</pre><p class="tools">Postman · Newman · Jenkins</p></div>
+      </div>
+    </section>
+
+    <section class="contact">
+      <h2 data-ar="لنبنِ شيئًا لا ينكسر.">Let’s build something that holds up.</h2>
+      <div class="cta"><a class="btn dark" href="#" data-ar="راسلني">Email me</a><a class="btn soft" style="background:#fff" href="#">LinkedIn</a><a class="btn soft" style="background:#fff" href="#">GitHub</a></div>
+    </section>
+  </main>
+</div>
+<span class="badge-mock">Direction B · Workbench · mockup (code excerpts are placeholders until taken from the repos)</span>
+<script src="i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction A · Trace (mockup)</title>
+<style>
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:PlexAr;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:PlexAr;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:PlexAr;src:url(fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:Mono;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Mono;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');font-weight:500}
+:root{
+  --paper:#F6F4EE; --card:#FFFFFF; --ink:#17211F; --ink-2:#4F5955; --line:#D9D5CA;
+  --teal:#176B5B; --teal-soft:#DCE8E0; --coral:#C2412D; --coral-soft:#F7DDD6; --mark:#F2E4A6;
+  --sans:Plex, PlexAr, system-ui, sans-serif; --mono:Mono, ui-monospace, monospace;
+  --gut:clamp(20px,5vw,72px);
+}
+[dir=rtl]{--sans:PlexAr, Plex, system-ui, sans-serif}
+[dir=rtl] .mono,[dir=rtl] .note,[dir=rtl] .tag,[dir=rtl] .lab-label,[dir=rtl] .col h4{font-family:var(--sans)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--gut)}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.01em}
+
+/* NAV: integrated bar, wordmark with a "trace" tick */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:28px;height:68px}
+.wm{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.wm i{width:26px;height:26px;border:2px solid var(--ink);border-radius:6px;display:grid;place-items:center;position:relative}
+.wm i::after{content:"";width:9px;height:5px;border-left:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(-45deg) translate(1px,-1px)}
+nav{display:flex;gap:6px;margin-inline-start:auto}
+nav a{position:relative;padding:8px 12px;color:var(--ink-2);text-decoration:none;font-weight:600;font-size:15px}
+nav a.on{color:var(--ink)}
+nav a.on::after{content:"";position:absolute;inset-inline:12px;bottom:2px;height:2px;background:var(--teal)}
+nav a.on::before{content:"";position:absolute;inset-inline-start:2px;top:50%;width:5px;height:5px;border-radius:50%;background:var(--teal);transform:translateY(-50%)}
+.tools{display:flex;align-items:center;gap:18px;font-size:15px}
+.tools a{color:var(--ink);text-decoration:none}
+.tools a.btn-ink{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--ink)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-line{color:var(--ink)}
+
+/* HERO: asymmetric, portrait with mono annotations */
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:64px;align-items:center;padding:72px 0 40px}
+.kicker{display:flex;gap:10px;align-items:center;color:var(--ink-2)}
+.kicker b{color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px var(--teal-soft)}
+h1{font-size:clamp(40px,5.4vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:22px 0 26px}
+[dir=rtl] h1{letter-spacing:0;line-height:1.25}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--mark) 62%)}
+.intro{font-size:19px;max-width:34em;color:var(--ink)}
+.slot{display:block;margin-top:12px;padding-inline-start:14px;border-inline-start:3px solid var(--teal);color:var(--ink);font-size:17px;font-weight:600}
+.actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.figure{position:relative;justify-self:end;width:min(420px,100%)}
+.photo{border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#2b2f2e;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;filter:saturate(.95)}
+.note{position:absolute;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;white-space:nowrap;box-shadow:0 6px 18px -10px #17211f55}
+.note::before{content:"";position:absolute;height:1px;background:var(--ink);width:38px}
+.n1{top:14%;inset-inline-start:-118px}.n1::before{inset-inline-end:-38px}
+.n2{top:52%;inset-inline-end:-70px}.n2::before{inset-inline-start:-38px}
+.n3{bottom:9%;inset-inline-start:-96px}.n3::before{inset-inline-end:-38px}
+.note .k{color:var(--teal)}
+
+/* TRACE: the line that connects sections */
+.trace{position:relative;padding-inline-start:56px}
+.trace::before{content:"";position:absolute;inset-inline-start:15px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(var(--ink) 0 6px,transparent 6px 12px);opacity:.35}
+.node{position:absolute;inset-inline-start:-50px;width:20px;height:20px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center}
+.node::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}
+section{position:relative;padding:72px 0}
+.eyebrow{display:flex;gap:12px;align-items:baseline;margin-bottom:10px}
+.eyebrow .mono{color:var(--teal)}
+h2{font-size:clamp(28px,3vw,40px);line-height:1.12;letter-spacing:-.02em;font-weight:700}
+[dir=rtl] h2{letter-spacing:0}
+.lede{color:var(--ink-2);max-width:40em;margin-top:10px}
+
+/* APPROACH: connected stages, one open */
+.stages{display:grid;grid-template-columns:repeat(4,1fr);margin-top:34px;position:relative}
+.stages::before{content:"";position:absolute;top:22px;inset-inline:22px;height:2px;background:var(--ink)}
+.stage{position:relative;padding-top:56px;padding-inline-end:18px}
+.stage .pin{position:absolute;top:10px;inset-inline-start:0;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);background:var(--paper)}
+.stage.on .pin{background:var(--teal);border-color:var(--teal);box-shadow:0 0 0 6px var(--teal-soft)}
+.stage h3{font-size:19px;font-weight:700}
+.stage p{color:var(--ink-2);font-size:15px;margin-top:4px}
+.stage.on h3{color:var(--teal)}
+.example{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 26px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+.example .mono{color:var(--ink-2)}
+.tag{display:inline-block;font:500 12px var(--mono);padding:3px 8px;border-radius:5px;background:var(--teal-soft);color:var(--teal)}
+
+/* CASE: toggle expected vs observed */
+.case{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;margin-top:34px;align-items:start}
+.case h3{font-size:30px;line-height:1.15;letter-spacing:-.02em}
+.case .meta{color:var(--ink-2);margin:8px 0 14px}
+.lab-label{display:inline-flex;gap:6px;align-items:center;font:500 12px var(--mono);color:var(--teal)}
+.lab-label::before{content:"";width:7px;height:7px;background:var(--teal)}
+.sim{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.sim-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.switch{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;gap:2px}
+.switch b{font:600 13px var(--sans);padding:5px 14px;border-radius:999px}
+.switch b.on{background:var(--ink);color:#fff}
+.cols{display:grid;grid-template-columns:1fr 1fr}
+.col{padding:18px}
+.col+.col{border-inline-start:1px solid var(--line)}
+.col h4{font:500 12px var(--mono);color:var(--ink-2);margin-bottom:10px}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.ok{color:var(--teal);font-weight:600}.bad{color:var(--coral);font-weight:600}
+.finding{margin:0 18px 18px;padding:12px 14px;border-radius:10px;background:var(--coral-soft);color:#7a2618;font-size:14px;display:flex;gap:10px}
+.finding::before{content:"!";flex:none;width:20px;height:20px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+.mini{border-top:2px solid var(--ink);padding-top:14px}
+.mini .mono{color:var(--ink-2)}
+.mini h4{font-size:19px;margin-top:4px}
+a.go{color:var(--teal);font-weight:600;text-decoration:none;border-bottom:1.5px solid currentColor}
+
+/* LAB: specimen board */
+.lab{background:#EFEBE1;border-radius:28px;padding:44px;margin-top:34px;display:grid;grid-template-columns:1fr 1.25fr;gap:36px}
+.counts{display:flex;gap:28px;margin:18px 0}
+.counts b{display:block;font-size:34px;line-height:1;letter-spacing:-.02em}
+.counts span{font:400 12px var(--mono);color:var(--ink-2)}
+.explorer{background:var(--card);border-radius:16px;border:1px solid var(--line);overflow:hidden}
+.ex-head{display:flex;gap:8px;flex-wrap:wrap;padding:14px;border-bottom:1px solid var(--line)}
+.chip{font:500 12px var(--mono);padding:5px 9px;border-radius:6px;border:1px solid var(--line)}
+.chip.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.tc{display:grid;grid-template-columns:70px 1fr auto;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.tc .mono{color:var(--teal)}
+.nr{font:500 11px var(--mono);padding:2px 7px;border-radius:4px;border:1px dashed var(--ink-2);color:var(--ink-2)}
+
+/* CONTACT */
+.contact{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+.contact h2{font-size:clamp(34px,4vw,56px)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--ink-2);font-size:14px}
+
+.badge-mock{position:absolute;top:auto;inset-inline-end:12px;bottom:12px;font:500 11px var(--mono);background:var(--ink);color:#fff;padding:6px 10px;border-radius:6px;z-index:9}
+
+/* Phone */
+@media (max-width:760px){
+  nav,.tools .cv{display:none}
+  .bar{height:60px;gap:12px}.tools{margin-inline-start:auto;gap:12px}
+  .menu{display:inline-flex!important}
+  .hero{grid-template-columns:1fr;gap:28px;padding:28px 0 10px}
+  .figure{order:-1;justify-self:start;width:100%}
+  .photo{aspect-ratio:5/4}
+  .note{position:static;display:inline-flex;margin:8px 6px 0 0;box-shadow:none}.note::before{display:none}
+  h1{margin:14px 0 16px}
+  .intro{font-size:17px}
+  .trace{padding-inline-start:30px}.trace::before{inset-inline-start:7px}.node{inset-inline-start:-32px;width:18px;height:18px;top:56px!important}
+  section{padding:48px 0}
+  .stages{grid-template-columns:1fr;gap:6px}.stages::before{top:0;bottom:0;inset-inline:12px auto;width:2px;height:auto}
+  .stage{padding:6px 0 6px 44px;padding-inline-start:44px}.stage .pin{top:8px}
+  [dir=rtl] .stage{padding:6px 44px 6px 0}
+  .example{grid-template-columns:1fr}
+  .case,.lab,.more{grid-template-columns:1fr}
+  .lab{padding:22px;border-radius:20px}
+  .cols{grid-template-columns:1fr}.col+.col{border-inline-start:0;border-top:1px solid var(--line)}
+}
+.menu{display:none;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:10px;padding:8px 12px;font-weight:600;font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="wm" href="#"><i aria-hidden="true"></i><span data-ar="ابراهيم نهيا">Ibrahim Nahya</span></a>
+  <nav aria-label="Main">
+    <a class="on" href="#" data-ar="عني">About</a>
+    <a href="#" data-ar="دراسات حالة">Case Studies</a>
+    <a href="#" data-ar="مختبر الجودة">QA Lab</a>
+  </nav>
+  <div class="tools">
+    <a href="#" data-ar="English">العربية</a>
+    <a class="cv" href="#" data-ar="السيرة الذاتية">CV</a>
+    <a class="btn btn-ink cv" href="#" data-ar="تواصل معي">Contact</a>
+    <span class="menu" data-ar="القائمة">Menu</span>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="kicker"><span class="dot"></span><b data-ar="ابراهيم نهيا">Ibrahim Nahya</b><span data-ar="· مهندس ضمان جودة، عمّان">· Software QA Engineer, Amman</span></div>
+      <h1 data-ar="أختبر ما يحدث عندما يسير شيء ما بشكل خاطئ قليلًا.">I test what happens when things go <em>slightly</em> wrong.</h1>
+      <p class="intro"><span data-ar="أنا مهندس ضمان الجودة الوحيد في شركة فكرة للذكاء الاصطناعي. أبدأ مما قد يضرّ العميل، وأفصل دائمًا بين ما اكتُشف وما أُصلح وما تحقّقت منه.">I’m the only QA engineer at Fekra for Artificial Intelligence. I start from what could hurt a customer, and I keep “found”, “fixed” and “verified” apart.</span>
+      <span class="slot" data-ar="ما يهمّني أن يخرج المنتج بأفضل جودة، وبأقل مشاكل ممكنة.">What I care about: that what ships is the best it can be, with as few problems as possible.</span></p>
+      <div class="actions">
+        <a class="btn btn-ink" href="#" data-ar="شاهد كيف أحقّق ↓">See how I investigate ↓</a>
+        <a class="btn btn-line" href="#" data-ar="السيرة الذاتية (PDF)">CV (PDF)</a>
+      </div>
+    </div>
+    <div class="figure">
+      <div class="photo"><img src="portrait.jpg" alt="Ibrahim Nahya"></div>
+      <span class="note n1 mono"><span class="k" data-ar="الدور">role</span> <span data-ar="مهندس الجودة الوحيد">sole QA engineer</span></span>
+      <span class="note n2 mono"><span class="k" data-ar="المكان">based</span> <span data-ar="عمّان · متاح عن بُعد">Amman · open to remote</span></span>
+      <span class="note n3 mono"><span class="k" data-ar="الشهادة">cert</span> ISTQB CTFL 4.0.1</span>
+    </div>
+  </div>
+
+  <div class="trace">
+    <section>
+      <span class="node" style="top:84px"></span>
+      <div class="eyebrow"><h2 data-ar="طريقتي">My approach</h2></div>
+      <p class="lede" data-ar="أربع عادات أعود إليها في كل ميزة. اختر واحدة لترى أين ظهرت في عمل حقيقي.">Four habits I come back to on every feature. Pick one to see where it showed up in real work.</p>
+      <div class="stages">
+        <div class="stage on"><span class="pin"></span><h3 data-ar="اسأل ما الذي قد يضرّ">Ask what could hurt</h3><p data-ar="المال، البيانات، الصلاحيات.">Money, data, access.</p></div>
+        <div class="stage"><span class="pin"></span><h3 data-ar="اقرأ القاعدة">Read the rule</h3><p data-ar="من المتطلب ومعايير القبول.">From the requirement and its acceptance criteria.</p></div>
+        <div class="stage"><span class="pin"></span><h3 data-ar="ادفع الحدود">Push the edges</h3><p data-ar="الحدود، الحالات، الأدوار، اللغات.">Limits, states, roles, languages.</p></div>
+        <div class="stage"><span class="pin"></span><h3 data-ar="افصل الحقيقة">Keep the truth separate</h3><p data-ar="لا نجاح دون دليل.">Nothing passes without evidence.</p></div>
+      </div>
+      <div class="example">
+        <span class="tag" data-ar="مثال حقيقي">Real example</span>
+        <div><b data-ar="مسارات المال أولًا.">Money paths come first.</b> <span data-ar="في نظام الرصيد بدأت من سؤال واحد: هل يمكن أن يتحرك المال دون أن تصل الخدمة؟ وجدت أنه يمكن.">On a credits system I started from one question: can money move without the service being delivered? It could.</span> <a class="go" href="#" data-ar="اقرأ الحالة">Read the case</a></div>
+      </div>
+    </section>
+
+    <section>
+      <span class="node" style="top:84px"></span>
+      <div class="eyebrow"><h2 data-ar="دراسات حالة">Case studies</h2></div>
+      <p class="lede" data-ar="مشكلات حقيقية من عملي الحالي، بعد حذف الأسماء والأرقام الداخلية.">Real problems from my current job, with names and internal figures removed.</p>
+      <div class="case">
+        <div>
+          <span class="lab-label" data-ar="عمل مهني مُجهَّل">Anonymized professional work</span>
+          <h3 style="margin-top:10px" data-ar="تمّ الدفع. ولم يُضف الرصيد.">The payment went through. The credits didn’t.</h3>
+          <p class="meta mono" data-ar="الفوترة · جدول قرار">Billing · decision table</p>
+          <p data-ar="جرّب الحالتين: ما الذي يجب أن يحدث، وما الذي حدث فعلًا عندما كانت الخدمة موقوفة.">Try both states: what should happen, and what actually happened when the service was switched off.</p>
+        </div>
+        <div class="sim">
+          <div class="sim-top"><span class="mono" data-ar="حالة الخدمة">service state</span><span class="switch"><b class="on" data-ar="موقوفة">Off</b><b data-ar="مفعّلة">On</b></span></div>
+          <div class="cols">
+            <div class="col"><h4 data-ar="المتوقع">expected</h4>
+              <div class="row"><span data-ar="الدفع">Payment</span><span class="ok" data-ar="مقبول">accepted</span></div>
+              <div class="row"><span data-ar="الرصيد">Credits</span><span class="ok" data-ar="يُضاف">added</span></div>
+              <div class="row"><span data-ar="الخدمة">Service</span><span data-ar="موقوفة حتى التفعيل">off until enabled</span></div></div>
+            <div class="col"><h4 data-ar="ما لاحظته">observed</h4>
+              <div class="row"><span data-ar="الدفع">Payment</span><span class="ok" data-ar="مقبول">accepted</span></div>
+              <div class="row"><span data-ar="الرصيد">Credits</span><span class="bad" data-ar="لم يُضف">not added</span></div>
+              <div class="row"><span data-ar="الخدمة">Service</span><span data-ar="موقوفة">off</span></div></div>
+          </div>
+          <p class="finding" data-ar="وُجد: تمّ الدفع ولم يُضف أي رصيد. أُبلغ عنه، وإعادة الاختبار مخطط لها.">Found: the payment went through and no credits were added. Reported; retest planned.</p>
+        </div>
+      </div>
+      <div class="more">
+        <div class="mini"><span class="mono" data-ar="المعالجة الجماعية · قيم حدّية">Bulk processing · boundary values</span><h4 data-ar="صفحة في مجموعة الشخص الخطأ">A page in the wrong person’s group</h4></div>
+        <div class="mini"><span class="mono" data-ar="تكامل خارجي · انتقال الحالات">External integration · state transitions</span><h4 data-ar="نظامان، ونسختان من السجل نفسه">Two systems, two versions of one record</h4></div>
+      </div>
+    </section>
+
+    <section>
+      <span class="node" style="top:84px"></span>
+      <div class="eyebrow"><h2 data-ar="مختبر الجودة">QA Lab</h2></div>
+      <p class="lede" data-ar="ما أبنيه خارج العمل لأتعلم وأُظهر طريقتي كاملة.">What I build outside work, to learn and to show my whole process.</p>
+      <div class="lab">
+        <div>
+          <span class="lab-label" style="color:#8a5a00" data-ar="مشروع وهمي">Fictional project</span>
+          <h3 style="font-size:30px;margin-top:8px">DocuTrail</h3>
+          <p data-ar="تصميم اختبارات كامل لمنتج غير موجود، حتى يظهر كل قرار.">A full test design for a product that doesn’t exist, so every decision is visible.</p>
+          <div class="counts"><div><b>52</b><span data-ar="حالة مصممة">cases designed</span></div><div><b>15/15</b><span data-ar="متطلبات مربوطة">requirements traced</span></div><div><b>0</b><span data-ar="منفذة">executed</span></div></div>
+          <a class="go" href="#" data-ar="ادخل المختبر">Enter the Lab</a>
+        </div>
+        <div class="explorer">
+          <div class="ex-head"><span class="chip on">REQ-12</span><span class="chip">REQ-05</span><span class="chip">REQ-08</span><span class="chip">REQ-01</span><span class="mono" style="margin-inline-start:auto;color:var(--ink-2)">risk 15</span></div>
+          <div class="tc"><span class="mono">TC-021</span><span>Buy credits for a disabled service</span><span class="nr">not run</span></div>
+          <div class="tc"><span class="mono">TC-022</span><span>Buy credits for an enabled service</span><span class="nr">not run</span></div>
+          <div class="tc"><span class="mono">TC-046</span><span>Service disabled during checkout</span><span class="nr">not run</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <span class="node" style="top:84px"></span>
+      <div class="contact">
+        <div><h2 data-ar="هل لديك شيء يستحق الكسر؟">Got something worth breaking?</h2><p class="lede" data-ar="أرد بالعربية أو الإنجليزية. متاح في عمّان، أو عن بُعد، أو مع الانتقال.">I reply in Arabic or English. Open to Amman, remote or relocation.</p></div>
+        <div class="actions"><a class="btn btn-ink" href="#" data-ar="راسلني">Email me</a><a class="btn btn-line" href="#">LinkedIn</a><a class="btn btn-line" href="#">GitHub</a></div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap" data-ar="القصص المهنية مُجهَّلة. DocuTrail مشروع وهمي.">Professional stories are anonymized. DocuTrail is a fictional project.</div></footer>
+<span class="badge-mock">Direction A · Trace · mockup</span>
+<script src="i18n.js"></script>
+</body>
+</html>

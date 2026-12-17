@@ -1,13 +1,13 @@
 # Portfolio 3.0 · Progress
 
-**Current phase:** 01 · **Status:** Phase 00 done (2026-12-17)
+**Current phase:** 03 · **Status:** waiting for Ibrahim to pick a creative direction (2026-12-17)
 
 | Phase | Description | Status | Owner approval |
 |---|---|---|---|
 | 00 | Baseline review | Done | Yes, approved in advance (V3-D-002) |
-| 01 | Content strategy | In progress | Approved in advance (V3-D-002) |
-| 02 | Information architecture | Not started | Approved in advance |
-| 03 | Creative direction | Not started | Direction choice needs Ibrahim |
+| 01 | Content strategy | Done | Approved in advance (V3-D-002) |
+| 02 | Information architecture | Done | Approved in advance |
+| 03 | Creative direction | Ready for review | **Direction choice needs Ibrahim** |
 | 04A | Navigation design | Not started | Approved in advance |
 | 04B | Motion prototype | Not started | Approved in advance |
 | 04C | Global design system | Not started | Approved in advance |
@@ -34,10 +34,14 @@
 - 2026-12-17 — Phase 00 done: baseline review (`phase-00/BASELINE_REVIEW.md`), 6 annotated screenshots, master plan. Build, typecheck and unit tests (32/32) pass on `main`. No site code changed.
 - 2026-12-17 — Ibrahim approved all phases in advance («موافق عكل المراحل»). Recorded as V3-D-002.
 
+- 2026-12-17 — Ibrahim answered the personal questions (V3-D-005).
+- 2026-12-17 — Phase 01 (CONTENT_INVENTORY, CONTENT_STRATEGY) and Phase 02 (IA) done.
+- 2026-12-17 — Phase 03: directions A Trace and B Workbench rendered in EN/AR at 1440 and 390 px; recommendation A + B's Lab panel.
+
 ## Blockers
 
-- Personal narrative, larger portrait and case-study details need Ibrahim (BACKLOG V3-B-01…V3-B-05).
+- Creative direction choice (V3-D-007).
 
 ## Next action
 
-Phase 01: content inventory with Portfolio 3.0 actions and content strategy.
+Phase 04A navigation design in the chosen direction.
