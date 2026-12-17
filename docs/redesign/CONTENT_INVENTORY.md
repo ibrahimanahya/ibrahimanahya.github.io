@@ -304,3 +304,9 @@ Nothing was deleted from `src/data/portfolio.ts`. Added: `sections.labPreview`, 
 | K-01 services (4) | `/contact/#services` | Text unchanged |
 | C-08 availability | Home hero and `/contact/` | Approved line |
 | How to start | `/contact/#services` | COPY_DECK §8 |
+
+## Phase 08 status (2026-12-17)
+
+| Item | Where now | Status |
+|---|---|---|
+| — | — | No content change in Phase 08 |

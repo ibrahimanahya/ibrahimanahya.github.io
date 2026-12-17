@@ -443,6 +443,16 @@ test.describe('About and Contact pages', () => {
   });
 });
 
+// Phase 08: the narrowest supported phone (320 px) in both languages; nothing scrolls sideways.
+test('320 px: no horizontal overflow on key pages in English and Arabic', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const path of ['/', '/ar/', '/ar/work/partial-external-sync/', '/lab/docutrail/cases/', '/ar/lab/docutrail/', '/ar/about/', '/ar/contact/']) {
+    await page.goto(path);
+    const [sw, cw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    expect(sw, path).toBeLessThanOrEqual(cw);
+  }
+});
+
 test.describe('footer', () => {
   for (const path of ['/', '/ar/', '/lab/docutrail/', '/work/partial-external-sync/', '/about/']) {
     test(`footer on ${path}: honesty line, nav, language and contact links`, async ({ page }) => {

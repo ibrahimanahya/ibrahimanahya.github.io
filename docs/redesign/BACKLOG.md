@@ -12,7 +12,7 @@ Items found outside the current phase's scope. Nothing here is approved work.
 | B-06 | Decide whether case/requirement/report pages belong in `sitemap.xml`. | AUDIT L-6 | 09 | Low |
 | B-07 | Consider prerendering body content for key pages (no-JS and crawlers). | AUDIT L-2 | 09 | Low |
 | B-08 | Hover effects only on interactive cards. | AUDIT M-1 | 03 | Medium |
-| B-09 | Responsive checks still missing at 320, 430 and 1280 px, and Firefox/WebKit. | QA_CHECKLIST | 08 / 10 | Medium |
+| B-09 | ~~Responsive checks at 320, 430 and 1280 px~~ done in 08 (9 widths). Still open: Firefox/WebKit, not installed in this environment; check on a real device or in CI. | QA_CHECKLIST | 08 / 10 | Low |
 | B-10 | Possible new case studies from the CV: print-hang production issue (30 → 5 min) and concurrent-payments race condition. Approved (D-020); needs Ibrahim's anonymized details. | CONTENT_STRATEGY §2.3, Q-4 | 05C | High |
 | B-11 | ~~Apply Playwright wording.~~ Done in 07B: COPY_DECK §7 line under Currently learning. | Q-2 answered | 07B | Done |
 | B-12 | ~~Remove unused strings~~ **Done in Phase 04A.** Remove the now-unused `ui.lang.switchLabel` and `ui.nav.home` strings when the header is rebuilt. | D-024 | 04A | Low |
@@ -21,7 +21,7 @@ Items found outside the current phase's scope. Nothing here is approved work.
 | B-15 | `npm audit`: 2 critical + 1 moderate in dev dependencies (vitest 3 → tinypool, @vitest/mocker). Not in the shipped site. Fix needs vitest 5 (breaking); do it as its own change. Present before Phase 04A. | Phase 04A install | 10 | Medium |
 | B-16 | Favicon still shows the "IN" monogram on the old blue-ink colour; align with the new palette or keep as is. | Phase 04A | 09 | Low |
 | B-17 | Old sections still use uppercase letter-spaced eyebrows (`.eyebrow`) and pill badges; replace with the new labels when each section is rebuilt. **04B:** gone from Selected work (e2e guard); still in the QA Lab block and later sections. | Phase 04A review | 04C–07 | Low |
-| B-18 | Header language link on phones is inside the menu (IA §4). If Arabic-speaking visitors land on English pages often, consider showing it in the bar. | Phase 04A | 08 | Low |
+| B-18 | ~~Language link on phones.~~ Kept inside the menu (D-061). | Phase 04A | 08 | Closed |
 | B-19 | **Done in the Phase 04B revision: Ibrahim chose to show only the lead diagram on phones (D-037).** Selected work is 1,902 px (EN) / 1,795 px (AR) tall on a 390 px phone, above the ~1,688 px target. Option: show the diagram only for the lead case on phones (measured: EN 1,562 px, AR 1,477 px). Needs Ibrahim's decision (D-037). | Phase 04B | — | — |
 | B-20 | **Done in Phase 04C.** Old CSS rule `.story-list` in `styles.css` has no element any more (the home stories list became Selected work). `.story-grid` and `.story-card` are still used by the personal projects block. Remove the unused rules when 04C rebuilds that block. | Phase 04B | 04C | Low |
 | B-21 | Ibrahim may send real test cases and bug reports from his work. Plan: he confirms sharing is allowed and removes secrets first; Claude anonymizes (company, product, customers, people, internal URLs, ticket IDs, internal figures), shows original vs anonymized side by side, publishes nothing without his approval, and labels them "anonymized real sample". | Ibrahim, 2026-12-17 | 06D (reports) or 05C (case studies) | High |

@@ -249,3 +249,10 @@ Colour is never the only signal: every marker has words next to it. Diagram text
 - `.contact-rows`: 8rem label column, value is the link (44px target), hairlines.
 - `.service-list`: hairline items, two columns from 700 px. `.contact-examples` muted lead-in with semibold links. `.contact-actions` button row.
 - 404 uses `.page-head` with a secondary button.
+
+## Phase 08 adjustments
+
+- Under 360 px: header gap `--space-2`, CV and Menu labels 0.875rem.
+- `.nav a` and footer links: `min-width: 1.5rem` (24 px targets for short words).
+- `.id-link`: inline-flex, `min-height`/`min-width` 1.5rem.
+- `.contact-rows` under 480 px: label above the value.

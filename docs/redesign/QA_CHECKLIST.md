@@ -290,3 +290,13 @@ Status values: Not run · Pass · Fail · Partial · Not applicable. "Baseline" 
 | Overflow | All 176 route pages at 360 and 1280: clean, no console errors |
 | Visual | `/contact/` at 1440 light, `/ar/contact/` at 390 dark, 404 at 390, home at 1440 dark (after the CSS pruning) |
 | Unused CSS | `.card`, `.section*`, `.button*`, `.text-link`, `.lead`, `.muted`, `.page`, `.narrow`, `.contact-list`, `.service-grid`, `.contact-value`, `.actions`, `.small-head`, old `.contact-label` removed |
+
+## Phase 08 checks (2026-12-17)
+
+| Check | Result |
+|---|---|
+| Width sweep | 15 pages × 2 languages × 2 themes × 9 widths (320–1920): 0 overflow, 0 off-screen elements, 0 targets under 24 px, 0 console errors after the fixes |
+| e2e | 77/77 (new: 320 px no-overflow test on 7 pages EN/AR; fails without the header fix: 334 > 320) |
+| axe | 20 scans (home, contact EN/AR, AR explorer × 390/1280 × light/dark): 0 violations |
+| Visual | 320 px: AR home, AR case study (dark), AR contact, EN explorer; 430 px AR QA Lab (dark); 1920 px home |
+| Other browsers | Firefox and WebKit not available here (only Chromium is installed; installing browsers is not allowed in this environment). Open in B-09 |

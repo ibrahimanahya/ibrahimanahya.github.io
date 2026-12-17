@@ -345,3 +345,10 @@
 .contact-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
 .not-found { padding-bottom: var(--space-section); }
 .execution-fields p { color: var(--color-text-muted); }
+/* Phase 08: ID links meet the 24px target size (WCAG 2.5.8) without looking like chips. */
+.id-link { display: inline-flex; align-items: center; min-height: 1.5rem; min-width: 1.5rem; }
+/* Phase 08: on narrow phones the contact label sits above its value, so the email never breaks mid-word. */
+@media (max-width: 479px) {
+  .contact-rows li { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: var(--space-2); }
+  .contact-rows a { min-height: 2.25rem; }
+}

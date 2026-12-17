@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 08 — Responsive, RTL and dark checks · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
+**Current phase:** 09 — Accessibility, performance and SEO · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
@@ -21,8 +21,8 @@
 | 07A | About and experience | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
 | 07B | Skills and expertise | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
 | 07C | Contact and services | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
-| 08 | Responsive, RTL, themes | In progress | Approved in advance (D-045) |
-| 09 | Accessibility, performance, SEO | Not started | No |
+| 08 | Responsive, RTL, themes | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
+| 09 | Accessibility, performance, SEO | In progress | Approved in advance (D-045) |
 | 10 | Final QA | Not started | No |
 | 11 | Deployment | Not started | No |
 
@@ -84,13 +84,15 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 07C done (approved in advance, D-045): `/contact/` rebuilt with two split blocks. Hiring for a QA role (`#contact`): approved line, where I can work (the approved availability line), every contact link as a labelled row (email, LinkedIn, GitHub, WhatsApp, phone), CV download. Testing for your product (`#services`): intro, the four services unchanged, links to case studies and DocuTrail as examples, How to start (approved text) with Email and WhatsApp buttons. No form. The 404 view uses the new page head. Legacy card, section, button and contact-list CSS removed (`styles.css` 394 → 270 lines).
 
+- 2026-12-17 — Phase 08 done (approved in advance, D-045): 15 key pages × EN/AR × light/dark at 320, 360, 390, 430, 768, 1024, 1280, 1440 and 1920 px (720 page checks) for horizontal overflow, elements outside the viewport, interactive targets under 24 px and console errors. Fixed: the Arabic header at 320 px was 1–14 px too wide (smaller CV and menu labels and gap under 360 px); "عني" in the header and footer nav was under 24 px wide (min-width); DocuTrail ID links under 24 px tall (min-height); the contact email broke mid-word at 320 px (labels above values under 480 px). Firefox and WebKit are not installed in this environment and could not be checked (B-09 stays open for that part).
+
 ## Last completed task
 
-Phase 07C Contact page (see QA_CHECKLIST "Phase 07C checks").
+Phase 08 Responsive, RTL and dark checks (see QA_CHECKLIST "Phase 08 checks").
 
 ## Next recommended action
 
-Phase 08 (Responsive, RTL and dark checks), approved in advance (D-045).
+Phase 09 (Accessibility, performance and SEO), approved in advance (D-045).
 
 ## Outstanding issues
 
