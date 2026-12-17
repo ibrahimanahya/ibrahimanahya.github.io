@@ -122,6 +122,25 @@ test.describe('selected work', () => {
     });
   }
 
+  // D-037: on phones only the lead case keeps its diagram; from 600 px up all three show.
+  for (const lang of ['en', 'ar'] as const) {
+    test(`phones show only the lead diagram, tablets show all three (${lang})`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(lang === 'ar' ? '/ar/' : '/');
+      const cases = page.getByTestId('selected-work').locator(':scope > li');
+      await expect(cases.nth(0).getByTestId('work-diagram')).toBeVisible();
+      await expect(cases.nth(1).getByTestId('work-diagram')).toBeHidden();
+      await expect(cases.nth(2).getByTestId('work-diagram')).toBeHidden();
+      // Every case keeps its teaser and link on phones.
+      for (let i = 0; i < 3; i++) {
+        await expect(cases.nth(i).locator('.sw-teaser')).toBeVisible();
+        await expect(cases.nth(i).getByRole('link')).toBeVisible();
+      }
+      await page.setViewportSize({ width: 768, height: 1024 });
+      for (let i = 0; i < 3; i++) await expect(cases.nth(i).getByTestId('work-diagram')).toBeVisible();
+    });
+  }
+
   test('decision table is a real table with row and column headers', async ({ page }) => {
     await page.goto('/');
     const table = page.locator('#work .wd-table');

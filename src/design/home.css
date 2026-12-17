@@ -26,6 +26,12 @@
 
 .sw-link { display: inline-flex; align-items: center; min-height: var(--target-min); font-weight: var(--weight-semibold); }
 
+/* Phones: only the lead case keeps its diagram, so the section fits about two screens (D-037, Ibrahim's choice).
+   The other two diagrams show from 600 px up and on each case study page. */
+@media (max-width: 599px) {
+  .sw-case:not(.sw-lead) .wd { display: none; }
+}
+
 .sw-more { margin-top: var(--space-6); padding-top: var(--space-5); border-top: var(--rule); }
 .sw-more h3 { font-size: var(--step-1); font-weight: var(--weight-semibold); margin: 0 0 var(--space-3); }
 .sw-more ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3) var(--grid-gap); }

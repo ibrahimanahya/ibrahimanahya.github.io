@@ -54,7 +54,7 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 04B plan approved («موافق»). Implemented on `redesign/phase-04b`: "Selected work" section with the three featured case studies, approved teasers, one simplified diagram each (built only from the case study text, D-035), one "Read the case study" link each, and a short "More case studies" list. The DocuTrail, personal projects and AI workflow blocks moved unchanged into a new "QA Lab" section (D-036; rebuilt in 04C). Phone height target only partly met (D-037). Ready for review.
 
-- 2026-12-17 — D-037 answered by Ibrahim: keep all three diagrams on phones; the Selected work height stays as is. Phase 04B still awaits his approval.
+- 2026-12-17 — D-037 answered by Ibrahim: on phones only the lead case keeps its diagram (his first tap, "keep all three", was a mistake). Applied: Selected work at 390 px is now EN 1,562 px, AR 1,477 px. New e2e test; checks re-run. Ready for review.
 
 ## Last completed task
 
@@ -62,7 +62,7 @@ Phase 04B selected work, ready for review (see QA_CHECKLIST "Phase 04B checks").
 
 ## Next recommended action
 
-Ibrahim reviews Phase 04B (phone height already decided: keep all three diagrams, D-037). Then the Phase 04C plan (homepage completion).
+Ibrahim reviews Phase 04B (phone height decided and applied, D-037). Then the Phase 04C plan (homepage completion).
 
 ## Outstanding issues
 
@@ -70,11 +70,11 @@ See AUDIT.md §6 (5 High, 8 Medium, 7 Low; no Critical) and BACKLOG.md.
 
 ## Latest verification results (2026-12-17, Phase 04B, branch `redesign/phase-04b`)
 
-- typecheck: pass · build: pass · unit: 31/31 · e2e: 35/35 (Chrome, desktop + Pixel 7 projects)
+- typecheck: pass · build: pass · unit: 31/31 · e2e: 37/37 after the D-037 revision (35/35 before it) (Chrome, desktop + Pixel 7 projects)
 - No horizontal overflow and no console errors: all 162 route pages at 360 and 1280 px; 7 key pages × EN/AR × 5 widths × 2 themes; Selected work × EN/AR × 390/1440 × 2 themes
 - axe (WCAG 2.0/2.1/2.2 A+AA tags, all impacts): 0 violations in 36 scans (9 pages × light/dark × 390/1280, menu open on phones)
-- Lighthouse lab (local, one run each): home mobile 98/100/100/100 (LCP 2.1 s), Arabic home mobile 97/100/100/100 (LCP 2.2 s), home desktop 100s
-- Selected work height: phone 390 px EN 1,902 px, AR 1,795 px (target ≤1,688 px, partly met; Ibrahim chose to keep it, D-037); desktop 1440 px EN 1,321 px, AR 1,273 px
+- Lighthouse lab (local, one run each): home mobile 98/100/100/100 (LCP 2.1 s; 2.0 s after the revision), Arabic home mobile 97/100/100/100 (LCP 2.2 s), home desktop 100s
+- Selected work height: phone 390 px EN 1,562 px, AR 1,477 px after the D-037 revision (was 1,902 / 1,795; target ≤1,688 px, now met); desktop 1440 px EN 1,321 px, AR 1,273 px (unchanged)
 
 ## Phase 04A verification results (2026-12-17, branch `redesign/phase-04a`)
 

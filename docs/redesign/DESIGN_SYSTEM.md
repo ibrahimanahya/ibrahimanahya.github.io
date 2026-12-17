@@ -180,7 +180,7 @@ Loading states: none needed today (all data is bundled at build time). If one is
 
 **Section** (`#work`, class `sw`): h2 "Selected work", one intro line, the "Anonymized professional work" label with the note "Each diagram is simplified from its case study." Then an ordered list of the three featured case studies. Each item: hairline-topped block (strong rule), area · technique line (`--step--1`, muted), h3, teaser, diagram, one "Read the case study" link (≥ 44 px target, arrow flips in Arabic). Then "More case studies": two links with their area line. No cards, badges, pills or eyebrows (an e2e test checks for `.card`, `.badge`, `.eyebrow` inside the section).
 
-**Layout**: < 900 px one column, `--space-5` between cases. ≥ 900 px the lead case spans both columns with text left and diagram right (right and left in Arabic); the other two sit side by side; "More case studies" in two columns; `--space-7` between rows.
+**Layout**: < 900 px one column, `--space-5` between cases; < 600 px only the lead case shows its diagram (D-037). ≥ 900 px the lead case spans both columns with text left and diagram right (right and left in Arabic); the other two sit side by side; "More case studies" in two columns; `--space-7` between rows.
 
 **Diagrams** (`src/components/WorkDiagram.tsx`, class `wd`): sunken background, `--radius-2`, 15 px text, title in semibold. Three kinds, all real HTML (readable by screen readers, no images):
 

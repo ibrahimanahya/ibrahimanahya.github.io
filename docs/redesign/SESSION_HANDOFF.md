@@ -32,13 +32,13 @@ _Last updated: 2026-12-17 (end of Phase 04B work)._
 
 ## Tests executed (Phase 04B)
 
-typecheck pass · build pass · unit 31/31 · e2e 35/35 · overflow: 162 routes at 360/1280 + key pages at 5 widths × 2 themes, clean · axe 36 scans, 0 violations · keyboard order checked at 390 px (EN, AR) · Lighthouse mobile home 98 (AR 97), desktop 100. Details: QA_CHECKLIST "Phase 04B checks".
+typecheck pass · build pass · unit 31/31 · e2e 37/37 (after the D-037 revision) · overflow: 162 routes at 360/1280 + key pages at 5 widths × 2 themes, clean · axe 36 scans, 0 violations · keyboard order checked at 390 px (EN, AR) · Lighthouse mobile home 98 (AR 97), desktop 100. Details: QA_CHECKLIST "Phase 04B checks".
 
 Local e2e needs: `PW_CHROME_PATH=/usr/bin/google-chrome npm run test:e2e`.
 
 ## Open questions for Ibrahim
 
-- D-037 answered: Ibrahim keeps all three diagrams on phones (Selected work EN 1,902 px, AR 1,795 px).
+- D-037 answered and applied: on phones only the lead diagram shows (Selected work EN 1,562 px, AR 1,477 px).
 - D-035 diagram contents and D-036 (QA Lab block moved unchanged) were Claude's calls inside the plan; he may revise.
 - D-029 (Menu label) and D-031 (Plex Sans for Latin words on Arabic pages) were Claude's calls; he may revise.
 - Two new case studies (print hang, concurrent payments) still need his anonymized details before 05C (B-10).
