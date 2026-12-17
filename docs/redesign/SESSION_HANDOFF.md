@@ -4,7 +4,7 @@ _Last updated: 2026-12-17 (end of Phase 00 session)._
 
 ## Current state
 
-- **Phase:** 00 — Baseline audit. **Status:** Ready for review. **Approved:** No.
+- **Phase:** 00 approved 2026-12-17. **Current:** 01 — UX strategy and IA, plan presented, awaiting approval.
 - **Branch:** `redesign/phase-00` (docs only). `main` is untouched and equals the live site (commit `4f327b4`).
 - **Code changes:** none. Only `docs/redesign/**` was added.
 
@@ -34,18 +34,14 @@ typecheck pass · build pass · unit 18/18 · e2e 25/25 · overflow scan (31 ren
 
 Local e2e needs: `PW_CHROME_PATH=/usr/bin/google-chrome npm run test:e2e`.
 
-## Open questions for Ibrahim (AUDIT §7)
+## Open questions for Ibrahim
 
-1. ~~Arabic spelling of the name~~ answered: "ابراهيم نهيا".
-2. Keep phone/WhatsApp public?
-3. Wording of "Led QA for an integration with an external government platform".
-4. Real portrait: will one be supplied?
-5. Confirm recruitment as the primary homepage goal.
+All Phase 00 questions answered (see DECISIONS D-006…D-009). Portrait pending upload.
 
 ## Immediate next steps
 
-1. Ibrahim reviews Phase 00 and approves or requests revisions.
-2. On approval: mark 00 Approved in PROGRESS.md; present the Phase 01 (UX strategy and IA) plan; wait for approval.
+1. Wait for Ibrahim to approve the Phase 01 plan.
+2. Then produce Phase 01 deliverables on branch `redesign/phase-01` (docs only).
 
 ## How to resume in a new session
 

@@ -8,3 +8,6 @@
 | D-004 | 2026-12-17 | Treat the live site and `main` (4f327b4) as the same baseline. | Live asset hashes match a local build of `main`. | — | Fact, verified |
 | D-005 | 2026-12-17 | Keep the existing stack (React + TS + Vite, custom router, static route pages via postbuild) as the starting assumption for all phases. | It already solves GitHub Pages deep links, bilingual routing and metadata with 3 runtime deps; Lighthouse lab 100. | Framework migration (e.g. Astro/Next static export). Not justified by the audit. | Proposed (Claude) — confirm in Phase 01 |
 | D-006 | 2026-12-17 | Arabic name stays "ابراهيم نهيا". | Ibrahim's own spelling. | "إبراهيم" | Approved by Ibrahim |
+| D-007 | 2026-12-17 | Phone and WhatsApp stay public. | Ibrahim's choice. | Email + LinkedIn only | Approved by Ibrahim |
+| D-008 | 2026-12-17 | Recruitment is the homepage's primary goal; freelance is secondary and separate. | Ibrahim confirmed. | Freelance-first | Approved by Ibrahim |
+| D-009 | 2026-12-17 | Reword the "Led QA for an integration with an external government platform" line in Phase 02; context: he was the sole QA engineer. | Ibrahim asked Claude to improve it. | Keep as is | Approved direction; final copy in Phase 02 |

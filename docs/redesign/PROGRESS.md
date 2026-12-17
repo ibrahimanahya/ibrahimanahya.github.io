@@ -1,11 +1,11 @@
 # Progress
 
-**Current phase:** 00 — Baseline audit · **Status:** Ready for review · **Approved:** No
+**Current phase:** 01 — UX strategy and IA · **Status:** Planning · **Approved:** No
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
-| 00 | Baseline audit | Ready for review | No |
-| 01 | UX strategy | Not started | No |
+| 00 | Baseline audit | Approved | Yes (2026-12-17) |
+| 01 | UX strategy | Planning | No |
 | 02 | Personal branding | Not started | No |
 | 03 | Design system | Not started | No |
 | 04A | Navigation and hero | Not started | No |
@@ -32,13 +32,15 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 00 plan approved by Ibrahim (also approved saving docs on a separate branch). Audit performed; docs created on branch `redesign/phase-00`.
 
+- 2026-12-17 — Phase 00 approved by Ibrahim. Answers: name "ابراهيم نهيا"; phone/WhatsApp stay public; reword the government-integration line (he worked as sole QA); portrait coming; recruitment is the homepage goal. Phase 01 plan presented.
+
 ## Last completed task
 
 Phase 00 baseline audit and documentation set.
 
 ## Next recommended action
 
-Ibrahim reviews Phase 00 (AUDIT.md, CONTENT_INVENTORY.md) and answers the open questions in AUDIT.md §7. Then present the Phase 01 plan.
+Ibrahim approves the Phase 01 plan; then produce the Phase 01 deliverables.
 
 ## Outstanding issues
 

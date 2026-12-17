@@ -16,11 +16,11 @@ Status key: Baseline (not migrated) · Planned · Migrated · Needs revision · 
 | C-03 | Headline "Software QA Engineer · API & Integration Testing" | B | `site.headline`; hero | Home hero (rewrite in Phase 02) | Baseline |
 | C-04 | Location "Amman, Jordan" | B | `site.location`; hero pill, footer, experience | About, Contact, hero meta | Baseline |
 | C-05 | "ISTQB Certified" | B | `site.certification`; hero pill | Hero credibility line | Baseline |
-| C-06 | Summary (ISTQB, REST API, integration, release validation, multi-tenant B2B SaaS, "Led QA for an integration with an external government platform") | B | `site.summary`; hero | Home hero / About | Needs Ibrahim's input (AUDIT §7.3) |
+| C-06 | Summary (ISTQB, REST API, integration, release validation, multi-tenant B2B SaaS, "Led QA for an integration with an external government platform") | B | `site.summary`; hero | Home hero / About | Needs revision in Phase 02 (D-009) |
 | C-07 | Unused hero line "I test what happens when a payment goes through, a sync stops halfway, or a tenant's permissions change." | B | `ui.hero.line` (defined, not rendered) | Candidate for Phase 02 hero copy | Baseline |
 | C-08 | Audience line "Open to QA roles with GCC and remote teams, and to freelance test work." | B | `ui.hero.audience` | Split: recruiter line on Home/About; freelance line on Contact/Services | Planned |
 | C-09 | At-a-glance: current role (Sole QA Engineer, B2B SaaS, Jul 2026–Present), focus, ISTQB CTFL 4.0.1, tools, languages | B | `ui.glance`; hero aside | Hero credibility indicators + About | Needs revision (M-7: Selenium/TestNG qualifier) |
-| C-10 | Monogram "IN"; portrait slot (`assets.portrait` = null) | B | `assets` | Wordmark + real portrait (Phase 02/04A) | Needs Ibrahim's input (photo) |
+| C-10 | Monogram "IN"; portrait slot (`assets.portrait` = null) | B | `assets` | Wordmark + real portrait (Phase 02/04A) | Portrait to be supplied by Ibrahim |
 | C-11 | Meta description, OG title/description, JSON-LD Person, OG image | UI | `index.html`, `site.description`, `lib/meta.ts`, `public/og-image.png` | Keep; review in Phase 09 | Baseline |
 
 ## Professional stories (anonymized) — `stories[]`, pages `/stories/<slug>/`
@@ -88,7 +88,7 @@ Each has: title, area/technique, risk, my role, observed, approach, completed ve
 |---|---|---|---|---|
 | K-01 | Services intro + 4 services (manual test design/execution, regression before release, Arabic/RTL testing, QA documentation) | `services`; inside Skills section | Contact / Services | Planned |
 | K-02 | Contact intro "fastest way… email or WhatsApp…" | `sections.contact` | Contact | Baseline |
-| K-03 | Email, LinkedIn, GitHub, WhatsApp, Phone | `contact.links` | Contact; footer | Needs Ibrahim's input (phone public? AUDIT §7.2) |
+| K-03 | Email, LinkedIn, GitHub, WhatsApp, Phone | `contact.links` | Contact; footer | Keep public (D-007) |
 | K-04 | CV PDF `Ibrahim-Nahya-QA-Engineer-CV.pdf` (generated from approved text, verified in CI) | `public/downloads/`; hero + contact buttons | Global CV access; keep path | Baseline |
 
 ## Interface and system text
