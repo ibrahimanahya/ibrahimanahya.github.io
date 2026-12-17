@@ -115,7 +115,7 @@ test.describe('selected work', () => {
         await expect(item.getByTestId('work-diagram')).toBeVisible();
         const link = item.getByRole('link');
         await expect(link).toHaveCount(1);
-        await expect(link).toHaveAttribute('href', `${lang === 'ar' ? '/ar' : ''}/stories/${slug}/`);
+        await expect(link).toHaveAttribute('href', `${lang === 'ar' ? '/ar' : ''}/work/${slug}/`);
       }
       // Where the defect showed up is marked in words, not by colour alone.
       await expect(cases.nth(0).locator('.wd-defect')).toHaveText(lang === 'ar' ? 'وجدت: تمّ الدفع ولم يُضف أي رصيد.' : 'Found: the payment went through and no credits were added.');
@@ -223,7 +223,7 @@ test.describe('header', () => {
     await expect(nav.getByRole('link', { name: 'QA Lab' })).toHaveAttribute('aria-current', 'page');
     await page.goto('/work/docutrail/cases/TC-021/');
     await expect(nav.getByRole('link', { name: 'QA Lab' })).toHaveAttribute('aria-current', 'true');
-    await page.goto('/stories/payment-disabled-service/');
+    await page.goto('/work/payment-disabled-service/');
     await expect(nav.getByRole('link', { name: 'Work' })).toHaveAttribute('aria-current', 'true');
     await expect(nav.locator('[aria-current]')).toHaveCount(1);
   });
@@ -322,7 +322,7 @@ test.describe('Work page', () => {
     await page.goto('/work/');
     await page.getByTestId('work-list').getByRole('link').nth(3).click();
     await expect(page.locator('.site-header a[data-nav="work"]')).toHaveAttribute('aria-current', 'true');
-    await page.getByRole('link', { name: 'Back to work' }).click();
+    await page.getByRole('navigation', { name: 'You are here' }).getByRole('link', { name: 'Work' }).click();
     await expect(page).toHaveURL(/\/work\/$/);
   });
 });
@@ -361,7 +361,7 @@ test.describe('About and Contact pages', () => {
 });
 
 test.describe('footer', () => {
-  for (const path of ['/', '/ar/', '/work/docutrail/', '/stories/partial-external-sync/', '/about/']) {
+  for (const path of ['/', '/ar/', '/work/docutrail/', '/work/partial-external-sync/', '/about/']) {
     test(`footer on ${path}: honesty line, nav, language and contact links`, async ({ page }) => {
       await page.goto(path);
       const ar = path.startsWith('/ar/');
@@ -471,7 +471,7 @@ test.describe('linking', () => {
   });
 
   test('deep links load directly in both languages', async ({ page }) => {
-    for (const url of ['/ar/work/docutrail/cases/TC-011/', '/stories/partial-external-sync/', '/ar/ai-workflow/']) {
+    for (const url of ['/ar/work/docutrail/cases/TC-011/', '/work/partial-external-sync/', '/ar/work/tenant-validation/', '/ar/ai-workflow/']) {
       const res = await page.goto(url);
       expect(res?.status()).toBe(200);
       await expect(page.getByTestId('not-found')).toHaveCount(0);
@@ -480,12 +480,52 @@ test.describe('linking', () => {
     await expect(page.getByTestId('not-found')).toBeVisible();
   });
 
-  test('story separates completed verification from proposed retest', async ({ page }) => {
-    await page.goto('/stories/partial-external-sync/');
+  test('case study separates completed verification from proposed retest', async ({ page }) => {
+    await page.goto('/work/partial-external-sync/');
     await expect(page.getByTestId('completed-verification')).toBeVisible();
     await expect(page.getByTestId('proposed-retest')).toContainText('not claimed as completed');
-    await page.goto('/stories/payment-disabled-service/');
+    await page.goto('/work/payment-disabled-service/');
     await expect(page.getByTestId('completed-verification')).toHaveCount(0);
+  });
+
+  // Phase 05B: case study template and the move from /stories/<slug>/ to /work/<slug>/ (IA §8).
+  for (const lang of ['en', 'ar'] as const) {
+    test(`case study template: you-are-here, label, sections, next case, contact line (${lang})`, async ({ page }) => {
+      const p = lang === 'ar' ? '/ar' : '';
+      await page.goto(`${p}/work/bulk-splitting-ownership/`);
+      const crumbs = page.getByRole('navigation', { name: lang === 'ar' ? 'أنت هنا' : 'You are here' });
+      await expect(crumbs.getByRole('link')).toHaveAttribute('href', `${p}/work/`);
+      await expect(crumbs.locator('[aria-current="page"]')).toHaveText(lang === 'ar' ? 'التقسيم التلقائي وملكية المستندات' : 'Bulk splitting and document ownership');
+      await expect(page.locator('main .label-anon')).toBeVisible();
+      await expect(page.getByTestId('work-diagram')).toBeVisible();
+      await expect(page.getByTestId('proposed-retest').locator('.label-proposed')).toBeVisible();
+      await expect(page.getByTestId('next-case')).toHaveAttribute('href', `${p}/work/partial-external-sync/`);
+      await expect(page.locator('.cs-contact a')).toHaveAttribute('href', 'mailto:ibrahim.anahya@gmail.com');
+      await expect(page.locator('main').locator('.card, .badge, .eyebrow')).toHaveCount(0);
+    });
+  }
+
+  test('old /stories/ URLs redirect to /work/ and keep the query and hash', async ({ page, request }) => {
+    for (const [from, to] of [
+      ['/stories/payment-disabled-service/', '/work/payment-disabled-service/'],
+      ['/ar/stories/localization-name-parsing/', '/ar/work/localization-name-parsing/'],
+    ]) {
+      await page.goto(from + '?ref=old#top');
+      await expect(page).toHaveURL(new RegExp(`${to.replace(/\//g, '\\/')}\\?ref=old#top$`));
+      await expect(page.getByTestId('case-study')).toBeVisible();
+      // Without JavaScript the static page still redirects and names the new canonical URL.
+      const html = await (await request.get(from)).text();
+      expect(html).toContain(`<meta http-equiv="refresh" content="0; url=${to}">`);
+      expect(html).toContain(`<link rel="canonical" href="https://ibrahimanahya.github.io${to}">`);
+      expect(html).toContain('noindex');
+    }
+  });
+
+  test('sitemap lists the new case study URLs and none of the old ones', async ({ request }) => {
+    const xml = await (await request.get('/sitemap.xml')).text();
+    expect(xml).toContain('https://ibrahimanahya.github.io/work/payment-disabled-service/');
+    expect(xml).toContain('https://ibrahimanahya.github.io/ar/work/tenant-validation/');
+    expect(xml).not.toContain('/stories/');
   });
 });
 
@@ -508,7 +548,7 @@ test.describe('downloads', () => {
 });
 
 test('no broken internal links, and only approved external links', async ({ page, request }) => {
-  const pages = ['/', '/ar/', '/work/', '/work/docutrail/', '/ar/work/docutrail/', '/ai-workflow/', '/stories/tenant-validation/', '/about/', '/ar/contact/'];
+  const pages = ['/', '/ar/', '/work/', '/work/docutrail/', '/ar/work/docutrail/', '/ai-workflow/', '/work/tenant-validation/', '/about/', '/ar/contact/'];
   const internal = new Set<string>();
   for (const p of pages) {
     await page.goto(p);

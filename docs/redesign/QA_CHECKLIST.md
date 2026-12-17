@@ -193,3 +193,12 @@ Status values: Not run · Pass · Fail · Partial · Not applicable. "Baseline" 
 | Visual check | `/work/` at 390 (EN, light) and 1440 (AR, dark): no overflow, no console errors |
 | Home height at 390 px | EN 4,832 px (was 4,936) |
 | Full axe, all-routes overflow, Lighthouse | Run at the end of 05C for 05A–05C together |
+
+## Phase 05B checks (2026-12-17)
+
+| Check | Result |
+|---|---|
+| typecheck, build | Pass; 168 route pages + 10 redirect pages, sitemap 22 URLs (no `/stories/`) |
+| unit | 32/32 (new: slug guard) |
+| e2e (Chrome) | 59/59. New: template in EN/AR (breadcrumb, label, diagram, labelled proposed retest, next case link, email, no cards); old `/stories/` URLs land on `/work/` with `?query#hash` kept, and the static page has meta refresh, canonical and noindex; sitemap has new URLs only. Changed: tests that used `/stories/` now use `/work/<slug>/`. |
+| Visual check | `/work/partial-external-sync/` at 390 light, `/ar/work/payment-disabled-service/` at 1440 dark: no overflow, no console errors |

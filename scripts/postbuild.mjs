@@ -29,7 +29,7 @@ export const routes = [
   'ai-workflow',
   'about',
   'contact',
-  ...stories.map((s) => `stories/${s.slug}`),
+  ...stories.map((s) => `work/${s.slug}`),
   ...caseIds.map((id) => `work/docutrail/cases/${id}`),
   ...reqIds.map((id) => `work/docutrail/requirements/${id}`),
   ...illustrativeReports.map((r) => `work/docutrail/reports/${r.id}`),
@@ -65,6 +65,46 @@ for (const lang of ['en', 'ar']) {
     count++;
   }
 }
+/*
+ * Redirect pages for old URLs (IA §8). Each one: meta refresh (no JS), canonical to the new URL,
+ * noindex, a script that keeps ?query and #hash (and can map an old #hash to a new page), and a
+ * visible link in the page language. Later phases add DocuTrail entries.
+ */
+export const redirects = [...stories.map((s) => ({ from: `stories/${s.slug}`, to: `work/${s.slug}` }))];
+
+const MOVED = { en: 'This page moved to', ar: 'نُقلت هذه الصفحة إلى' };
+function redirectPage(lang, to, hashMap) {
+  const target = (lang === 'ar' ? '/ar/' : '/') + to + '/';
+  const canonical = canonicalFor(lang, to);
+  const map = hashMap ? `var m=${JSON.stringify(hashMap)};var h=location.hash.slice(1);if(m[h]!==undefined){location.replace(m[h].replace(/^\//,${JSON.stringify(lang === 'ar' ? '/ar/' : '/')})+location.search);}else ` : '';
+  return `<!doctype html>
+<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(MOVED[lang])} ${esc(target)}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${canonical}">
+<meta http-equiv="refresh" content="0; url=${target}">
+<script>${map}location.replace(${JSON.stringify(target)}+location.search+location.hash);</script>
+</head>
+<body>
+<p>${esc(MOVED[lang])} <a href="${target}">${esc(target)}</a></p>
+</body>
+</html>
+`;
+}
+
+let redirectCount = 0;
+for (const lang of ['en', 'ar']) {
+  for (const r of redirects) {
+    const dir = join(dist, lang === 'ar' ? 'ar' : '', r.from);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, 'index.html'), redirectPage(lang, r.to, r.hashMap));
+    redirectCount++;
+  }
+}
+
 writeFileSync(join(dist, '404.html'), template.replace(/<title>[^<]*<\/title>/, '<title>Page not found · Ibrahim Nahya</title>'));
 
 const urls = routes
@@ -76,4 +116,4 @@ writeFileSync(
     .map((u) => `  <url><loc>${u}</loc></url>`)
     .join('\n')}\n</urlset>\n`,
 );
-console.log(`postbuild: ${count} route pages, 404.html, sitemap.xml (${urls.length} URLs) for ${site.url}`);
+console.log(`postbuild: ${count} route pages, ${redirectCount} redirect pages, 404.html, sitemap.xml (${urls.length} URLs) for ${site.url}`);

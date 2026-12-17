@@ -63,6 +63,17 @@ describe('bilingual content', () => {
     for (const s of portfolio.stories.filter((x) => !x.featured)) expect(s.diagram, s.slug).toBeUndefined();
   });
 
+  // IA §8: case studies live at /work/<slug>/, next to /work/docutrail/; a slug must never collide.
+  it('case study slugs are unique, URL-safe and never collide with DocuTrail', () => {
+    const slugs = portfolio.stories.map((s) => s.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const s of slugs) {
+      expect(s).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+      expect(['docutrail', 'cases', 'requirements', 'reports']).not.toContain(s);
+    }
+    expect(portfolio.caseStudyPath('tenant-validation')).toBe('work/tenant-validation');
+  });
+
   it('has no Swagger claim', () => {
     expect(JSON.stringify(portfolio)).not.toMatch(/swagger/i);
   });

@@ -30,3 +30,4 @@ Items found outside the current phase's scope. Nothing here is approved work.
 | B-24 | Old in-page links `/#experience` and `/#skills` now land on the top of the home page (those sections moved to `/about/`). No link inside the site uses them; external old links might. Consider a small redirect from these hashes to `/about/#…`. | Phase 04C | 09 | Low |
 | B-25 | Home is 4,936 px (EN) / 4,922 px (AR) on a 390 px phone, above the 4,600 px target (D-044). Option: hide practice project summaries on phones once the QA Lab page (06A) shows them. | Phase 04C | 06A | Low |
 | B-26 | Holding pages `/about/` and `/contact/` still use the old card style, chips and section bands until 07A and 07C. | Phase 04C | 07A, 07C | Medium |
+| B-27 | The AI workflow page and the DocuTrail page still have a "Back to work" link to `/#work`; they belong to QA Lab (IA §10). Fix when those pages are rebuilt. | Phase 05B | 06A, 06B | Low |

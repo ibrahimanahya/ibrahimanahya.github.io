@@ -3,14 +3,16 @@ import { useRouter } from './lib/router';
 import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
 import { CasePage, DocuTrailPage, ReportPage, RequirementPage } from './pages/DocuTrail';
-import { AiWorkflowPage, StoryPage } from './pages/Other';
+import { AiWorkflowPage } from './pages/Other';
+import { CaseStudyPage, Redirect } from './pages/CaseStudy';
+import { href } from './lib/router';
 import { AboutPage } from './pages/About';
 import { WorkPage } from './pages/Work';
 import { ContactPage } from './pages/Contact';
 import { NotFound } from './pages/NotFound';
 import { pageMeta } from './lib/meta';
 
-function resolve(segments: string[]) {
+function resolve(segments: string[], lang: 'en' | 'ar') {
   const [a, b, c, d] = segments;
   if (!a) return <Home />;
   if (a === 'work' && !b) return <WorkPage />;
@@ -18,7 +20,9 @@ function resolve(segments: string[]) {
   if (a === 'work' && b === 'docutrail' && c === 'cases' && d) return <CasePage id={d} />;
   if (a === 'work' && b === 'docutrail' && c === 'requirements' && d) return <RequirementPage id={d} />;
   if (a === 'work' && b === 'docutrail' && c === 'reports' && d) return <ReportPage id={d} />;
-  if (a === 'stories' && b && !c) return <StoryPage slug={b} />;
+  if (a === 'work' && b && b !== 'docutrail' && !c) return <CaseStudyPage slug={b} />;
+  // Old case study URLs (IA §8): /stories/<slug>/ → /work/<slug>/.
+  if (a === 'stories' && b && !c) return <Redirect to={href(lang, `work/${b}`)} />;
   if (a === 'ai-workflow' && !b) return <AiWorkflowPage />;
   if (a === 'about' && !b) return <AboutPage />;
   if (a === 'contact' && !b) return <ContactPage />;
@@ -38,5 +42,5 @@ export function App() {
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', meta.canonical);
   }, [route.lang, route.path]);
 
-  return <Layout>{resolve(route.segments)}</Layout>;
+  return <Layout>{resolve(route.segments, route.lang)}</Layout>;
 }

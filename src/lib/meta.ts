@@ -30,7 +30,7 @@ export function pageMeta(lang: Lang, path: string): PageMeta {
       const r = illustrativeReports.find((x) => x.id.toLowerCase() === seg[3].toLowerCase());
       if (r) title = `${r.id} · ${r.title[lang]} · ${site.name[lang]}`;
     }
-  } else if (seg[0] === 'stories' && seg[1]) {
+  } else if ((seg[0] === 'stories' || seg[0] === 'work') && seg[1] && seg[1] !== 'docutrail' && !seg[2]) {
     const s = stories.find((x) => x.slug === seg[1]);
     if (s) {
       title = `${s.title[lang]} · ${site.name[lang]}`;

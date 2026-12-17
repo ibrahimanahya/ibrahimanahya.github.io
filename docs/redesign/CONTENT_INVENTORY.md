@@ -227,3 +227,11 @@ Nothing was deleted from `src/data/portfolio.ts`. Added: `sections.labPreview`, 
 | S-04, S-05 links | Off the home page; listed on `/work/` with all five | Moved (05A) |
 | `sections.selectedWork.more` ("More case studies") | Not shown; kept in data | Kept |
 | Work page copy (COPY_DECK §4) | `/work/` | Live (05A) |
+
+## Phase 05B status (2026-12-17)
+
+| Item | Where | Status |
+|---|---|---|
+| S-01…S-05 case study pages | `/work/<slug>/` with the new template; all text unchanged | Moved (05B) |
+| Old `/stories/<slug>/` | Redirect pages | Redirect (05B) |
+| "Back to work" link on case studies | Replaced by the breadcrumb and the "All case studies" link | Changed (05B) |

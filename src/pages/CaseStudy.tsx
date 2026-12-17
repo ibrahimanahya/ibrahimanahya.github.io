@@ -1,0 +1,144 @@
+import { useEffect } from 'react';
+import { Link, useRouter } from '../lib/router';
+import { useLang } from '../lib/i18n';
+import { WorkDiagram } from '../components/WorkDiagram';
+import { caseStudy as C, caseStudyPath, contact, pages, stories, storyLabels as S, ui } from '../data/portfolio';
+import { NotFound } from './NotFound';
+
+/** Featured first, then the others: the same order as the Work page. */
+const ORDER = [...stories.filter((s) => s.featured), ...stories.filter((s) => !s.featured)];
+
+/**
+ * Case study template (Phase 05B, IA §11): you are here → label and area → title → summary →
+ * diagram → risk → my role → how I tested it → what I observed → completed verification →
+ * proposed retest (always labelled, never collapsed) → attribution → next case study → contact line.
+ */
+export function CaseStudyPage({ slug }: { slug: string }) {
+  const { t, href } = useLang();
+  const i = ORDER.findIndex((s) => s.slug === slug);
+  if (i < 0) return <NotFound />;
+  const st = ORDER[i];
+  const next = ORDER[(i + 1) % ORDER.length];
+  const email = contact.links.find((c) => c.id === 'email')!;
+  const id = `cs-${st.slug}`;
+  return (
+    <article className="container cs" aria-labelledby={id} data-testid="case-study">
+      <nav className="crumbs" aria-label={t(C.youAreHere)}>
+        <ol>
+          <li>
+            <Link to={href('work')}>{t(pages.work.title)}</Link>
+          </li>
+          <li aria-current="page">{t(st.title)}</li>
+        </ol>
+      </nav>
+      <header className="cs-head">
+        <p className="cs-meta">
+          <span className="label label-anon">{t(ui.status.anonymized)}</span>
+          <span className="cs-area">{t(st.area)}</span>
+        </p>
+        <h1 id={id}>{t(st.title)}</h1>
+        {st.summary && (
+          <dl className="cs-summary" aria-label={t(C.summary)} data-testid="case-summary">
+            <div>
+              <dt>{t(C.problem)}</dt>
+              <dd>{t(st.summary.problem)}</dd>
+            </div>
+            <div>
+              <dt>{t(C.role)}</dt>
+              <dd>{t(st.summary.role)}</dd>
+            </div>
+            <div>
+              <dt>{t(C.outcome)}</dt>
+              <dd>{t(st.summary.outcome)}</dd>
+            </div>
+          </dl>
+        )}
+      </header>
+
+      <div className="cs-body">
+        {st.diagram && <WorkDiagram diagram={st.diagram} id={id} />}
+        <section aria-labelledby={`${id}-risk`}>
+          <h2 id={`${id}-risk`}>{t(S.risk)}</h2>
+          <p>{t(st.risk)}</p>
+        </section>
+        <section aria-labelledby={`${id}-role`}>
+          <h2 id={`${id}-role`}>{t(S.role)}</h2>
+          <p>{t(st.role)}</p>
+        </section>
+        <section aria-labelledby={`${id}-approach`}>
+          <h2 id={`${id}-approach`}>{t(S.approach)}</h2>
+          <ul>
+            {st.approach.map((x, k) => (
+              <li key={k}>{t(x)}</li>
+            ))}
+          </ul>
+        </section>
+        <section aria-labelledby={`${id}-observed`}>
+          <h2 id={`${id}-observed`}>{t(S.observed)}</h2>
+          <ul>
+            {st.observed.map((x, k) => (
+              <li key={k}>{t(x)}</li>
+            ))}
+          </ul>
+        </section>
+        {st.completedVerification.length > 0 && (
+          <section aria-labelledby={`${id}-done`} data-testid="completed-verification">
+            <h2 id={`${id}-done`}>{t(S.completed)}</h2>
+            <ul>
+              {st.completedVerification.map((x, k) => (
+                <li key={k}>{t(x)}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <section className="cs-proposed" aria-labelledby={`${id}-proposed`} data-testid="proposed-retest">
+          <h2 id={`${id}-proposed`}>{t(S.proposed)}</h2>
+          <p className="label label-proposed">{t(S.proposedNote)}</p>
+          <ol>
+            {st.proposedRetest.map((x, k) => (
+              <li key={k}>{t(x)}</li>
+            ))}
+          </ol>
+        </section>
+        {st.attribution && <p className="cs-note">{t(st.attribution)}</p>}
+      </div>
+
+      <footer className="cs-end">
+        <p className="cs-next">
+          <span className="cs-next-label">{t(C.next)}</span>
+          <Link to={href(caseStudyPath(next.slug))} className="arrow" data-testid="next-case">
+            {t(next.title)}
+          </Link>
+        </p>
+        <p>
+          <Link to={href('work')}>{t(C.all)}</Link>
+        </p>
+        <p className="cs-contact">
+          {t(C.contact)}{' '}
+          <a href={email.href}>
+            <bdi dir="ltr">{email.value}</bdi>
+          </a>
+        </p>
+      </footer>
+    </article>
+  );
+}
+
+/**
+ * In-app alias for an old URL (IA §8). The static build also writes a redirect page for each old path;
+ * this covers links followed inside the app. Query and hash are kept.
+ */
+export function Redirect({ to }: { to: string }) {
+  const { t } = useLang();
+  const { route, navigate } = useRouter();
+  const query = route.search.toString();
+  const target = to + (query ? `?${query}` : '') + (route.hash ? `#${route.hash}` : '');
+  useEffect(() => {
+    navigate(target, { replace: true });
+  }, [navigate, target]);
+  return (
+    <p className="container page-head" data-testid="redirect">
+      {t(C.moved)} <a href={target}>{target}</a>
+    </p>
+  );
+}

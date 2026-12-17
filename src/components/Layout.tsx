@@ -11,7 +11,12 @@ type Current = 'page' | 'true' | undefined;
  * QA Lab points at DocuTrail. About and Contact go to their pages (holding pages since 04C, D-040). aria-current: "page" for the exact page, "true" for a page inside that area.
  */
 const NAV: { id: string; label: L; to: string; current: (path: string) => Current }[] = [
-  { id: 'work', label: ui.nav.work, to: 'work', current: (p) => (p === 'work' ? 'page' : p.startsWith('stories/') ? 'true' : undefined) },
+  {
+    id: 'work',
+    label: ui.nav.work,
+    to: 'work',
+    current: (p) => (p === 'work' ? 'page' : /^work\/(?!docutrail(\/|$))[^/]+$/.test(p) || p.startsWith('stories/') ? 'true' : undefined),
+  },
   {
     id: 'lab',
     label: ui.nav.lab,

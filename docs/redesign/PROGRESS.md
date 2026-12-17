@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 05B — Case study template · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
+**Current phase:** 05C — Case study migration · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
@@ -12,8 +12,8 @@
 | 04B | Selected work | Approved | Yes (2026-12-17) |
 | 04C | Homepage completion | Approved | Yes (2026-12-17) |
 | 05A | Work overview | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
-| 05B | Case study template | In progress | Approved in advance (D-045) |
-| 05C | Case study migration | Not started | No |
+| 05B | Case study template | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
+| 05C | Case study migration | In progress | Approved in advance (D-045) |
 | 06A | QA Lab overview | Not started | No |
 | 06B | DocuTrail overview | Not started | No |
 | 06C | Test case explorer | Not started | No |
@@ -66,13 +66,15 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 05A done on `redesign/phase-05a`: Work page `/work/` (EN/AR) with the approved intro and anonymization note and all five case studies, featured first (area · technique, title link, one-line risk). Nav Work → `/work/` (`aria-current` page; case studies true). Home "More case studies" list replaced by the approved "All 5 case studies" link (IA §6). Case study back links go to `/work/`.
 
+- 2026-12-17 — Phase 05B done on `redesign/phase-05b`: case study template (`src/pages/CaseStudy.tsx`) with a you-are-here line, label and area, title, optional summary, diagram, risk, role, approach, observations, completed verification, labelled proposed retest, attribution, next case study and contact line. Case studies moved to `/work/<slug>/`; `/stories/<slug>/` (EN, AR) now are static redirect pages (meta refresh, canonical, noindex, query and hash kept) plus an in-app alias. Sitemap lists only the new URLs.
+
 ## Last completed task
 
-Phase 05A Work overview (see QA_CHECKLIST "Phase 05A checks").
+Phase 05B Case study template (see QA_CHECKLIST "Phase 05B checks").
 
 ## Next recommended action
 
-Phase 05B (Case study template), approved in advance (D-045).
+Phase 05C (Case study migration), approved in advance (D-045).
 
 ## Outstanding issues
 

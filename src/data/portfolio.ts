@@ -383,10 +383,23 @@ export const sections = {
   },
 };
 
-/** Path of a case study page (without language prefix). Phase 05B moves case studies to /work/<slug>/. */
+/** Path of a case study page (without language prefix). Since Phase 05B: /work/<slug>/ (IA §8); /stories/<slug>/ redirects. */
 export function caseStudyPath(slug: string) {
-  return `stories/${slug}`;
+  return `work/${slug}`;
 }
+
+/** Case study page strings (Phase 05B template). New wording by Claude except the labels already in `storyLabels`. */
+export const caseStudy = {
+  youAreHere: l('You are here', 'أنت هنا'),
+  summary: l('Summary', 'الملخص'),
+  problem: l('Problem', 'المشكلة'),
+  role: l('My role', 'دوري'),
+  outcome: l('Outcome so far', 'النتيجة حتى الآن'),
+  next: l('Next case study', 'دراسة الحالة التالية'),
+  all: l('All case studies', 'كل دراسات الحالة'),
+  contact: l('Hiring for a QA role? Email me:', 'تبحث عن مهندس ضمان جودة؟ راسلني:'),
+  moved: l('This page moved to', 'نُقلت هذه الصفحة إلى'),
+};
 
 /** Holding pages (Phase 04C, D-040): they carry the old home sections unchanged until 07A and 07C. */
 export const pages = {
@@ -441,6 +454,8 @@ export interface Story {
   /** Retest steps that were planned or requested. Not claimed as done. */
   proposedRetest: L[];
   attribution?: L;
+  /** Three-line summary at the top of the case study (COPY_DECK §5, Phase 05C). */
+  summary?: { problem: L; role: L; outcome: L };
   /** Home teaser (Phase 02 copy, COPY_DECK §3). Featured stories only. */
   teaser?: L;
   /** Small home diagram built only from this story's own text: no new facts, no numbers. */

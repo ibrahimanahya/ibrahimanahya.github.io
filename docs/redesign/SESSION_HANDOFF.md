@@ -1,12 +1,12 @@
 # Session handoff
 
-_Last updated: 2026-12-17 (end of Phase 05A work)._
+_Last updated: 2026-12-17 (end of Phase 05B work)._
 
 ## Current state
 
-- **Phases 00–04C approved; 05A–10 approved in advance (D-045).** Done: 05A (Work page). **Current:** 05B.
-- **Branch:** `redesign/phase-05a` (chain from `redesign/phase-00`). `main` untouched = live site (`4f327b4`). Nothing merged or deployed.
-- **05A changes:** `src/pages/Work.tsx` (new), `src/design/pages.css` (new), `App.tsx`, `meta.ts`, `postbuild.mjs`, `Layout.tsx` (Work nav), `Home.tsx` (All 5 link), `Other.tsx` (back link), `portfolio.ts` (`pages.work`, `caseStudyPath`), tests.
+- **Phases 00–04C approved; 05A–10 approved in advance (D-045).** Done: 05A, 05B. **Current:** 05C.
+- **Branch:** `redesign/phase-05b` (chain from `redesign/phase-00`). `main` untouched = live site (`4f327b4`). Nothing merged or deployed.
+- **05B changes:** `src/pages/CaseStudy.tsx` (template, `Redirect`), `Other.tsx` (old StoryPage removed), `App.tsx` (routes and alias), `meta.ts`, `Layout.tsx` (Work current), `postbuild.mjs` (`redirects` list and redirect pages), `pages.css`, `portfolio.ts` (`caseStudy` strings, `caseStudyPath` → `work/`), tests.
 
 ## Important locations
 
@@ -47,12 +47,12 @@ Local e2e needs: `PW_CHROME_PATH=/usr/bin/google-chrome npm run test:e2e`.
 
 ## Immediate next steps
 
-1. Phase 05B (Case study template) on a new branch from `redesign/phase-05a`; all remaining phases up to 10 were approved in advance (D-045).
+1. Phase 05C (Case study migration) on a new branch from `redesign/phase-05b`; all remaining phases up to 10 were approved in advance (D-045).
 2. Before Phase 11 (deployment), ask Ibrahim once.
 
 ## How to resume in a new session
 
-1. Clone the repo and check out the latest `redesign/phase-*` branch (now `redesign/phase-05a`).
+1. Clone the repo and check out the latest `redesign/phase-*` branch (now `redesign/phase-05b`).
 2. Read `docs/redesign/MASTER_PLAN.md`, `PROGRESS.md`, this file, and `DECISIONS.md`.
 3. Run `git status`; `npm ci`; `npm run build`; `npm test`; e2e as above.
 4. Identify the next unapproved phase in PROGRESS.md, summarize the state, present that phase's plan, and wait for approval.
