@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 11 — Deployment · **Status:** Waiting · **Approved:** No. Needs Ibrahim's explicit go-ahead (master prompt; D-045)
+**Current phase:** — · **Status:** Phases 00–11 done; the redesign is live (2026-12-17)
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
@@ -24,7 +24,7 @@
 | 08 | Responsive, RTL, themes | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
 | 09 | Accessibility, performance, SEO | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
 | 10 | Final QA | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
-| 11 | Deployment | Waiting for go-ahead | No |
+| 11 | Deployment | Done | Yes (2026-12-17, «انشر هسا يلا») |
 
 Statuses: Not started · Planning · In progress · Ready for review · Revision required · Blocked · Approved.
 
@@ -90,13 +90,15 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 10 done (approved in advance, D-045): full regression on the final code. Unit 32/32; e2e 81/81 (twice locally, and once in a clean clone with `npm ci` and `CI=1`, the same steps as the CI workflow); CV text check OK; axe on 26 pages × 2 widths × 2 themes (104 scans), 0 violations; all 176 route pages at 360 and 1280 px with no overflow and no console errors; width sweep at 320/390/768/1280 (240 checks) clean; Lighthouse mobile on 17 pages: English 99, Arabic 96–97, accessibility, best practices and SEO 100 on all; meta: 0 duplicate titles or descriptions. Downloads (CV PDF, DocuTrail workbook), DocuTrail CSV data and the CI workflow are byte-identical to `main`. String check against the end of 04C: 70 strings added or changed, 0 removed; the 27 written by Claude are listed in COPY_DECK. `npm audit`: 0 in the shipped site (`--omit=dev`); 3 in the test runner (vitest 3) stay open (D-067, B-15).
 
+- 2026-12-17 — Phase 11 done on Ibrahim's go-ahead («انشر هسا يلا»): `main` fast-forwarded from `4f327b4` to `431dc1d` (all phase branches), CI run 50138973808 (`workflow_dispatch`, deploy=true): test and deploy jobs passed. Live check in a browser: English home, Arabic About (new intro without the degree, D-068), and the old URL `/work/docutrail/#explorer` landing on `/lab/docutrail/cases/`.
+
 ## Last completed task
 
-Phase 10 Final QA (see QA_CHECKLIST "Phase 10 checks").
+Phase 11 Deployment: the redesign is live at https://ibrahimanahya.github.io/.
 
 ## Next recommended action
 
-Ask Ibrahim once whether to deploy (Phase 11). Deploying means: merge `redesign/phase-10` (which contains every phase branch) into `main`, then run the CI workflow by hand with `deploy=true`. Nothing is deployed before he says yes.
+After launch: Ibrahim's content items (B-10, B-21, B-22, Postman wording), then B-07 prerender, B-15 vitest upgrade, B-09 other browsers. Rollback if ever needed: redeploy `4f327b4` (the pre-redesign site).
 
 ## Outstanding issues
 

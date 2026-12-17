@@ -1,12 +1,13 @@
 # Session handoff
 
-_Last updated: 2026-12-17 (end of Phase 10)._
+_Last updated: 2026-12-17 (Phase 11 done, redesign live)._
 
 ## Current state
 
-- **Phases 00–04C approved; 05A–10 done under Ibrahim's advance approval (D-045).** Phase 11 (deployment) waits for his explicit go-ahead.
-- **Branch:** `redesign/phase-10` holds all work (each phase has its own branch, chained from `redesign/phase-00`). `main` is untouched and is the live site (`4f327b4`). Nothing merged or deployed.
-- **Deploy steps once he says yes:** merge `redesign/phase-10` into `main` (fast-forward is not possible only if `main` moved; check first), push, wait for CI on `main`, then run the CI workflow by hand (`workflow_dispatch`) with `deploy=true`. Check the live site afterwards (home EN/AR, a case study, DocuTrail explorer, CV download, an old URL such as `/work/docutrail/#explorer`).
+- **All phases 00–11 done. The redesign is live** at https://ibrahimanahya.github.io/ since 2026-12-17 (Ibrahim: «انشر هسا يلا»).
+- `main` = `431dc1d` (fast-forward of `redesign/phase-10`). Deploy: CI run 50138973808, `workflow_dispatch` with deploy=true, test and deploy jobs passed.
+- Old site for rollback: commit `4f327b4`. To roll back, point a branch at it and run the CI workflow on that ref with deploy=true (or revert on `main` and deploy).
+- Future deploys: push to `main`, then run the CI workflow by hand with deploy=true (pushes alone only run tests).
 
 ## Site map (after Phase 10)
 
@@ -54,7 +55,6 @@ Local e2e needs: `PW_CHROME_PATH=/usr/bin/google-chrome npm run test:e2e`.
 
 ## Open questions for Ibrahim
 
-- Deploy (Phase 11): yes or not yet.
 - B-10: two new case studies (print hang, concurrent payments) need his anonymized details.
 - B-21: real test cases and bug reports to anonymize; he said to leave this for later.
 - B-22: DocuTrail REQ-12 and BUG-001 use a fictional rule (payment refused while a service is disabled), which differs from the real S-01 rule he corrected (the purchase goes through and credits are added; the service stays off until enabled). DocuTrail is labelled fictional, but he may want them aligned.
@@ -66,12 +66,12 @@ Local e2e needs: `PW_CHROME_PATH=/usr/bin/google-chrome npm run test:e2e`.
 
 ## Immediate next steps
 
-1. Wait for Ibrahim's answer on deployment. Do not merge or deploy before it.
-2. After launch: B-07 prerender, B-15 vitest upgrade, B-09 other browsers, then his content items (B-10, B-21, B-22).
+1. Ibrahim's content items: B-10, B-21, B-22, the Postman wording, any wording in COPY_DECK he wants changed.
+2. Technical follow-ups: B-07 prerender, B-15 vitest upgrade, B-09 Firefox/Safari and a real phone.
 
 ## How to resume in a new session
 
 1. Clone the repo and check out the latest `redesign/phase-*` branch (now `redesign/phase-10`).
 2. Read `docs/redesign/MASTER_PLAN.md`, `PROGRESS.md`, this file, and `DECISIONS.md`.
 3. Run `git status`; `npm ci`; `npm run build`; `npm test`; e2e as above.
-4. Identify the next unapproved phase in PROGRESS.md (now 11, deployment), summarize the state, and wait for Ibrahim's go-ahead.
+4. All phases are done; start from the open items above and ask Ibrahim before any deploy.
