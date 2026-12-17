@@ -269,3 +269,13 @@ Nothing was deleted from `src/data/portfolio.ts`. Added: `sections.labPreview`, 
 |---|---|---|
 | Test explorer (search, 3 filters, URL state) | `/lab/docutrail/cases/` | Restyled, behaviour unchanged |
 | 52 case pages | `/lab/docutrail/cases/TC-0xx/` | Restyled, text unchanged |
+
+## Phase 06D status (2026-12-17)
+
+| Item | Where now | Status |
+|---|---|---|
+| Requirements list (RTM) | `/lab/docutrail/requirements/` | Restyled, text unchanged |
+| 15 requirement pages | `/lab/docutrail/requirements/REQ-xx/` | Restyled |
+| 6 illustrative reports, bug template, severity guide, summary template | `/lab/docutrail/reports/` (`#bug-template`) | Restyled, text unchanged |
+| 6 report pages | `/lab/docutrail/reports/BUG-00x/` | Restyled, full English text unchanged |
+| Workbook download | `/lab/docutrail/` and `/lab/docutrail/reports/#files` | Unchanged file |

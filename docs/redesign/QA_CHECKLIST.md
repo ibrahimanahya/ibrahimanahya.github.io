@@ -248,3 +248,14 @@ Status values: Not run · Pass · Fail · Partial · Not applicable. "Baseline" 
 | axe | 24 scans (explorer EN, AR filtered, TC-021, AR TC-046, overview, reports × 390/1280 × light/dark): 0 violations |
 | Visual | Explorer at 1440 light and 390 dark (AR); TC-021 at 1440 |
 | Unused CSS | Old `.badge*`, `.tag*`, `.chevron`, `.case-row` card styles, boxed `.filters`, `.empty-state`, `.execution-fields`, `.case-h1` removed from `styles.css`; new rules in `pages.css` |
+
+## Phase 06D checks (2026-12-17)
+
+| Check | Result |
+|---|---|
+| Typecheck, build | Pass (176 route pages, 160 redirect pages, sitemap 30 URLs) |
+| e2e | 75/75 (new: requirements page 15 items with Not Run labels and no cards/badges/notices; reports page 6 items each labelled, Template label, files section; BUG-001 trail and label). Workbook test still byte-for-byte (SHA-256 358af1cb…) |
+| axe | 32 scans (requirements EN/AR, reports EN/AR, REQ-12, AR BUG-001, BUG-006, overview × 390/1280 × light/dark): 0 violations |
+| Overflow | All 176 route pages at 360 and 1280: no overflow, no console errors (redirect pages skipped) |
+| Lighthouse mobile | `/lab/docutrail/` 98/100/100/100 after the heading fix; `/lab/docutrail/cases/` 97/100/100/100; `/ar/lab/docutrail/reports/` 97/100/100/100; accessibility 100 on TC-021 and BUG-001 |
+| Visual | Reports at 1440 light (full), requirements at 390 dark (AR), REQ-12 at 1440 dark, BUG-001 at 390 (AR) |

@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 06D — Requirements, reports and downloads · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
+**Current phase:** 07A — About page · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
@@ -17,8 +17,8 @@
 | 06A | QA Lab overview | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
 | 06B | DocuTrail overview | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
 | 06C | Test case explorer | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
-| 06D | Reports and documentation | In progress | Approved in advance (D-045) |
-| 07A | About and experience | Not started | No |
+| 06D | Reports and documentation | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
+| 07A | About and experience | In progress | Approved in advance (D-045) |
 | 07B | Skills and expertise | Not started | No |
 | 07C | Contact and services | Not started | No |
 | 08 | Responsive, RTL, themes | Not started | No |
@@ -76,13 +76,15 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 06C done (approved in advance, D-045): `/lab/docutrail/cases/` and the 52 case pages restyled. Filters sit on the page (no boxed panel), rows are hairline-separated with ID, title and "Category · Priority" as plain text, a plus/minus disclosure marker, and the case page has the Fictional and Not Run labels in its meta line and the honesty line under the title. Status badges across DocuTrail now render as design-system labels. Search, filters, URL state, keyboard toggling and the empty state work as before.
 
+- 2026-12-17 — Phase 06D done (approved in advance, D-045): `/lab/docutrail/requirements/`, `/lab/docutrail/reports/` and their 15 + 6 detail pages restyled as hairline lists with labels (no cards, chips or tinted notice boxes). Bug report template and test summary template are their own sections with a Template label; severity guide as rows; the workbook download (unchanged file, same SHA-256) is a primary button on the overview and on the reports page `#files`. Heading levels fixed across DocuTrail (no skipped levels). All 176 route pages checked for overflow and console errors.
+
 ## Last completed task
 
-Phase 06C Test case explorer (see QA_CHECKLIST "Phase 06C checks").
+Phase 06D Requirements, reports and downloads (see QA_CHECKLIST "Phase 06D checks").
 
 ## Next recommended action
 
-Phase 06D (Requirements, reports and downloads), approved in advance (D-045).
+Phase 07A (About page), approved in advance (D-045).
 
 ## Outstanding issues
 

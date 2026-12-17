@@ -179,15 +179,15 @@ function Requirements() {
     <section className="dt-section" aria-label={t(T.tabs.requirements)}>
       <ul className="req-list">
         {docutrail.requirements.map((r) => (
-          <li key={r.id} className="card req-card" data-req-id={r.id}>
-            <div className="req-head">
+          <li key={r.id} className="req-item" data-req-id={r.id}>
+            <p className="req-head">
               <RequirementLink id={r.id} />
-              <span className="muted">{v(r.module)}</span>
-            </div>
-            <p lang="en" dir="ltr" className="source-inline">
+              <span className="req-module">{v(r.module)}</span>
+            </p>
+            <p lang="en" dir="ltr" className="source-inline req-text">
               {r.text}
             </p>
-            <dl className="meta-grid">
+            <dl className="req-meta">
               <div>
                 <dt>{t(T.requirements.linkage)}</dt>
                 <dd>
@@ -215,64 +215,66 @@ function Requirements() {
 function Reports() {
   const { t, href, v } = useLang();
   return (
-    <section id="reports" className="dt-section" aria-label={t(T.tabs.reports)}>
-      <ul className="report-grid">
-        {illustrativeReports.map((r) => (
-          <li key={r.id} className="card report-card card-link" data-report-id={r.id}>
-            <div className="report-head">
-              <Code>{r.id}</Code>
-              <Badge kind="illustrative">{t(ui.status.illustrative)}</Badge>
-            </div>
-            <h3>
-              <Link to={href(`${DOCUTRAIL}/reports/${r.id}`)}>{t(r.title)}</Link>
-            </h3>
-            <p className="muted small">
-              {t(ui.fields.severity)}: {v(r.severity)} · {t(ui.fields.priority)}: {v(r.priority)}
-            </p>
-            <p className="small">
-              {t(ui.fields.linkedCases)}:{' '}
-              <span className="id-group">
-                {r.cases.map((id) => (
-                  <CaseLink key={id} id={id} />
-                ))}
-              </span>
-            </p>
-          </li>
-        ))}
-      </ul>
-      <div className="card template-card" id="bug-template" data-testid="bug-template">
-        <div className="subhead">
-          <h3>{t(T.bugTemplate.title)}</h3>
+    <>
+      <section id="reports" className="dt-section" aria-label={t(T.tabs.reports)}>
+        <ul className="report-list">
+          {illustrativeReports.map((r) => (
+            <li key={r.id} className="report-item" data-report-id={r.id}>
+              <p className="report-head">
+                <Code>{r.id}</Code>
+                <Badge kind="illustrative">{t(ui.status.illustrative)}</Badge>
+              </p>
+              <h2 className="report-title">
+                <Link to={href(`${DOCUTRAIL}/reports/${r.id}`)}>{t(r.title)}</Link>
+              </h2>
+              <p className="report-meta">
+                {t(ui.fields.severity)}: {v(r.severity)} · {t(ui.fields.priority)}: {v(r.priority)}
+              </p>
+              <p className="report-meta">
+                {t(ui.fields.linkedCases)}:{' '}
+                <span className="id-group">
+                  {r.cases.map((id) => (
+                    <CaseLink key={id} id={id} />
+                  ))}
+                </span>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="dt-section dt-template" id="bug-template" data-testid="bug-template" aria-labelledby="bug-template-title">
+        <p className="cs-meta">
           <Badge kind="template">{t(ui.status.template)}</Badge>
-        </div>
+        </p>
+        <h2 id="bug-template-title">{t(T.bugTemplate.title)}</h2>
         <p>{t(T.bugTemplate.intro)}</p>
         <ol className="template-fields">
           {T.bugTemplate.fields.map((f, i) => (
             <li key={i}>
-              <strong>{t(f.name)}</strong> <span className="muted">· {t(f.hint)}</span>
+              <strong>{t(f.name)}</strong> <span className="template-hint">{t(f.hint)}</span>
             </li>
           ))}
         </ol>
-        <h4>{t(T.bugTemplate.severityTitle)}</h4>
-        <dl className="meta-grid">
+        <h3>{t(T.bugTemplate.severityTitle)}</h3>
+        <dl className="severity-guide">
           {bugReports.severityGuide.map((g) => (
             <div key={g.level}>
               <dt>{v(g.level)}</dt>
-              <dd lang="en" dir="ltr" className="source-inline small">
+              <dd lang="en" dir="ltr" className="source-inline">
                 {g.meaning}
               </dd>
             </div>
           ))}
         </dl>
-      </div>
-      <div className="card template-card">
-        <div className="subhead">
-          <h3>{t(T.summaryTemplate.title)}</h3>
+      </section>
+      <section className="dt-section dt-template" aria-labelledby="summary-template-title">
+        <p className="cs-meta">
           <Badge kind="template">{t(ui.status.template)}</Badge>
-        </div>
+        </p>
+        <h2 id="summary-template-title">{t(T.summaryTemplate.title)}</h2>
         <p>{t(T.summaryTemplate.body)}</p>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
 
@@ -282,11 +284,11 @@ function Files() {
     <section id="files" className="dt-section" aria-labelledby="files-title">
       <h2 id="files-title">{t(T.tabs.files)}</h2>
       <p>
-        <a href={assets.workbook.path} download={assets.workbook.fileName} className="button button-primary" data-testid="workbook-download">
+        <a href={assets.workbook.path} download={assets.workbook.fileName} className="btn btn-primary" data-testid="workbook-download">
           {t(T.downloads.workbook)}
         </a>
       </p>
-      <p className="muted">{t(T.downloads.workbookNote)}</p>
+      <p className="dt-note">{t(T.downloads.workbookNote)}</p>
     </section>
   );
 }
@@ -415,7 +417,7 @@ export function CasePage({ id }: { id: string }) {
           {t(ui.panel.note)}
         </p>
       </header>
-      <CaseFields c={c} />
+      <CaseFields c={c} level={2} />
       {reports.length > 0 && (
         <p className="dt-related">
           {t(T.tabs.reports)}:{' '}
@@ -436,16 +438,21 @@ export function RequirementPage({ id }: { id: string }) {
   if (!r) return <NotFound />;
   const cases = r.linkedCaseIds.map((cid) => findCase(cid)!);
   return (
-    <div className="container page narrow">
+    <article className="container dt dt-detail" data-testid="requirement-page">
       <Trail items={[DT_ITEM, { to: `${DOCUTRAIL}/requirements`, label: t(T.tabs.requirements) }]} current={<Code>{r.id}</Code>} />
-      <p className="dt-module">{v(r.module)}</p>
-      <h1>
-        <Code>{r.id}</Code>
-      </h1>
-      <p lang="en" dir="ltr" className="lead">
-        {r.text}
-      </p>
-      <dl className="meta-grid">
+      <header className="dt-head">
+        <p className="cs-meta">
+          <span className="label label-fictional">{t(ui.status.fictional)}</span>
+          <span className="cs-area">{v(r.module)}</span>
+        </p>
+        <h1 className="case-h1">
+          <Code>{r.id}</Code>
+        </h1>
+        <p lang="en" dir="ltr" className="req-lead">
+          {r.text}
+        </p>
+      </header>
+      <dl className="meta-grid dt-fields">
         <div>
           <dt>{t(ui.fields.coverage)}</dt>
           <dd>{v(r.coverage)}</dd>
@@ -457,16 +464,21 @@ export function RequirementPage({ id }: { id: string }) {
           </dd>
         </div>
       </dl>
-      <h2>{t(ui.fields.linkedCases)}</h2>
+      <h2 className="dt-subhead">{t(ui.fields.linkedCases)}</h2>
       <ul className="linked-cases" data-testid="linked-cases">
         {cases.map((c) => (
-          <li key={c.id} className="card">
-            <CaseLink id={c.id} /> <span lang="en" dir="ltr">{c.title}</span>
-            <span className="muted small"> · {v(c.category)} · {v(c.priority)}</span>
+          <li key={c.id}>
+            <CaseLink id={c.id} />{' '}
+            <span lang="en" dir="ltr" className="linked-title">
+              {c.title}
+            </span>
+            <span className="linked-meta">
+              {v(c.category)} · {v(c.priority)}
+            </span>
           </li>
         ))}
       </ul>
-    </div>
+    </article>
   );
 }
 
@@ -477,20 +489,22 @@ export function ReportPage({ id }: { id: string }) {
   if (!r || !full) return <NotFound />;
   const P = T.reportPage;
   return (
-    <div className="container page narrow">
+    <article className="container dt dt-detail" data-testid="report-page">
       <Trail items={[DT_ITEM, { to: `${DOCUTRAIL}/reports`, label: t(T.tabs.reports) }]} current={<Code>{r.id}</Code>} />
-      <div className="subhead">
-        <Code>{r.id}</Code>
-        <Badge kind="illustrative">{t(ui.status.illustrative)}</Badge>
-      </div>
-      <h1>{lang === 'ar' ? full.titleAr : full.titleEn}</h1>
-      <p className="muted" lang={lang === 'ar' ? 'en' : 'ar'} dir={lang === 'ar' ? 'ltr' : 'rtl'}>
-        {lang === 'ar' ? full.titleEn : full.titleAr}
-      </p>
-      <p className="notice" role="note">
-        {t(T.reports.intro)}
-      </p>
-      <dl className="meta-grid">
+      <header className="dt-head">
+        <p className="cs-meta">
+          <Badge kind="illustrative">{t(ui.status.illustrative)}</Badge>
+          <Code>{r.id}</Code>
+        </p>
+        <h1 className="case-h1">{lang === 'ar' ? full.titleAr : full.titleEn}</h1>
+        <p className="report-alt" lang={lang === 'ar' ? 'en' : 'ar'} dir={lang === 'ar' ? 'ltr' : 'rtl'}>
+          {lang === 'ar' ? full.titleEn : full.titleAr}
+        </p>
+        <p className="dt-limits" role="note">
+          {t(T.reports.intro)}
+        </p>
+      </header>
+      <dl className="meta-grid dt-fields">
         <div>
           <dt>{t(ui.fields.severity)}</dt>
           <dd>{v(r.severity)}</dd>
@@ -516,28 +530,28 @@ export function ReportPage({ id }: { id: string }) {
           </dd>
         </div>
       </dl>
-      <p className="muted small">{t(P.sourceNote)}</p>
+      <p className="dt-note">{t(P.sourceNote)}</p>
       <div className="source-text report-full" lang="en" dir="ltr" data-testid="full-report">
         <section>
-          <h4>{t(ui.fields.severity)}</h4>
+          <h2>{t(ui.fields.severity)}</h2>
           <p>{full.fields.Severity}</p>
-          <h4>{t(ui.fields.priority)}</h4>
+          <h2>{t(ui.fields.priority)}</h2>
           <p>{full.fields.Priority}</p>
-          <h4>{t(P.reproducibility)}</h4>
+          <h2>{t(P.reproducibility)}</h2>
           <p>{full.fields.Reproducibility}</p>
-          <h4>{t(P.environment)}</h4>
+          <h2>{t(P.environment)}</h2>
           <p>{bugReports.environment}</p>
         </section>
         <section>
-          <h4>{t(P.description)}</h4>
+          <h2>{t(P.description)}</h2>
           <p>{full.description}</p>
         </section>
         <section>
-          <h4>{t(P.preconditions)}</h4>
+          <h2>{t(P.preconditions)}</h2>
           <p>{full.preconditions}</p>
         </section>
         <section>
-          <h4>{t(P.steps)}</h4>
+          <h2>{t(P.steps)}</h2>
           <ol className="steps">
             {full.steps.map((st, i) => (
               <li key={i}>{st}</li>
@@ -545,22 +559,22 @@ export function ReportPage({ id }: { id: string }) {
           </ol>
         </section>
         <section>
-          <h4>{t(ui.fields.expected)}</h4>
+          <h2>{t(ui.fields.expected)}</h2>
           <p>{full.expected}</p>
         </section>
         <section>
-          <h4 className="fail-head">{t(ui.fields.actual)}</h4>
+          <h2 className="fail-head">{t(ui.fields.actual)}</h2>
           <p>{full.actual}</p>
         </section>
         <section>
-          <h4>{t(P.impact)}</h4>
+          <h2>{t(P.impact)}</h2>
           <p>{full.impact}</p>
         </section>
         <section>
-          <h4>{t(P.evidence)}</h4>
-          <p className="muted">{full.evidence}</p>
+          <h2>{t(P.evidence)}</h2>
+          <p className="report-evidence">{full.evidence}</p>
         </section>
       </div>
-    </div>
+    </article>
   );
 }

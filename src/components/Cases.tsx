@@ -46,8 +46,10 @@ export function RequirementLink({ id }: { id: string }) {
 }
 
 /** Field list for one case. Test data stays in English (source language) and LTR. */
-export function CaseFields({ c, compact = false }: { c: TestCase; compact?: boolean }) {
+export function CaseFields({ c, compact = false, level = 3 }: { c: TestCase; compact?: boolean; level?: 2 | 3 }) {
   const { t, v } = useLang();
+  // Field headings follow the page outline (h2 on the case page, h3 under a section or row heading).
+  const H = `h${level}` as 'h2' | 'h3';
   return (
     <div className="case-fields">
       <dl className="meta-grid">
@@ -79,12 +81,12 @@ export function CaseFields({ c, compact = false }: { c: TestCase; compact?: bool
       <div className="source-text" lang="en" dir="ltr">
         {!compact && (
           <section>
-            <h4>{t(ui.fields.preconditions)}</h4>
+            <H>{t(ui.fields.preconditions)}</H>
             <p className="prewrap">{c.preconditions}</p>
           </section>
         )}
         <section>
-          <h4>{t(ui.fields.steps)}</h4>
+          <H>{t(ui.fields.steps)}</H>
           <ol className="steps">
             {c.steps.map((s, i) => (
               <li key={i}>{s}</li>
@@ -92,14 +94,14 @@ export function CaseFields({ c, compact = false }: { c: TestCase; compact?: bool
           </ol>
         </section>
         <section>
-          <h4>{t(ui.fields.expected)}</h4>
+          <H>{t(ui.fields.expected)}</H>
           <p>{c.expected}</p>
         </section>
         {!compact && (
           <section className="execution-fields">
-            <h4>{t(ui.fields.actual)}</h4>
+            <H>{t(ui.fields.actual)}</H>
             <p className="muted">{c.actual || t(ui.fields.empty)}</p>
-            <h4>{t(ui.fields.notes)}</h4>
+            <H>{t(ui.fields.notes)}</H>
             <p className="muted">{c.notes || t(ui.fields.empty)}</p>
           </section>
         )}
@@ -136,7 +138,7 @@ function CaseRow({ c, open, onToggle }: { c: TestCase; open: boolean; onToggle: 
   const regionId = useId();
   return (
     <li className={`case-row${open ? ' is-open' : ''}`} data-testid="case-row" data-case-id={c.id}>
-      <h3 className="case-row-head">
+      <h2 className="case-row-head">
         <button type="button" aria-expanded={open} aria-controls={regionId} onClick={onToggle} className="case-toggle">
           <Code>{c.id}</Code>
           <span className="case-title" lang="en" dir="ltr">
@@ -147,7 +149,7 @@ function CaseRow({ c, open, onToggle }: { c: TestCase; open: boolean; onToggle: 
           </span>
           <span className="case-marker" aria-hidden="true" />
         </button>
-      </h3>
+      </h2>
       <div id={regionId} role="region" aria-label={c.id} hidden={!open} className="case-body">
         {open && (
           <>

@@ -584,6 +584,23 @@ test.describe('linking', () => {
     await expect(page).toHaveURL(/requirements\/REQ-12\/$/);
   });
 
+  // Phase 06D: requirements and reports pages use hairline lists and labels, no cards or chips.
+  test('requirements and reports pages: lists, labels, templates and files', async ({ page }) => {
+    await page.goto('/lab/docutrail/requirements/');
+    await expect(page.locator('.req-item')).toHaveCount(15);
+    await expect(page.locator('main').locator('.card, .badge, .notice')).toHaveCount(0);
+    await expect(page.locator('[data-req-id="REQ-12"] .label-notrun')).toHaveText('Not Run');
+    await page.goto('/lab/docutrail/reports/');
+    await expect(page.locator('.report-item')).toHaveCount(6);
+    await expect(page.locator('.report-item .label-illustrative')).toHaveCount(6);
+    await expect(page.locator('main').locator('.card, .badge, .notice')).toHaveCount(0);
+    await expect(page.getByTestId('bug-template').locator('.label-template')).toBeVisible();
+    await expect(page.locator('#files').getByTestId('workbook-download')).toBeVisible();
+    await page.goto('/lab/docutrail/reports/BUG-001/');
+    await expect(page.getByRole('navigation', { name: 'You are here' }).getByRole('link')).toHaveText(['QA Lab', 'DocuTrail', 'Illustrative reports']);
+    await expect(page.getByTestId('report-page').locator('.cs-meta .label-illustrative')).toBeVisible();
+  });
+
   test('every illustrative report is labelled and links to matching cases', async ({ page }) => {
     await page.goto('/lab/docutrail/reports/');
     const cards = page.locator('[data-report-id]');

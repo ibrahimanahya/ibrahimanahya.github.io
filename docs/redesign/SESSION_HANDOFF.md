@@ -1,12 +1,12 @@
 # Session handoff
 
-_Last updated: 2026-12-17 (end of Phase 06C work)._
+_Last updated: 2026-12-17 (end of Phase 06D work)._
 
 ## Current state
 
-- **Phases 00–04C approved; 05A–10 approved in advance (D-045).** Done: 05A–06C. **Current:** 06D.
-- **Branch:** `redesign/phase-06c` (chain from `redesign/phase-00`). `main` untouched = live site (`4f327b4`). Nothing merged or deployed.
-- **06C changes:** `Cases.tsx` (labels, row markup, buttons), `DocuTrail.tsx` (`CasePage`), `pages.css` (explorer rules), `styles.css` (pruned), e2e.
+- **Phases 00–04C approved; 05A–10 approved in advance (D-045).** Done: 05A–06D. **Current:** 07A.
+- **Branch:** `redesign/phase-06d` (chain from `redesign/phase-00`). `main` untouched = live site (`4f327b4`). Nothing merged or deployed.
+- **06D changes:** `DocuTrail.tsx` (requirements, reports, templates, detail pages), `Cases.tsx` (heading levels), `pages.css`, `styles.css` (pruned), e2e.
 
 ## Important locations
 
@@ -47,12 +47,12 @@ Local e2e needs: `PW_CHROME_PATH=/usr/bin/google-chrome npm run test:e2e`.
 
 ## Immediate next steps
 
-1. Phase 06D (Requirements, reports and downloads) on a new branch from `redesign/phase-06c`; all remaining phases up to 10 were approved in advance (D-045).
+1. Phase 07A (About page) on a new branch from `redesign/phase-06d`; all remaining phases up to 10 were approved in advance (D-045).
 2. Before Phase 11 (deployment), ask Ibrahim once.
 
 ## How to resume in a new session
 
-1. Clone the repo and check out the latest `redesign/phase-*` branch (now `redesign/phase-06c`).
+1. Clone the repo and check out the latest `redesign/phase-*` branch (now `redesign/phase-06d`).
 2. Read `docs/redesign/MASTER_PLAN.md`, `PROGRESS.md`, this file, and `DECISIONS.md`.
 3. Run `git status`; `npm ci`; `npm run build`; `npm test`; e2e as above.
 4. Identify the next unapproved phase in PROGRESS.md, summarize the state, present that phase's plan, and wait for approval.

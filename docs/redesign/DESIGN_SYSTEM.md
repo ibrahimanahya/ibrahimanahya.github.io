@@ -226,3 +226,10 @@ Colour is never the only signal: every marker has words next to it. Diagram text
 - `.case-list`: strong top rule, hairline per `.case-row`; `.case-toggle` grid (ID 4.5rem / title + meta / marker); hover tints the row with `--color-sunken`; `.case-marker` plus/minus.
 - `.label-neutral`, `.label-template` (hollow marker), `.label-fail` (danger colour).
 - `.case-fields .meta-grid` between hairlines; `.execution-fields` with a dashed side rule (fields empty because nothing ran).
+
+## Requirements and reports (Phase 06D)
+
+- `.id-link`: monospace accent link with a quiet underline; `.id-group` spaced inline list. No chips.
+- `.req-item`, `.report-item`: hairline rows; `.req-meta` dt/dd rows (11rem label column from 700 px); `.report-list` two columns from 900 px.
+- `.dt-template` sections; `.template-fields` two text columns with muted hints; `.severity-guide` rows.
+- Detail pages: `.dt-detail` (46rem), `.dt-fields` between hairlines, `.linked-cases` rows (ID column + title + muted meta), `.report-alt` (title in the other language).
