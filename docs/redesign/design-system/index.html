@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-font="a" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Design system preview · Ibrahim Nahya portfolio (Phase 03)</title>
+<meta name="claude:search" content="A design-system preview for a bilingual QA engineer portfolio. It shows colour tokens, type scale, buttons in each state, honesty labels, an editorial work list, a table, search filters and an empty state. Toggles switch English and Arabic, light and dark, and three font options." />
+<link rel="stylesheet" href="../../../src/design/tokens.css" />
+<link rel="stylesheet" href="fonts.css" />
+<link rel="stylesheet" href="../../../src/design/base.css" />
+<link rel="stylesheet" href="preview.css" />
+</head>
+<body>
+<a class="skip-link" href="#main" data-ar="تخطَّ إلى المحتوى">Skip to content</a>
+
+<div class="pv-bar" role="region" aria-label="Preview controls">
+  <div class="container">
+    <strong>Phase 03 preview</strong>
+    <span>Language:</span>
+    <div class="segmented" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="ar" aria-pressed="false" lang="ar">عربي</button>
+    </div>
+    <span>Theme:</span>
+    <div class="segmented" role="group" aria-label="Theme">
+      <button type="button" data-set-theme="light" aria-pressed="true">Light</button>
+      <button type="button" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+    <span>Fonts:</span>
+    <div class="segmented" role="group" aria-label="Font option">
+      <button type="button" data-set-font="a" aria-pressed="true">A · IBM Plex</button>
+      <button type="button" data-set-font="b" aria-pressed="false">B · Manrope + Inter</button>
+      <button type="button" data-set-font="c" aria-pressed="false">C · System</button>
+    </div>
+  </div>
+</div>
+
+<!-- Header (desktop; collapses to Menu under 1024px) -->
+<header class="site-header">
+  <div class="container bar">
+    <a class="wordmark" href="#" data-ar="ابراهيم نهيا">Ibrahim Nahya</a>
+    <nav aria-label="Main" data-ar-label="التنقل الرئيسي">
+      <ul class="nav">
+        <li><a href="#" aria-current="page" data-ar="الأعمال">Work</a></li>
+        <li><a href="#" data-ar="مختبر الجودة">QA Lab</a></li>
+        <li><a href="#" data-ar="عني">About</a></li>
+        <li><a href="#" data-ar="التواصل">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <a href="#" data-ar="السيرة الذاتية (PDF)">CV (PDF)</a>
+      <a href="#" class="lang-link hide-mobile" lang="ar" hreflang="ar" data-swap-lang>عربي</a>
+      <div class="segmented hide-mobile" role="group" aria-label="Theme" data-ar-label="المظهر">
+        <button type="button" aria-pressed="true" data-ar="النظام">System</button>
+        <button type="button" aria-pressed="false" data-ar="فاتح">Light</button>
+        <button type="button" aria-pressed="false" data-ar="داكن">Dark</button>
+      </div>
+      <button type="button" class="btn btn-secondary menu-btn" aria-expanded="false" data-ar="القائمة">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Hero with approved copy (D-016, D-019) -->
+<section class="section">
+  <div class="container hero-demo">
+    <div>
+      <p class="meta" data-ar="ابراهيم نهيا · مهندس ضمان جودة البرمجيات، عمّان">Ibrahim Nahya · Software QA Engineer, Amman</p>
+      <h1 class="display" data-ar="أختبر ما يحدث عندما تمر عملية دفع، أو تتوقف مزامنة في منتصفها، أو ينتهي مستند عند المالك الخطأ.">I test what happens when a payment goes through, a sync stops halfway, or a document ends up with the wrong owner.</h1>
+      <p class="lead" data-ar="أعمل مهندس ضمان الجودة الوحيد في شركة برمجيات B2B. أختبر من المتطلب حتى الإطلاق: واجهات API والتكامل، والمدفوعات، والصلاحيات بين المستأجرين، وسلوك المنتج بالعربية والإنجليزية.">I'm the only QA engineer at a B2B SaaS company. I test from the requirement to the release: APIs and integrations, payments, permissions between tenants, and how the product behaves in Arabic and English.</p>
+      <p class="muted" data-ar="ISTQB CTFL 4.0.1 · أكثر من 500 تقرير خلل ثنائي اللغة · أكثر من 750 تذكرة تحققت منها">ISTQB CTFL 4.0.1 · 500+ bilingual defect reports · 750+ tickets verified</p>
+      <p class="muted" data-ar="متاح لوظائف ضمان الجودة في عمّان، أو عن بُعد، أو مع الانتقال إلى بلد آخر، بما في ذلك دول الخليج.">Open to QA roles in Amman, remote, or with relocation, including the GCC.</p>
+      <p class="states">
+        <a class="btn btn-primary" href="#work" data-ar="شاهد أعمالًا مختارة">View selected work</a>
+        <a class="btn btn-secondary" href="#" data-ar="تحميل السيرة الذاتية (PDF)">Download CV (PDF)</a>
+      </p>
+    </div>
+    <img class="portrait" src="portrait.jpg" width="400" height="400" alt="" />
+  </div>
+</section>
+
+<!-- Selected work: editorial index, not cards -->
+<section class="section" id="work">
+  <div class="container">
+    <p class="meta" data-ar="أعمال مختارة">Selected work</p>
+    <h2 data-ar="ثلاث مشكلات من عملي الحالي">Three problems from my current job</h2>
+    <p class="muted"><span class="label label-anon" data-ar="عمل مهني مُجهَّل">Anonymized professional work</span></p>
+    <ol class="index-list">
+      <li class="index-row">
+        <span class="area"><span data-ar="الفوترة">Billing</span></span>
+        <div>
+          <h3><a href="#" data-ar="دفع مقابل خدمة موقوفة">Payment taken for a disabled service</a></h3>
+          <p class="muted" data-ar="كان يمكن للمستأجر أن يدفع ثمن رصيد لخدمة موقوفة دون أن يحصل على شيء. اكتشفت المشكلة وأبلغت عنها وخططت لإعادة الاختبار.">A tenant could pay for credits of a switched-off service and receive nothing. I found it, reported it, and planned the retest.</p>
+        </div>
+        <span class="meta" data-ar="جداول القرار">Decision table</span>
+      </li>
+      <li class="index-row">
+        <span class="area"><span data-ar="المعالجة المجمّعة">Bulk processing</span></span>
+        <div>
+          <h3><a href="#" data-ar="التقسيم التلقائي وملكية المستندات">Bulk splitting and document ownership</a></h3>
+          <p class="muted" data-ar="في الرفع المجمّع الكبير، قد تبقى صفحة مرتبطة بمجموعة الشخص الخطأ. كشفتها اختبارات القيم الحدية عند حد المجموعة.">In large uploads, a page could stay attached to the wrong person's group. Boundary tests at the group limit exposed it.</p>
+        </div>
+        <span class="meta" data-ar="القيم الحدية">Boundary values</span>
+      </li>
+      <li class="index-row">
+        <span class="area"><span data-ar="التكامل">Integration</span></span>
+        <div>
+          <h3><a href="#" data-ar="مزامنة خارجية ناقصة">Partial external synchronization</a></h3>
+          <p class="muted" data-ar="اختلفت المنصة ونظام خارجي حول السجل نفسه. نمذجت كل سجل كآلة حالات، وأعدت اختبار الإصلاحات.">The platform and an external system disagreed about the same record. I modelled each record as a state machine and retested the fixes.</p>
+        </div>
+        <span class="meta" data-ar="انتقال الحالات">State transitions</span>
+      </li>
+    </ol>
+    <p><a class="arrow" href="#" data-ar="كل دراسات الحالة الخمس">All 5 case studies</a></p>
+  </div>
+</section>
+
+<!-- Foundations -->
+<section class="section">
+  <div class="container">
+    <p class="meta">Foundations</p>
+    <h2 data-ar="الألوان">Colour</h2>
+    <p class="muted" data-ar="كل لون نص يحقق تباين 4.5:1 على الأقل على كل الخلفيات. الأرقام بالتفصيل في DESIGN_SYSTEM.md.">Every text colour meets at least 4.5:1 on every background. Exact ratios are in DESIGN_SYSTEM.md.</p>
+    <ul class="swatches">
+      <li class="swatch"><i style="background:var(--color-bg)"></i>bg</li>
+      <li class="swatch"><i style="background:var(--color-surface)"></i>surface</li>
+      <li class="swatch"><i style="background:var(--color-sunken)"></i>sunken</li>
+      <li class="swatch"><i style="background:var(--color-text)"></i>text</li>
+      <li class="swatch"><i style="background:var(--color-text-muted)"></i>text-muted</li>
+      <li class="swatch"><i style="background:var(--color-accent)"></i>accent</li>
+      <li class="swatch"><i style="background:var(--color-border)"></i>border</li>
+      <li class="swatch"><i style="background:var(--color-border-strong)"></i>border-strong</li>
+      <li class="swatch"><i style="background:var(--color-success)"></i>success</li>
+      <li class="swatch"><i style="background:var(--color-warning)"></i>warning</li>
+      <li class="swatch"><i style="background:var(--color-danger)"></i>danger</li>
+      <li class="swatch"><i style="background:var(--color-info)"></i>info</li>
+    </ul>
+
+    <h2 style="margin-top:var(--space-8)" data-ar="الخطوط">Type</h2>
+    <div class="specimen">
+      <div class="row"><span class="meta">step-4 · 32–56</span><span style="font-size:var(--step-4);font-weight:600;line-height:var(--leading-tight)" data-ar="أختبر ما يحدث">I test what happens</span></div>
+      <div class="row"><span class="meta">step-3 · 28–44</span><span style="font-size:var(--step-3);font-weight:600" data-ar="أعمال مختارة">Selected work</span></div>
+      <div class="row"><span class="meta">step-2 · 22–30</span><span style="font-size:var(--step-2);font-weight:600" data-ar="مزامنة خارجية ناقصة">Partial external synchronization</span></div>
+      <div class="row"><span class="meta">step-1 · 18–20</span><span style="font-size:var(--step-1)" data-ar="أختبر من المتطلب حتى الإطلاق.">I test from the requirement to the release.</span></div>
+      <div class="row"><span class="meta">step-0 · 16–18</span><span data-ar="نمذجت كل كيان كآلة حالات: غير مرسل، مرسل، مقبول، محذوف من طرف أو من الطرفين، أُعيد إرساله.">Each entity modelled as a state machine: not sent, sent, accepted, deleted on one side or both, re-sent.</span></div>
+      <div class="row"><span class="meta">step--1 · 13</span><span class="id">REQ-12 · TC-021 · BUG-001</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Components -->
+<section class="section">
+  <div class="container">
+    <p class="meta">Components</p>
+    <h2 data-ar="الأزرار والروابط">Buttons and links</h2>
+    <div class="states">
+      <span><a class="btn btn-primary" href="#" data-ar="أساسي">Primary</a><span class="state-cap">default</span></span>
+      <span><a class="btn btn-primary is-hover" href="#" data-ar="أساسي">Primary</a><span class="state-cap">hover</span></span>
+      <span><a class="btn btn-primary is-focus" href="#" data-ar="أساسي">Primary</a><span class="state-cap">focus</span></span>
+      <span><a class="btn btn-primary is-active" href="#" data-ar="أساسي">Primary</a><span class="state-cap">active</span></span>
+      <span><a class="btn btn-secondary" href="#" data-ar="ثانوي">Secondary</a><span class="state-cap">default</span></span>
+      <span><a class="btn btn-secondary is-hover" href="#" data-ar="ثانوي">Secondary</a><span class="state-cap">hover</span></span>
+      <span><button class="btn btn-secondary" disabled data-ar="معطّل">Disabled</button><span class="state-cap">disabled</span></span>
+    </div>
+    <p style="margin-top:var(--space-5)"><a href="#" data-ar="رابط نصي">Text link</a> · <a href="#" class="link-quiet" data-ar="رابط هادئ">Quiet link</a> · <a href="#" class="arrow" data-ar="رابط مع سهم">Link with arrow</a></p>
+
+    <h2 style="margin-top:var(--space-8)" data-ar="تسميات الصدق">Honesty labels</h2>
+    <p class="states">
+      <span class="label label-anon" data-ar="عمل مهني مُجهَّل">Anonymized professional work</span>
+      <span class="label label-fictional" data-ar="مشروع وهمي">Fictional project</span>
+      <span class="label label-practice" data-ar="مشروع تدريبي">Practice project</span>
+      <span class="label label-illustrative" data-ar="توضيحي">Illustrative</span>
+      <span class="label label-notrun" data-ar="لم يُنفَّذ">Not run</span>
+      <span class="label label-proposed" data-ar="إعادة اختبار مقترحة">Proposed retest</span>
+    </p>
+
+    <div class="cols-2" style="margin-top:var(--space-8)">
+      <div>
+        <h3 data-ar="أرقام (من مصادر فقط)">Figures (sourced only)</h3>
+        <dl class="figures">
+          <div><dt data-ar="تقرير خلل ثنائي اللغة">bilingual defect reports</dt><dd>500+</dd></div>
+          <div><dt data-ar="تذكرة تحققت منها">tickets verified</dt><dd>750+</dd></div>
+        </dl>
+        <h3 style="margin-top:var(--space-6)">DocuTrail <span class="label label-fictional" data-ar="مشروع وهمي">Fictional project</span></h3>
+        <dl class="figures">
+          <div><dt data-ar="حالة مصممة">cases designed</dt><dd>52</dd></div>
+          <div><dt data-ar="متطلبًا">requirements</dt><dd>15</dd></div>
+          <div><dt data-ar="منفذة">executed</dt><dd>0</dd></div>
+        </dl>
+        <p class="note note-fictional" style="margin-top:var(--space-5)" data-ar="لا يوجد تطبيق فعلي. لم يُنفَّذ أي اختبار، لذلك لا توجد نسبة نجاح. البيانات مصطنعة.">There is no running application. No test was executed, so there is no pass rate. Data is synthetic.</p>
+      </div>
+      <div>
+        <h3 data-ar="الخبرة">Experience</h3>
+        <ol class="timeline">
+          <li class="current"><strong data-ar="مهندس ضمان جودة">QA Engineer</strong><br><span class="muted" data-ar="شركة برمجيات B2B · تموز 2026 – حتى الآن">B2B SaaS company · Jul 2026 – Present</span></li>
+          <li><strong data-ar="متدرب ضمان جودة">QA Trainee</strong><br><span class="muted" data-ar="مركز تدريب جامعي · تشرين الأول 2025 – كانون الثاني 2026">University training center · Oct 2025 – Jan 2026</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <h2 style="margin-top:var(--space-8)" data-ar="جدول تقني">Technical table</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Risk matrix sample" data-ar-label="عينة من مصفوفة المخاطر">
+      <table>
+        <thead><tr><th data-ar="الخطر">Risk</th><th data-ar="المتطلبات">Requirements</th><th class="num" data-ar="الأثر">Impact</th><th class="num" data-ar="الاحتمال">Likelihood</th><th class="num" data-ar="الدرجة">Score</th></tr></thead>
+        <tbody>
+          <tr><td data-ar="خصم غير مستحق">Unauthorized charge</td><td><span class="id">REQ-12</span></td><td class="num">5</td><td class="num">3</td><td class="num">15</td></tr>
+          <tr><td data-ar="انكشاف بيانات المستأجر">Tenant exposure</td><td><span class="id">REQ-01</span>, <span class="id">REQ-15</span></td><td class="num">5</td><td class="num">3</td><td class="num">15</td></tr>
+          <tr><td data-ar="مالك مستند خاطئ">Wrong document owner</td><td><span class="id">REQ-05</span>, <span class="id">REQ-06</span>, <span class="id">REQ-14</span></td><td class="num">5</td><td class="num">3</td><td class="num">15</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 style="margin-top:var(--space-8)" data-ar="البحث والفلاتر">Search and filters</h2>
+    <div class="filters">
+      <div class="field"><label for="q" data-ar="ابحث في الحالات">Search cases</label><input id="q" class="input" type="search" placeholder="ID, title, data or expected result" data-ar-placeholder="المعرّف أو العنوان أو البيانات أو النتيجة" /></div>
+      <div class="field"><label for="m" data-ar="الوحدة">Module</label><select id="m" class="select"><option data-ar="الكل">All</option><option>Billing &amp; Credits</option></select></div>
+      <div class="field"><label for="d" data-ar="معطّل">Disabled</label><select id="d" class="select" disabled><option data-ar="الكل">All</option></select></div>
+      <div class="field"><label for="e" data-ar="خطأ">Error state</label><input id="e" class="input" aria-invalid="true" aria-describedby="e-err" value="TC-999" /><span id="e-err" class="field-error" data-ar="لا توجد حالة بهذا المعرّف.">No case has this ID.</span></div>
+      <button class="btn btn-secondary" type="button" data-ar="إعادة ضبط الفلاتر">Reset filters</button>
+    </div>
+    <p class="results" role="status" data-ar="0 من 52 حالة">0 of 52 cases</p>
+    <div class="empty">
+      <p><strong data-ar="لا توجد حالات تطابق هذه الفلاتر.">No cases match these filters.</strong></p>
+      <p class="muted" data-ar="جرّب كلمة أخرى أو أعد ضبط الفلاتر.">Try a different word or reset the filters.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container grid">
+    <p style="grid-column:span 5" data-ar="ابراهيم نهيا · مهندس ضمان جودة البرمجيات · عمّان، الأردن">Ibrahim Nahya · Software QA Engineer · Amman, Jordan</p>
+    <p style="grid-column:span 4"><a href="#" data-ar="البريد الإلكتروني">Email</a> · <a href="#">LinkedIn</a> · <a href="#">GitHub</a> · <a href="#" data-ar="السيرة الذاتية">CV</a></p>
+    <p style="grid-column:span 3" data-ar="القصص المهنية مُجهَّلة، وDocuTrail مشروع وهمي.">Professional stories are anonymized. DocuTrail is a fictional project.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  document.querySelectorAll('[data-ar]').forEach(function (el) { el.dataset.en = el.textContent; });
+  document.querySelectorAll('[data-ar-label]').forEach(function (el) { el.dataset.enLabel = el.getAttribute('aria-label'); });
+  document.querySelectorAll('[data-ar-placeholder]').forEach(function (el) { el.dataset.enPlaceholder = el.placeholder; });
+  function press(attr, v) { document.querySelectorAll('[' + attr + ']').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute(attr) === v)); }); }
+  function setLang(l) {
+    root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-ar]').forEach(function (el) { el.textContent = l === 'ar' ? el.dataset.ar : el.dataset.en; });
+    document.querySelectorAll('[data-ar-label]').forEach(function (el) { el.setAttribute('aria-label', l === 'ar' ? el.dataset.arLabel : el.dataset.enLabel); });
+    document.querySelectorAll('[data-ar-placeholder]').forEach(function (el) { el.placeholder = l === 'ar' ? el.dataset.arPlaceholder : el.dataset.enPlaceholder; });
+    var sw = document.querySelector('[data-swap-lang]');
+    if (sw) { sw.textContent = l === 'ar' ? 'English' : 'عربي'; sw.lang = l === 'ar' ? 'en' : 'ar'; }
+    press('data-set-lang', l);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('button,a'); if (!t) return;
+    if (t.dataset.setLang) setLang(t.dataset.setLang);
+    if (t.dataset.setTheme) { root.setAttribute('data-theme', t.dataset.setTheme); press('data-set-theme', t.dataset.setTheme); }
+    if (t.dataset.setFont) { root.setAttribute('data-font', t.dataset.setFont); press('data-set-font', t.dataset.setFont); }
+    if (t.hasAttribute('data-swap-lang')) { e.preventDefault(); setLang(root.lang === 'ar' ? 'en' : 'ar'); }
+    if (t.getAttribute('href') === '#') e.preventDefault();
+  });
+  var p = new URLSearchParams(location.search);
+  if (p.get('theme')) { root.setAttribute('data-theme', p.get('theme')); press('data-set-theme', p.get('theme')); }
+  if (p.get('font')) { root.setAttribute('data-font', p.get('font')); press('data-set-font', p.get('font')); }
+  if (p.get('lang') === 'ar') setLang('ar');
+})();
+</script>
+</body>
+</html>

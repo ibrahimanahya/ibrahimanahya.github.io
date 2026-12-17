@@ -49,7 +49,6 @@ function LangSwitch() {
       className="lang-switch"
       lang={target}
       hrefLang={target}
-      aria-label={t(ui.lang.switchLabel)}
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault();
@@ -92,7 +91,7 @@ function Header() {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <Link to={href('')} className="brand" aria-label={t(ui.nav.home)}>
+        <Link to={href('')} className="brand">
           <Monogram size={36} />
           <span className="brand-text">
             <span className="brand-name">{t(site.name)}</span>

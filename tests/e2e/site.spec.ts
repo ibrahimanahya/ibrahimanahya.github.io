@@ -45,7 +45,7 @@ test.describe('first screen', () => {
 
   test('Arabic switch: RTL, persisted, IDs stay LTR', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('link', { name: 'Switch to Arabic' }).click();
+    await page.getByRole('link', { name: 'العربية', exact: true }).click();
     await expect(page).toHaveURL(/\/ar\/$/);
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
@@ -56,7 +56,7 @@ test.describe('first screen', () => {
     // Preference survives a visit to the root URL.
     await page.goto('/');
     await expect(page).toHaveURL(/\/ar\/$/);
-    await page.getByRole('link', { name: 'التبديل إلى الإنجليزية' }).click();
+    await page.getByRole('link', { name: 'English', exact: true }).click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
     await page.goto('/');
     await expect(page).toHaveURL(/localhost:4173\/$/);
@@ -275,7 +275,7 @@ for (const [lang, path, scheme] of [
     const page = await ctx.newPage();
     await page.goto(path);
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
-    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
     expect(serious.map((v) => `${v.id}: ${v.nodes.length} ${v.nodes[0]?.target}`)).toEqual([]);
     await ctx.close();

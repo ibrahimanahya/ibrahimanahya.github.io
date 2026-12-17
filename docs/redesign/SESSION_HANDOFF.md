@@ -1,10 +1,10 @@
 # Session handoff
 
-_Last updated: 2026-12-17 (end of Phase 02 work)._
+_Last updated: 2026-12-17 (end of Phase 03 work)._
 
 ## Current state
 
-- **Phases 00, 01, 02 approved.** **Current:** 03 — Design system, plan presented, awaiting approval. Hero headline H-B approved (D-016). Latest branch: `redesign/phase-02`.
+- **Phases 00, 01, 02 approved.** **Current:** 03 — Design system, **Ready for review**; fonts decision D-021 open. Latest branch: `redesign/phase-03`.
 - **Branch:** `redesign/phase-00` (docs only). `main` is untouched and equals the live site (commit `4f327b4`).
 - **Code changes:** none. Only `docs/redesign/**` was added.
 
@@ -30,10 +30,12 @@ _Last updated: 2026-12-17 (end of Phase 02 work)._
 | IA, journeys, routes | `docs/redesign/IA.md` |
 | Wireframes | `docs/redesign/wireframes/` |
 | Content strategy, copy | `docs/redesign/CONTENT_STRATEGY.md`, `docs/redesign/COPY_DECK.md` |
+| Design tokens and components | `src/design/tokens.css`, `src/design/base.css` (not imported yet) |
+| Design-system preview | `docs/redesign/design-system/index.html` (serve repo root: `python3 -m http.server`, open `/docs/redesign/design-system/`) |
 
 ## Tests executed this session (commit 4f327b4)
 
-typecheck pass · build pass · unit 18/18 · e2e 25/25 · overflow scan (31 renders) clean · axe 9 pages × 2 themes (1 rule fails, A-1) · Lighthouse lab 100s on home and DocuTrail.
+Phase 03: typecheck pass · build pass · unit 26/26 · e2e 25/25 (wider axe tags). Phase 00 baseline: unit 18/18 · e2e 25/25 · overflow scan (31 renders) clean · axe 9 pages × 2 themes (1 rule fails, A-1) · Lighthouse lab 100s on home and DocuTrail.
 
 Local e2e needs: `PW_CHROME_PATH=/usr/bin/google-chrome npm run test:e2e`.
 
@@ -43,12 +45,12 @@ All Phase 00 questions answered (see DECISIONS D-006…D-010). D-011 decided: Do
 
 ## Immediate next steps
 
-1. Wait for Phase 03 plan approval.
-2. Then build tokens + preview on `redesign/phase-03` without restyling the live pages.
+1. Ibrahim reviews the design-system preview and decides D-021.
+2. On approval: mark 03 Approved; present the Phase 04A (navigation and hero) plan; wait.
 
 ## How to resume in a new session
 
-1. Clone the repo and check out the latest `redesign/phase-*` branch (now `redesign/phase-02`).
+1. Clone the repo and check out the latest `redesign/phase-*` branch (now `redesign/phase-03`).
 2. Read `docs/redesign/MASTER_PLAN.md`, `PROGRESS.md`, this file, and `DECISIONS.md`.
 3. Run `git status`; `npm ci`; `npm run build`; `npm test`.
 4. Identify the next unapproved phase in PROGRESS.md, summarize the state, present that phase's plan, and wait for approval.

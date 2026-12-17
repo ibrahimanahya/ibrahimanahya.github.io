@@ -1,13 +1,13 @@
 # Progress
 
-**Current phase:** 03 — Design system · **Status:** Planning · **Approved:** No
+**Current phase:** 03 — Design system · **Status:** Ready for review · **Approved:** No
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
 | 00 | Baseline audit | Approved | Yes (2026-12-17) |
 | 01 | UX strategy | Approved | Yes (2026-12-17) |
 | 02 | Personal branding | Approved | Yes (2026-12-17) |
-| 03 | Design system | Planning | No |
+| 03 | Design system | Ready for review | No |
 | 04A | Navigation and hero | Not started | No |
 | 04B | Selected work | Not started | No |
 | 04C | Homepage completion | Not started | No |
@@ -42,13 +42,15 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 02 approved. Answers: show 500+ / 750+ figures; Playwright used with Claude while learning; open to Amman, remote, relocation; add print and concurrent-payment case studies in 05C. Hero headline H-B chosen. Phase 03 plan presented.
 
+- 2026-12-17 — Phase 03 plan approved. Delivered tokens, base components, preview, token tests, A-1 fix on `redesign/phase-03`. D-021 (fonts) awaiting Ibrahim.
+
 ## Last completed task
 
-Phase 02 positioning, hero options, tone, bilingual rules, photography guidance, copy deck.
+Phase 03 design system (tokens, components, preview, tests).
 
 ## Next recommended action
 
-Ibrahim approves the Phase 03 plan.
+Ibrahim reviews the preview, chooses fonts (D-021), and approves Phase 03. Then present the Phase 04A plan.
 
 ## Outstanding issues
 

@@ -1,6 +1,8 @@
 # Design system
 
-**Status:** Baseline only. Nothing here is approved for the redesign yet. The new system is defined in Phase 03.
+**Status:** Phase 03 system proposed (section D), ready for review. Sections A–C describe the old site and the brief's starting point.
+
+Source files: `src/design/tokens.css`, `src/design/base.css` (not imported by the app until 04A). Preview: `docs/redesign/design-system/index.html` (open from the repo root with any static server) and the private Claude artifact "Design system preview".
 
 ## A. Current system (as built, commit 4f327b4)
 
@@ -55,3 +57,100 @@ To be validated in Phase 03, including contrast checks and the cost of adding we
 - Logical properties partially used (`inset-inline-start`); some direction-specific overrides exist (`html[dir='rtl'] .hero`, `.card::before`).
 - Technical identifiers (TC-xxx, REQ-xx, BUG-xxx, emails, phone) wrapped LTR (`dir="ltr"` / `<bdi>`).
 - CSV test data stays English in both languages, with a visible note.
+
+## D. Phase 03 design system (proposed)
+
+### Direction
+
+"Precision. Reliability. Personality." expressed as: warm paper background, near-black ink, hairline rules instead of boxes, one restrained green accent, large calm headings, real evidence in tables and lists. No cards by default, no shadows, no gradients, no glows, radius at most 8px, no uppercase monospace eyebrows, no 01/02/03 numbering, no pills.
+
+### Colour tokens and measured contrast (WCAG 2.x)
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--color-bg` | #F7F6F2 | #111513 | Page |
+| `--color-surface` | #FFFFFF | #181D1B | Tables, menus |
+| `--color-sunken` | #EFEDE6 | #0C0F0E | Quiet bands, hover rows |
+| `--color-text` | #17211F | #E8ECE9 | Body and headings |
+| `--color-text-muted` | #646C68 | #A2ABA6 | Secondary text |
+| `--color-accent` | #176B5B | #6CC4AC | Links, focus, small markers only |
+| `--color-accent-hover` | #0F5244 | #8AD6C0 | Link and button hover |
+| `--color-ink-button` / `--color-on-ink` | #17211F / #FFFFFF | #E8ECE9 / #111513 | Primary button |
+| `--color-border` | #DADFDA | #2A312E | Decorative hairlines (no contrast requirement) |
+| `--color-border-strong` | #7A837F | #67716C | Input/control outlines (≥ 3:1) |
+| success / warning / danger / info | #1E6B3A / #8A5A00 / #B42318 / #1F5A8A | #6FCF8E / #E6B450 / #F2877C / #7DB5E8 | Semantic states |
+| Fictional label fg / bg | #7A4E00 / #F6ECD6 | #E6C27A / #2E2615 | "Fictional project" |
+| Not-run label bg | #ECEBE6 | #222826 | "Not run" |
+
+Lowest measured ratios (enforced by `tests/unit/design-tokens.test.ts`):
+
+| Check | Light | Dark | Minimum |
+|---|---|---|---|
+| Text colours on bg / surface / sunken | 4.61 (muted on sunken) | 6.93 (danger on surface) | 4.5 |
+| Primary button text | 15.25+ | 13+ | 4.5 |
+| Fictional label text on its fill | 6.13 | 8.80 | 4.5 |
+| Control border on backgrounds | 3.33 | 3.0+ | 3.0 |
+| Focus ring on backgrounds | 5.45 | 10.1 | 3.0 |
+
+The accent green is used for links, focus rings, the current-page marker, the "anonymized" label and the current item in timelines. Primary buttons are ink, not green, so the page does not turn green.
+
+### Typography
+
+| Token | Size | Use |
+|---|---|---|
+| `--step-4` | 32–56px | Hero headline, page titles (line-height 1.15; Arabic 1.3) |
+| `--step-3` | 28–44px | Section headings |
+| `--step-2` | 22–30px | Case titles, h3 |
+| `--step-1` | 18–20px | Lead paragraphs |
+| `--step-0` | 16–18px | Body (line-height 1.6; Arabic 1.85) |
+| `--step--1` | 13px | Metadata, labels, tables |
+
+Paragraph width 66ch (Arabic 60ch). Weights: 400 and 600 only. Mono only for IDs (TC-021, REQ-12, BUG-001).
+
+Font families: decision **D-021** (see DECISIONS). Measured download sizes (woff2):
+
+| Option | Families | English page | Arabic page |
+|---|---|---|---|
+| A (recommended) | IBM Plex Sans 400/600 + IBM Plex Sans Arabic 400/600 + IBM Plex Mono 400 | 61.5 KB (Plex Sans 46.8 + Mono 14.6) | 103–150 KB (Arabic 88.5 + Mono 14.6 + Plex Sans only if Latin words appear) |
+| B (brief) | Manrope + Inter (variable) + IBM Plex Sans Arabic + Plex Mono | 87.5 KB | ~103 KB + Latin fallback |
+| C | System fonts (today) | 0 KB | 0 KB |
+
+English pages never download the Arabic font: the language link uses a system Arabic font.
+
+### Space, grid, shape, motion
+
+- Space scale (4px base): 4, 8, 12, 16, 24, 32, 48, 64, 96; sections `clamp(48px … 120px)`.
+- Content max 1240px; gutters 16–48px; 12 columns ≥ 900px, 4 below.
+- Radius 2 / 4 / 8px. Shadows: none. Rules: 1px hairline; 1px ink rule to open lists and tables.
+- Motion 150ms / 200ms, `cubic-bezier(0.2,0,0,1)`; zero under `prefers-reduced-motion`. Only colour/underline transitions and a 3px arrow nudge.
+- Touch targets ≥ 44px for buttons and inputs.
+
+### Components (in `base.css`, shown in the preview)
+
+| Component | States |
+|---|---|
+| Primary button (ink) | default, hover (accent), focus (2px ring, 3px offset), active, disabled |
+| Secondary button (outline) | default, hover (sunken fill, ink border), focus, active, disabled |
+| Text link / quiet link / arrow link | default, hover (thicker underline), focus, active; arrow flips in RTL |
+| Site header | wordmark, 4 nav links with `aria-current` underline, CV link, language link, compact theme control; Menu button under 1024px |
+| Honesty labels | anonymized, fictional, practice, illustrative, not run (hollow marker), proposed retest (dashed marker) |
+| Editorial index list | replaces card grids; whole row clickable; focus ring on the row |
+| Figures | sourced numbers only (500+, 750+, 52 / 15 / 0) |
+| Note | context and honesty notes with a start-side rule |
+| Table | ink top rule, sticky head, row hover, numeric columns end-aligned, IDs LTR, scroll region with focus |
+| Inputs, selects, filters | default, hover, focus, disabled, error (`aria-invalid` + message) |
+| Results count + empty state | live region; dashed empty box with recovery hint |
+| Timeline | current item marked with accent |
+| Portrait | max 200px, radius 4px, no ring or shadow |
+| Footer | ink top rule, honesty line |
+
+Loading states: none needed today (all data is bundled at build time). If one is added later it must not delay content.
+
+### Arabic and RTL rules
+
+1. `lang="ar"` switches families to IBM Plex Sans Arabic, raises line-heights and removes all letter-spacing.
+2. Never set Arabic words in the mono font or with letter-spacing: both break letter joining (found and fixed during this phase).
+3. Logical properties only (`margin-inline`, `inset-inline-start`, `border-inline-start`, `text-align: start`).
+4. Direction-bearing glyphs flip (`→` becomes `←`); process diagrams (state transitions, timelines) keep their logical order and are decided per diagram, not mirrored automatically.
+5. IDs, emails, phone numbers stay LTR via `.id` / `<bdi dir="ltr">`.
+6. Numbers stay Western digits; tables keep numeric columns end-aligned in both directions.

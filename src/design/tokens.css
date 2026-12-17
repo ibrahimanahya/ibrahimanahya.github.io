@@ -1,0 +1,161 @@
+/* ==================================================================
+   Design tokens — Phase 03 ("Precision. Reliability. Personality.")
+   Not imported by the app yet. Applied page by page from Phase 04A.
+   Every colour pair used for text is checked in docs/redesign/DESIGN_SYSTEM.md.
+   ================================================================== */
+
+:root {
+  /* ---- Colour: light (default) ---- */
+  --color-bg: #f7f6f2;            /* page */
+  --color-surface: #ffffff;       /* raised areas: tables, menus */
+  --color-sunken: #efede6;        /* quiet bands, code, inputs at rest */
+  --color-text: #17211f;
+  --color-text-muted: #646c68;
+  --color-border: #dadfda;        /* hairlines, decorative only */
+  --color-border-strong: #7a837f; /* input and control outlines (≥ 3:1) */
+  --color-accent: #176b5b;        /* links, focus, small markers */
+  --color-accent-hover: #0f5244;
+  --color-on-accent: #ffffff;
+  --color-ink-button: #17211f;    /* primary button fill */
+  --color-on-ink: #ffffff;
+  --color-focus: #176b5b;
+
+  /* Semantic */
+  --color-success: #1e6b3a;
+  --color-warning: #8a5a00;
+  --color-danger: #b42318;
+  --color-info: #1f5a8a;
+
+  /* Honesty labels */
+  --label-anon-fg: var(--color-accent);
+  --label-fictional-fg: #7a4e00;
+  --label-fictional-bg: #f6ecd6;
+  --label-notrun-fg: var(--color-text);
+  --label-notrun-bg: #ecebe6;
+  --label-illustrative-fg: var(--color-info);
+
+  /* ---- Typography ---- */
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: var(--font-sans);
+  --font-arabic: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --step--1: 0.8125rem;                                  /* 13px metadata */
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);      /* 16–18 body */
+  --step-1: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);  /* 18–20 lead */
+  --step-2: clamp(1.375rem, 1.2rem + 0.9vw, 1.875rem);   /* 22–30 h3 */
+  --step-3: clamp(1.75rem, 1.4rem + 1.8vw, 2.75rem);     /* 28–44 h2 */
+  --step-4: clamp(2rem, 1.45rem + 2.8vw, 3.5rem);        /* 32–56 hero */
+
+  --leading-tight: 1.15;
+  --leading-heading: 1.25;
+  --leading-body: 1.6;
+  --tracking-tight: -0.015em;
+  --measure: 66ch;                 /* paragraph width */
+
+  --weight-regular: 400;
+  --weight-semibold: 600;
+
+  /* ---- Space (4px base) ---- */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-9: 6rem;     /* 96 */
+  --space-section: clamp(3rem, 2rem + 5vw, 7.5rem);
+
+  /* ---- Layout ---- */
+  --content-max: 77.5rem;          /* 1240px */
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
+  --grid-gap: clamp(1rem, 0.6rem + 1.2vw, 1.5rem);
+
+  /* ---- Shape and depth ---- */
+  --radius-1: 2px;
+  --radius-2: 4px;
+  --radius-3: 8px;                 /* largest radius in the system */
+  --rule: 1px solid var(--color-border);
+  --rule-strong: 1px solid var(--color-text);
+
+  /* ---- Motion ---- */
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---- Targets ---- */
+  --target-min: 44px;
+
+  color-scheme: light;
+}
+
+/* ---- Colour: dark (independent palette, not an inversion) ---- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-bg: #111513;
+    --color-surface: #181d1b;
+    --color-sunken: #0c0f0e;
+    --color-text: #e8ece9;
+    --color-text-muted: #a2aba6;
+    --color-border: #2a312e;
+    --color-border-strong: #67716c;
+    --color-accent: #6cc4ac;
+    --color-accent-hover: #8ad6c0;
+    --color-on-accent: #0c1210;
+    --color-ink-button: #e8ece9;
+    --color-on-ink: #111513;
+    --color-focus: #8ad6c0;
+    --color-success: #6fcf8e;
+    --color-warning: #e6b450;
+    --color-danger: #f2877c;
+    --color-info: #7db5e8;
+    --label-fictional-fg: #e6c27a;
+    --label-fictional-bg: #2e2615;
+    --label-notrun-bg: #222826;
+    color-scheme: dark;
+  }
+}
+/* Same values for an explicit choice. Kept in sync by tests/unit/design-tokens.test.ts. */
+:root[data-theme='dark'] {
+  --color-bg: #111513;
+  --color-surface: #181d1b;
+  --color-sunken: #0c0f0e;
+  --color-text: #e8ece9;
+  --color-text-muted: #a2aba6;
+  --color-border: #2a312e;
+  --color-border-strong: #67716c;
+  --color-accent: #6cc4ac;
+  --color-accent-hover: #8ad6c0;
+  --color-on-accent: #0c1210;
+  --color-ink-button: #e8ece9;
+  --color-on-ink: #111513;
+  --color-focus: #8ad6c0;
+  --color-success: #6fcf8e;
+  --color-warning: #e6b450;
+  --color-danger: #f2877c;
+  --color-info: #7db5e8;
+  --label-fictional-fg: #e6c27a;
+  --label-fictional-bg: #2e2615;
+  --label-notrun-bg: #222826;
+  color-scheme: dark;
+}
+
+/* ---- Arabic ---- */
+:root[lang='ar'] {
+  --font-sans: var(--font-arabic);
+  --font-display: var(--font-arabic);
+  --leading-body: 1.85;
+  --leading-heading: 1.4;
+  --leading-tight: 1.3;
+  --tracking-tight: 0;             /* never letter-space Arabic */
+  --measure: 60ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+  }
+}

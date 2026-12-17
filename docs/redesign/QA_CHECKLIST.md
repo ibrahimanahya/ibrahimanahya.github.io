@@ -78,3 +78,15 @@ Status values: Not run · Pass · Fail · Partial · Not applicable. "Baseline" 
 |---|---|
 | Live site serves the same build as `main` | Pass (asset hashes match) |
 | Deploy is manual-only in CI | Verified in `ci.yml` |
+
+## Phase 03 checks (2026-12-17)
+
+| Check | Result |
+|---|---|
+| `npm run typecheck` | Pass |
+| `npm run build` | Pass; CSS bundle hash unchanged (`index-OJEXOA5P.css`), so live styles are untouched. JS changed only by the two removed `aria-label`s. |
+| `npm test` | Pass 26/26 (new: 8 design-token tests) |
+| e2e with wider axe tags (wcag2a/2aa/21a/21aa/22aa) | Pass 25/25 |
+| Preview page: axe (same tags), EN/AR, light/dark, 390 and 1440, three font options | 0 violations; no horizontal overflow |
+| Preview: English page does not download the Arabic font | Pass (after fix) |
+| Arabic rendering in metadata | Found broken letter joining in mono text; fixed (rule D in DESIGN_SYSTEM) |
