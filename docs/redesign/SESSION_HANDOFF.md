@@ -4,7 +4,7 @@ _Last updated: 2026-12-17 (end of Phase 02 work)._
 
 ## Current state
 
-- **Phases 00, 01, 02 approved.** **Current:** 03 — Design system, plan presented, awaiting approval. Hero headline choice (D-016) pending. Latest branch: `redesign/phase-02`.
+- **Phases 00, 01, 02 approved.** **Current:** 03 — Design system, plan presented, awaiting approval. Hero headline H-B approved (D-016). Latest branch: `redesign/phase-02`.
 - **Branch:** `redesign/phase-00` (docs only). `main` is untouched and equals the live site (commit `4f327b4`).
 - **Code changes:** none. Only `docs/redesign/**` was added.
 
@@ -43,7 +43,7 @@ All Phase 00 questions answered (see DECISIONS D-006…D-010). D-011 decided: Do
 
 ## Immediate next steps
 
-1. Wait for Phase 03 plan approval and the hero headline choice.
+1. Wait for Phase 03 plan approval.
 2. Then build tokens + preview on `redesign/phase-03` without restyling the live pages.
 
 ## How to resume in a new session

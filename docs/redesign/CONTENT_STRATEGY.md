@@ -141,7 +141,7 @@ If a larger original becomes available later, the 200 px limit can be lifted.
 
 ## 10. Questions for Ibrahim
 
-Answered 2026-12-17: Q-1 yes (show 500+ defect reports and 750+ tickets verified); Q-2 yes, done with Claude while learning Playwright; Q-3 open to all (Amman on-site, remote, relocation incl. GCC); Q-4 yes, add both as case studies in 05C; Q-5 pending (decision card).
+Answered 2026-12-17: Q-1 yes (show 500+ defect reports and 750+ tickets verified); Q-2 yes, done with Claude while learning Playwright; Q-3 open to all (Amman on-site, remote, relocation incl. GCC); Q-4 yes, add both as case studies in 05C; Q-5 H-B chosen.
 
 
 | # | Question | Why it matters |

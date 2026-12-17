@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 00 | Baseline audit | Approved | Yes (2026-12-17) |
 | 01 | UX strategy | Approved | Yes (2026-12-17) |
-| 02 | Personal branding | Approved (hero choice pending) | Yes (2026-12-17) |
+| 02 | Personal branding | Approved | Yes (2026-12-17) |
 | 03 | Design system | Planning | No |
 | 04A | Navigation and hero | Not started | No |
 | 04B | Selected work | Not started | No |
@@ -40,7 +40,7 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 02 plan approved by Ibrahim. Delivered CONTENT_STRATEGY.md and COPY_DECK.md on `redesign/phase-02`. Five questions (Q-1…Q-5) open.
 
-- 2026-12-17 — Phase 02 approved. Answers: show 500+ / 750+ figures; Playwright used with Claude while learning; open to Amman, remote, relocation; add print and concurrent-payment case studies in 05C. Hero headline pending. Phase 03 plan presented.
+- 2026-12-17 — Phase 02 approved. Answers: show 500+ / 750+ figures; Playwright used with Claude while learning; open to Amman, remote, relocation; add print and concurrent-payment case studies in 05C. Hero headline H-B chosen. Phase 03 plan presented.
 
 ## Last completed task
 
@@ -48,7 +48,7 @@ Phase 02 positioning, hero options, tone, bilingual rules, photography guidance,
 
 ## Next recommended action
 
-Ibrahim approves the Phase 03 plan and picks the hero headline.
+Ibrahim approves the Phase 03 plan.
 
 ## Outstanding issues
 
