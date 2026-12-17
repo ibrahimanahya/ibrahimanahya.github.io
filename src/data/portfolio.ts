@@ -1,0 +1,870 @@
+/**
+ * Single source of truth for the portfolio's editorial content.
+ *
+ * - Every visible string has an English and an Arabic version.
+ * - Asset paths, visibility switches and future projects live here.
+ * - DocuTrail numbers are NOT typed here: they are derived from the CSV files
+ *   in src/data/docutrail.ts.
+ *
+ * Public boundary: no employer, partner or product names, no production
+ * figures, no internal rules, endpoints or ticket keys. Professional stories
+ * are anonymized and generalized. See docs/CONTENT-GUIDE.ar.md.
+ */
+
+export type Lang = 'en' | 'ar';
+export interface L {
+  en: string;
+  ar: string;
+}
+const l = (en: string, ar: string): L => ({ en, ar });
+
+/* ------------------------------------------------------------------ */
+/* Site, assets and visibility                                         */
+/* ------------------------------------------------------------------ */
+
+export const site = {
+  url: 'https://ibrahimanahya.github.io',
+  name: l('Ibrahim Nahya', 'ابراهيم نهيا'),
+  role: l('Software QA Engineer', 'مهندس ضمان جودة البرمجيات'),
+  location: l('Amman, Jordan', 'عمّان، الأردن'),
+  certification: l('ISTQB Certified', 'حاصل على شهادة ISTQB'),
+  description: l(
+    'Software QA Engineer in Amman, Jordan. Manual functional, regression, integration, permissions and Arabic/English localization testing for multi-tenant B2B SaaS.',
+    'مهندس ضمان جودة برمجيات في عمّان، الأردن. اختبار يدوي وظيفي وانحداري وتكاملي واختبار صلاحيات وتوطين عربي/إنجليزي لمنصات SaaS متعددة المستأجرين.',
+  ),
+};
+
+export const assets = {
+  /** Set to a local path such as '/images/portrait.webp' once a portrait is supplied. */
+  portrait: null as string | null,
+  monogram: 'IN',
+  favicon: '/favicon.svg',
+  ogImage: '/og-image.png',
+  cv: {
+    path: '/downloads/Ibrahim-Nahya-QA-Engineer-CV.pdf',
+    fileName: 'Ibrahim-Nahya-QA-Engineer-CV.pdf',
+  },
+  workbook: {
+    path: '/downloads/DocuTrail-QA-Classic.xlsx',
+    fileName: 'DocuTrail-QA-Classic.xlsx',
+  },
+};
+
+export const visibility = {
+  /** Public CV PDF: generated from approved content, text verified (scripts/build_cv_pdf.py). */
+  cvDownload: true,
+  /** Personal production metrics stay off until Ibrahim approves exact wording. */
+  personalMetrics: false,
+  education: true,
+  certificates: true,
+  services: true,
+  /** Personal GitHub projects (links supplied by Ibrahim). */
+  futureProjects: true,
+};
+
+export const contact = {
+  email: 'ibrahim.anahya@gmail.com',
+  phoneDisplay: '+962 78 033 7075',
+  links: [
+    { id: 'email', label: l('Email', 'البريد الإلكتروني'), href: 'mailto:ibrahim.anahya@gmail.com', value: 'ibrahim.anahya@gmail.com' },
+    { id: 'linkedin', label: l('LinkedIn', 'لينكدإن'), href: 'https://www.linkedin.com/in/ibrahim-nahya/', value: 'in/ibrahim-nahya' },
+    { id: 'github', label: l('GitHub', 'غيت هب'), href: 'https://github.com/ibrahimanahya', value: 'ibrahimanahya' },
+    { id: 'whatsapp', label: l('WhatsApp', 'واتساب'), href: 'https://wa.me/962780337075', value: '+962 78 033 7075' },
+    { id: 'phone', label: l('Phone', 'الهاتف'), href: 'tel:+962780337075', value: '+962 78 033 7075' },
+  ],
+};
+
+export interface Project {
+  id: string;
+  title: L;
+  summary: L;
+  tools: string[];
+  href: string | null;
+  /** Shown only when visible is true and href is a real, supplied link. */
+  visible: boolean;
+}
+
+/** Personal practice projects on GitHub. Not production work. */
+export const futureProjects: Project[] = [
+  {
+    id: 'automationexercise-pom',
+    title: l('AutomationExercise POM framework', 'إطار أتمتة AutomationExercise بنمط POM'),
+    summary: l(
+      'Selenium WebDriver framework for a public practice site: signup, login, logout and account deletion, with explicit waits, soft assertions, screenshots and Extent Reports.',
+      'إطار أتمتة بـ Selenium WebDriver لموقع تدريبي عام: التسجيل وتسجيل الدخول والخروج وحذف الحساب، مع انتظار صريح وتأكيدات مرنة ولقطات شاشة وتقارير Extent.',
+    ),
+    tools: ['Java', 'Selenium WebDriver', 'TestNG', 'Maven', 'Page Object Model'],
+    href: 'https://github.com/ibrahimanahya/AutomationExercise-POM-Framework',
+    visible: true,
+  },
+  {
+    id: 'selenium-testng',
+    title: l('Selenium and TestNG practice project', 'مشروع تدريبي بـ Selenium وTestNG'),
+    summary: l(
+      'Registration and login tests with reusable base classes, TestNG assertions and screenshots during runs.',
+      'اختبارات التسجيل وتسجيل الدخول مع أصناف أساسية قابلة لإعادة الاستخدام وتأكيدات TestNG ولقطات شاشة أثناء التشغيل.',
+    ),
+    tools: ['Java', 'Selenium WebDriver', 'TestNG', 'Maven', 'Page Object Model'],
+    href: 'https://github.com/ibrahimanahya/QA-Automation-Selenium-Testng',
+    visible: true,
+  },
+  {
+    id: 'postman-api',
+    title: l('Postman API testing project', 'مشروع اختبار API باستخدام Postman'),
+    summary: l(
+      'A login API collection with request chaining and environment variables, run with Newman, built in Jenkins with an HTML report and a Slack notification.',
+      'مجموعة طلبات لواجهة تسجيل الدخول مع ربط الطلبات ومتغيرات البيئة، تُشغَّل بـ Newman وتُبنى في Jenkins مع تقرير HTML وإشعار Slack.',
+    ),
+    tools: ['Postman', 'Newman', 'Jenkins', 'Slack'],
+    href: 'https://github.com/ibrahimanahya/Postman-API-Testing-Automation',
+    visible: true,
+  },
+  {
+    id: 'bug-reports',
+    title: l('Manual bug report practice', 'تدريب على كتابة تقارير الأخطاء'),
+    summary: l(
+      'Sample bug reports from manual testing practice on a public chat feature: steps, expected and actual results, severity and priority.',
+      'تقارير أخطاء نموذجية من تدريب على الاختبار اليدوي لميزة دردشة عامة: الخطوات، النتائج المتوقعة والفعلية، الخطورة والأولوية.',
+    ),
+    tools: ['Excel'],
+    href: 'https://github.com/ibrahimanahya/QA-Bug-Reports',
+    visible: true,
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Interface strings                                                   */
+/* ------------------------------------------------------------------ */
+
+export const ui = {
+  skip: l('Skip to content', 'تخطَّ إلى المحتوى'),
+  nav: {
+    work: l('Work', 'الأعمال'),
+    experience: l('Experience', 'الخبرة'),
+    skills: l('Skills', 'المهارات'),
+    contact: l('Contact', 'التواصل'),
+    menu: l('Menu', 'القائمة'),
+    close: l('Close menu', 'إغلاق القائمة'),
+    primary: l('Main navigation', 'التنقل الرئيسي'),
+    home: l('Ibrahim Nahya, home', 'ابراهيم نهيا، الصفحة الرئيسية'),
+  },
+  lang: {
+    switchTo: l('العربية', 'English'),
+    switchLabel: l('Switch to Arabic', 'التبديل إلى الإنجليزية'),
+  },
+  theme: {
+    label: l('Theme', 'المظهر'),
+    system: l('System', 'النظام'),
+    light: l('Light', 'فاتح'),
+    dark: l('Dark', 'داكن'),
+  },
+  hero: {
+    line: l(
+      'I test what happens when a payment goes through, a sync stops halfway, or a tenant’s permissions change.',
+      'أختبر ما يحدث عندما تمر عملية دفع، أو تتوقف مزامنة في منتصفها، أو تتغير صلاحيات أحد المستأجرين.',
+    ),
+    viewWork: l('View QA Work', 'شاهد أعمال الاختبار'),
+    contact: l('Contact', 'تواصل معي'),
+    downloadCv: l('Download CV', 'تحميل السيرة الذاتية'),
+    audience: l(
+      'Open to QA roles with GCC and remote teams, and to freelance test work.',
+      'متاح لوظائف ضمان الجودة مع فرق خليجية وفرق عن بُعد، ولمشاريع اختبار مستقلة.',
+    ),
+  },
+  panel: {
+    title: l('Test case from DocuTrail', 'حالة اختبار من DocuTrail'),
+    note: l(
+      'Design sample from a fictional project. Not executed.',
+      'نموذج تصميم من مشروع وهمي. لم يُنفَّذ.',
+    ),
+    open: l('Open in the test explorer', 'افتحها في مستكشف الحالات'),
+  },
+  fields: {
+    id: l('ID', 'المعرّف'),
+    category: l('Category', 'الفئة'),
+    requirement: l('Requirement', 'المتطلب'),
+    module: l('Module', 'الوحدة'),
+    priority: l('Priority', 'الأولوية'),
+    execution: l('Execution', 'التنفيذ'),
+    preconditions: l('Preconditions / test data', 'الشروط المسبقة / بيانات الاختبار'),
+    steps: l('Steps', 'الخطوات'),
+    expected: l('Expected result', 'النتيجة المتوقعة'),
+    actual: l('Actual result', 'النتيجة الفعلية'),
+    notes: l('Bug ID / notes', 'رقم الخلل / ملاحظات'),
+    empty: l('Empty: not executed', 'فارغ: لم يُنفَّذ'),
+    severity: l('Severity', 'الخطورة'),
+    linkedCases: l('Linked cases', 'الحالات المرتبطة'),
+    coverage: l('Design linkage', 'الربط في التصميم'),
+  },
+  status: {
+    notRun: l('Not Run', 'لم يُنفَّذ'),
+    illustrative: l('Illustrative', 'توضيحي'),
+    template: l('Template', 'قالب'),
+    fictional: l('Fictional project', 'مشروع وهمي'),
+    anonymized: l('Anonymized professional work', 'عمل مهني مُجهَّل'),
+  },
+  sourceLanguageNote: l(
+    'Test data is written in English, as in the source workbook.',
+    'بيانات الاختبار مكتوبة بالإنجليزية كما في ملف المصدر.',
+  ),
+  notFound: {
+    title: l('Page not found', 'الصفحة غير موجودة'),
+    body: l('This link does not match any page.', 'هذا الرابط لا يطابق أي صفحة.'),
+    home: l('Back to home', 'العودة إلى الرئيسية'),
+  },
+  back: l('Back', 'رجوع'),
+  backToDocutrail: l('Back to DocuTrail', 'العودة إلى DocuTrail'),
+  backToWork: l('Back to work', 'العودة إلى الأعمال'),
+  readStory: l('Read the story', 'اقرأ القصة'),
+  footer: l(
+    'Built with React, TypeScript and Vite. No tracking, no backend.',
+    'مبني بـ React وTypeScript وVite. بلا تتبع وبلا خادم.',
+  ),
+};
+
+/* ------------------------------------------------------------------ */
+/* Home sections                                                       */
+/* ------------------------------------------------------------------ */
+
+export const featuredCaseId = 'TC-021';
+
+export const sections = {
+  work: {
+    title: l('Work', 'الأعمال'),
+    intro: l(
+      'Real problems from my current role, anonymized, followed by a fictional test design project you can explore in full.',
+      'مشكلات حقيقية من عملي الحالي بعد إخفاء التفاصيل، يليها مشروع تصميم اختبارات وهمي يمكنك استكشافه كاملًا.',
+    ),
+    professional: l('Professional stories', 'قصص من العمل'),
+    professionalNote: l(
+      'Anonymized and generalized. No employer, product or customer details, and no internal figures.',
+      'مُجهَّلة ومعمَّمة. بلا أسماء جهات عمل أو منتجات أو عملاء، وبلا أرقام داخلية.',
+    ),
+    more: l('More stories', 'قصص أخرى'),
+    designProject: l('Test design project', 'مشروع تصميم اختبارات'),
+    personalProjects: l('Personal projects', 'مشاريع شخصية'),
+    personalNote: l('Practice projects on GitHub, built outside paid work.', 'مشاريع تدريبية على GitHub، خارج العمل المدفوع.'),
+    viewCode: l('View on GitHub', 'عرض على GitHub'),
+  },
+  experience: { title: l('Experience', 'الخبرة') },
+  skills: { title: l('Skills', 'المهارات') },
+  education: { title: l('Education', 'التعليم') },
+  certificates: { title: l('Certificates and training', 'الشهادات والتدريب') },
+  languages: { title: l('Languages', 'اللغات') },
+  services: {
+    title: l('Freelance QA services', 'خدمات اختبار مستقلة'),
+    intro: l(
+      'For startups and product teams that need a careful second look before a release.',
+      'للشركات الناشئة وفرق المنتجات التي تحتاج مراجعة دقيقة قبل الإطلاق.',
+    ),
+  },
+  ai: {
+    title: l('How I use AI in QA', 'كيف أستخدم الذكاء الاصطناعي في الاختبار'),
+    more: l('See the full workflow', 'شاهد سير العمل كاملًا'),
+  },
+  contact: {
+    title: l('Contact', 'التواصل'),
+    intro: l(
+      'The fastest way to reach me is email or WhatsApp. I reply in Arabic or English.',
+      'أسرع طريقة للتواصل هي البريد الإلكتروني أو واتساب. أرد بالعربية أو الإنجليزية.',
+    ),
+  },
+};
+
+/* ------------------------------------------------------------------ */
+/* Professional stories (anonymized)                                   */
+/* ------------------------------------------------------------------ */
+
+export interface Story {
+  slug: string;
+  featured: boolean;
+  title: L;
+  area: L;
+  risk: L;
+  role: L;
+  observed: L[];
+  approach: L[];
+  /** Verification that actually happened, as stated in approved material. */
+  completedVerification: L[];
+  /** Retest steps that were planned or requested. Not claimed as done. */
+  proposedRetest: L[];
+  attribution?: L;
+}
+
+export const stories: Story[] = [
+  {
+    slug: 'payment-disabled-service',
+    featured: true,
+    title: l('Payment taken for a disabled service', 'دفع مقابل خدمة موقوفة'),
+    area: l('Billing and credits · Decision table testing', 'الفوترة والرصيد · اختبار جداول القرار'),
+    risk: l(
+      'A tenant could pay for credits of a service that was switched off for them and receive nothing.',
+      'قد يدفع المستأجر ثمن رصيد لخدمة موقوفة عنه ولا يحصل على شيء.',
+    ),
+    role: l(
+      'I found this issue. I built the negative scenario from the acceptance criteria, ran it on staging, reported it and prepared the retest plan.',
+      'أنا من اكتشف هذه المشكلة. بنيت السيناريو السلبي من معايير القبول، ونفذته على بيئة الاختبار، وأبلغت عنه، وجهزت خطة إعادة الاختبار.',
+    ),
+    observed: [
+      l(
+        'With the service switched off, the purchase still reached payment and confirmed it. The credit balance did not change.',
+        'مع إيقاف الخدمة، وصلت عملية الشراء إلى الدفع وأكدته، ولم يتغير رصيد الحساب.',
+      ),
+      l(
+        'A second paid service showed the same pattern, and the credits were still missing after the service was switched back on.',
+        'ظهر النمط نفسه في خدمة مدفوعة ثانية، وبقي الرصيد ناقصًا حتى بعد إعادة تفعيل الخدمة.',
+      ),
+      l(
+        'Both symptoms pointed to one missing check before payment, so I reported them as one defect that cited the acceptance criteria.',
+        'أشار العَرَضان إلى فحص واحد مفقود قبل الدفع، فأبلغت عنهما كخلل واحد يستند إلى معايير القبول.',
+      ),
+    ],
+    approach: [
+      l('Decision table: service state × purchase path.', 'جدول قرار: حالة الخدمة × مسار الشراء.'),
+      l('Money paths treated as the highest risk: money must never move without delivery.', 'مسارات المال لها أعلى أولوية: لا يجوز أن يتحرك المال دون تسليم الخدمة.'),
+    ],
+    completedVerification: [],
+    proposedRetest: [
+      l('Service off: purchase refused before payment.', 'الخدمة موقوفة: يُرفض الشراء قبل الدفع.'),
+      l('Service on: purchase succeeds and credits are added.', 'الخدمة مفعّلة: ينجح الشراء ويُضاف الرصيد.'),
+      l('Repeat for every paid service.', 'التكرار لكل خدمة مدفوعة.'),
+    ],
+  },
+  {
+    slug: 'bulk-splitting-ownership',
+    featured: true,
+    title: l('Bulk splitting and document ownership', 'التقسيم التلقائي وملكية المستندات'),
+    area: l('Bulk processing · Boundary and state testing', 'المعالجة المجمّعة · اختبار الحدود والحالات'),
+    risk: l(
+      'In large uploads, a document page could end up attached to the wrong person, or files could fail without a clear status.',
+      'في الرفع المجمّع الكبير، قد تُربط صفحة مستند بالشخص الخطأ، أو تفشل ملفات دون حالة واضحة.',
+    ),
+    role: l(
+      'I found the splitting and page ownership issues. I designed boundary and bulk scenarios, ran them on staging and reported each problem as its own defect.',
+      'أنا من اكتشف مشكلتَي التقسيم وملكية الصفحات. صممت سيناريوهات الحدود والرفع المجمّع، ونفذتها على بيئة الاختبار، وأبلغت عن كل مشكلة كخلل مستقل.',
+    ),
+    observed: [
+      l(
+        'Splitting a group while viewing its last page left the records table unable to load, because that page no longer existed.',
+        'تقسيم مجموعة أثناء عرض صفحتها الأخيرة جعل جدول السجلات يفشل في التحميل، لأن تلك الصفحة لم تعد موجودة.',
+      ),
+      l(
+        'When an owner record moved to the next group, its supplementary page stayed in the first group’s review queue and could be linked across groups.',
+        'عندما انتقل السجل المالك إلى المجموعة التالية، بقيت صفحته الإضافية في قائمة مراجعة المجموعة الأولى وأمكن ربطها عبر المجموعات.',
+      ),
+      l(
+        'Temporary processing conflicts in large uploads were treated as final failures, and a failed extraction could leave a record loading forever.',
+        'عوملت التعارضات المؤقتة في الرفع الكبير كإخفاق نهائي، وقد يبقى السجل في حالة تحميل دائمة عند فشل استخراج البيانات.',
+      ),
+      l(
+        'From my UI evidence, the developer confirmed the page ownership cause was on the backend.',
+        'بناءً على الأدلة التي جمعتها من الواجهة، أكد المطوّر أن سبب مشكلة ملكية الصفحات في الخادم.',
+      ),
+    ],
+    approach: [
+      l('Boundary values below, at and above the group limit, and around twice the limit.', 'قيم حدّية تحت حد المجموعة وعنده وفوقه، وعند ضعفه تقريبًا.'),
+      l('Mixed uploads where the page count differs from the record count.', 'رفع مختلط يختلف فيه عدد الصفحات عن عدد السجلات.'),
+      l('UI state, such as the current table page, treated as part of the test.', 'حالة الواجهة، مثل صفحة الجدول الحالية، جزء من الاختبار.'),
+    ],
+    completedVerification: [],
+    proposedRetest: [
+      l('Re-run the same upload set at the group boundary.', 'إعادة تشغيل مجموعة الرفع نفسها عند حد المجموعة.'),
+      l('Pages appear inside their owner’s group, and review lists show only the current group.', 'تظهر الصفحات داخل مجموعة مالكها، وتعرض قوائم المراجعة المجموعة الحالية فقط.'),
+      l('Splitting from the last page loads a valid page.', 'التقسيم من الصفحة الأخيرة يفتح صفحة صالحة.'),
+    ],
+  },
+  {
+    slug: 'partial-external-sync',
+    featured: true,
+    title: l('Partial external synchronization', 'مزامنة خارجية ناقصة'),
+    area: l('External integration · State transition testing', 'التكامل الخارجي · اختبار انتقال الحالات'),
+    risk: l(
+      'The platform and an external registration system could disagree about a record, so customers retry actions or wait for missing invoice data.',
+      'قد تختلف المنصة ونظام تسجيل خارجي حول السجل نفسه، فيعيد العملاء المحاولة أو ينتظرون بيانات فاتورة ناقصة.',
+    ),
+    role: l(
+      'I tested and retested integration flows on staging, checked behavior in production through the UI, and wrote the defect reports with the expected behavior.',
+      'اختبرت مسارات التكامل وأعدت اختبارها على بيئة الاختبار، وتحققت من السلوك في بيئة الإنتاج عبر الواجهة، وكتبت تقارير الأخطاء مع السلوك المتوقع.',
+    ),
+    observed: [
+      l(
+        'Manual sync updated the status but not the invoice data, so the invoice action appeared only after the later automatic sync. I observed this independently; others on the team reported it too.',
+        'حدّثت المزامنة اليدوية الحالة دون بيانات الفاتورة، فلم يظهر إجراء الفاتورة إلا بعد المزامنة التلقائية اللاحقة. لاحظت ذلك بشكل مستقل، وأبلغ عنه آخرون في الفريق أيضًا.',
+      ),
+      l(
+        'I found that re-sending a group after it was deleted on the external side failed on the first attempt and worked on the second. The team’s explanation was that the old, deleted reference was being reused.',
+        'اكتشفت أن إعادة إرسال مجموعة بعد حذفها في النظام الخارجي تفشل في المحاولة الأولى وتنجح في الثانية. وكان تفسير الفريق أن المرجع القديم المحذوف يُعاد استخدامه.',
+      ),
+    ],
+    approach: [
+      l('Each entity modeled as a state machine: not sent, sent, accepted, deleted on one side or both, re-sent.', 'نمذجة كل كيان كآلة حالات: غير مرسل، مرسل، مقبول، محذوف من طرف أو من الطرفين، أُعيد إرساله.'),
+      l('Focus on transitions that happen outside our system or out of order.', 'التركيز على الانتقالات التي تحدث خارج نظامنا أو بترتيب غير متوقع.'),
+    ],
+    completedVerification: [
+      l(
+        'Retest of a fixed ticket: the reset and the change of filing details now worked, but sending the group after that change still failed. I confirmed the retry did not create a duplicate record.',
+        'إعادة اختبار لتذكرة تم إصلاحها: أصبحت إعادة الضبط وتغيير بيانات التسجيل تعملان، لكن إرسال المجموعة بعد التغيير ظل يفشل. وتأكدت أن إعادة المحاولة لم تُنشئ سجلًا مكررًا.',
+      ),
+    ],
+    proposedRetest: [
+      l('Delete on the external side, then act in the platform: the first attempt succeeds.', 'الحذف في النظام الخارجي ثم التنفيذ في المنصة: تنجح المحاولة الأولى.'),
+      l('Manual sync brings the invoice data with the status.', 'المزامنة اليدوية تجلب بيانات الفاتورة مع الحالة.'),
+      l('No duplicates and no orphan records; neighboring transitions as regression.', 'لا تكرار ولا سجلات يتيمة، مع اختبار انحداري للانتقالات المجاورة.'),
+    ],
+    attribution: l(
+      'Root-cause explanations come from the development team. I did not implement any fix.',
+      'تفسيرات السبب الجذري من فريق التطوير. لم أنفّذ أي إصلاح بنفسي.',
+    ),
+  },
+  {
+    slug: 'tenant-validation',
+    featured: false,
+    title: l('Tenant validation across tenants', 'التحقق من البيانات عبر المستأجرين'),
+    area: l('Tenant administration · Equivalence partitioning', 'إدارة المستأجرين · تقسيم فئات التكافؤ'),
+    risk: l(
+      'Duplicate identifiers across tenants and silently changed values make login and support unpredictable.',
+      'تكرار المعرّفات بين المستأجرين وتغيير القيم بصمت يجعلان تسجيل الدخول والدعم غير متوقَّعين.',
+    ),
+    role: l(
+      'I set up two test tenants, designed cross-tenant and input-class tests, and reported frontend and backend parts as separate defects.',
+      'أعددت مستأجرَين للاختبار، وصممت اختبارات عبر المستأجرين وفئات الإدخال، وأبلغت عن أجزاء الواجهة والخادم كأخطاء منفصلة.',
+    ),
+    observed: [
+      l('Editing a user in one tenant to another tenant’s email was accepted.', 'قُبل تعديل بريد مستخدم في مستأجر ليطابق بريد مستخدم في مستأجر آخر.'),
+      l('Non-Latin identity values were accepted, and one email was silently converted instead of rejected.', 'قُبلت قيم هوية بأحرف غير لاتينية، وحُوِّل بريد إلكتروني بصمت بدل رفضه.'),
+      l('An admin limit field rejected 0, the value needed to block a feature.', 'رفض حقل الحد الإداري القيمة 0، وهي القيمة اللازمة لإيقاف ميزة.'),
+    ],
+    approach: [
+      l('Two tenants, because one tenant cannot reveal cross-tenant gaps.', 'مستأجران، لأن مستأجرًا واحدًا لا يكشف الثغرات بين المستأجرين.'),
+      l('Input classes: Latin, Arabic, mixed. Create and edit tested separately.', 'فئات الإدخال: لاتيني، عربي، مختلط. والإنشاء والتعديل كلٌّ على حدة.'),
+    ],
+    completedVerification: [],
+    proposedRetest: [
+      l('Each input class on create and edit, in both tenants and for both admin levels.', 'كل فئة إدخال عند الإنشاء والتعديل، في المستأجرَين ولمستويَي الإدارة.'),
+    ],
+  },
+  {
+    slug: 'localization-name-parsing',
+    featured: false,
+    title: l('Localization and name parsing', 'التوطين وتقسيم الأسماء'),
+    area: l('Localization · Data quality', 'التوطين · جودة البيانات'),
+    risk: l(
+      'Wrong name fields or wrong-language documents lead to rejections by external platforms and manual corrections.',
+      'حقول الأسماء الخاطئة أو المستندات بلغة غير صحيحة تؤدي إلى رفض من منصات خارجية وتصحيحات يدوية.',
+    ),
+    role: l(
+      'I found the name parsing issues. I tested extracted identity data across naming conventions and UI and report languages.',
+      'أنا من اكتشف مشكلات تقسيم الأسماء. اختبرت بيانات الهوية المستخرجة عبر أنماط تسمية مختلفة ولغات الواجهة والتقارير.',
+    ),
+    observed: [
+      l('For some naming conventions, middle names and particles landed in the wrong field.', 'في بعض أنماط التسمية، وُضعت الأسماء الوسطى وأدوات النسب في الحقل الخطأ.'),
+      l('Some names, places and statuses stayed in English while the UI or printed report was in Arabic.', 'بقيت بعض الأسماء والأماكن والحالات بالإنجليزية بينما الواجهة أو التقرير المطبوع بالعربية.'),
+      l('A long official country name was not matched to its short form in reference data.', 'لم يُطابَق الاسم الرسمي الطويل لدولة مع اسمها المختصر في البيانات المرجعية.'),
+    ],
+    approach: [
+      l('Test data partitioned by rule, such as naming convention, not by country list.', 'تقسيم بيانات الاختبار حسب القاعدة، مثل نمط التسمية، لا حسب قائمة الدول.'),
+      l('Every screen and report checked in Arabic and English.', 'فحص كل شاشة وتقرير بالعربية والإنجليزية.'),
+    ],
+    completedVerification: [],
+    proposedRetest: [
+      l('Re-run the same document set per pattern and check every name field in UI, exports and print, in both languages.', 'إعادة تشغيل مجموعة المستندات نفسها لكل نمط وفحص كل حقل اسم في الواجهة والتصدير والطباعة باللغتين.'),
+    ],
+  },
+];
+
+export const storyLabels = {
+  risk: l('Risk', 'الخطر'),
+  role: l('My role', 'دوري'),
+  observed: l('What I observed', 'ما لاحظته'),
+  approach: l('How I tested it', 'كيف اختبرته'),
+  completed: l('Completed verification', 'تحقق تم تنفيذه'),
+  proposed: l('Proposed retest', 'إعادة اختبار مقترحة'),
+  proposedNote: l('Planned steps, not claimed as completed.', 'خطوات مخطط لها، لا يُدَّعى أنها نُفذت.'),
+};
+
+/* ------------------------------------------------------------------ */
+/* Experience, skills, education                                       */
+/* ------------------------------------------------------------------ */
+
+export const experience = [
+  {
+    id: 'qa-engineer',
+    title: l('QA Engineer', 'مهندس ضمان جودة'),
+    org: l('B2B SaaS company (name withheld)', 'شركة برمجيات B2B (الاسم محجوب)'),
+    location: l('Amman, Jordan', 'عمّان، الأردن'),
+    dates: l('Jul 2026 – Present', 'تموز 2026 – حتى الآن'),
+    current: true,
+    bullets: [
+      l('Sole QA engineer for multi-tenant B2B SaaS products, from requirements review to release readiness input.', 'مهندس ضمان الجودة الوحيد لمنتجات SaaS متعددة المستأجرين، من مراجعة المتطلبات حتى المساهمة في قرار جاهزية الإطلاق.'),
+      l('Functional, regression, integration, permissions and Arabic/English localization testing on staging, plus production validation.', 'اختبار وظيفي وانحداري وتكاملي واختبار صلاحيات وتوطين عربي/إنجليزي على بيئة الاختبار، مع التحقق في بيئة الإنتاج.'),
+      l('Works in Scrum, directly with developers and the CEO. Separates frontend and backend failures with Chrome DevTools.', 'العمل ضمن Scrum مباشرة مع المطورين والرئيس التنفيذي، وفصل أخطاء الواجهة عن أخطاء الخادم باستخدام Chrome DevTools.'),
+      l('Writes bilingual Jira defects with steps, expected and actual results, severity and priority.', 'كتابة تقارير أخطاء ثنائية اللغة في Jira بخطوات ونتائج متوقعة وفعلية وخطورة وأولوية.'),
+      l('Uses Claude and ChatGPT to draft test cases and defect reports, always reviewed and approved by me.', 'استخدام Claude وChatGPT لصياغة مسودات حالات الاختبار وتقارير الأخطاء، مع مراجعتي وموافقتي دائمًا.'),
+      l('Completed mentoring of a QA intern through a structured weekly training plan.', 'أتممت توجيه متدرب في ضمان الجودة وفق خطة تدريب أسبوعية منظمة.'),
+    ],
+  },
+  {
+    id: 'qa-trainee',
+    title: l('QA Trainee', 'متدرب ضمان جودة'),
+    org: l('University training center', 'مركز تدريب جامعي'),
+    location: l('Amman, Jordan', 'عمّان، الأردن'),
+    dates: l('Oct 2025 – Jan 2026', 'تشرين الأول 2025 – كانون الثاني 2026'),
+    current: false,
+    bullets: [
+      l('Executed manual test cases for a live web app across functional, regression and integration cycles.', 'نفذت حالات اختبار يدوية لتطبيق ويب فعلي عبر دورات وظيفية وانحدارية وتكاملية.'),
+      l('Basic API checks in Postman.', 'فحوصات API أساسية باستخدام Postman.'),
+      l('Training exercise: Selenium WebDriver scripts in Java with the Page Object Model for login flows.', 'تمرين تدريبي: سكربتات Selenium WebDriver بلغة Java بنمط Page Object Model لمسارات تسجيل الدخول.'),
+    ],
+  },
+];
+
+export interface SkillGroup {
+  id: string;
+  title: L;
+  note?: L;
+  items: L[];
+}
+
+export const skillGroups: SkillGroup[] = [
+  {
+    id: 'core',
+    title: l('Core testing', 'الاختبار الأساسي'),
+    items: [
+      l('Functional testing', 'الاختبار الوظيفي'),
+      l('Regression testing', 'الاختبار الانحداري'),
+      l('Integration testing', 'اختبار التكامل'),
+      l('Permissions and tenant isolation', 'الصلاحيات وعزل المستأجرين'),
+      l('Localization and RTL', 'التوطين والاتجاه من اليمين لليسار'),
+      l('Test design: EP, BVA, decision tables, state transitions', 'تصميم الاختبارات: فئات التكافؤ، القيم الحدية، جداول القرار، انتقال الحالات'),
+      l('Requirements traceability', 'تتبع المتطلبات'),
+    ],
+  },
+  {
+    id: 'tools',
+    title: l('Daily tools', 'أدوات يومية'),
+    items: [l('Jira', 'Jira'), l('Google Sheets', 'Google Sheets'), l('Chrome DevTools', 'Chrome DevTools'), l('Brave', 'Brave')],
+  },
+  {
+    id: 'training',
+    title: l('Personal projects and training', 'مشاريع شخصية وتدريب'),
+    note: l('Not used in production work.', 'لم تُستخدم في عمل إنتاجي.'),
+    items: [
+      l('Selenium WebDriver with Java, TestNG and Maven (personal projects)', 'Selenium WebDriver مع Java وTestNG وMaven (مشاريع شخصية)'),
+      l('Postman and Newman API checks (personal project and training)', 'فحوصات API باستخدام Postman وNewman (مشروع شخصي وتدريب)'),
+      l('SQL (self-study)', 'SQL (تعلم ذاتي)'),
+      l('Performance testing (introductory)', 'اختبار الأداء (مستوى تمهيدي)'),
+      l('Mobile testing (introductory exposure)', 'اختبار تطبيقات الجوال (اطلاع تمهيدي)'),
+    ],
+  },
+  {
+    id: 'learning',
+    title: l('Currently learning', 'أتعلمها حاليًا'),
+    items: [l('TypeScript', 'TypeScript'), l('Playwright', 'Playwright'), l('n8n', 'n8n')],
+  },
+  {
+    id: 'ai',
+    title: l('AI-assisted documentation', 'التوثيق بمساعدة الذكاء الاصطناعي'),
+    note: l('Drafting support under my review.', 'دعم في الصياغة تحت مراجعتي.'),
+    items: [l('Claude', 'Claude'), l('ChatGPT', 'ChatGPT')],
+  },
+];
+
+export const education = [
+  {
+    id: 'ba',
+    degree: l('B.A. in Sports Management and Training', 'بكالوريوس في الإدارة والتدريب الرياضي'),
+    school: l('The Hashemite University', 'الجامعة الهاشمية'),
+    dates: l('2018 – 2022', '2018 – 2022'),
+  },
+];
+
+export const certificates = [
+  {
+    id: 'istqb',
+    title: l('ISTQB Certified Tester – Foundation Level (CTFL 4.0.1)', 'ISTQB مختبِر معتمد – المستوى التأسيسي (CTFL 4.0.1)'),
+    date: l('Feb 2026', 'شباط 2026'),
+    inProgress: false,
+  },
+  {
+    id: 'field-training',
+    title: l('QA field training', 'تدريب ميداني في ضمان الجودة'),
+    date: l('Apr 2026', 'نيسان 2026'),
+    inProgress: false,
+  },
+  {
+    id: 'manual-selenium',
+    title: l('Manual Software Testing; Automation Testing with Selenium (course)', 'اختبار البرمجيات اليدوي؛ الاختبار الآلي بـ Selenium (دورة)'),
+    date: l('Dec 2025', 'كانون الأول 2025'),
+    inProgress: false,
+  },
+  {
+    id: 'ai-automation',
+    title: l('QA Automation with AI: Playwright, n8n', 'أتمتة الاختبار بالذكاء الاصطناعي: Playwright وn8n'),
+    date: l('In progress', 'قيد الدراسة'),
+    inProgress: true,
+  },
+];
+
+export const languages = [
+  { id: 'ar', name: l('Arabic', 'العربية'), level: l('Native', 'اللغة الأم') },
+  { id: 'en', name: l('English', 'الإنجليزية'), level: l('Professional working proficiency', 'كفاءة مهنية في العمل') },
+];
+
+export const services = [
+  {
+    id: 'manual',
+    title: l('Manual test design and execution', 'تصميم وتنفيذ الاختبارات اليدوية'),
+    body: l('Test cases traced to your requirements, run in the UI with evidence for every result.', 'حالات اختبار مرتبطة بمتطلباتك، تُنفذ عبر الواجهة مع دليل لكل نتيجة.'),
+  },
+  {
+    id: 'release',
+    title: l('Regression before a release', 'اختبار انحداري قبل الإطلاق'),
+    body: l('A focused pass over the flows that cost you most when they break: payments, permissions, data sync.', 'مراجعة مركّزة للمسارات الأكثر كلفة عند تعطلها: الدفع، الصلاحيات، مزامنة البيانات.'),
+  },
+  {
+    id: 'l10n',
+    title: l('Arabic and RTL testing', 'اختبار العربية والاتجاه من اليمين لليسار'),
+    body: l('Layout direction, translated data, Arabic input and printed reports checked by a native speaker.', 'اتجاه التخطيط، البيانات المترجمة، الإدخال العربي والتقارير المطبوعة يفحصها متحدث أصلي.'),
+  },
+  {
+    id: 'docs',
+    title: l('QA documentation', 'توثيق ضمان الجودة'),
+    body: l('Test plans, traceability matrices and clear bug reports your developers can act on.', 'خطط اختبار ومصفوفات تتبع وتقارير أخطاء واضحة يستطيع مطوروك العمل بها.'),
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* AI-assisted workflow (summary of ai-assisted-qa/workflow.md)        */
+/* ------------------------------------------------------------------ */
+
+export const aiWorkflow = {
+  title: l('AI-assisted QA, with a human in charge', 'اختبار بمساعدة الذكاء الاصطناعي، والقرار للإنسان'),
+  intro: l(
+    'Claude and ChatGPT help me draft documentation. They do not run tests, decide results or post anything. Every final decision is mine.',
+    'يساعدني Claude وChatGPT في صياغة الوثائق. لا يشغّلان الاختبارات ولا يقرران النتائج ولا ينشران شيئًا. كل قرار نهائي يعود لي.',
+  ),
+  steps: [
+    { ai: l('Lists rules, fields, limits, roles and affected features from the requirement.', 'يستخرج القواعد والحقول والحدود والأدوار والميزات المتأثرة من المتطلب.'), me: l('I check the list against the story and my product knowledge.', 'أراجع القائمة مقابل القصة ومعرفتي بالمنتج.'), title: l('Requirement analysis', 'تحليل المتطلب') },
+    { ai: l('Drafts up to 7 numbered clarification questions before any test file exists.', 'يصوغ حتى 7 أسئلة توضيحية مرقّمة قبل إنشاء أي ملف اختبار.'), me: l('I choose which questions go to the product owner and get the answers.', 'أختار الأسئلة التي تذهب لمالك المنتج وأحصل على الإجابات.'), title: l('Clarification questions', 'أسئلة التوضيح') },
+    { ai: l('Derives test data from the requirement, such as N-1 / N / N+1 boundaries.', 'يشتق بيانات الاختبار من المتطلب، مثل الحدود N-1 / N / N+1.'), me: l('I reject random or vague data and supply real staging records when needed.', 'أرفض البيانات العشوائية أو المبهمة وأوفر سجلات حقيقية من بيئة الاختبار عند الحاجة.'), title: l('Test data', 'بيانات الاختبار') },
+    { ai: l('Drafts test cases mapped to requirements and grouped by category.', 'يصوغ حالات اختبار مرتبطة بالمتطلبات ومصنفة حسب الفئة.'), me: l('I remove duplicates, fix expected results and add cases from risk knowledge.', 'أحذف المكرر وأصحح النتائج المتوقعة وأضيف حالات من معرفتي بالمخاطر.'), title: l('Draft and human review', 'المسودة والمراجعة البشرية') },
+    { ai: l('Nothing. Execution is manual.', 'لا شيء. التنفيذ يدوي.'), me: l('I run every test in the UI and collect evidence.', 'أنفذ كل اختبار عبر الواجهة وأجمع الأدلة.'), title: l('Manual execution', 'التنفيذ اليدوي') },
+    { ai: l('Classifies results only from the evidence I give. Weak evidence stays Not Run.', 'يصنف النتائج بناءً على الأدلة التي أقدمها فقط. الدليل الضعيف يبقى "لم يُنفَّذ".'), me: l('I confirm every final status.', 'أؤكد كل حالة نهائية.'), title: l('Evidence review', 'مراجعة الأدلة') },
+    { ai: l('Drafts the bug report: bilingual title, steps, expected and actual, severity with a reason.', 'يصوغ تقرير الخلل: عنوان ثنائي اللغة، خطوات، متوقع وفعلي، وخطورة مع السبب.'), me: l('I correct facts, choose the assignee and links.', 'أصحح الوقائع وأختار المسؤول والروابط.'), title: l('Bug draft', 'مسودة الخلل') },
+    { ai: l('Creates the Jira issue only after I approve the exact text.', 'لا يُنشئ تذكرة Jira إلا بعد موافقتي على النص بالضبط.'), me: l('I approve, and I write Jira comments myself.', 'أوافق، وأكتب تعليقات Jira بنفسي.'), title: l('Human approval before Jira', 'موافقة بشرية قبل Jira') },
+    { ai: l('Drafts retest notes and regression scope.', 'يصوغ ملاحظات إعادة الاختبار ونطاق الاختبار الانحداري.'), me: l('I retest with the same data and close or reopen the issue.', 'أعيد الاختبار بالبيانات نفسها وأغلق التذكرة أو أعيد فتحها.'), title: l('Retest', 'إعادة الاختبار') },
+  ],
+  labels: { ai: l('Assistant drafts', 'المساعد يصوغ'), me: l('I decide', 'أنا أقرر') },
+  guardrailsTitle: l('Guardrails', 'ضوابط'),
+  guardrails: [
+    l('No invented behavior, messages, causes or IDs. Anything unconfirmed is marked as such.', 'لا اختلاق لسلوك أو رسائل أو أسباب أو معرّفات. وكل ما لم يُؤكَّد يُعلَّم بذلك.'),
+    l('No auto-pass: a test is never marked Pass without execution evidence.', 'لا نجاح تلقائي: لا تُعلَّم أي حالة "ناجحة" دون دليل تنفيذ.'),
+    l('No unattended execution. Nothing is sent or posted without my go-ahead on the exact content.', 'لا تنفيذ دون إشراف، ولا يُرسل أو يُنشر شيء دون موافقتي على المحتوى بالضبط.'),
+    l('Production data stays out of prompts unless a specific defect needs it.', 'تبقى بيانات الإنتاج خارج الطلبات إلا إذا احتاجها خلل محدد.'),
+  ],
+  ownership: l(
+    'The assistant is fast at structure and consistency. Deciding what matters this week, what counts as a defect and whether a fix brought back an old bug stays with me.',
+    'المساعد سريع في الترتيب والاتساق. أما تحديد ما يهم هذا الأسبوع، وما يُعد خللًا، وما إذا أعاد إصلاحٌ خللًا قديمًا، فيبقى مسؤوليتي.',
+  ),
+};
+
+/* ------------------------------------------------------------------ */
+/* DocuTrail editorial content                                         */
+/* ------------------------------------------------------------------ */
+
+export const docutrailText = {
+  title: l('DocuTrail: manual test design', 'DocuTrail: تصميم اختبارات يدوية'),
+  tagline: l(
+    'A fictional multi-tenant document-processing SaaS, specified for this portfolio to show how I plan and design tests.',
+    'منصة SaaS وهمية متعددة المستأجرين لمعالجة المستندات، صُممت لهذا الملف لتوضيح طريقتي في تخطيط الاختبارات وتصميمها.',
+  ),
+  disclaimer: l(
+    'There is no running application and no test was executed. Every case is Not Run, so there is no pass rate. Data is synthetic.',
+    'لا يوجد تطبيق فعلي ولم يُنفَّذ أي اختبار. كل الحالات "لم تُنفَّذ"، لذلك لا توجد نسبة نجاح. البيانات مصطنعة.',
+  ),
+  stats: {
+    cases: l('test cases', 'حالة اختبار'),
+    requirements: l('requirements', 'متطلبًا'),
+    linked: l('requirements linked to cases', 'متطلبات مرتبطة بحالات'),
+    executed: l('executed', 'حالة منفذة'),
+    linkedNote: l('Design linkage only, not execution.', 'ربط في التصميم فقط، لا تنفيذ.'),
+    executedNote: l('No pass rate is shown because nothing ran.', 'لا تُعرض نسبة نجاح لأن شيئًا لم يُنفَّذ.'),
+  },
+  tabs: {
+    why: l('Why these cases', 'لماذا هذه الحالات'),
+    explorer: l('Test explorer', 'مستكشف الحالات'),
+    requirements: l('Requirements', 'المتطلبات'),
+    reports: l('Illustrative reports', 'تقارير توضيحية'),
+    files: l('Files', 'الملفات'),
+  },
+  why: {
+    intro: l(
+      'The test plan starts from what can hurt a customer, then uses decision tables and a risk matrix to decide where cases go.',
+      'تبدأ خطة الاختبار مما قد يضر العميل، ثم تستخدم جداول القرار ومصفوفة المخاطر لتحديد أين توضع الحالات.',
+    ),
+    risksTitle: l('Risk matrix (from the workbook)', 'مصفوفة المخاطر (من ملف العمل)'),
+    decisionTitle: l('Decision tables (from the workbook)', 'جداول القرار (من ملف العمل)'),
+    techniquesTitle: l('Techniques from the test plan', 'الأساليب من خطة الاختبار'),
+    columns: {
+      risk: l('Risk', 'الخطر'),
+      reqs: l('Requirements', 'المتطلبات'),
+      impact: l('Impact', 'الأثر'),
+      likelihood: l('Likelihood', 'الاحتمال'),
+      score: l('Score', 'الدرجة'),
+      mitigation: l('How cases target it', 'كيف تستهدفه الحالات'),
+      rule: l('Rule', 'القاعدة'),
+      condition: l('Condition', 'الشرط'),
+      input: l('Input / state', 'المدخل / الحالة'),
+      decision: l('Expected decision', 'القرار المتوقع'),
+      tests: l('Test IDs', 'معرّفات الحالات'),
+    },
+  },
+  explorer: {
+    search: l('Search cases', 'ابحث في الحالات'),
+    searchPlaceholder: l('ID, title, data or expected result', 'المعرّف أو العنوان أو البيانات أو النتيجة'),
+    module: l('Module', 'الوحدة'),
+    category: l('Category', 'الفئة'),
+    priority: l('Priority', 'الأولوية'),
+    all: l('All', 'الكل'),
+    reset: l('Reset filters', 'إعادة ضبط الفلاتر'),
+    results: l('{n} of {total} cases', '{n} من {total} حالة'),
+    emptyTitle: l('No cases match these filters.', 'لا توجد حالات تطابق هذه الفلاتر.'),
+    emptyBody: l('Try a different word or reset the filters.', 'جرّب كلمة أخرى أو أعد ضبط الفلاتر.'),
+    showDetails: l('Show details', 'عرض التفاصيل'),
+    permalink: l('Link to this case', 'رابط هذه الحالة'),
+  },
+  requirements: {
+    intro: l(
+      'Each requirement joins to its cases through the Requirement / AC column. Linkage shows design coverage. Execution is listed separately and is Not Run for all.',
+      'يرتبط كل متطلب بحالاته عبر عمود Requirement / AC. الربط يوضح تغطية التصميم، والتنفيذ معروض بشكل منفصل وهو "لم يُنفَّذ" للجميع.',
+    ),
+    linkage: l('Linked in design', 'مرتبط في التصميم'),
+  },
+  reports: {
+    intro: l(
+      'Six example bug reports written against the fictional app to show reporting style. They are not real findings.',
+      'ستة تقارير أخطاء نموذجية كُتبت للتطبيق الوهمي لتوضيح أسلوب كتابة التقارير. ليست نتائج حقيقية.',
+    ),
+  },
+  summaryTemplate: {
+    title: l('Test summary report', 'تقرير ملخص الاختبار'),
+    body: l(
+      'The project includes a test summary report template for a future cycle: execution by category, defects by severity, exit criteria and a Go / No-Go recommendation. All fields are empty because nothing was executed.',
+      'يتضمن المشروع قالب تقرير ملخص لدورة اختبار مستقبلية: التنفيذ حسب الفئة، الأخطاء حسب الخطورة، معايير الخروج، وتوصية بالإطلاق أو عدمه. كل الحقول فارغة لأن شيئًا لم يُنفَّذ.',
+    ),
+  },
+  downloads: {
+    workbook: l('Download the workbook (.xlsx)', 'تحميل ملف العمل (.xlsx)'),
+    workbookNote: l(
+      'Original file, unchanged: Test Cases, RTM, Summary, Decision Tables and Risk Matrix sheets.',
+      'الملف الأصلي دون تعديل: أوراق الحالات، مصفوفة التتبع، الملخص، جداول القرار، ومصفوفة المخاطر.',
+    ),
+  },
+  techniques: [
+    { name: l('Equivalence partitioning', 'تقسيم فئات التكافؤ'), use: l('Latin vs non-Latin input, readable vs unreadable documents, service on vs off.', 'إدخال لاتيني وغير لاتيني، مستندات مقروءة وغير مقروءة، خدمة مفعّلة وموقوفة.') },
+    { name: l('Boundary value analysis', 'تحليل القيم الحدية'), use: l('Upload limit at 100 and 101; batch limit at 25, 26 and 27 with a supplementary page.', 'حد الرفع عند 100 و101؛ حد الدفعة عند 25 و26 و27 مع صفحة إضافية.') },
+    { name: l('Decision tables', 'جداول القرار'), use: l('Credits purchase: service state × role × package.', 'شراء الرصيد: حالة الخدمة × الدور × الباقة.') },
+    { name: l('State transitions', 'انتقال الحالات'), use: l('Batch: Draft → Submitted → Accepted / Rejected, delete and re-submit.', 'الدفعة: مسودة ← مُرسلة ← مقبولة / مرفوضة، والحذف وإعادة الإرسال.') },
+  ],
+};
+
+/** Values copied from the workbook's Risk Matrix sheet. Score = impact × likelihood. */
+export const riskMatrix = [
+  { risk: l('Unauthorized charge', 'خصم غير مستحق'), reqs: ['REQ-12'], impact: 5, likelihood: 3, mitigation: l('Recheck service eligibility before charging.', 'إعادة فحص أهلية الخدمة قبل الخصم.') },
+  { risk: l('Tenant exposure', 'انكشاف بيانات المستأجر'), reqs: ['REQ-01', 'REQ-15'], impact: 5, likelihood: 3, mitigation: l('Check role permissions and direct navigation.', 'فحص صلاحيات الأدوار والوصول المباشر بالرابط.') },
+  { risk: l('Wrong document owner', 'مالك مستند خاطئ'), reqs: ['REQ-05', 'REQ-06', 'REQ-14'], impact: 5, likelihood: 3, mitigation: l('Compare owner fields across split boundaries.', 'مقارنة حقول المالك عبر حدود التقسيم.') },
+  { risk: l('Stale partner data', 'بيانات شريك قديمة'), reqs: ['REQ-08', 'REQ-09', 'REQ-10', 'REQ-11'], impact: 4, likelihood: 4, mitigation: l('Compare local and partner references after sync.', 'مقارنة المراجع المحلية ومراجع الشريك بعد المزامنة.') },
+  { risk: l('Processing stalls', 'تعثر المعالجة'), reqs: ['REQ-03', 'REQ-04', 'REQ-07'], impact: 4, likelihood: 3, mitigation: l('Exercise retries, failed extraction and paging.', 'اختبار إعادة المحاولة وفشل الاستخراج والتنقل بين الصفحات.') },
+  { risk: l('Input or locale errors', 'أخطاء الإدخال أو اللغة'), reqs: ['REQ-02', 'REQ-13'], impact: 3, likelihood: 3, mitigation: l('Check field validation and both report directions.', 'فحص التحقق من الحقول واتجاهَي التقارير.') },
+];
+
+/** Values copied from the workbook's Decision Tables sheet. */
+export const decisionTable = [
+  { rule: 'D1', condition: l('Service disabled', 'الخدمة موقوفة'), input: l('Before checkout', 'قبل الدفع'), decision: l('Reject before charge', 'الرفض قبل الخصم'), tests: ['TC-021'] },
+  { rule: 'D2', condition: l('Service enabled', 'الخدمة مفعّلة'), input: l('Valid purchase', 'شراء صالح'), decision: l('Allow purchase', 'السماح بالشراء'), tests: ['TC-022'] },
+  { rule: 'D3', condition: l('Service disabled', 'الخدمة موقوفة'), input: l('At confirmation', 'عند التأكيد'), decision: l('Reject before charge', 'الرفض قبل الخصم'), tests: ['TC-046'] },
+  { rule: 'D4', condition: l('Operator', 'المشغّل'), input: l('Settings or billing', 'الإعدادات أو الفوترة'), decision: l('Deny both direct URLs', 'منع الرابطين المباشرين'), tests: ['TC-027', 'TC-052'] },
+  { rule: 'D5', condition: l('Tenant Admin', 'مدير المستأجر'), input: l('Own tenant', 'مستأجره'), decision: l('Allow both pages', 'السماح بالصفحتين'), tests: ['TC-051'] },
+  { rule: 'D6', condition: l('Platform Admin', 'مدير المنصة'), input: l('Tenant records', 'سجلات المستأجر'), decision: l('Deny record access', 'منع الوصول للسجلات'), tests: ['TC-028'] },
+  { rule: 'D7', condition: l('Temporary conflict', 'تعارض مؤقت'), input: l('Retry budget available', 'رصيد إعادة المحاولة متاح'), decision: l('Retry processing', 'إعادة المعالجة'), tests: ['TC-008', 'TC-034'] },
+  { rule: 'D8', condition: l('Temporary conflict', 'تعارض مؤقت'), input: l('Three retries exhausted', 'استُنفدت ثلاث محاولات'), decision: l('Mark Failed', 'التعليم كفاشل'), tests: ['TC-033'] },
+];
+
+/** Six illustrative bug reports from bug-reports/illustrative-bug-reports.md. */
+export const illustrativeReports = [
+  {
+    id: 'BUG-001',
+    title: l('Credits purchase takes payment while the service is disabled for the tenant', 'شراء الرصيد يخصم الدفعة بينما الخدمة موقوفة للجهة'),
+    severity: 'Critical', priority: 'Highest', requirement: 'REQ-12', cases: ['TC-021'],
+    expected: l('Purchase refused before the payment step. No payment recorded.', 'يُرفض الشراء قبل خطوة الدفع، ولا تُسجَّل أي دفعة.'),
+    actual: l('Payment succeeds and the credit balance is unchanged.', 'ينجح الدفع ولا يتغير الرصيد.'),
+    impact: l('Customers pay for a service they cannot use.', 'يدفع العملاء ثمن خدمة لا يمكنهم استخدامها.'),
+  },
+  {
+    id: 'BUG-002',
+    title: l('Supplementary page stays in the first batch after auto-split', 'الصفحة الإضافية تبقى في الدفعة الأولى بعد التقسيم'),
+    severity: 'Major', priority: 'High', requirement: 'REQ-06', cases: ['TC-013', 'TC-014'],
+    expected: l('The page is linked to its owner inside batch "- 2"; review lists show only the current batch.', 'ترتبط الصفحة بمالكها داخل الدفعة "- 2"، وتعرض قوائم المراجعة الدفعة الحالية فقط.'),
+    actual: l('Batch "- 1" shows the page as Needs review and offers records from "- 2".', 'تعرض الدفعة "- 1" الصفحة كبحاجة لمراجعة وتقترح سجلات من "- 2".'),
+    impact: l('Documents can be attached to records in the wrong batch.', 'قد تُرفق مستندات بسجلات في دفعة خاطئة.'),
+  },
+  {
+    id: 'BUG-003',
+    title: l('Records table fails to load after splitting from the last page', 'فشل تحميل جدول السجلات بعد التقسيم من الصفحة الأخيرة'),
+    severity: 'Minor', priority: 'Medium', requirement: 'REQ-07', cases: ['TC-015'],
+    expected: l('The table loads the last valid page.', 'يحمّل الجدول آخر صفحة صالحة.'),
+    actual: l('"Failed to load table data" until the user goes to page 1.', 'تظهر "Failed to load table data" حتى ينتقل المستخدم للصفحة 1.'),
+    impact: l('Users think the split lost their records.', 'يظن المستخدمون أن التقسيم أضاع سجلاتهم.'),
+  },
+  {
+    id: 'BUG-004',
+    title: l('Deleting a batch returns partner-deleted records to the list without a batch', 'حذف الدفعة يعيد سجلات محذوفة عند الشريك بدون دفعة'),
+    severity: 'Major', priority: 'High', requirement: 'REQ-09', cases: ['TC-018'],
+    expected: l('"Record not found" from the partner counts as already deleted.', 'رد "Record not found" من الشريك يُعد حذفًا مسبقًا.'),
+    actual: l('The record reappears with no batch and a "Delete failed" label.', 'يعود السجل دون دفعة مع وسم "Delete failed".'),
+    impact: l('Orphan records pile up.', 'تتراكم سجلات يتيمة.'),
+  },
+  {
+    id: 'BUG-005',
+    title: l('Re-submitting after deletion at the partner fails on the first attempt', 'أول محاولة لإعادة الإرسال تفشل بعد حذف الدفعة عند الشريك'),
+    severity: 'Major', priority: 'High', requirement: 'REQ-10', cases: ['TC-019'],
+    expected: l('The first attempt succeeds with a new partner reference.', 'تنجح المحاولة الأولى بمرجع شريك جديد.'),
+    actual: l('The first attempt fails and the old reference is still shown; the second succeeds.', 'تفشل المحاولة الأولى ويبقى المرجع القديم ظاهرًا، وتنجح الثانية.'),
+    impact: l('Users learn to submit twice.', 'يتعلم المستخدمون الإرسال مرتين.'),
+  },
+  {
+    id: 'BUG-006',
+    title: l('Middle-name particle "BIN" is moved into the last name', 'نقل "BIN" من الاسم الأوسط إلى اسم العائلة'),
+    severity: 'Major', priority: 'High', requirement: 'REQ-14', cases: ['TC-025'],
+    expected: l('First "AHMAD", Middle "BIN YUSOF", Last "RAHMAN".', 'الأول "AHMAD"، الأوسط "BIN YUSOF"، العائلة "RAHMAN".'),
+    actual: l('Middle is empty; Last is "BIN YUSOF RAHMAN".', 'الأوسط فارغ، والعائلة "BIN YUSOF RAHMAN".'),
+    impact: l('Records need manual correction before submission.', 'تحتاج السجلات لتصحيح يدوي قبل الإرسال.'),
+  },
+];
+
+/** Labels for raw data values (categories, priorities, modules) shown in Arabic. */
+export const valueLabels: Record<string, L> = {
+  'Happy Path': l('Happy Path', 'المسار السليم'),
+  Negative: l('Negative', 'سلبي'),
+  'Edge Case': l('Edge Case', 'حالة طرفية'),
+  Regression: l('Regression', 'انحداري'),
+  Localization: l('Localization', 'توطين'),
+  Permissions: l('Permissions', 'صلاحيات'),
+  Highest: l('Highest', 'الأعلى'),
+  High: l('High', 'عالية'),
+  Medium: l('Medium', 'متوسطة'),
+  Low: l('Low', 'منخفضة'),
+  Critical: l('Critical', 'حرجة'),
+  Major: l('Major', 'كبيرة'),
+  Minor: l('Minor', 'بسيطة'),
+  'Not Run': l('Not Run', 'لم يُنفَّذ'),
+  Covered: l('Covered', 'مغطّى'),
+  'User Management': l('User Management', 'إدارة المستخدمين'),
+  'Bulk Processing': l('Bulk Processing', 'المعالجة المجمّعة'),
+  'Batch Management': l('Batch Management', 'إدارة الدفعات'),
+  'Partner Integration': l('Partner Integration', 'التكامل مع الشريك'),
+  'Status Sync': l('Status Sync', 'مزامنة الحالة'),
+  'Billing & Credits': l('Billing & Credits', 'الفوترة والرصيد'),
+  'Data Extraction': l('Data Extraction', 'استخراج البيانات'),
+  'Access Control': l('Access Control', 'التحكم بالوصول'),
+};

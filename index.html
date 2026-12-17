@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ibrahim Nahya · Software QA Engineer</title>
+    <meta name="description" content="Software QA Engineer in Amman, Jordan. Manual functional, regression, integration, permissions and Arabic/English localization testing for multi-tenant B2B SaaS." />
+    <link rel="canonical" href="https://ibrahimanahya.github.io/" />
+    <link rel="alternate" hreflang="en" href="https://ibrahimanahya.github.io/" />
+    <link rel="alternate" hreflang="ar" href="https://ibrahimanahya.github.io/ar/" />
+    <link rel="alternate" hreflang="x-default" href="https://ibrahimanahya.github.io/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Ibrahim Nahya" />
+    <meta property="og:title" content="Ibrahim Nahya · Software QA Engineer" />
+    <meta property="og:description" content="Software QA Engineer in Amman, Jordan. ISTQB Certified. Manual, integration, permissions and Arabic/English localization testing." />
+    <meta property="og:url" content="https://ibrahimanahya.github.io/" />
+    <meta property="og:image" content="https://ibrahimanahya.github.io/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_JO" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ibrahim Nahya",
+        "jobTitle": "Software QA Engineer",
+        "url": "https://ibrahimanahya.github.io/",
+        "address": { "@type": "PostalAddress", "addressLocality": "Amman", "addressCountry": "JO" },
+        "knowsLanguage": ["ar", "en"],
+        "sameAs": ["https://github.com/ibrahimanahya", "https://www.linkedin.com/in/ibrahim-nahya/"]
+      }
+    </script>
+    <script>
+      // Runs before paint: language direction, saved theme, saved language.
+      (function () {
+        try {
+          var p = location.pathname;
+          var ar = p === '/ar' || p.indexOf('/ar/') === 0;
+          if (!ar && p === '/' && !location.search && localStorage.getItem('in-portfolio-lang') === 'ar') {
+            location.replace('/ar/' + location.hash);
+            return;
+          }
+          document.documentElement.lang = ar ? 'ar' : 'en';
+          document.documentElement.dir = ar ? 'rtl' : 'ltr';
+          var t = localStorage.getItem('in-portfolio-theme');
+          if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding:1rem;font-family:system-ui">Ibrahim Nahya, Software QA Engineer, Amman, Jordan. Email: <a href="mailto:ibrahim.anahya@gmail.com">ibrahim.anahya@gmail.com</a> · <a href="https://www.linkedin.com/in/ibrahim-nahya/">LinkedIn</a></p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+import { useEffect } from 'react';
+import { useRouter } from './lib/router';
+import { Layout } from './components/Layout';
+import { Home } from './pages/Home';
+import { CasePage, DocuTrailPage, ReportPage, RequirementPage } from './pages/DocuTrail';
+import { AiWorkflowPage, StoryPage } from './pages/Other';
+import { NotFound } from './pages/NotFound';
+import { pageMeta } from './lib/meta';
+
+function resolve(segments: string[]) {
+  const [a, b, c, d] = segments;
+  if (!a) return <Home />;
+  if (a === 'work' && b === 'docutrail' && !c) return <DocuTrailPage />;
+  if (a === 'work' && b === 'docutrail' && c === 'cases' && d) return <CasePage id={d} />;
+  if (a === 'work' && b === 'docutrail' && c === 'requirements' && d) return <RequirementPage id={d} />;
+  if (a === 'work' && b === 'docutrail' && c === 'reports' && d) return <ReportPage id={d} />;
+  if (a === 'stories' && b && !c) return <StoryPage slug={b} />;
+  if (a === 'ai-workflow' && !b) return <AiWorkflowPage />;
+  return <NotFound />;
+}
+
+export function App() {
+  const { route } = useRouter();
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.lang = route.lang;
+    root.dir = route.lang === 'ar' ? 'rtl' : 'ltr';
+    const meta = pageMeta(route.lang, route.path);
+    document.title = meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', meta.canonical);
+  }, [route.lang, route.path]);
+
+  return <Layout>{resolve(route.segments)}</Layout>;
+}

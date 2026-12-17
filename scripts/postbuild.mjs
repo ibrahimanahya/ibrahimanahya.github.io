@@ -1,0 +1,76 @@
+/**
+ * Post-build for GitHub Pages (static hosting, no server rewrites):
+ *  - writes an index.html copy for every known route (EN and /ar/) so deep links
+ *    return 200 with the right <title>, description, canonical, lang and dir;
+ *  - writes 404.html (SPA fallback for unknown paths);
+ *  - writes sitemap.xml.
+ * Route IDs come from the same CSV files and portfolio.ts the app uses.
+ */
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import Papa from 'papaparse';
+import { stories, illustrativeReports, site } from '../src/data/portfolio.ts';
+import { pageMeta, canonicalFor } from '../src/lib/meta.ts';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const dist = join(root, 'dist');
+const template = readFileSync(join(dist, 'index.html'), 'utf8');
+
+const csv = (p) =>
+  Papa.parse(readFileSync(join(root, p), 'utf8').replace(/^\uFEFF/, ''), { header: true, skipEmptyLines: 'greedy' }).data;
+const caseIds = csv('src/content/docutrail/test-cases.csv').map((r) => r['TC ID']);
+const reqIds = csv('src/content/docutrail/rtm.csv').map((r) => r['Requirement ID']);
+
+export const routes = [
+  '',
+  'work/docutrail',
+  'ai-workflow',
+  ...stories.map((s) => `stories/${s.slug}`),
+  ...caseIds.map((id) => `work/docutrail/cases/${id}`),
+  ...reqIds.map((id) => `work/docutrail/requirements/${id}`),
+  ...illustrativeReports.map((r) => `work/docutrail/reports/${r.id}`),
+];
+
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+function render(lang, path) {
+  const m = pageMeta(lang, path);
+  const en = canonicalFor('en', path);
+  const ar = canonicalFor('ar', path);
+  let html = template
+    .replace('<html lang="en" dir="ltr">', `<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">`)
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(m.title)}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*"/, `$1${esc(m.description)}"`)
+    .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${m.canonical}"`)
+    .replace(/(<link rel="alternate" hreflang="en" href=")[^"]*"/, `$1${en}"`)
+    .replace(/(<link rel="alternate" hreflang="ar" href=")[^"]*"/, `$1${ar}"`)
+    .replace(/(<link rel="alternate" hreflang="x-default" href=")[^"]*"/, `$1${en}"`)
+    .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${esc(m.title)}"`)
+    .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${esc(m.description)}"`)
+    .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${m.canonical}"`);
+  if (lang === 'ar') html = html.replace('content="en_US"', 'content="ar_JO"').replace('content="ar_JO" />\n    <meta name="twitter', 'content="en_US" />\n    <meta name="twitter');
+  return html;
+}
+
+let count = 0;
+for (const lang of ['en', 'ar']) {
+  for (const path of routes) {
+    const dir = join(dist, lang === 'ar' ? 'ar' : '', path);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, 'index.html'), render(lang, path));
+    count++;
+  }
+}
+writeFileSync(join(dist, '404.html'), template.replace(/<title>[^<]*<\/title>/, '<title>Page not found · Ibrahim Nahya</title>'));
+
+const urls = routes
+  .filter((p) => !p.includes('/cases/') && !p.includes('/requirements/') && !p.includes('/reports/'))
+  .flatMap((p) => ['en', 'ar'].map((l) => canonicalFor(l, p)));
+writeFileSync(
+  join(dist, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+    .map((u) => `  <url><loc>${u}</loc></url>`)
+    .join('\n')}\n</urlset>\n`,
+);
+console.log(`postbuild: ${count} route pages, 404.html, sitemap.xml (${urls.length} URLs) for ${site.url}`);
