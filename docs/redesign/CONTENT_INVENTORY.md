@@ -11,7 +11,7 @@ Status key: Baseline (not migrated) · Planned · Migrated · Needs revision · 
 
 | # | Content | Type | Current location | Proposed location | Status |
 |---|---|---|---|---|---|
-| C-01 | Name EN "Ibrahim Nahya" / AR "ابراهيم نهيا" | B | `site.name`; header, hero h1, footer | Global | Needs Ibrahim's input (Arabic hamza, AUDIT §7.1) |
+| C-01 | Name EN "Ibrahim Nahya" / AR "ابراهيم نهيا" | B | `site.name`; header, hero h1, footer | Global | Confirmed by Ibrahim 2026-12-17: "ابراهيم نهيا" |
 | C-02 | Role "Software QA Engineer" | B | `site.role`; header, meta | Global | Baseline |
 | C-03 | Headline "Software QA Engineer · API & Integration Testing" | B | `site.headline`; hero | Home hero (rewrite in Phase 02) | Baseline |
 | C-04 | Location "Amman, Jordan" | B | `site.location`; hero pill, footer, experience | About, Contact, hero meta | Baseline |

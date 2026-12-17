@@ -36,7 +36,7 @@ Local e2e needs: `PW_CHROME_PATH=/usr/bin/google-chrome npm run test:e2e`.
 
 ## Open questions for Ibrahim (AUDIT §7)
 
-1. Arabic spelling of the name (ابراهيم vs إبراهيم).
+1. ~~Arabic spelling of the name~~ answered: "ابراهيم نهيا".
 2. Keep phone/WhatsApp public?
 3. Wording of "Led QA for an integration with an external government platform".
 4. Real portrait: will one be supplied?

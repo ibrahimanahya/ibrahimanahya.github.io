@@ -108,7 +108,7 @@ Severity reflects the effect on the redesign goals and on visitors. **No Critica
 
 ## 7. Items that need Ibrahim's input
 
-1. **Arabic spelling of your name.** The site uses "ابراهيم نهيا" (no hamza). The common spelling is "إبراهيم". Which do you use officially?
+1. ~~Arabic spelling of your name.~~ **Answered:** Ibrahim writes it "ابراهيم نهيا" (as on the site). Keep as is.
 2. **Phone and WhatsApp are public** (`+962 78 033 7075`) on the site and in the CV. Keep public, or limit to email + LinkedIn?
 3. **"Led QA for an integration with an external government platform"** (hero summary). The matching story describes an "external registration system". Confirm the wording you are comfortable with publicly.
 4. **Portrait.** No photo exists in the repo. Will you supply a real photograph later? (A labelled placeholder will be used until then.)
