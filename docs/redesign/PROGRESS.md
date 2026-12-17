@@ -42,7 +42,7 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 02 approved. Answers: show 500+ / 750+ figures; Playwright used with Claude while learning; open to Amman, remote, relocation; add print and concurrent-payment case studies in 05C. Hero headline H-B chosen. Phase 03 plan presented.
 
-- 2026-12-17 — Phase 03 plan approved. Delivered tokens, base components, preview, token tests, A-1 fix on `redesign/phase-03`. D-021 (fonts) awaiting Ibrahim.
+- 2026-12-17 — Phase 03 plan approved. Delivered tokens, base components, preview, token tests, A-1 fix on `redesign/phase-03`. D-021 decided: IBM Plex (option A).
 
 ## Last completed task
 
@@ -50,7 +50,7 @@ Phase 03 design system (tokens, components, preview, tests).
 
 ## Next recommended action
 
-Ibrahim reviews the preview, chooses fonts (D-021), and approves Phase 03. Then present the Phase 04A plan.
+Ibrahim reviews the preview and approves Phase 03. Then present the Phase 04A plan.
 
 ## Outstanding issues
 

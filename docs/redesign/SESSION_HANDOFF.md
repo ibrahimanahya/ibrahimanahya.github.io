@@ -4,7 +4,7 @@ _Last updated: 2026-12-17 (end of Phase 03 work)._
 
 ## Current state
 
-- **Phases 00, 01, 02 approved.** **Current:** 03 — Design system, **Ready for review**; fonts decision D-021 open. Latest branch: `redesign/phase-03`.
+- **Phases 00, 01, 02 approved.** **Current:** 03 — Design system, **Ready for review**; fonts decided: IBM Plex (D-021). Latest branch: `redesign/phase-03`.
 - **Branch:** `redesign/phase-00` (docs only). `main` is untouched and equals the live site (commit `4f327b4`).
 - **Code changes:** none. Only `docs/redesign/**` was added.
 
@@ -45,7 +45,7 @@ All Phase 00 questions answered (see DECISIONS D-006…D-010). D-011 decided: Do
 
 ## Immediate next steps
 
-1. Ibrahim reviews the design-system preview and decides D-021.
+1. Ibrahim reviews the design-system preview.
 2. On approval: mark 03 Approved; present the Phase 04A (navigation and hero) plan; wait.
 
 ## How to resume in a new session

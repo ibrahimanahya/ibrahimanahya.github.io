@@ -107,7 +107,7 @@ The accent green is used for links, focus rings, the current-page marker, the "a
 
 Paragraph width 66ch (Arabic 60ch). Weights: 400 and 600 only. Mono only for IDs (TC-021, REQ-12, BUG-001).
 
-Font families: decision **D-021** (see DECISIONS). Measured download sizes (woff2):
+Font families: **IBM Plex** (option A, approved by Ibrahim, D-021). Self-hosted via @fontsource in 04A; weights 400/600. Measured download sizes (woff2):
 
 | Option | Families | English page | Arabic page |
 |---|---|---|---|
