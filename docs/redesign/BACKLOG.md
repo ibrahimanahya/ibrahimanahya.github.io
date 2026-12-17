@@ -6,7 +6,7 @@ Items found outside the current phase's scope. Nothing here is approved work.
 |---|---|---|---|---|
 | B-01 | ~~Fix WCAG 2.5.3 Label in Name~~ **Done in Phase 03 (D-024).** Fix WCAG 2.5.3 Label in Name: brand link `aria-label` and Arabic language switch `aria-label` must include the visible text. | AUDIT A-1 | 04A (nav rebuild) or 09 | Medium |
 | B-02 | ~~Add axe tags~~ **Done in Phase 03 (D-024).** Add `wcag21a` and `wcag22aa` to the e2e axe tags so A-1-type failures are caught. | AUDIT M-8 | 03 or 09 | Medium |
-| B-03 | Qualify "Selenium, TestNG" in the at-a-glance tools (personal projects, not production). | AUDIT M-7 | 02 | Medium |
+| B-03 | ~~Qualify "Selenium, TestNG" in the at-a-glance tools.~~ Done in 07A: tools row is Jira, Postman, Chrome DevTools; a separate Practice projects row lists Selenium and the rest. | AUDIT M-7 | 07A | Done |
 | B-04 | **Resolved in Phase 04A:** the old stylesheet has no palette of its own any more (bridged to tokens, guarded by a unit test). Old `styles.css` dark-token duplication: not fixed in place; the old stylesheet is replaced page by page from 04A. New tokens keep both dark blocks identical by test. | AUDIT L-1 | 04A–07 | Low |
 | B-05 | ~~Replace developer-facing footer line.~~ **Done in Phase 04C (D-042).** | AUDIT L-4 | 04C | Low |
 | B-06 | Decide whether case/requirement/report pages belong in `sitemap.xml`. | AUDIT L-6 | 09 | Low |

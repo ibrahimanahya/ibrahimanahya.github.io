@@ -233,3 +233,9 @@ Colour is never the only signal: every marker has words next to it. Diagram text
 - `.req-item`, `.report-item`: hairline rows; `.req-meta` dt/dd rows (11rem label column from 700 px); `.report-list` two columns from 900 px.
 - `.dt-template` sections; `.template-fields` two text columns with muted hints; `.severity-guide` rows.
 - Detail pages: `.dt-detail` (46rem), `.dt-fields` between hairlines, `.linked-cases` rows (ID column + title + muted meta), `.report-alt` (title in the other language).
+
+## About (Phase 07A)
+
+- `.page-block` (was `.lab-block`): strong top rule, heading column 15rem from 900 px.
+- `.about-head`: intro column + 13rem portrait from 900 px; portrait 6rem above the text on phones.
+- `.about-facts` rows (10rem label column from 700 px); `.about-timeline` entries separated by a hairline; `.about-list` rows with muted second line; `.skill-groups` two columns from 700 px.

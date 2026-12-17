@@ -259,3 +259,14 @@ Status values: Not run · Pass · Fail · Partial · Not applicable. "Baseline" 
 | Overflow | All 176 route pages at 360 and 1280: no overflow, no console errors (redirect pages skipped) |
 | Lighthouse mobile | `/lab/docutrail/` 98/100/100/100 after the heading fix; `/lab/docutrail/cases/` 97/100/100/100; `/ar/lab/docutrail/reports/` 97/100/100/100; accessibility 100 on TC-021 and BUG-001 |
 | Visual | Reports at 1440 light (full), requirements at 390 dark (AR), REQ-12 at 1440 dark, BUG-001 at 390 (AR) |
+
+## Phase 07A checks (2026-12-17)
+
+| Check | Result |
+|---|---|
+| Typecheck, build, unit | Pass; unit 32/32 (employer still named only in the hero and the experience entry) |
+| e2e | 75/75 (About test rewritten: portrait alt, intro, glance tools and practice row, two experience entries, certificates, education, languages, skills, AI workflow link, CV link, no card/chip/badge/timeline classes, nav current) |
+| axe | 12 scans (`/about/`, `/ar/about/`, `/lab/` × 390/1280 × light/dark): 0 violations |
+| Lighthouse mobile `/ar/about/` | 94/100/100/100 (CLS 0.05; LCP is the portrait plus the Arabic font, see B-14 in Phase 09) |
+| Visual | `/about/` at 1440 light (full), `/ar/about/` at 390 dark |
+| Unused CSS | `.timeline*`, `.two-col`, `.plain-list`, `.skill-grid`, `.chips`, `.bullets`, `.dates`, `.small` removed |

@@ -211,7 +211,10 @@ export const ui = {
     cert: l('Certification', 'الشهادة'),
     certValue: l('ISTQB CTFL 4.0.1', 'ISTQB CTFL 4.0.1'),
     tools: l('Tools', 'الأدوات'),
-    toolsValue: l('Jira, Postman, DevTools, Selenium, TestNG', 'Jira، Postman، DevTools، Selenium، TestNG'),
+    /** COPY_DECK §7 (fix I-1, B-03): daily tools only; practice tools on their own line. */
+    toolsValue: l('Jira, Postman, Chrome DevTools', 'Jira، Postman، Chrome DevTools'),
+    practice: l('Practice projects', 'مشاريع تدريبية'),
+    practiceValue: l('Selenium WebDriver, Java, TestNG, Maven, Newman, Jenkins', 'Selenium WebDriver، Java، TestNG، Maven، Newman، Jenkins'),
     languages: l('Languages', 'اللغات'),
     languagesValue: l('Arabic (native), English (professional)', 'العربية (اللغة الأم)، الإنجليزية (مهنية)'),
   },
@@ -451,12 +454,30 @@ export const pages = {
     ),
     homeLink: l('See the whole QA Lab', 'اطّلع على مختبر الجودة كاملًا'),
   },
+  /** About (Phase 07A). Intro and "How I work" approved in Phase 02 (COPY_DECK §7). */
   about: {
     title: l('About', 'عني'),
     description: l(
       'Experience, education, certificates, languages and skills of Ibrahim Nahya, Software QA Engineer in Amman.',
       'خبرة ابراهيم نهيا، مهندس ضمان جودة البرمجيات في عمّان، وتعليمه وشهاداته ولغاته ومهاراته.',
     ),
+    intro: [
+      l(
+        "I'm a Software QA Engineer in Amman. I studied sports management, then moved into software testing: a QA trainee role, the ISTQB Foundation certificate, and since July 2026 my first full-time QA job.",
+        'أنا مهندس ضمان جودة برمجيات في عمّان. درست الإدارة الرياضية ثم انتقلت إلى اختبار البرمجيات: تدريب في ضمان الجودة، ثم شهادة ISTQB التأسيسية، ومنذ تموز 2026 أول وظيفة بدوام كامل في ضمان الجودة.',
+      ),
+      l(
+        "I'm the only QA engineer there, across a B2B SaaS platform, a messaging and marketing platform, and the company website. I owned the integration testing with an external government platform: individual and group registration, invoice and status sync, and data consistency between the two systems.",
+        'أنا مهندس ضمان الجودة الوحيد هناك، عبر منصة SaaS للشركات، ومنصة للرسائل والتسويق، وموقع الشركة. وتوليت اختبار التكامل مع منصة حكومية خارجية: التسجيل الفردي والجماعي، ومزامنة الفواتير والحالات، واتساق البيانات بين النظامين.',
+      ),
+    ],
+    howTitle: l('How I work', 'طريقة عملي'),
+    how: l(
+      'I start from what could hurt a customer, design tests from the requirement, and keep "found", "fixed" and "verified" separate. AI helps me draft; I decide and I verify.',
+      'أبدأ مما قد يضر العميل، وأصمم الاختبارات من المتطلب، وأفصل دائمًا بين "اكتُشف" و"أُصلح" و"تم التحقق منه". يساعدني الذكاء الاصطناعي في الصياغة، والقرار والتحقق لي.',
+    ),
+    cvTitle: l('CV', 'السيرة الذاتية'),
+    cvNote: l('One page, PDF.', 'صفحة واحدة، بصيغة PDF.'),
   },
   contact: {
     title: l('Contact', 'التواصل'),

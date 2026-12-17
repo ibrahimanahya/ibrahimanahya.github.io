@@ -1,124 +1,188 @@
+import { Link } from '../lib/router';
 import { useLang } from '../lib/i18n';
 import {
+  assets,
   certificates,
   education,
   experience,
   languages,
   pages,
   sections,
+  site,
   skillGroups,
+  ui,
   visibility,
 } from '../data/portfolio';
 
 /*
- * Holding page (Phase 04C, D-040). The experience, education, certificates, languages and
- * skills sections were on the home page; they moved here unchanged (same markup, same text)
- * so the home page can show a short preview. Phase 07A rebuilds this page.
+ * About (Phase 07A, IA §11): portrait and short story, at a glance, experience (#experience),
+ * education, certificates, languages, skills (#skills, rebuilt in 07B), how I work, CV.
+ * Experience bullets, education, certificates and languages keep their text (COPY_DECK §7).
  */
+
+function Block({
+  id,
+  title,
+  children,
+  testId,
+}: {
+  id: string;
+  title: string;
+  children: React.ReactNode;
+  testId?: string;
+}) {
+  return (
+    <section className="page-block" id={id} aria-labelledby={`${id}-title`} data-testid={testId}>
+      <div className="page-block-head">
+        <h2 id={`${id}-title`}>{title}</h2>
+      </div>
+      <div className="page-block-body">{children}</div>
+    </section>
+  );
+}
+
+function Glance() {
+  const { t } = useLang();
+  const g = ui.glance;
+  const rows = [
+    [g.role, g.roleValue],
+    [g.focus, g.focusValue],
+    [g.cert, g.certValue],
+    [g.tools, g.toolsValue],
+    [g.practice, g.practiceValue],
+    [g.languages, g.languagesValue],
+  ] as const;
+  return (
+    <Block id="glance" title={t(g.title)} testId="about-glance">
+      <dl className="about-facts">
+        {rows.map(([k, v]) => (
+          <div key={k.en}>
+            <dt>{t(k)}</dt>
+            <dd>{t(v)}</dd>
+          </div>
+        ))}
+      </dl>
+    </Block>
+  );
+}
 
 function Experience() {
   const { t } = useLang();
   return (
-    <section id="experience" className="section section-alt" aria-labelledby="exp-title">
-      <div className="container">
-        <h2 id="exp-title">{t(sections.experience.title)}</h2>
-        <ol className="timeline">
-          {experience.map((e) => (
-            <li key={e.id} className="card">
-              <div className="timeline-head">
-                <h3>{t(e.title)}</h3>
-                <p className="muted">
-                  {t(e.org)} · {t(e.location)}
-                </p>
-                <p className="dates">{t(e.dates)}</p>
-              </div>
-              <ul className="bullets">
-                {e.bullets.map((b, i) => (
-                  <li key={i}>{t(b)}</li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
-
-        <div className="two-col">
-          {visibility.education && (
-            <div>
-              <h3>{t(sections.education.title)}</h3>
-              <ul className="plain-list">
-                {education.map((ed) => (
-                  <li key={ed.id}>
-                    <strong>{t(ed.degree)}</strong>
-                    <br />
-                    <span className="muted">
-                      {t(ed.school)} · {t(ed.dates)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <h3>{t(sections.languages.title)}</h3>
-              <ul className="plain-list">
-                {languages.map((lg) => (
-                  <li key={lg.id}>
-                    <strong>{t(lg.name)}</strong> · <span className="muted">{t(lg.level)}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {visibility.certificates && (
-            <div>
-              <h3>{t(sections.certificates.title)}</h3>
-              <ul className="plain-list">
-                {certificates.map((c) => (
-                  <li key={c.id}>
-                    <strong>{t(c.title)}</strong>
-                    <br />
-                    <span className="muted">{t(c.date)}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-      </div>
-    </section>
+    <Block id="experience" title={t(sections.experience.title)}>
+      <ol className="about-timeline">
+        {experience.map((e) => (
+          <li key={e.id} data-experience={e.id}>
+            <h3>{t(e.title)}</h3>
+            <p className="about-org">
+              {t(e.org)} · {t(e.location)}
+            </p>
+            <p className="about-dates">{t(e.dates)}</p>
+            <ul className="about-bullets">
+              {e.bullets.map((b, i) => (
+                <li key={i}>{t(b)}</li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </Block>
   );
 }
 
 function Skills() {
   const { t } = useLang();
   return (
-    <section id="skills" className="section" aria-labelledby="skills-title">
-      <div className="container">
-        <h2 id="skills-title">{t(sections.skills.title)}</h2>
-        <div className="skill-grid">
-          {skillGroups.map((g) => (
-            <div key={g.id} className="card skill-card" data-skill-group={g.id}>
-              <h3>{t(g.title)}</h3>
-              {g.note && <p className="muted small">{t(g.note)}</p>}
-              <ul className="chips">
-                {g.items.map((it, i) => (
-                  <li key={i}>{t(it)}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+    <Block id="skills" title={t(sections.skills.title)}>
+      <div className="skill-groups">
+        {skillGroups.map((g) => (
+          <div key={g.id} className="skill-group" data-skill-group={g.id}>
+            <h3>{t(g.title)}</h3>
+            {g.note && <p className="skill-note">{t(g.note)}</p>}
+            <p className="skill-items">{g.items.map((it) => t(it)).join(t({ en: ', ', ar: '، ' }))}</p>
+          </div>
+        ))}
       </div>
-    </section>
+    </Block>
   );
 }
 
 export function AboutPage() {
-  const { t } = useLang();
+  const { t, href } = useLang();
+  const a = pages.about;
+  const p = assets.portrait;
   return (
     <>
-      <header className="container page-title">
-        <h1>{t(pages.about.title)}</h1>
+      <header className="container page-head about-head">
+        <div className="about-intro">
+          <h1>{t(a.title)}</h1>
+          <p className="page-intro">{t(a.intro[0])}</p>
+          <p className="about-intro-2">{t(a.intro[1])}</p>
+        </div>
+        {p && (
+          <picture className="about-portrait">
+            <source srcSet={p.webp} type="image/webp" />
+            <img src={p.jpg} alt={t(site.name)} width={p.size} height={p.size} decoding="async" />
+          </picture>
+        )}
       </header>
-      <Experience />
-      <Skills />
+      <div className="container page-body">
+        <Glance />
+        <Experience />
+        {visibility.education && (
+          <Block id="education" title={t(sections.education.title)}>
+            <ul className="about-list">
+              {education.map((ed) => (
+                <li key={ed.id}>
+                  <strong>{t(ed.degree)}</strong>
+                  <span>
+                    {t(ed.school)} · {t(ed.dates)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Block>
+        )}
+        {visibility.certificates && (
+          <Block id="certificates" title={t(sections.certificates.title)}>
+            <ul className="about-list">
+              {certificates.map((c) => (
+                <li key={c.id} data-certificate={c.id}>
+                  <strong>{t(c.title)}</strong>
+                  <span>{t(c.date)}</span>
+                </li>
+              ))}
+            </ul>
+          </Block>
+        )}
+        <Block id="languages" title={t(sections.languages.title)}>
+          <ul className="about-list">
+            {languages.map((lg) => (
+              <li key={lg.id}>
+                <strong>{t(lg.name)}</strong>
+                <span>{t(lg.level)}</span>
+              </li>
+            ))}
+          </ul>
+        </Block>
+        <Skills />
+        <Block id="how" title={t(a.howTitle)}>
+          <p className="about-how">{t(a.how)}</p>
+          <p>
+            <Link to={href('lab/ai-workflow')} className="arrow lab-link">
+              {t(sections.ai.title)}
+            </Link>
+          </p>
+        </Block>
+        <Block id="cv" title={t(a.cvTitle)}>
+          <p>
+            <a href={assets.cv.path} download={assets.cv.fileName} className="btn btn-primary" data-testid="about-cv">
+              {t(ui.hero.downloadCv)}
+            </a>
+          </p>
+          <p className="about-note">{t(a.cvNote)}</p>
+        </Block>
+      </div>
     </>
   );
 }

@@ -279,3 +279,13 @@ Nothing was deleted from `src/data/portfolio.ts`. Added: `sections.labPreview`, 
 | 6 illustrative reports, bug template, severity guide, summary template | `/lab/docutrail/reports/` (`#bug-template`) | Restyled, text unchanged |
 | 6 report pages | `/lab/docutrail/reports/BUG-00x/` | Restyled, full English text unchanged |
 | Workbook download | `/lab/docutrail/` and `/lab/docutrail/reports/#files` | Unchanged file |
+
+## Phase 07A status (2026-12-17)
+
+| Item | Where now | Status |
+|---|---|---|
+| E-01, E-02 experience | `/about/#experience` | Text unchanged, new layout |
+| E-03 education, E-04 certificates, E-05 languages | `/about/` own blocks | Text unchanged |
+| E-06 skills | `/about/#skills` | Plain grouped text (07B adds evidence links) |
+| At a glance | `/about/` | Tools fixed (I-1), practice row added (B-03) |
+| C-10 portrait | `/about/` and home hero | Reused |

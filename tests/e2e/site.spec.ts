@@ -384,14 +384,25 @@ test.describe('QA Lab page', () => {
 // Phase 04C (D-040): holding pages carry the old home sections unchanged until 07A and 07C.
 test.describe('About and Contact pages', () => {
   for (const lang of ['en', 'ar'] as const) {
-    test(`about page holds experience, education, certificates, languages and skills (${lang})`, async ({ page }) => {
+    // Phase 07A: About rebuilt (COPY_DECK §7); experience, education, certificates and languages keep their text.
+    test(`about page: story, at a glance, experience, education, certificates, languages, skills, how I work, CV (${lang})`, async ({ page }) => {
       await page.goto(lang === 'ar' ? '/ar/about/' : '/about/');
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(lang === 'ar' ? 'عني' : 'About');
       await expect(page).toHaveTitle(lang === 'ar' ? 'عني · ابراهيم نهيا' : 'About · Ibrahim Nahya');
-      await expect(page.locator('#experience .timeline > li')).toHaveCount(2);
+      await expect(page.locator('.about-head img')).toHaveAttribute('alt', lang === 'ar' ? 'ابراهيم نهيا' : 'Ibrahim Nahya');
+      await expect(page.locator('.about-head')).toContainText(lang === 'ar' ? 'منذ تموز 2026' : 'since July 2026');
+      const glance = page.getByTestId('about-glance');
+      await expect(glance).toContainText(lang === 'ar' ? 'Jira، Postman، Chrome DevTools' : 'Jira, Postman, Chrome DevTools');
+      await expect(glance.locator('dt')).toContainText([lang === 'ar' ? 'مشاريع تدريبية' : 'Practice projects']);
+      await expect(page.locator('#experience [data-experience]')).toHaveCount(2);
       await expect(page.locator('#experience')).toContainText(lang === 'ar' ? 'فكرة للذكاء الاصطناعي' : 'Fekra for Artificial Intelligence');
-      await expect(page.locator('#experience')).toContainText('CTFL 4.0.1');
+      await expect(page.locator('#certificates')).toContainText('CTFL 4.0.1');
+      await expect(page.locator('#education')).toContainText(lang === 'ar' ? 'الجامعة الهاشمية' : 'The Hashemite University');
+      await expect(page.locator('#languages li')).toHaveCount(2);
       await expect(page.locator('#skills [data-skill-group]')).not.toHaveCount(0);
+      await expect(page.locator('#how a')).toHaveAttribute('href', `${lang === 'ar' ? '/ar' : ''}/lab/ai-workflow/`);
+      await expect(page.getByTestId('about-cv')).toHaveAttribute('href', '/downloads/Ibrahim-Nahya-QA-Engineer-CV.pdf');
+      await expect(page.locator('main').locator('.card, .chips, .badge, .timeline')).toHaveCount(0);
       await expect(page.locator('.site-header a[data-nav="about"]')).toHaveAttribute('aria-current', 'page');
     });
 

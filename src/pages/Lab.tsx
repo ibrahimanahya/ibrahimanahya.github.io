@@ -21,14 +21,14 @@ export function LabPage() {
         <p className="page-intro">{t(lab.intro)}</p>
       </header>
       <div className="container page-body lab">
-        <section className="lab-block" aria-labelledby="lab-docutrail" data-testid="lab-docutrail">
-          <div className="lab-block-head">
+        <section className="page-block" aria-labelledby="lab-docutrail" data-testid="lab-docutrail">
+          <div className="page-block-head">
             <p className="lab-label">
               <span className="label label-fictional">{t(ui.status.fictional)}</span>
             </p>
             <h2 id="lab-docutrail">DocuTrail</h2>
           </div>
-          <div className="lab-block-body">
+          <div className="page-block-body">
             <p>{t(lab.docutrailIntro)}</p>
             <p className="lab-counts" data-testid="lab-counts">
               <span>
@@ -55,11 +55,11 @@ export function LabPage() {
         </section>
 
         {projects.length > 0 && (
-          <section className="lab-block" aria-labelledby="lab-practice">
-            <div className="lab-block-head">
+          <section className="page-block" aria-labelledby="lab-practice">
+            <div className="page-block-head">
               <h2 id="lab-practice">{t(lp.practiceTitle)}</h2>
             </div>
-            <div className="lab-block-body">
+            <div className="page-block-body">
               <p>{t(lab.practiceIntro)}</p>
               <ul className="lab-projects" data-testid="lab-projects">
                 {projects.map((p) => (
@@ -84,11 +84,11 @@ export function LabPage() {
           </section>
         )}
 
-        <section className="lab-block" aria-labelledby="lab-ai" data-testid="lab-ai">
-          <div className="lab-block-head">
+        <section className="page-block" aria-labelledby="lab-ai" data-testid="lab-ai">
+          <div className="page-block-head">
             <h2 id="lab-ai">{t(sections.ai.title)}</h2>
           </div>
-          <div className="lab-block-body">
+          <div className="page-block-body">
             <p>{t(lab.aiTeaser)}</p>
             <p>
               <Link to={href('lab/ai-workflow')} className="arrow lab-link">
