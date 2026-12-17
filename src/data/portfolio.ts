@@ -962,8 +962,41 @@ export const aiWorkflow = {
 /* DocuTrail editorial content                                         */
 /* ------------------------------------------------------------------ */
 
+/** DocuTrail lives under the QA Lab since Phase 06B (IA §8, D-011 option A). Paths have no language prefix. */
+export const DOCUTRAIL = 'lab/docutrail';
+
+/**
+ * Old one-page anchors on /work/docutrail/ → the pages that hold them now (IA §8). Used by the
+ * static redirect page and the in-app redirect; a value may carry its own #hash.
+ */
+export const docutrailHashMap: Record<string, string> = {
+  explorer: `${DOCUTRAIL}/cases`,
+  requirements: `${DOCUTRAIL}/requirements`,
+  reports: `${DOCUTRAIL}/reports`,
+  'bug-template': `${DOCUTRAIL}/reports#bug-template`,
+  files: `${DOCUTRAIL}/reports#files`,
+};
+
 export const docutrailText = {
   title: l('DocuTrail: manual test design', 'DocuTrail: تصميم اختبارات يدوية'),
+  /** Overview and its pages under /lab/docutrail/ (Phase 06B). New wording by Claude (D-045); counts come from the CSV. */
+  inside: {
+    title: l('Inside the project', 'داخل المشروع'),
+    cases: l('All {n} test cases, with search and filters by module, category and priority.', 'كل حالات الاختبار ({n})، مع البحث والتصفية حسب الوحدة والفئة والأولوية.'),
+    requirements: l('{n} requirements, each with the cases that cover it.', '{n} متطلبًا، ولكل منها الحالات التي تغطيه.'),
+    reports: l('{n} example bug reports, the bug report template and the test summary template.', '{n} تقارير أخطاء نموذجية، وقالب تقرير الخطأ، وقالب ملخص الاختبار.'),
+  },
+  statsTitle: l('In numbers', 'بالأرقام'),
+  sample: {
+    title: l('A sample test case', 'نموذج حالة اختبار'),
+    open: l('Open the full case', 'افتح الحالة كاملة'),
+  },
+  meta: {
+    cases: l(
+      'Search and filter the 52 designed test cases of DocuTrail, a fictional project. None was executed.',
+      'ابحث وصفِّ حالات الاختبار الـ52 المصممة لمشروع DocuTrail الوهمي. لم يُنفَّذ أي منها.',
+    ),
+  },
   tagline: l(
     'A fictional multi-tenant document-processing SaaS, specified for this portfolio to show how I plan and design tests.',
     'منصة SaaS وهمية متعددة المستأجرين لمعالجة المستندات، صُممت لهذا الملف لتوضيح طريقتي في تخطيط الاختبارات وتصميمها.',

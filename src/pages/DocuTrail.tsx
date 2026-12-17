@@ -1,8 +1,9 @@
 import { Link } from '../lib/router';
 import { useLang } from '../lib/i18n';
-import { Badge, CaseFields, CaseLink, Code, ExecutionBadge, RequirementLink, TestExplorer } from '../components/Cases';
+import type { ReactNode } from 'react';
+import { Badge, CaseFields, CaseLink, Code, ExecutionBadge, RequirementLink, TestExplorer, TestPanel } from '../components/Cases';
 import { docutrail, findCase, findRequirement } from '../data/docutrail';
-import { assets, decisionTable, docutrailText as T, illustrativeReports, riskMatrix, ui } from '../data/portfolio';
+import { DOCUTRAIL, assets, caseStudy, decisionTable, docutrailText as T, illustrativeReports, pages, riskMatrix, ui } from '../data/portfolio';
 import { NotFound } from './NotFound';
 import { bugReports } from '../data/bugReports';
 
@@ -10,28 +11,75 @@ function Stats() {
   const { t } = useLang();
   const s = docutrail.stats;
   return (
-    <ul className="stat-grid" data-testid="docutrail-stats">
-      <li className="card">
-        <strong data-stat="cases">{s.caseCount}</strong>
-        <span>{t(T.stats.cases)}</span>
-      </li>
-      <li className="card">
-        <strong data-stat="requirements">{s.requirementCount}</strong>
-        <span>{t(T.stats.requirements)}</span>
-      </li>
-      <li className="card">
-        <strong data-stat="linked">
-          {s.linkedRequirementCount} / {s.requirementCount}
-        </strong>
-        <span>{t(T.stats.linked)}</span>
-        <span className="muted small">{t(T.stats.linkedNote)}</span>
-      </li>
-      <li className="card">
-        <strong data-stat="executed">{s.executedCount}</strong>
-        <span>{t(T.stats.executed)}</span>
-        <span className="muted small">{t(T.stats.executedNote)}</span>
-      </li>
-    </ul>
+    <section className="dt-section" aria-labelledby="dt-stats-title">
+      <h2 id="dt-stats-title">{t(T.statsTitle)}</h2>
+      <dl className="dt-stats" data-testid="docutrail-stats">
+        <div>
+          <dt>{t(T.stats.cases)}</dt>
+          <dd>
+            <strong data-stat="cases">{s.caseCount}</strong>
+          </dd>
+        </div>
+        <div>
+          <dt>{t(T.stats.requirements)}</dt>
+          <dd>
+            <strong data-stat="requirements">{s.requirementCount}</strong>
+          </dd>
+        </div>
+        <div>
+          <dt>
+            {t(T.stats.linked)}
+            <span className="dt-stat-note">{t(T.stats.linkedNote)}</span>
+          </dt>
+          <dd>
+            <strong data-stat="linked">
+              {s.linkedRequirementCount} / {s.requirementCount}
+            </strong>
+          </dd>
+        </div>
+        <div>
+          <dt>
+            {t(T.stats.executed)}
+            <span className="dt-stat-note">{t(T.stats.executedNote)}</span>
+          </dt>
+          <dd>
+            <strong data-stat="executed">{s.executedCount}</strong>
+          </dd>
+        </div>
+      </dl>
+    </section>
+  );
+}
+
+/** "You are here" trail for every DocuTrail page (B-27): QA Lab / DocuTrail / … / this page. */
+function Trail({ items, current }: { items: { to: string; label: string }[]; current: ReactNode }) {
+  const { t, href } = useLang();
+  const all = [{ to: 'lab', label: t(pages.lab.title) }, ...items];
+  return (
+    <nav className="crumbs" aria-label={t(caseStudy.youAreHere)}>
+      <ol>
+        {all.map((x) => (
+          <li key={x.to}>
+            <Link to={href(x.to)}>{x.label}</Link>
+          </li>
+        ))}
+        <li aria-current="page">{current}</li>
+      </ol>
+    </nav>
+  );
+}
+
+const DT_ITEM = { to: DOCUTRAIL, label: 'DocuTrail' };
+
+/** Page head for the DocuTrail pages: trail, label, h1, optional intro. */
+function DtHead({ trail, current, label, title, intro }: { trail: { to: string; label: string }[]; current: ReactNode; label: ReactNode; title: ReactNode; intro?: ReactNode }) {
+  return (
+    <header className="dt-head">
+      <Trail items={trail} current={current} />
+      <p className="cs-meta">{label}</p>
+      <h1>{title}</h1>
+      {intro}
+    </header>
   );
 }
 
@@ -39,7 +87,7 @@ function Why() {
   const { t } = useLang();
   const c = T.why.columns;
   return (
-    <section id="why" className="section-block" aria-labelledby="why-title">
+    <section id="why" className="dt-section" aria-labelledby="why-title">
       <h2 id="why-title">{t(T.tabs.why)}</h2>
       <p>{t(T.why.intro)}</p>
       <h3>{t(T.why.techniquesTitle)}</h3>
@@ -128,9 +176,7 @@ function Why() {
 function Requirements() {
   const { t, v } = useLang();
   return (
-    <section id="requirements" className="section-block" aria-labelledby="req-title">
-      <h2 id="req-title">{t(T.tabs.requirements)}</h2>
-      <p>{t(T.requirements.intro)}</p>
+    <section className="dt-section" aria-label={t(T.tabs.requirements)}>
       <ul className="req-list">
         {docutrail.requirements.map((r) => (
           <li key={r.id} className="card req-card" data-req-id={r.id}>
@@ -169,12 +215,7 @@ function Requirements() {
 function Reports() {
   const { t, href, v } = useLang();
   return (
-    <section id="reports" className="section-block" aria-labelledby="reports-title">
-      <div className="subhead">
-        <h2 id="reports-title">{t(T.tabs.reports)}</h2>
-        <Badge kind="illustrative">{t(ui.status.illustrative)}</Badge>
-      </div>
-      <p>{t(T.reports.intro)}</p>
+    <section id="reports" className="dt-section" aria-label={t(T.tabs.reports)}>
       <ul className="report-grid">
         {illustrativeReports.map((r) => (
           <li key={r.id} className="card report-card card-link" data-report-id={r.id}>
@@ -183,7 +224,7 @@ function Reports() {
               <Badge kind="illustrative">{t(ui.status.illustrative)}</Badge>
             </div>
             <h3>
-              <Link to={href(`work/docutrail/reports/${r.id}`)}>{t(r.title)}</Link>
+              <Link to={href(`${DOCUTRAIL}/reports/${r.id}`)}>{t(r.title)}</Link>
             </h3>
             <p className="muted small">
               {t(ui.fields.severity)}: {v(r.severity)} · {t(ui.fields.priority)}: {v(r.priority)}
@@ -238,7 +279,7 @@ function Reports() {
 function Files() {
   const { t } = useLang();
   return (
-    <section id="files" className="section-block" aria-labelledby="files-title">
+    <section id="files" className="dt-section" aria-labelledby="files-title">
       <h2 id="files-title">{t(T.tabs.files)}</h2>
       <p>
         <a href={assets.workbook.path} download={assets.workbook.fileName} className="button button-primary" data-testid="workbook-download">
@@ -250,40 +291,104 @@ function Files() {
   );
 }
 
+/**
+ * DocuTrail overview (Phase 06B, IA §11) at /lab/docutrail/: what and why, the limits (always
+ * visible), numbers from the CSV, why these cases, a sample case, links to the three pages that
+ * hold the explorer, the requirements and the reports, and the workbook.
+ */
 export function DocuTrailPage() {
-  const { t, href } = useLang();
-  const tabs = ['why', 'explorer', 'requirements', 'reports', 'files'] as const;
+  const { t, fmt, href } = useLang();
+  const s = docutrail.stats;
+  const inside = [
+    { to: `${DOCUTRAIL}/cases`, title: T.tabs.explorer, text: fmt(T.inside.cases, { n: s.caseCount }), id: 'cases' },
+    { to: `${DOCUTRAIL}/requirements`, title: T.tabs.requirements, text: fmt(T.inside.requirements, { n: s.requirementCount }), id: 'requirements' },
+    { to: `${DOCUTRAIL}/reports`, title: T.tabs.reports, text: fmt(T.inside.reports, { n: illustrativeReports.length }), id: 'reports' },
+  ];
   return (
-    <div className="container page">
-      <p>
-        <Link to={href('#work')} className="text-link back-link">
-          {t(ui.backToWork)}
-        </Link>
-      </p>
-      <div className="subhead">
-        <h1>{t(T.title)}</h1>
-        <Badge kind="fictional">{t(ui.status.fictional)}</Badge>
-      </div>
-      <p className="lead">{t(T.tagline)}</p>
-      <p className="notice" role="note">
-        {t(T.disclaimer)}
-      </p>
-      <Stats />
-      <nav className="subnav" aria-label="DocuTrail">
-        <ul>
-          {tabs.map((k) => (
-            <li key={k}>
-              <a href={`#${k}`}>{t(T.tabs[k])}</a>
+    <article className="container dt" data-testid="docutrail">
+      <DtHead
+        trail={[]}
+        current="DocuTrail"
+        label={<span className="label label-fictional">{t(ui.status.fictional)}</span>}
+        title={t(T.title)}
+        intro={
+          <>
+            <p className="page-intro">{t(T.tagline)}</p>
+            <p className="dt-limits" role="note" data-testid="docutrail-limits">
+              {t(T.disclaimer)}
+            </p>
+          </>
+        }
+      />
+      <section className="dt-section" aria-labelledby="dt-inside-title">
+        <h2 id="dt-inside-title">{t(T.inside.title)}</h2>
+        <ul className="dt-inside" data-testid="docutrail-inside">
+          {inside.map((x) => (
+            <li key={x.id}>
+              <Link to={href(x.to)} className="arrow dt-link" data-inside={x.id}>
+                {t(x.title)}
+              </Link>
+              <p>{x.text}</p>
             </li>
           ))}
         </ul>
-      </nav>
+      </section>
+      <Stats />
       <Why />
-      <section id="explorer" className="section-block" aria-labelledby="explorer-title">
-        <h2 id="explorer-title">{t(T.tabs.explorer)}</h2>
+      <TestPanel caseId="TC-021" />
+      <Files />
+    </article>
+  );
+}
+
+/** Test case explorer page (IA §8: was /work/docutrail/#explorer). Filters live in the query string. */
+export function CasesPage() {
+  const { t } = useLang();
+  return (
+    <div className="container dt" data-testid="cases-page">
+      <DtHead
+        trail={[DT_ITEM]}
+        current={t(T.tabs.explorer)}
+        label={<span className="label label-fictional">{t(ui.status.fictional)}</span>}
+        title={t(T.tabs.explorer)}
+        intro={<p className="dt-limits">{t(ui.panel.note)}</p>}
+      />
+      <section className="dt-section" aria-label={t(T.tabs.explorer)} id="explorer">
         <TestExplorer />
       </section>
+    </div>
+  );
+}
+
+/** Requirements and traceability page (IA §8: was /work/docutrail/#requirements). */
+export function RequirementsPage() {
+  const { t } = useLang();
+  return (
+    <div className="container dt" data-testid="requirements-page">
+      <DtHead
+        trail={[DT_ITEM]}
+        current={t(T.tabs.requirements)}
+        label={<span className="label label-fictional">{t(ui.status.fictional)}</span>}
+        title={t(T.tabs.requirements)}
+        intro={<p className="page-intro">{t(T.requirements.intro)}</p>}
+      />
       <Requirements />
+    </div>
+  );
+}
+
+/** Illustrative reports, templates and files (IA §8: was #reports, #bug-template and #files). */
+export function ReportsPage() {
+  const { t } = useLang();
+  return (
+    <div className="container dt" data-testid="reports-page">
+      <DtHead
+        trail={[DT_ITEM]}
+        current={t(T.tabs.reports)}
+        label={<span className="label label-illustrative">{t(ui.status.illustrative)}</span>}
+        title={t(T.tabs.reports)}
+        intro={<p className="page-intro">{t(T.reports.intro)}</p>}
+      />
       <Reports />
       <Files />
     </div>
@@ -297,12 +402,7 @@ export function CasePage({ id }: { id: string }) {
   const reports = illustrativeReports.filter((r) => r.cases.includes(c.id));
   return (
     <div className="container page narrow">
-      <p>
-        <Link to={href('work/docutrail#explorer')} className="text-link back-link">
-          {t(ui.backToDocutrail)}
-        </Link>
-      </p>
-      <p className="eyebrow">{t(T.title)}</p>
+      <Trail items={[DT_ITEM, { to: `${DOCUTRAIL}/cases`, label: t(T.tabs.explorer) }]} current={<Code>{c.id}</Code>} />
       <h1 className="case-h1">
         <Code>{c.id}</Code> <span lang="en" dir="ltr">{c.title}</span>
       </h1>
@@ -314,7 +414,7 @@ export function CasePage({ id }: { id: string }) {
         <p>
           {t(T.tabs.reports)}:{' '}
           {reports.map((r) => (
-            <Link key={r.id} to={href(`work/docutrail/reports/${r.id}`)} className="id-link" dir="ltr">
+            <Link key={r.id} to={href(`${DOCUTRAIL}/reports/${r.id}`)} className="id-link" dir="ltr">
               {r.id}
             </Link>
           ))}
@@ -325,20 +425,14 @@ export function CasePage({ id }: { id: string }) {
 }
 
 export function RequirementPage({ id }: { id: string }) {
-  const { t, v, href } = useLang();
+  const { t, v } = useLang();
   const r = findRequirement(id);
   if (!r) return <NotFound />;
   const cases = r.linkedCaseIds.map((cid) => findCase(cid)!);
   return (
     <div className="container page narrow">
-      <p>
-        <Link to={href('work/docutrail#requirements')} className="text-link back-link">
-          {t(ui.backToDocutrail)}
-        </Link>
-      </p>
-      <p className="eyebrow">
-        {t(T.title)} · {v(r.module)}
-      </p>
+      <Trail items={[DT_ITEM, { to: `${DOCUTRAIL}/requirements`, label: t(T.tabs.requirements) }]} current={<Code>{r.id}</Code>} />
+      <p className="dt-module">{v(r.module)}</p>
       <h1>
         <Code>{r.id}</Code>
       </h1>
@@ -371,18 +465,14 @@ export function RequirementPage({ id }: { id: string }) {
 }
 
 export function ReportPage({ id }: { id: string }) {
-  const { t, v, href, lang } = useLang();
+  const { t, v, lang } = useLang();
   const r = illustrativeReports.find((x) => x.id.toLowerCase() === id.toLowerCase());
   const full = bugReports.reports.find((x) => x.id.toLowerCase() === id.toLowerCase());
   if (!r || !full) return <NotFound />;
   const P = T.reportPage;
   return (
     <div className="container page narrow">
-      <p>
-        <Link to={href('work/docutrail#reports')} className="text-link back-link">
-          {t(ui.backToDocutrail)}
-        </Link>
-      </p>
+      <Trail items={[DT_ITEM, { to: `${DOCUTRAIL}/reports`, label: t(T.tabs.reports) }]} current={<Code>{r.id}</Code>} />
       <div className="subhead">
         <Code>{r.id}</Code>
         <Badge kind="illustrative">{t(ui.status.illustrative)}</Badge>

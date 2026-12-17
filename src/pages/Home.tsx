@@ -5,6 +5,7 @@ import { docutrail } from '../data/docutrail';
 import {
   assets,
   caseStudyPath,
+  DOCUTRAIL,
   contact,
   docutrailText,
   experience,
@@ -152,7 +153,7 @@ function QaLabPreview() {
               </p>
               <p>{t(docutrailText.tagline)}</p>
               <p className="hp-note">{t(docutrailText.disclaimer)}</p>
-              <Link to={href('work/docutrail')} className="arrow hp-link">
+              <Link to={href(DOCUTRAIL)} className="arrow hp-link">
                 {t(lp.open)}
               </Link>
             </article>

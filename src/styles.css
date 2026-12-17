@@ -142,19 +142,6 @@ main:focus,
 .prewrap {
   white-space: pre-line;
 }
-.eyebrow {
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.4rem;
-}
-html[lang='ar'] .eyebrow {
-  letter-spacing: 0;
-  text-transform: none;
-  font-size: 0.9rem;
-}
 
 /* Identifiers and code stay LTR */
 .code,
@@ -224,12 +211,6 @@ html[lang='ar'] .eyebrow {
 .text-link {
   font-weight: 600;
 }
-.back-link::before {
-  content: '← ';
-}
-html[dir='rtl'] .back-link::before {
-  content: '→ ';
-}
 
 /* ---------------- Badges ---------------- */
 .badge {
@@ -273,40 +254,6 @@ html[dir='rtl'] .back-link::before {
 }
 
 /* Test case panel (home DocuTrail block) */
-.test-panel {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 1.25rem;
-  box-shadow: var(--shadow);
-  font-size: 0.95rem;
-}
-.panel-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.25rem;
-}
-.panel-head .eyebrow {
-  margin: 0;
-}
-.panel-id {
-  margin: 0.5rem 0 0;
-  color: var(--blue);
-  font-weight: 600;
-}
-.panel-title {
-  font-weight: 600;
-  font-size: 1.05rem;
-}
-.panel-note {
-  font-size: 0.85rem;
-  color: var(--muted);
-  border-top: 1px dashed var(--border);
-  padding-top: 0.6rem;
-  margin-top: 0.75rem;
-}
 
 /* ---------------- Sections ---------------- */
 .section {
@@ -343,8 +290,7 @@ html[dir='rtl'] .back-link::before {
 }
 .service-grid,
 .report-grid,
-.skill-grid,
-.stat-grid {
+.skill-grid {
   display: grid;
   gap: 1rem;
   list-style: none;
@@ -452,50 +398,6 @@ html[dir='rtl'] .back-link::before {
   background: var(--blue-soft);
   padding: 0.8rem 1rem;
   border-radius: 6px;
-}
-.stat-grid {
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  margin-bottom: 1.5rem;
-}
-.stat-grid li {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-.stat-grid strong {
-  font-size: 2rem;
-  font-variant-numeric: tabular-nums;
-}
-.subnav {
-  position: sticky;
-  top: 4rem;
-  z-index: 5;
-  background: var(--bg);
-  border-block: 1px solid var(--border);
-  margin: 1.5rem 0;
-  overflow-x: auto;
-}
-.subnav ul {
-  display: flex;
-  gap: 0.25rem;
-  list-style: none;
-  margin: 0;
-  padding: 0.35rem 0;
-}
-.subnav a {
-  display: block;
-  padding: 0.5rem 0.75rem;
-  white-space: nowrap;
-  text-decoration: none;
-  border-radius: 8px;
-  font-weight: 600;
-}
-.subnav a:hover {
-  background: var(--surface);
-}
-.section-block {
-  padding-block: 2rem;
-  border-bottom: 1px solid var(--border);
 }
 .technique-list {
   display: grid;
@@ -771,18 +673,11 @@ html[lang='ar'] [lang='en'] {
 
 @media print {
   .site-header,
-  .subnav,
   .filters,
   .site-footer {
     display: none;
   }
 }
-
-/* Anchored blocks clear the sticky header and DocuTrail sub-navigation */
-.section-block {
-  scroll-margin-top: 8.5rem;
-}
-
 
 /* ------------------------------------------------------------------
    Card behaviour. Phase 04A removed the template signals that were here:

@@ -2,7 +2,7 @@ import { useId, useMemo, useState } from 'react';
 import { Link, useRouter } from '../lib/router';
 import { useLang } from '../lib/i18n';
 import { docutrail, type TestCase } from '../data/docutrail';
-import { docutrailText, ui } from '../data/portfolio';
+import { DOCUTRAIL, docutrailText, ui } from '../data/portfolio';
 
 export function Badge({ kind, children }: { kind: 'notrun' | 'illustrative' | 'template' | 'fictional' | 'anon' | 'priority' | 'neutral' | 'fail'; children: React.ReactNode }) {
   return <span className={`badge badge-${kind}`}>{children}</span>;
@@ -31,7 +31,7 @@ export function Code({ children }: { children: React.ReactNode }) {
 export function CaseLink({ id }: { id: string }) {
   const { href } = useLang();
   return (
-    <Link to={href(`work/docutrail/cases/${id}`)} className="id-link" dir="ltr">
+    <Link to={href(`${DOCUTRAIL}/cases/${id}`)} className="id-link" dir="ltr">
       {id}
     </Link>
   );
@@ -40,7 +40,7 @@ export function CaseLink({ id }: { id: string }) {
 export function RequirementLink({ id }: { id: string }) {
   const { href } = useLang();
   return (
-    <Link to={href(`work/docutrail/requirements/${id}`)} className="id-link" dir="ltr">
+    <Link to={href(`${DOCUTRAIL}/requirements/${id}`)} className="id-link" dir="ltr">
       {id}
     </Link>
   );
@@ -109,31 +109,26 @@ export function CaseFields({ c, compact = false }: { c: TestCase; compact?: bool
   );
 }
 
-/** Compact panel on the first screen: one real design example, clearly Not Run. */
+/** Sample case on the DocuTrail overview (IA §11, B-23): one real design example, clearly Not Run. */
 export function TestPanel({ caseId }: { caseId: string }) {
   const { t, href } = useLang();
   const c = docutrail.cases.find((x) => x.id === caseId);
   if (!c) return null;
   return (
-    <aside className="test-panel" aria-labelledby="panel-title" data-testid="hero-panel">
-      <div className="panel-head">
-        <p className="eyebrow" id="panel-title">
-          {t(ui.panel.title)}
-        </p>
-        <ExecutionBadge value={c.execution} />
-      </div>
-      <p className="panel-id">
-        <Code>{c.id}</Code>
-      </p>
-      <p className="panel-title" lang="en" dir="ltr">
-        {c.title}
+    <section className="dt-section dt-sample" aria-labelledby="dt-sample-title" data-testid="sample-case">
+      <h2 id="dt-sample-title">{t(docutrailText.sample.title)}</h2>
+      <p className="dt-sample-id">
+        <Code>{c.id}</Code>{' '}
+        <span lang="en" dir="ltr">
+          {c.title}
+        </span>
       </p>
       <CaseFields c={c} compact />
-      <p className="panel-note">{t(ui.panel.note)}</p>
-      <Link to={href(`work/docutrail/cases/${c.id}`)} className="text-link">
-        {t(ui.panel.open)}
+      <p className="dt-note">{t(ui.panel.note)}</p>
+      <Link to={href(`${DOCUTRAIL}/cases/${c.id}`)} className="arrow dt-link">
+        {t(docutrailText.sample.open)}
       </Link>
-    </aside>
+    </section>
   );
 }
 
@@ -159,7 +154,7 @@ function CaseRow({ c, open, onToggle }: { c: TestCase; open: boolean; onToggle: 
         {open && (
           <>
             <CaseFields c={c} />
-            <Link to={href(`work/docutrail/cases/${c.id}`)} className="text-link">
+            <Link to={href(`${DOCUTRAIL}/cases/${c.id}`)} className="text-link">
               {t(docutrailText.explorer.permalink)}
             </Link>
           </>

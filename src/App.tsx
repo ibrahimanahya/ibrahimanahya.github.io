@@ -2,7 +2,8 @@ import { useEffect } from 'react';
 import { useRouter } from './lib/router';
 import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
-import { CasePage, DocuTrailPage, ReportPage, RequirementPage } from './pages/DocuTrail';
+import { CasePage, CasesPage, DocuTrailPage, ReportPage, ReportsPage, RequirementPage, RequirementsPage } from './pages/DocuTrail';
+import { DOCUTRAIL, docutrailHashMap } from './data/portfolio';
 import { AiWorkflowPage } from './pages/Other';
 import { LabPage } from './pages/Lab';
 import { CaseStudyPage, Redirect } from './pages/CaseStudy';
@@ -15,12 +16,19 @@ import { pageMeta } from './lib/meta';
 
 function resolve(segments: string[], lang: 'en' | 'ar') {
   const [a, b, c, d] = segments;
+  if (segments.length > 4) return <NotFound />;
   if (!a) return <Home />;
   if (a === 'work' && !b) return <WorkPage />;
-  if (a === 'work' && b === 'docutrail' && !c) return <DocuTrailPage />;
-  if (a === 'work' && b === 'docutrail' && c === 'cases' && d) return <CasePage id={d} />;
-  if (a === 'work' && b === 'docutrail' && c === 'requirements' && d) return <RequirementPage id={d} />;
-  if (a === 'work' && b === 'docutrail' && c === 'reports' && d) return <ReportPage id={d} />;
+  // DocuTrail under the QA Lab (Phase 06B, IA §8).
+  if (a === 'lab' && b === 'docutrail') {
+    if (!c) return <DocuTrailPage />;
+    if (c === 'cases') return d ? <CasePage id={d} /> : <CasesPage />;
+    if (c === 'requirements') return d ? <RequirementPage id={d} /> : <RequirementsPage />;
+    if (c === 'reports') return d ? <ReportPage id={d} /> : <ReportsPage />;
+  }
+  // Old DocuTrail URLs: /work/docutrail/… → /lab/docutrail/…; old one-page anchors go to their pages.
+  if (a === 'work' && b === 'docutrail' && (!c || (['cases', 'requirements', 'reports'].includes(c) && d)))
+    return <Redirect to={href(lang, [DOCUTRAIL, c, d].filter(Boolean).join('/'))} hashMap={c ? undefined : docutrailHashMap} />;
   if (a === 'work' && b && b !== 'docutrail' && !c) return <CaseStudyPage slug={b} />;
   // Old case study URLs (IA §8): /stories/<slug>/ → /work/<slug>/.
   if (a === 'stories' && b && !c) return <Redirect to={href(lang, `work/${b}`)} />;

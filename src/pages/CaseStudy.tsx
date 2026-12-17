@@ -128,11 +128,15 @@ export function CaseStudyPage({ slug }: { slug: string }) {
  * In-app alias for an old URL (IA §8). The static build also writes a redirect page for each old path;
  * this covers links followed inside the app. Query and hash are kept.
  */
-export function Redirect({ to }: { to: string }) {
-  const { t } = useLang();
+export function Redirect({ to, hashMap }: { to: string; hashMap?: Record<string, string> }) {
+  const { t, href } = useLang();
   const { route, navigate } = useRouter();
   const query = route.search.toString();
-  const target = to + (query ? `?${query}` : '') + (route.hash ? `#${route.hash}` : '');
+  // An old #hash can name a new page (hashMap value: path without language, may carry its own #hash).
+  const mapped = hashMap && route.hash && Object.prototype.hasOwnProperty.call(hashMap, route.hash) ? hashMap[route.hash].split('#') : null;
+  const target = mapped
+    ? href(mapped[0]) + (query ? `?${query}` : '') + (mapped[1] ? `#${mapped[1]}` : '')
+    : to + (query ? `?${query}` : '') + (route.hash ? `#${route.hash}` : '');
   useEffect(() => {
     navigate(target, { replace: true });
   }, [navigate, target]);

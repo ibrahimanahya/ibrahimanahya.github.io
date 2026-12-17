@@ -251,3 +251,14 @@ Nothing was deleted from `src/data/portfolio.ts`. Added: `sections.labPreview`, 
 | D-01 DocuTrail intro and limits | `/lab/` DocuTrail block (COPY_DECK §6) | New wording approved in Phase 02 |
 | AI-01 AI workflow | `/lab/ai-workflow/` (was `/ai-workflow/`, redirect kept) | Moved, text unchanged |
 | AI teaser | `/lab/` | COPY_DECK §6, lead-in dropped (D-050) |
+
+## Phase 06B status (2026-12-17)
+
+| Item | Where now | Status |
+|---|---|---|
+| D-01…D-0x DocuTrail overview text, stats, techniques, risk matrix, decision tables | `/lab/docutrail/` | Moved, text unchanged; stats as rows |
+| D-03 sample test case (TC-021) | `/lab/docutrail/` "A sample test case" | Back on a page (B-23) |
+| Test explorer | `/lab/docutrail/cases/` | Moved (restyle in 06C) |
+| Requirements (RTM) | `/lab/docutrail/requirements/` | Moved (restyle in 06D) |
+| Illustrative reports, bug template, summary template, files | `/lab/docutrail/reports/` (+ `#bug-template`, `#files`); workbook also on the overview | Moved (restyle in 06D) |
+| 52 cases, 15 requirements, 6 reports | `/lab/docutrail/{cases,requirements,reports}/<id>/` | Moved; old URLs redirect |

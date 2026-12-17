@@ -1,7 +1,7 @@
 import { Link } from '../lib/router';
 import { useLang } from '../lib/i18n';
 import { docutrail } from '../data/docutrail';
-import { docutrailText, futureProjects, pages, sections, ui, visibility } from '../data/portfolio';
+import { DOCUTRAIL, docutrailText, futureProjects, pages, sections, ui, visibility } from '../data/portfolio';
 
 /**
  * QA Lab landing (Phase 06A, IA §11): what "outside paid work" means, then DocuTrail (fictional,
@@ -47,7 +47,7 @@ export function LabPage() {
               {t(lab.docutrailLimits)}
             </p>
             <p>
-              <Link to={href('work/docutrail')} className="arrow lab-link">
+              <Link to={href(DOCUTRAIL)} className="arrow lab-link">
                 {t(lp.open)}
               </Link>
             </p>

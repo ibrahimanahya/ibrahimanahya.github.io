@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 06B — DocuTrail overview move · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
+**Current phase:** 06C — Test case explorer · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
@@ -15,8 +15,8 @@
 | 05B | Case study template | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
 | 05C | Case study migration | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
 | 06A | QA Lab overview | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
-| 06B | DocuTrail overview | In progress | Approved in advance (D-045) |
-| 06C | Test case explorer | Not started | No |
+| 06B | DocuTrail overview | Done (approved in advance, D-045) | Yes (2026-12-17, D-045) |
+| 06C | Test case explorer | In progress | Approved in advance (D-045) |
 | 06D | Reports and documentation | Not started | No |
 | 07A | About and experience | Not started | No |
 | 07B | Skills and expertise | Not started | No |
@@ -72,13 +72,15 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 06A done (approved in advance, D-045): new QA Lab page `/lab/` (intro, DocuTrail with label, counts and always-visible limits, four practice projects each labelled, AI teaser), AI workflow moved to `/lab/ai-workflow/` with a redirect from `/ai-workflow/`, rebuilt without cards and with a "You are here" trail to QA Lab (B-27 half done). Nav QA Lab now goes to `/lab/`. Home QA Lab block links to `/lab/` and hides project summaries on phones (B-25).
 
+- 2026-12-17 — Phase 06B done (approved in advance, D-045): DocuTrail moved to `/lab/docutrail/` (D-011 option A). The old one-page overview became an overview plus three pages: `/lab/docutrail/cases/` (explorer), `/lab/docutrail/requirements/`, `/lab/docutrail/reports/` (reports, templates, files). 74 old paths per language get redirect pages (160 redirect pages in total, as planned in IA §8); old anchors (#explorer, #requirements, #reports, #bug-template, #files) go to their new pages and keep the query. Every DocuTrail page has a "You are here" trail through QA Lab (B-27 done). Sample case TC-021 shown on the overview (B-23 done).
+
 ## Last completed task
 
-Phase 06A QA Lab landing (see QA_CHECKLIST "Phase 06A checks").
+Phase 06B DocuTrail overview move (see QA_CHECKLIST "Phase 06B checks").
 
 ## Next recommended action
 
-Phase 06B (DocuTrail overview move), approved in advance (D-045).
+Phase 06C (Test case explorer), approved in advance (D-045).
 
 ## Outstanding issues
 

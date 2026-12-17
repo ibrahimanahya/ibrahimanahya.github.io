@@ -21,9 +21,17 @@ export function pageMeta(lang: Lang, path: string): PageMeta {
   const seg = path.split('/').filter(Boolean);
   let title = base;
   let description = site.description[lang];
-  if (seg[0] === 'work' && seg[1] === 'docutrail') {
+  if ((seg[0] === 'lab' || seg[0] === 'work') && seg[1] === 'docutrail') {
     title = `${docutrailText.title[lang]} · ${site.name[lang]}`;
     description = docutrailText.tagline[lang];
+    // Pages that replaced the old one-page anchors (06B): explorer, requirements, reports.
+    if (seg[2] && !seg[3]) {
+      const k = seg[2] === 'cases' ? 'explorer' : seg[2] === 'requirements' ? 'requirements' : seg[2] === 'reports' ? 'reports' : null;
+      if (k) {
+        title = `${docutrailText.tabs[k][lang]} · DocuTrail · ${site.name[lang]}`;
+        description = (k === 'explorer' ? docutrailText.meta.cases : k === 'requirements' ? docutrailText.requirements.intro : docutrailText.reports.intro)[lang];
+      }
+    }
     if (seg[2] === 'cases' && seg[3]) title = `${seg[3].toUpperCase()} · ${title}`;
     if (seg[2] === 'requirements' && seg[3]) title = `${seg[3].toUpperCase()} · ${title}`;
     if (seg[2] === 'reports' && seg[3]) {

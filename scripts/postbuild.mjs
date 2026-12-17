@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Papa from 'papaparse';
-import { stories, illustrativeReports, site } from '../src/data/portfolio.ts';
+import { stories, illustrativeReports, site, DOCUTRAIL, docutrailHashMap } from '../src/data/portfolio.ts';
 import { pageMeta, canonicalFor } from '../src/lib/meta.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -22,18 +22,26 @@ const csv = (p) =>
 const caseIds = csv('src/content/docutrail/test-cases.csv').map((r) => r['TC ID']);
 const reqIds = csv('src/content/docutrail/rtm.csv').map((r) => r['Requirement ID']);
 
+// DocuTrail moved from /work/docutrail/ to /lab/docutrail/ in Phase 06B (IA §8); old paths get redirect pages below.
+const docutrailPaths = [
+  ...caseIds.map((id) => `cases/${id}`),
+  ...reqIds.map((id) => `requirements/${id}`),
+  ...illustrativeReports.map((r) => `reports/${r.id}`),
+];
+
 export const routes = [
   '',
   'work',
-  'work/docutrail',
   'lab',
   'lab/ai-workflow',
+  DOCUTRAIL,
+  `${DOCUTRAIL}/cases`,
+  `${DOCUTRAIL}/requirements`,
+  `${DOCUTRAIL}/reports`,
   'about',
   'contact',
   ...stories.map((s) => `work/${s.slug}`),
-  ...caseIds.map((id) => `work/docutrail/cases/${id}`),
-  ...reqIds.map((id) => `work/docutrail/requirements/${id}`),
-  ...illustrativeReports.map((r) => `work/docutrail/reports/${r.id}`),
+  ...docutrailPaths.map((p) => `${DOCUTRAIL}/${p}`),
 ];
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -74,13 +82,20 @@ for (const lang of ['en', 'ar']) {
 export const redirects = [
   ...stories.map((s) => ({ from: `stories/${s.slug}`, to: `work/${s.slug}` })),
   { from: 'ai-workflow', to: 'lab/ai-workflow' },
+  { from: 'work/docutrail', to: DOCUTRAIL, hashMap: docutrailHashMap },
+  ...docutrailPaths.map((p) => ({ from: `work/docutrail/${p}`, to: `${DOCUTRAIL}/${p}` })),
 ];
 
 const MOVED = { en: 'This page moved to', ar: 'نُقلت هذه الصفحة إلى' };
 function redirectPage(lang, to, hashMap) {
   const target = (lang === 'ar' ? '/ar/' : '/') + to + '/';
   const canonical = canonicalFor(lang, to);
-  const map = hashMap ? `var m=${JSON.stringify(hashMap)};var h=location.hash.slice(1);if(m[h]!==undefined){location.replace(m[h].replace(/^\//,${JSON.stringify(lang === 'ar' ? '/ar/' : '/')})+location.search);}else ` : '';
+  // hashMap values are paths without the language prefix and may carry their own #hash: the old
+  // anchor picks the new page, the ?query is kept.
+  const prefix = JSON.stringify(lang === 'ar' ? '/ar/' : '/');
+  const map = hashMap
+    ? `var m=${JSON.stringify(hashMap)};var h=location.hash.slice(1);if(Object.prototype.hasOwnProperty.call(m,h)){var v=m[h].split('#');location.replace(${prefix}+v[0]+'/'+location.search+(v[1]?'#'+v[1]:''));}else `
+    : '';
   return `<!doctype html>
 <html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">
 <head>

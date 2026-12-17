@@ -112,3 +112,44 @@
 .aiw-guardrails ul { margin: 0; padding-inline-start: 1.25rem; }
 .aiw-guardrails li { margin-bottom: var(--space-2); }
 .aiw-guardrails li::marker { color: var(--color-text-muted); }
+
+/* ---- DocuTrail (moved to /lab/docutrail/ in 06B) ---- */
+.dt { padding-block: var(--space-6) var(--space-section); }
+.dt-head { max-width: 46rem; margin-bottom: var(--space-6); }
+.dt-head h1 {
+  margin: 0 0 var(--space-4); font-size: var(--step-4); line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-tight); font-weight: var(--weight-semibold);
+}
+.dt-head .page-intro { margin-bottom: var(--space-4); }
+/* Honesty line: always visible, never collapsed (IA §7). */
+.dt-limits { margin: 0; max-width: 62ch; padding-inline-start: var(--space-3); border-inline-start: 2px solid var(--color-border-strong); font-size: var(--step--1); color: var(--color-text-muted); }
+.dt-section { padding-block: var(--space-6); border-top: var(--rule-strong); }
+.dt-section > h2 { margin: 0 0 var(--space-4); font-size: var(--step-2); line-height: var(--leading-heading); letter-spacing: var(--tracking-tight); font-weight: var(--weight-semibold); }
+.dt-section > h3 { margin: var(--space-6) 0 var(--space-3); font-size: var(--step-1); font-weight: var(--weight-semibold); }
+.dt-section > p { max-width: 62ch; }
+.dt-link { display: inline-flex; align-items: center; min-height: var(--target-min); font-weight: var(--weight-semibold); }
+.dt-inside { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+.dt-inside li { padding-top: var(--space-3); border-top: var(--rule); }
+.dt-inside li:first-child { border-top: 0; padding-top: 0; }
+.dt-inside p { margin: 0; max-width: 46ch; color: var(--color-text-muted); font-size: var(--step--1); }
+.dt-stats { margin: 0; max-width: 40rem; }
+.dt-stats > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4); align-items: baseline; padding-block: var(--space-3); border-bottom: var(--rule); }
+.dt-stats > div:first-child { border-top: var(--rule); }
+.dt-stats dd { margin: 0; font-variant-numeric: tabular-nums; }
+.dt-stats strong { font-size: var(--step-1); font-weight: var(--weight-semibold); }
+.dt-stat-note { display: block; font-size: var(--step--1); color: var(--color-text-muted); }
+.dt-sample-id { margin: 0 0 var(--space-3); font-weight: var(--weight-semibold); }
+.dt-note { margin: var(--space-3) 0 var(--space-2); font-size: var(--step--1); color: var(--color-text-muted); }
+.dt-module { margin: 0 0 var(--space-2); font-size: var(--step--1); font-weight: var(--weight-semibold); color: var(--color-text-muted); }
+.dt .crumbs code, .dt .crumbs .code, .page .crumbs .code { font-size: inherit; }
+
+@media (min-width: 900px) {
+  .dt-inside { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(2rem, 4vw, 4rem); }
+  .dt-inside li, .dt-inside li:first-child { border-top: 0; padding-top: 0; }
+}
+/* Wide tables scroll inside their focusable region on phones instead of breaking IDs over lines. */
+.dt .table-wrap table { min-width: 46rem; }
+.id-link { white-space: nowrap; }
+.dt-stats dt::first-letter { text-transform: uppercase; }
+/* Anchored blocks (#why, #files, #bug-template) clear the sticky header. */
+.dt [id] { scroll-margin-top: 5.5rem; }

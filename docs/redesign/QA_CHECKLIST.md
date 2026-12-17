@@ -227,3 +227,14 @@ Status values: Not run · Pass · Fail · Partial · Not applicable. "Baseline" 
 | Lighthouse mobile | `/lab/` 98/100/100/100; `/ar/lab/ai-workflow/` 98/100/100/100 |
 | Home height at 390 px | 4,681 px (was 4,832) |
 | Unused CSS | `.workflow`, `.step-num`, `.who`, `.h3-size`, `.story` removed from `styles.css` |
+
+## Phase 06B checks (2026-12-17)
+
+| Check | Result |
+|---|---|
+| Typecheck, build | Pass (176 route pages, 160 redirect pages, sitemap 30 URLs; no `/work/docutrail/` URL in the sitemap) |
+| Unit | 32/32 |
+| e2e | 73/73 (new: overview EN/AR with trail, label, limits, three links, sample case, workbook; detail trail back to Requirements; nine old URLs and anchors land on the right new page with the query kept; static redirect page for a case; existing explorer, linking, report and download tests moved to the new URLs) |
+| axe | 28 scans (overview EN/AR, cases, AR requirements, reports, TC-021, AR BUG-001 × 390/1280 × light/dark): 0 violations |
+| Visual | Overview at 1440 light and 390 dark (AR); explorer at 390; reports at 1440; TC-021 at 390 |
+| Unused CSS | `.eyebrow`, `.back-link`, `.test-panel`, `.panel-*`, `.stat-grid`, `.subnav`, `.section-block` removed from `styles.css` (helper `prune_css.py`) |
