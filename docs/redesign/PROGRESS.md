@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 04C — Homepage completion · **Status:** Ready for review · **Approved:** No
+**Current phase:** 05A — Work overview · **Status:** In progress · **Approved:** Plan waived by Ibrahim (D-045)
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
@@ -10,7 +10,7 @@
 | 03 | Design system | Approved | Yes (2026-12-17) |
 | 04A | Navigation and hero | Approved | Yes (2026-12-17) |
 | 04B | Selected work | Approved | Yes (2026-12-17) |
-| 04C | Homepage completion | Ready for review | No |
+| 04C | Homepage completion | Approved | Yes (2026-12-17) |
 | 05A | Work overview | Not started | No |
 | 05B | Case study template | Not started | No |
 | 05C | Case study migration | Not started | No |
@@ -61,6 +61,8 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 - 2026-12-17 — Phase 04B approved by Ibrahim («تم كمل»). S-01 title kept for now. Real anonymized samples deferred (B-21). Phase 04C plan presented.
 
 - 2026-12-17 — D-040 answered (holding pages). Phase 04C plan approved («موافق»). Implemented on `redesign/phase-04c`: QA Lab preview, About preview and contact block on home; new footer on every page; holding pages `/about/` and `/contact/` with the old sections unchanged; About and Contact nav links go to them; unused old CSS removed. Home at 390 px: EN 4,936 px, AR 4,922 px (was 10,506 / 10,520; target ≤ 4,600 px, partly met, D-044). Ready for review.
+
+- 2026-12-17 — Phase 04C approved by Ibrahim («موافق عكل اشي»). He then asked Claude to finish all remaining phases without stopping for plans or reviews («ترسلش اشي، خلص كل اشي يلا», «موافق عكل الي حتعمله بالبورتفوليو»), D-045. Deployment (Phase 11) will still be confirmed once before it happens.
 
 ## Last completed task
 
