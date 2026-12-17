@@ -1,10 +1,10 @@
 # Session handoff
 
-_Last updated: 2026-12-17 (end of Phase 01 work)._
+_Last updated: 2026-12-17 (end of Phase 02 work)._
 
 ## Current state
 
-- **Phases 00 and 01 approved.** **Current:** 02 — Personal branding and content, plan presented, awaiting approval. Latest branch: `redesign/phase-01`.
+- **Phases 00 and 01 approved.** **Current:** 02 — Personal branding and content, **Ready for review**. Latest branch: `redesign/phase-02`.
 - **Branch:** `redesign/phase-00` (docs only). `main` is untouched and equals the live site (commit `4f327b4`).
 - **Code changes:** none. Only `docs/redesign/**` was added.
 
@@ -29,6 +29,7 @@ _Last updated: 2026-12-17 (end of Phase 01 work)._
 | Audit | `docs/redesign/baseline/AUDIT.md` |
 | IA, journeys, routes | `docs/redesign/IA.md` |
 | Wireframes | `docs/redesign/wireframes/` |
+| Content strategy, copy | `docs/redesign/CONTENT_STRATEGY.md`, `docs/redesign/COPY_DECK.md` |
 
 ## Tests executed this session (commit 4f327b4)
 
@@ -42,12 +43,12 @@ All Phase 00 questions answered (see DECISIONS D-006…D-010). D-011 decided: Do
 
 ## Immediate next steps
 
-1. Wait for Ibrahim to approve the Phase 02 plan.
-2. Then write `CONTENT_STRATEGY.md` and the copy deck on branch `redesign/phase-02` (docs only).
+1. Ibrahim reviews `CONTENT_STRATEGY.md` and `COPY_DECK.md` and answers Q-1…Q-5.
+2. Update the copy deck with his answers; mark 02 Approved; present the Phase 03 (design system) plan; wait.
 
 ## How to resume in a new session
 
-1. Clone the repo and check out the latest `redesign/phase-*` branch (now `redesign/phase-01`).
+1. Clone the repo and check out the latest `redesign/phase-*` branch (now `redesign/phase-02`).
 2. Read `docs/redesign/MASTER_PLAN.md`, `PROGRESS.md`, this file, and `DECISIONS.md`.
 3. Run `git status`; `npm ci`; `npm run build`; `npm test`.
 4. Identify the next unapproved phase in PROGRESS.md, summarize the state, present that phase's plan, and wait for approval.

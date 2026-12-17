@@ -1,12 +1,12 @@
 # Progress
 
-**Current phase:** 02 — Personal branding and content · **Status:** Planning · **Approved:** No
+**Current phase:** 02 — Personal branding and content · **Status:** Ready for review · **Approved:** No
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
 | 00 | Baseline audit | Approved | Yes (2026-12-17) |
 | 01 | UX strategy | Approved | Yes (2026-12-17) |
-| 02 | Personal branding | Planning | No |
+| 02 | Personal branding | Ready for review | No |
 | 03 | Design system | Not started | No |
 | 04A | Navigation and hero | Not started | No |
 | 04B | Selected work | Not started | No |
@@ -38,13 +38,15 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Phase 01 approved by Ibrahim. Phase 02 plan presented.
 
+- 2026-12-17 — Phase 02 plan approved by Ibrahim. Delivered CONTENT_STRATEGY.md and COPY_DECK.md on `redesign/phase-02`. Five questions (Q-1…Q-5) open.
+
 ## Last completed task
 
-Phase 01 IA, journeys, route strategy, migration matrix and wireframes.
+Phase 02 positioning, hero options, tone, bilingual rules, photography guidance, copy deck.
 
 ## Next recommended action
 
-Ibrahim approves the Phase 02 plan.
+Ibrahim reviews Phase 02 and answers Q-1…Q-5 (CONTENT_STRATEGY §10). Then present the Phase 03 (design system) plan.
 
 ## Outstanding issues
 

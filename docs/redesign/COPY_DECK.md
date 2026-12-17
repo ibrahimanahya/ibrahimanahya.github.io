@@ -1,0 +1,126 @@
+# Copy deck (Phase 02 proposal)
+
+Status: **Proposed, not approved.** Not wired into `src/` yet. Source codes: CV, SITE, CSV, IB (see CONTENT_STRATEGY §1).
+**[Q-n]** = depends on a question in CONTENT_STRATEGY §10. Strings marked "unchanged" keep their current text.
+
+## 1. Hero (home)
+
+| Element | English | Arabic | Source |
+|---|---|---|---|
+| Name + role line (small, above headline) | Ibrahim Nahya · Software QA Engineer, Amman | ابراهيم نهيا · مهندس ضمان جودة البرمجيات، عمّان | SITE, IB |
+| Headline (H-B, recommended) **[Q-5]** | I test what happens when a payment goes through, a sync stops halfway, or a document ends up with the wrong owner. | أختبر ما يحدث عندما تمر عملية دفع، أو تتوقف مزامنة في منتصفها، أو ينتهي مستند عند المالك الخطأ. | SITE S-01, S-02, S-03 |
+| Intro | I'm the only QA engineer at a B2B SaaS company. I test from the requirement to the release: APIs and integrations, payments, permissions between tenants, and how the product behaves in Arabic and English. | أعمل مهندس ضمان الجودة الوحيد في شركة برمجيات B2B. أختبر من المتطلب حتى الإطلاق: واجهات API والتكامل، والمدفوعات، والصلاحيات بين المستأجرين، وسلوك المنتج بالعربية والإنجليزية. | CV, SITE E-01 |
+| Credibility line (without figures) | ISTQB CTFL 4.0.1 · Sole QA since Jul 2026 · Arabic (native) and English | ISTQB CTFL 4.0.1 · مهندس الجودة الوحيد منذ تموز 2026 · العربية (اللغة الأم) والإنجليزية | SITE, CV |
+| Credibility line (with figures) **[Q-1]** | ISTQB CTFL 4.0.1 · 500+ bilingual defect reports · 750+ tickets verified | ISTQB CTFL 4.0.1 · أكثر من 500 تقرير خلل ثنائي اللغة · أكثر من 750 تذكرة تحققت منها | CV |
+| Availability **[Q-3]** | Open to QA roles with GCC and remote teams. | متاح لوظائف ضمان الجودة مع فرق خليجية وفرق عن بُعد. | SITE C-08 (recruiter half only) |
+| Primary CTA | View selected work | شاهد أعمالًا مختارة | — |
+| Secondary CTA | Download CV (PDF) | تحميل السيرة الذاتية (PDF) | — |
+
+Alternative headlines (if H-B is not chosen):
+
+| ID | English | Arabic |
+|---|---|---|
+| H-A | I test software beyond the happy path. | أختبر البرمجيات أبعد من المسار المثالي. |
+| H-C | I look for the bugs that cost money, break integrations, or confuse Arabic users. | أبحث عن الأخطاء التي تكلّف مالًا، أو تكسر التكامل بين الأنظمة، أو تُربك المستخدم العربي. |
+| H-D | Quality for the parts of a product that are expensive to get wrong. | جودة للأجزاء التي يكلّف الخطأ فيها كثيرًا. |
+| H-E | Payments, integrations, permissions, Arabic and English: I test where things break. | المدفوعات، التكامل، الصلاحيات، العربية والإنجليزية: أختبر حيث تتعطل الأشياء. |
+
+## 2. Global
+
+| Element | English | Arabic | Note |
+|---|---|---|---|
+| Nav | Work · QA Lab · About · Contact | الأعمال · مختبر الجودة · عني · التواصل | IA §4 |
+| CV link | CV (PDF) | السيرة الذاتية (PDF) | |
+| Language link (visible text = accessible name) | عربي | English | Fixes A-1 |
+| Theme control label | Theme | المظهر | unchanged options |
+| Footer line 1 | Ibrahim Nahya · Software QA Engineer · Amman, Jordan | ابراهيم نهيا · مهندس ضمان جودة البرمجيات · عمّان، الأردن | |
+| Footer line 2 (replaces developer note) | Professional stories are anonymized. DocuTrail is a fictional project. | القصص المهنية مُجهَّلة، وDocuTrail مشروع وهمي. | Keeps honesty visible site-wide |
+
+## 3. Home sections
+
+| Element | English | Arabic | Source |
+|---|---|---|---|
+| Selected work: heading | Selected work | أعمال مختارة | |
+| Selected work: intro | Three problems from my current job. Names, products and internal figures are removed. | ثلاث مشكلات من عملي الحالي، بعد حذف الأسماء والمنتجات والأرقام الداخلية. | SITE S-06 |
+| Teaser S-01 | **Payment taken for a disabled service.** A tenant could pay for credits of a switched-off service and receive nothing. I found it, reported it, and planned the retest. | **دفع مقابل خدمة موقوفة.** كان يمكن للمستأجر أن يدفع ثمن رصيد لخدمة موقوفة دون أن يحصل على شيء. اكتشفت المشكلة وأبلغت عنها وخططت لإعادة الاختبار. | SITE S-01 |
+| Teaser S-02 | **Bulk splitting and document ownership.** In large uploads, a page could stay attached to the wrong person's group. Boundary tests at the group limit exposed it. | **التقسيم التلقائي وملكية المستندات.** في الرفع المجمّع الكبير، قد تبقى صفحة مرتبطة بمجموعة الشخص الخطأ. كشفتها اختبارات القيم الحدية عند حد المجموعة. | SITE S-02 |
+| Teaser S-03 | **Partial external synchronization.** The platform and an external system disagreed about the same record. I modelled each record as a state machine and retested the fixes. | **مزامنة خارجية ناقصة.** اختلفت المنصة ونظام خارجي حول السجل نفسه. نمذجت كل سجل كآلة حالات، وأعدت اختبار الإصلاحات. | SITE S-03 |
+| Link | All 5 case studies | كل دراسات الحالة الخمس | |
+| QA Lab preview: heading | QA Lab | مختبر الجودة | |
+| QA Lab preview: intro | Work I did outside my job: a full test design for a fictional product, and practice automation and API projects on GitHub. | أعمال أنجزتها خارج وظيفتي: تصميم اختبارات كامل لمنتج وهمي، ومشاريع تدريبية في الأتمتة واختبار API على GitHub. | SITE G, D |
+| DocuTrail line | DocuTrail · Fictional project · 52 test cases designed, 0 executed | DocuTrail · مشروع وهمي · 52 حالة اختبار مصممة، 0 منفذة | CSV |
+| About preview | I moved into software testing from a sports management degree, trained as a QA trainee, earned the ISTQB Foundation certificate, and now own QA alone at a SaaS company. | انتقلت إلى اختبار البرمجيات بعد دراسة الإدارة الرياضية، وتدربت كمتدرب ضمان جودة، وحصلت على شهادة ISTQB التأسيسية، وأتولى الآن ضمان الجودة وحدي في شركة SaaS. | SITE E-01…E-04 |
+| About preview link | More about me | المزيد عني | |
+| Contact block heading | Let's talk | لنتحدث | |
+| Contact block intro | Email is the fastest way to reach me. I reply in Arabic or English. | البريد الإلكتروني أسرع طريقة للتواصل معي. أرد بالعربية أو الإنجليزية. | SITE K-02 |
+| Freelance line | Need testing for your product? See what I can do for your team. | تحتاج اختبارًا لمنتجك؟ اطّلع على ما أستطيع تقديمه لفريقك. | links to `/contact/#services` |
+
+## 4. Work page `/work/`
+
+| Element | English | Arabic |
+|---|---|---|
+| Heading | Work | الأعمال |
+| Intro | Real problems from my current job as the only QA engineer at a B2B SaaS company. Each one shows the risk, how I tested it, what I found, and what is still open. | مشكلات حقيقية من عملي الحالي كمهندس ضمان الجودة الوحيد في شركة برمجيات B2B. تعرض كل منها الخطر، وكيف اختبرته، وما وجدته، وما بقي مفتوحًا. |
+| Anonymization note | Anonymized: no employer, product or customer names, and no internal figures. | مُجهَّلة: بلا أسماء جهة العمل أو المنتجات أو العملاء، وبلا أرقام داخلية. |
+
+## 5. Case study summaries (top of each case study, 3 lines)
+
+Outcome lines state only what the stories already say.
+
+| Story | Problem | My role | Outcome status |
+|---|---|---|---|
+| S-01 EN | A tenant could pay for credits of a disabled service and receive nothing. | I found it, built the negative scenario from the acceptance criteria, ran it on staging, and reported it. | Reported as one defect; retest planned, not yet claimed as done. |
+| S-01 AR | قد يدفع المستأجر ثمن رصيد لخدمة موقوفة دون أن يحصل على شيء. | اكتشفت المشكلة، وبنيت السيناريو السلبي من معايير القبول، ونفذته على بيئة الاختبار، وأبلغت عنه. | أُبلغ عنه كخلل واحد؛ إعادة الاختبار مخطط لها ولا يُدَّعى أنها نُفذت. |
+| S-02 EN | Pages could end up in the wrong owner's group, and some failures had no clear status. | I found the splitting and ownership issues with boundary and bulk tests, and reported each as its own defect. | Developer confirmed a backend cause from my evidence; retest proposed. |
+| S-02 AR | قد تنتهي صفحات في مجموعة المالك الخطأ، وبعض الإخفاقات بلا حالة واضحة. | اكتشفت مشكلتَي التقسيم والملكية باختبارات الحدود والرفع المجمّع، وأبلغت عن كل منهما كخلل مستقل. | أكد المطوّر أن السبب في الخادم بناءً على أدلتي؛ إعادة الاختبار مقترحة. |
+| S-03 EN | The platform and an external system could disagree about a record. | I tested and retested integration flows on staging, checked production through the UI, and wrote the defect reports. | One fix retested: partly fixed, the remaining failure reported. Other retests proposed. |
+| S-03 AR | قد تختلف المنصة ونظام خارجي حول السجل نفسه. | اختبرت مسارات التكامل وأعدت اختبارها على بيئة الاختبار، وتحققت من الإنتاج عبر الواجهة، وكتبت تقارير الأخطاء. | أُعيد اختبار إصلاح واحد: نجح جزئيًا وأُبلغ عن الجزء المتبقي. وإعادات الاختبار الأخرى مقترحة. |
+| S-04 EN | Duplicate identifiers across tenants and silently changed values. | I set up two test tenants and reported frontend and backend parts as separate defects. | Reported; retest proposed. |
+| S-04 AR | معرّفات مكررة بين المستأجرين وقيم تتغير بصمت. | أعددت مستأجرَين للاختبار، وأبلغت عن أجزاء الواجهة والخادم كأخطاء منفصلة. | أُبلغ عنها؛ إعادة الاختبار مقترحة. |
+| S-05 EN | Wrong name fields and half-translated screens lead to rejections and manual fixes. | I found the name parsing issues and checked every screen and report in both languages. | Reported; retest proposed. |
+| S-05 AR | حقول أسماء خاطئة وشاشات مترجمة جزئيًا تؤدي إلى الرفض وتصحيحات يدوية. | اكتشفت مشكلات تقسيم الأسماء، وفحصت كل شاشة وتقرير باللغتين. | أُبلغ عنها؛ إعادة الاختبار مقترحة. |
+
+Story titles: unchanged (they already name problems, as the brief asks).
+
+## 6. QA Lab `/lab/` and DocuTrail
+
+| Element | English | Arabic | Source |
+|---|---|---|---|
+| Heading | QA Lab | مختبر الجودة | |
+| Intro | Everything here was done outside paid work. Each item says what it is: a fictional project, a practice project, or an illustrative example. | كل ما هنا أُنجز خارج العمل المدفوع. ويوضح كل عنصر طبيعته: مشروع وهمي، أو مشروع تدريبي، أو مثال توضيحي. | |
+| DocuTrail intro | A fictional document-processing SaaS that I specified so I could show my full test design process: risks, requirements, 52 test cases, traceability and example bug reports. | منصة SaaS وهمية لمعالجة المستندات، وضعت مواصفاتها لأعرض طريقتي الكاملة في تصميم الاختبارات: المخاطر، والمتطلبات، و52 حالة اختبار، والتتبع، وتقارير أخطاء نموذجية. | SITE D-01, CSV |
+| DocuTrail limits (always visible) | There is no running application. No test was executed, so there is no pass rate. Data is synthetic. | لا يوجد تطبيق فعلي. لم يُنفَّذ أي اختبار، لذلك لا توجد نسبة نجاح. البيانات مصطنعة. | unchanged meaning |
+| Practice projects heading | Practice projects | مشاريع تدريبية | |
+| Practice projects intro | Automation and API projects I built to learn, against public practice sites. | مشاريع أتمتة واختبار API بنيتها للتعلم، على مواقع تدريبية عامة. | SITE G |
+| AI teaser | How I use AI in QA: the assistant drafts, I decide, and nothing is marked passed without evidence. | كيف أستخدم الذكاء الاصطناعي في الاختبار: المساعد يصوغ، وأنا أقرر، ولا تُعلَّم أي حالة ناجحة دون دليل. | SITE AI-01 |
+
+## 7. About `/about/`
+
+| Element | English | Arabic | Source |
+|---|---|---|---|
+| Intro paragraph 1 | I'm a Software QA Engineer in Amman. I studied sports management, then moved into software testing: a QA trainee role, the ISTQB Foundation certificate, and since July 2026 my first full-time QA job. | أنا مهندس ضمان جودة برمجيات في عمّان. درست الإدارة الرياضية ثم انتقلت إلى اختبار البرمجيات: تدريب في ضمان الجودة، ثم شهادة ISTQB التأسيسية، ومنذ تموز 2026 أول وظيفة بدوام كامل في ضمان الجودة. | SITE E-01…E-04 |
+| Intro paragraph 2 (reworded gov line, D-009) | I'm the only QA engineer there, across a B2B SaaS platform, a messaging and marketing platform, and the company website. I owned the integration testing with an external government platform: individual and group registration, invoice and status sync, and data consistency between the two systems. | أنا مهندس ضمان الجودة الوحيد هناك، عبر منصة SaaS للشركات، ومنصة للرسائل والتسويق، وموقع الشركة. وتوليت اختبار التكامل مع منصة حكومية خارجية: التسجيل الفردي والجماعي، ومزامنة الفواتير والحالات، واتساق البيانات بين النظامين. | CV |
+| How I work | I start from what could hurt a customer, design tests from the requirement, and keep "found", "fixed" and "verified" separate. AI helps me draft; I decide and I verify. | أبدأ مما قد يضر العميل، وأصمم الاختبارات من المتطلب، وأفصل دائمًا بين "اكتُشف" و"أُصلح" و"تم التحقق منه". يساعدني الذكاء الاصطناعي في الصياغة، والقرار والتحقق لي. | SITE AI-01, stories |
+| Glance tools (fix I-1) | Jira, Postman, Chrome DevTools | Jira، Postman، Chrome DevTools | SITE E-06 |
+| Practice tools line | Practice projects: Selenium WebDriver, Java, TestNG, Maven, Newman, Jenkins | مشاريع تدريبية: Selenium WebDriver، Java، TestNG، Maven، Newman، Jenkins | SITE G, CV |
+| Playwright line **[Q-2]** | Playwright: learning; used once at work for an AI-assisted concurrency test | Playwright: أتعلمه حاليًا، واستخدمته مرة في العمل لاختبار ضغط متزامن بمساعدة الذكاء الاصطناعي | CV vs SITE |
+
+Experience bullets, education, certificates, languages: unchanged text for now; layout changes in 07A. Additional CV bullets (figures, payments, print issue) wait for Q-1 and Q-4.
+
+## 8. Contact `/contact/`
+
+| Element | English | Arabic |
+|---|---|---|
+| Heading | Contact | التواصل |
+| Hiring block heading | Hiring for a QA role | توظيف لوظيفة ضمان جودة |
+| Hiring block text | Email or LinkedIn works best. My CV is a one-page PDF (verified: 1 page). | البريد الإلكتروني أو لينكدإن هما الأفضل. سيرتي الذاتية ملف PDF من صفحة واحدة. |
+| Services heading | Testing for your product | اختبار منتجك |
+| Services intro | For startups and product teams that need a careful second look before a release. | للشركات الناشئة وفرق المنتجات التي تحتاج مراجعة دقيقة قبل الإطلاق. (unchanged) |
+| Services list | Unchanged (4 services, K-01). | Unchanged. |
+| How to start | Send me a short message: what the product does, what is about to change, and your deadline. Email or WhatsApp. | أرسل لي رسالة قصيرة: ماذا يفعل المنتج، وما الذي سيتغير قريبًا، وما موعدك النهائي. عبر البريد الإلكتروني أو واتساب. |
+
+
+## 9. Labels (unchanged, used everywhere)
+
+Anonymized professional work · Fictional project · Practice project (new) · Illustrative · Template · Not Run · Proposed retest ("Planned steps, not claimed as completed").
+Arabic: عمل مهني مُجهَّل · مشروع وهمي · مشروع تدريبي · توضيحي · قالب · لم يُنفَّذ · إعادة اختبار مقترحة.
