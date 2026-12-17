@@ -4,7 +4,7 @@ _Last updated: 2026-12-17 (end of Phase 04A work)._
 
 ## Current state
 
-- **Phases 00–03 approved. Phase 04A (navigation and hero) is ready for review**, not approved yet. One revision done: new headline chosen by Ibrahim (D-033).
+- **Phases 00–04A approved.** 04A revisions: new headline (D-033), shorter intro (D-034). **Current:** 04B — Selected work, plan presented, awaiting approval.
 - **Branch:** `redesign/phase-04a` (built on `redesign/phase-03` → … → `redesign/phase-00`). `main` is untouched and equals the live site (commit `4f327b4`). Nothing merged, nothing deployed.
 - **Code changes in 04A:** fonts (`@fontsource/ibm-plex-sans`, `-sans-arabic`, `-mono`), `src/main.tsx`, `src/design/tokens.css` (2 new tints, Arabic stack), `src/design/chrome.css` (new), `src/design/base.css` (header/buttons moved out), `src/styles.css` (bridged, template styles removed, filter overflow fix), `src/components/Layout.tsx` (new header), `src/pages/Home.tsx` (new hero), `src/data/portfolio.ts` (copy, employer, figures, portrait), `public/images/portrait.{webp,jpg}`, `index.html` (theme-color), `scripts/denylist.sha256` (employer hash removed, D-025), tests.
 
@@ -34,14 +34,13 @@ Local e2e needs: `PW_CHROME_PATH=/usr/bin/google-chrome npm run test:e2e`.
 
 ## Open questions for Ibrahim
 
-- Review Phase 04A (approve / revise / split).
 - D-029 (Menu label stays "Menu" when open) and D-031 (Plex Sans for Latin words on Arabic pages) were Claude's calls; he may revise.
 - Two new case studies (print hang, concurrent payments) still need his anonymized details before 05C (B-10).
 
 ## Immediate next steps
 
-1. Wait for Ibrahim's Phase 04A review.
-2. If approved: present the Phase 04B plan (selected work on the home page), then wait for approval.
+1. Wait for Phase 04B plan approval.
+2. Then implement 04B on `redesign/phase-04b` (branched from the approved `redesign/phase-04a`).
 
 ## How to resume in a new session
 

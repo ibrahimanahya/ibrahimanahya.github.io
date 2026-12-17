@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 04A — Navigation and hero · **Status:** Ready for review · **Approved:** No
+**Current phase:** 04B — Selected work (home) · **Status:** Planning · **Approved:** No
 
 | Phase | Description | Status | Approved |
 |---|---|---|---|
@@ -8,8 +8,8 @@
 | 01 | UX strategy | Approved | Yes (2026-12-17) |
 | 02 | Personal branding | Approved | Yes (2026-12-17) |
 | 03 | Design system | Approved | Yes (2026-12-17) |
-| 04A | Navigation and hero | Ready for review | No |
-| 04B | Selected work | Not started | No |
+| 04A | Navigation and hero | Approved | Yes (2026-12-17) |
+| 04B | Selected work | Planning | No |
 | 04C | Homepage completion | Not started | No |
 | 05A | Work overview | Not started | No |
 | 05B | Case study template | Not started | No |
@@ -50,13 +50,15 @@ Statuses: Not started · Planning · In progress · Ready for review · Revision
 
 - 2026-12-17 — Revision requested by Ibrahim: the headline. He chose "Software QA for SaaS products in Arabic and English." (D-033). Applied, tests re-run. Ready for review again.
 
+- 2026-12-17 — Phase 04A approved by Ibrahim («بلش»). Repeated "Arabic and English" removed from the hero intro (D-034). Phase 04B plan presented.
+
 ## Last completed task
 
-Phase 04A navigation and hero (see QA_CHECKLIST "Phase 04A checks").
+Phase 04A navigation and hero, approved (see QA_CHECKLIST "Phase 04A checks").
 
 ## Next recommended action
 
-Ibrahim reviews Phase 04A (approve, request revisions, or split). Then the Phase 04B plan (selected work on the home page).
+Ibrahim approves the Phase 04B plan (selected work on the home page).
 
 ## Outstanding issues
 

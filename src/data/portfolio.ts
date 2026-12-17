@@ -177,8 +177,8 @@ export const ui = {
     role: l('Software QA Engineer, Amman', 'مهندس ضمان جودة البرمجيات، عمّان'),
     headline: l('Software QA for SaaS products in Arabic and English.', 'ضمان جودة لمنتجات SaaS بالعربية والإنجليزية.'),
     intro: l(
-      'I’m the only QA engineer at Fekra for Artificial Intelligence, a B2B SaaS company in Amman. I test from the requirement to the release: APIs and integrations, payments, permissions between tenants, and how the product behaves in Arabic and English.',
-      'أعمل مهندس ضمان الجودة الوحيد في شركة فكرة للذكاء الاصطناعي، وهي شركة برمجيات B2B في عمّان. أختبر من المتطلب حتى الإطلاق: واجهات API والتكامل، والمدفوعات، والصلاحيات بين المستأجرين، وسلوك المنتج بالعربية والإنجليزية.',
+      'I’m the only QA engineer at Fekra for Artificial Intelligence, a B2B SaaS company in Amman. I test from the requirement to the release: APIs and integrations, payments, and permissions between tenants.',
+      'أعمل مهندس ضمان الجودة الوحيد في شركة فكرة للذكاء الاصطناعي، وهي شركة برمجيات B2B في عمّان. أختبر من المتطلب حتى الإطلاق: واجهات API والتكامل، والمدفوعات، والصلاحيات بين المستأجرين.',
     ),
     /** Credibility line. Figures come from the CV and show only when visibility.personalMetrics is on. */
     proofLabel: l('Credentials and work volume', 'الشهادة وحجم العمل'),
