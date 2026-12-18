@@ -5,7 +5,7 @@ Updated 2026-12-17, branch `claude/project-thread-slwcut`. Nothing is deployed; 
 ## Where things stand
 
 - Phases 00 to 11 are done in code (see PROGRESS.md). Phase 12 (deployment) waits for Ibrahim's explicit go-ahead.
-- Creative direction: built as "A Trace + B's Lab panel" (V3-D-007). Ibrahim has not picked yet; switching to "A only" means removing the dark lab board styling, about an hour.
+- Creative direction: "A Trace + B's Lab panel", confirmed by Ibrahim on 2026-12-18 (V3-D-015).
 - Checks: `npx tsc --noEmit -p .`, `npx vitest run` (29), `PW_CHROME_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome npx playwright test --trace off` (78, includes axe on 17 pages).
 - Rollback for the old design: commit `4f327b4`.
 
@@ -20,6 +20,5 @@ Updated 2026-12-17, branch `claude/project-thread-slwcut`. Nothing is deployed; 
 
 ## Open items
 
-- Ibrahim's direction pick (card in the thread).
 - Old About strings and old home CSS are still in the codebase but unused; safe to remove in a cleanup pass.
 - Deployment: manual workflow_dispatch with deploy=true after merge to main, only on Ibrahim's word.

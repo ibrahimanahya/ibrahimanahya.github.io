@@ -7,7 +7,7 @@
 | 00 | Baseline review | Done | Yes, approved in advance (V3-D-002) |
 | 01 | Content strategy | Done | Approved in advance (V3-D-002) |
 | 02 | Information architecture | Done | Approved in advance |
-| 03 | Creative direction | Ready for review | **Direction choice needs Ibrahim** |
+| 03 | Creative direction | Done: Ibrahim chose "A Trace + B's Lab" on 2026-12-18 | Yes |
 | 04A | Navigation design | Done in code (V3-D-008) | Approved in advance |
 | 04B | Motion prototype | Done in code: CSS + Web Animations only (V3-D-009) | Approved in advance |
 | 04C | Global design system | Done in code: one light theme (V3-D-011) | Approved in advance |

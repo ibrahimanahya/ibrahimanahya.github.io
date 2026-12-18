@@ -18,6 +18,7 @@ Earlier decisions D-001…D-068 are in `docs/redesign/DECISIONS.md` and are not 
 | V3-D-012 | 2026-12-17 | Case studies S-01 to S-05 get plain-language titles (for example "The payment went through. The credits didn’t."). Slugs and URLs are unchanged. Supersedes "S-01 title kept for now". | Titles say what happened instead of naming the area. | Keep the old titles. | Claude, reversible in one word |
 | V3-D-013 | 2026-12-17 | The QA Lab shows two short excerpts copied verbatim from Ibrahim's public repositories (LoginPage.java, the Login test script in the Postman collection). No code is written for the site. | Real artefacts instead of descriptions; nothing invented. | Screenshots only. | Claude |
 | V3-D-014 | 2026-12-17 | The finding colour is #a8331b (4.5:1 on its soft background) and the figure allowlist is 500+, 750+, 95+, 100+, all from the CV. | Contrast test and the no-invented-figures test. | | Claude |
+| V3-D-015 | 2026-12-18 | Creative direction confirmed: A Trace + B's Lab panel, as built. Confirms V3-D-007. | Ibrahim picked it on the decision card. | A only; B Workbench. | Ibrahim |
 
 ## Superseded by Portfolio 3.0 (pending the phase that replaces them)
 
