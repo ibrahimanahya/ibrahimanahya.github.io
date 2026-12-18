@@ -19,28 +19,30 @@ async function caseCount(page: Page) {
   return page.getByTestId('case-row').count();
 }
 
-// Portfolio 3.0 headline (CONTENT_STRATEGY §2, P3); the marked word is the visual accent.
-const HEADLINE_EN = 'I test what happens when things go slightly wrong.';
-const HEADLINE_AR = 'أختبر ما يحدث عندما يسير شيء ما بشكل خاطئ قليلًا.';
+// Refinement R2 headline (owner decision 9; PORTFOLIO_V3_REFINEMENT_PLAN §3, option D).
+const HEADLINE_EN = 'I test what software should do, and what it actually does.';
+const HEADLINE_AR = 'أختبر ما يجب أن يفعله البرنامج، وما يفعله فعلًا.';
 
 test.describe('first screen', () => {
-  test('English hero: headline, employer, own line, notes, two actions', async ({ page }) => {
+  test('English hero: headline, role, introduction, clean portrait, two actions', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(HEADLINE_EN);
-    await expect(page.locator('.hero-mark')).toHaveText('slightly');
+    await expect(page.locator('.hero-mark')).toHaveText('actually does');
     const hero = page.locator('#about');
-    await expect(hero.locator('.hero-kicker')).toHaveText('Ibrahim Nahya · Software QA Engineer, Amman');
-    await expect(page.getByTestId('hero-summary')).toContainText('the only QA engineer at Fekra for Artificial Intelligence');
-    await expect(page.getByTestId('hero-own')).toHaveText('What I care about: that what ships is the best it can be, with as few problems as possible.');
-    await expect(page.getByTestId('hero-notes').locator('li')).toHaveCount(3);
-    await expect(page.getByTestId('hero-notes')).toContainText('ISTQB CTFL 4.0.1');
-    // At most two calls to action in the hero (IA §5).
+    await expect(hero.locator('.hero-kicker')).toHaveText('Software QA Engineer · Amman, Jordan');
+    await expect(page.getByTestId('hero-summary')).toContainText('I turn requirements into test scenarios');
+    await expect(page.getByTestId('hero-own')).toHaveText('I aim to find defects and risks early, and to give every release decision clear evidence.');
+    // Owner decisions 9–12: no "slightly", no portrait annotations, no only-QA or remote-only claims, no employer in the hero.
+    await expect(hero).not.toContainText('slightly');
+    await expect(hero).not.toContainText(/only QA engineer|remote|Fekra/i);
+    await expect(page.getByTestId('hero-notes')).toHaveCount(0);
     await expect(hero.locator('.hero-actions').getByRole('link')).toHaveCount(2);
-    await expect(hero.getByRole('link', { name: 'See how I investigate' })).toHaveAttribute('href', '/#approach');
-    await expect(hero.getByRole('link', { name: 'CV (PDF)' })).toHaveAttribute('href', '/downloads/Ibrahim-Nahya-QA-Engineer-CV.pdf');
-    // The portrait sits next to the name, so it is decorative.
+    await expect(hero.getByRole('link', { name: 'See how I test' })).toHaveAttribute('href', '/#approach');
+    await expect(hero.getByRole('link', { name: 'Contact me' })).toHaveAttribute('href', '/contact/');
+    // The CV lives on Contact, not in the hero (owner decision 5).
+    await expect(hero.locator('a[download]')).toHaveCount(0);
     await expect(hero.locator('img')).toHaveAttribute('alt', '');
   });
 
@@ -55,20 +57,22 @@ test.describe('first screen', () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/');
     // The accessible name is the visible text (WCAG 2.5.3).
-    await page.locator('.site-header .lang-link-tools').click();
+    await page.locator('.site-header .lang-btn').click();
     await expect(page).toHaveURL(/\/ar\/$/);
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(HEADLINE_AR);
-    await expect(page.getByTestId('hero-summary')).toContainText('فكرة للذكاء الاصطناعي');
-    await expect(page.locator('#lab .label-fictional')).toHaveText('مشروع وهمي');
+    await expect(page.getByTestId('hero-summary')).toContainText('أحوّل المتطلبات إلى سيناريوهات اختبار');
+    await expect(page.locator('.site-header .lang-btn')).toHaveText('AR');
+    await expect(page.locator('.site-header .lang-btn')).toHaveAttribute('aria-label', 'AR, التبديل إلى الإنجليزية');
+    await expect(page.locator('#lab .lab-desc')).toContainText('وهمية');
     await expect(page.getByTestId('lab-counts')).toContainText('52');
     // Case IDs stay left-to-right inside Arabic text.
     await expect(page.locator('.ex-id').first()).toHaveAttribute('dir', 'ltr');
     // Preference survives a visit to the root URL.
     await page.goto('/');
     await expect(page).toHaveURL(/\/ar\/$/);
-    await page.locator('.site-header .lang-link-tools').click();
+    await page.locator('.site-header .lang-btn').click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
     await page.goto('/');
     await expect(page).toHaveURL(/localhost:4173\/$/);
@@ -101,34 +105,42 @@ test.describe('home sections', () => {
   });
 
   for (const lang of ['en', 'ar'] as const) {
-    test(`case studies: payment simulator, three cards, link to all (${lang})`, async ({ page }) => {
+    test(`case studies: action beside the heading, payment simulator, two visual cases (${lang})`, async ({ page }) => {
       const p = lang === 'ar' ? '/ar' : '';
       await page.goto(`${p}/`);
       const section = page.locator('#case-studies');
       await expect(section.getByRole('heading', { level: 2 })).toHaveText(lang === 'ar' ? 'دراسات حالة' : 'Case studies');
-      // The anonymization label is always visible, never collapsed.
-      await expect(section.locator('.label-anon')).toBeVisible();
+      // The section action sits in the heading row, styled as a primary button (owner decision 19).
+      const all = page.getByTestId('all-case-studies');
+      await expect(all).toHaveAttribute('href', `${p}/work/`);
+      await expect(all).toHaveClass(/btn-primary/);
+      await expect(section.locator('.r-head').getByTestId('all-case-studies')).toHaveCount(1);
+      await expect(section.locator('.r-lede')).toContainText(lang === 'ar' ? 'بعد حذف الأسماء' : 'Names and internal figures removed');
       const sim = page.getByTestId('payment-sim');
       await expect(sim).toHaveAttribute('data-state', 'off');
-      // Where the defect showed up is said in words, not by colour alone.
       await expect(sim.locator('.finding')).toContainText(lang === 'ar' ? 'تمّ الدفع ولم يُضف أي رصيد' : 'the payment went through and no credits were added');
       await sim.getByRole('radio', { name: lang === 'ar' ? 'مفعّلة' : 'On' }).click();
       await expect(sim).toHaveAttribute('data-state', 'on');
       await expect(sim.locator('.finding')).toHaveCount(0);
       await expect(page.getByTestId('lead-case').getByRole('link')).toHaveAttribute('href', `${p}/work/payment-disabled-service/`);
       const cards = page.getByTestId('case-cards').locator(':scope > li');
-      await expect(cards).toHaveCount(3);
-      const slugs = ['concurrent-payments', 'print-hang', 'government-integration'];
-      for (const [i, slug] of slugs.entries()) await expect(cards.nth(i).getByRole('link')).toHaveAttribute('href', `${p}/work/${slug}/`);
-      await expect(page.getByTestId('all-case-studies')).toHaveAttribute('href', `${p}/work/`);
+      await expect(cards).toHaveCount(2);
+      for (const [i, slug] of ['concurrent-payments', 'print-hang'].entries()) {
+        await expect(cards.nth(i).getByRole('link')).toHaveAttribute('href', `${p}/work/${slug}/`);
+        await expect(cards.nth(i).getByTestId('case-diagram')).toBeVisible();
+      }
     });
   }
 
-  test('QA Lab preview: DocuTrail label, counts from the CSV, risk explorer, link to the Lab', async ({ page }) => {
+  test('QA Lab preview: DocuTrail explained, counts from the CSV, risk explorer, action beside the heading', async ({ page }) => {
     await page.goto('/');
     const lab = page.locator('#lab');
     await expect(lab.getByRole('heading', { level: 2 })).toHaveText('QA Lab');
-    await expect(lab.locator('.label-fictional')).toHaveText('Fictional project');
+    await expect(page.getByTestId('enter-lab')).toHaveText('Enter the QA Lab');
+    await expect(page.getByTestId('enter-lab')).toHaveAttribute('href', '/lab/');
+    await expect(lab.locator('.r-head').getByTestId('enter-lab')).toHaveCount(1);
+    // DocuTrail says what it is before the visitor opens it (brief §14.3).
+    await expect(lab.locator('.lab-desc')).toHaveText('Test design and requirements traceability for a fictional document platform.');
     await expect(page.getByTestId('lab-counts').locator('dd')).toHaveText(['52', '15/15', '0']);
     await expect(lab.getByRole('link', { name: 'Open DocuTrail' })).toHaveAttribute('href', '/lab/docutrail/');
     const explorer = page.getByTestId('docutrail-preview');
@@ -139,39 +151,105 @@ test.describe('home sections', () => {
     await chips.nth(2).click();
     await expect(chips.nth(2)).toHaveAttribute('aria-pressed', 'true');
     await expect(explorer.locator('.ex-id').first()).not.toHaveText(first!);
-    // Every case shown is Not Run: nothing was executed.
     for (const s of await explorer.locator('.ex-nr').allTextContents()) expect(s).toBe('Not Run');
-    await expect(page.getByTestId('enter-lab')).toHaveAttribute('href', '/lab/');
   });
 
-  test('contact block on home: email, LinkedIn, GitHub and CV', async ({ page }) => {
+  test('AI and automation: its own home section, AI help and automation kept apart', async ({ page }) => {
+    await page.goto('/');
+    const ai = page.locator('#ai');
+    await expect(ai.getByRole('heading', { level: 2 })).toHaveText('AI and automation');
+    await expect(page.getByTestId('ai-more')).toHaveAttribute('href', '/lab/ai-workflow/');
+    const tabs = ai.getByRole('tab');
+    await expect(tabs).toHaveText(['AI-assisted QA', 'Test automation']);
+    const pipe = page.getByTestId('ai-pipe').locator(':scope > li');
+    await expect(pipe).toHaveCount(4);
+    // Every step says what the assistant does and what Ibrahim decides.
+    for (let i = 0; i < 4; i++) {
+      await expect(pipe.nth(i).locator('.pipe-ai')).not.toBeEmpty();
+      await expect(pipe.nth(i).locator('.pipe-me')).not.toBeEmpty();
+    }
+    await tabs.nth(1).click();
+    await expect(page.getByTestId('ai-pipe')).toBeHidden();
+    const picks = ai.locator('.auto-pick');
+    await expect(picks).toHaveCount(3);
+    await expect(ai.locator('.auto-view')).toContainText('20 payments at the same time');
+    await expect(ai.locator('.auto-view a')).toHaveAttribute('href', '/work/concurrent-payments/');
+    await picks.nth(1).click();
+    await expect(picks.nth(1)).toHaveAttribute('aria-pressed', 'true');
+    await expect(ai.locator('.auto-view pre')).toContainText('pm.environment.set("token", token);');
+    await expect(ai.locator('.auto-view pre')).toHaveAttribute('dir', 'ltr');
+    await picks.nth(2).click();
+    await expect(ai.locator('.auto-view pre')).toContainText('By LoginButton');
+  });
+
+  test('how I test: one case changes with each stage, and the line fills up to it', async ({ page }) => {
+    await page.goto('/');
+    const tabs = page.getByTestId('approach-tabs').getByRole('tab');
+    await expect(tabs).toHaveText([/Understand/, /Design/, /Investigate/, /Verify/]);
+    await expect(page.locator('.flow-card')).toHaveAttribute('data-stage', 'understand');
+    await tabs.nth(2).click();
+    await expect(page.locator('.flow-card')).toHaveAttribute('data-stage', 'investigate');
+    await expect(page.locator('.flow-rows .is-bad dd')).toHaveText('not added');
+    await tabs.nth(3).click();
+    // The retest is planned, never claimed as done (D-039, brief §13).
+    await expect(page.locator('.flow-card')).toContainText('Not claimed as done.');
+    // No "Real example" chips (brief §10.1).
+    await expect(page.locator('#approach')).not.toContainText('Real example');
+  });
+
+  test('the home page ends with Let’s talk: email, CV, LinkedIn, GitHub and availability', async ({ page }) => {
     await page.goto('/');
     const contact = page.locator('#contact');
-    await expect(contact.getByRole('heading', { level: 2 })).toHaveText('Got something worth breaking?');
-    await expect(contact.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', 'mailto:ibrahim.anahya@gmail.com');
+    await expect(contact.getByRole('heading', { level: 2 })).toHaveText('Let’s talk');
+    await expect(contact).toContainText('Open to on-site, hybrid and remote QA roles');
+    await expect(contact.locator('a[data-contact="email"]')).toHaveAttribute('href', 'mailto:ibrahim.anahya@gmail.com');
     await expect(contact.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/ibrahim-nahya/');
     await expect(contact.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/ibrahimanahya');
     await expect(contact.getByTestId('contact-cv')).toHaveAttribute('download', /.+\.pdf$/);
+    await expect(contact.getByRole('link', { name: 'All contact details' })).toHaveAttribute('href', '/contact/');
+    // No footer after it (owner decision 20).
+    await expect(page.locator('.site-footer, main ~ footer')).toHaveCount(0);
   });
 });
 
 test.describe('header', () => {
-  test('desktop: wordmark, three links, language, CV and the Contact button', async ({ page }) => {
+  test('desktop: name-only wordmark, four links, round language button, no CV', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/');
     const header = page.locator('.site-header');
-    await expect(header.getByRole('link', { name: 'Ibrahim Nahya', exact: true })).toHaveAttribute('href', '/');
+    const mark = header.locator('.wordmark');
+    await expect(mark).toHaveText('Ibrahim Nahya');
+    await expect(mark).toHaveAttribute('href', '/');
+    await expect(mark.locator('svg, img, .wordmark-mark')).toHaveCount(0);
     const nav = header.getByRole('navigation', { name: 'Main navigation' });
-    await expect(nav.getByRole('link')).toHaveText(['About', 'Case Studies', 'QA Lab']);
-    await expect(header.locator('.lang-link-tools')).toHaveText('العربية');
-    await expect(header.locator('.lang-link-tools')).toHaveAttribute('lang', 'ar');
-    // One light theme (V3-D-011): no theme switch.
+    await expect(nav.getByRole('link')).toHaveText(['About', 'Case Studies', 'QA Lab', 'Contact']);
+    // Contact uses the same link style as the others (brief §5.4).
+    await expect(nav.locator('a.btn')).toHaveCount(0);
+    const lang = header.locator('.lang-btn');
+    await expect(lang).toHaveText('EN');
+    await expect(lang).toHaveAttribute('aria-label', 'EN, Switch to Arabic');
+    await expect(lang).toHaveAttribute('title', 'Switch to Arabic');
+    await expect(nav.locator('.lang-btn')).toHaveCount(0);
+    const box = await lang.boundingBox();
+    expect(Math.round(box!.width)).toBe(Math.round(box!.height));
+    expect(box!.width).toBeGreaterThanOrEqual(44);
+    await expect(header.locator('a[download]')).toHaveCount(0);
     await expect(header.getByRole('group', { name: 'Theme' })).toHaveCount(0);
-    await expect(header.locator('.cv-link-tools')).toHaveAttribute('href', '/downloads/Ibrahim-Nahya-QA-Engineer-CV.pdf');
-    await expect(header.locator('a[data-nav="contact"]')).toHaveAttribute('href', '/contact/');
     await expect(page.locator('.menu-btn')).toBeHidden();
-    // About is the home page.
     await expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page');
+    // Scrolling past the case studies preview does not move the current page (brief §5.6).
+    await page.locator('#case-studies').scrollIntoViewIfNeeded();
+    await expect(nav.locator('[aria-current]')).toHaveText('About');
+  });
+
+  test('the language button keeps the current page', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/work/print-hang/');
+    await page.locator('.lang-btn').click();
+    await expect(page).toHaveURL(/\/ar\/work\/print-hang\/$/);
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await page.locator('.lang-btn').click();
+    await expect(page).toHaveURL(/localhost:4173\/work\/print-hang\/$/);
   });
 
   test('current section is marked on QA Lab and Case Studies pages', async ({ page }) => {
@@ -234,12 +312,14 @@ for (const lang of ['en', 'ar'] as const) {
     const menu = page.locator('.menu-btn');
     await expect(menu).toBeVisible();
     await expect(page.locator('#site-menu')).toBeHidden();
-    // The language link stays in the bar on phones, outside the closed menu.
-    await expect(page.locator('.site-header .lang-link-bar')).toBeVisible();
+    // The round language button stays in the bar on phones, outside the closed menu.
+    await expect(page.locator('.site-header .lang-btn')).toBeVisible();
+    await expect(page.locator('#site-menu .lang-btn')).toHaveCount(0);
     await menu.click();
     await expect(menu).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('#site-menu')).toBeVisible();
-    await expect(page.locator('#site-menu .cv-link-tools')).toBeVisible();
+    await expect(page.locator('#site-menu').getByRole('link')).toHaveCount(4);
+    await expect(page.locator('#site-menu a[download]')).toHaveCount(0);
     await page.keyboard.press('Escape');
     await expect(page.locator('#site-menu')).toBeHidden();
     await expect(menu).toBeFocused();
@@ -252,7 +332,8 @@ for (const lang of ['en', 'ar'] as const) {
     }
     await menu.click();
     await page.locator('#site-menu a[data-nav="about"]').click();
-    await expect(page).toHaveURL(new RegExp(`${p}/#about$`));
+    await expect(page).toHaveURL(new RegExp(`${p}/$`));
+    await expect(page.locator('#site-menu a[data-nav="about"]')).toHaveAttribute('aria-current', 'page');
   });
 }
 
@@ -274,7 +355,7 @@ test.describe('Case Studies page', () => {
       await page.goto(lang === 'ar' ? '/ar/work/' : '/work/');
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(lang === 'ar' ? 'دراسات حالة' : 'Case Studies');
       await expect(page).toHaveTitle(lang === 'ar' ? 'دراسات حالة · ابراهيم نهيا' : 'Case Studies · Ibrahim Nahya');
-      await expect(page.locator('main .label-anon')).toBeVisible();
+      await expect(page.locator('main .page-label-note')).toBeVisible();
       const items = page.getByTestId('work-list').locator(':scope > li');
       await expect(items).toHaveCount(8);
       const slugs = await items.locator('h2 a').evaluateAll((as) => as.map((a) => a.getAttribute('href')!.replace(/^\/ar/, '').split('/').filter(Boolean).pop()));
@@ -303,7 +384,7 @@ test.describe('QA Lab page', () => {
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(lang === 'ar' ? 'مختبر الجودة' : 'QA Lab');
       await expect(page).toHaveTitle(lang === 'ar' ? 'مختبر الجودة · ابراهيم نهيا' : 'QA Lab · Ibrahim Nahya');
       const dt = page.getByTestId('lab-docutrail');
-      await expect(dt.locator('.label-fictional')).toBeVisible();
+      await expect(dt.locator('.lab-desc')).toContainText(lang === 'ar' ? 'وهمية' : 'fictional');
       await expect(page.getByTestId('lab-counts').locator('dd')).toHaveText(['52', '15/15', '0']);
       await expect(page.getByTestId('lab-limits')).toBeVisible();
       await expect(dt.locator('.lab-link')).toHaveAttribute('href', `${p}/lab/docutrail/`);
@@ -311,7 +392,7 @@ test.describe('QA Lab page', () => {
       const projects = page.getByTestId('lab-projects').locator(':scope > li');
       await expect(projects).toHaveCount(4);
       for (let i = 0; i < 4; i++) {
-        await expect(projects.nth(i).locator('.label-practice')).toBeVisible();
+        await expect(projects.nth(i).locator('.lab-kind')).toHaveText(lang === 'ar' ? 'مشروع تدريبي' : 'Practice project');
         await expect(projects.nth(i).locator('a')).toHaveAttribute('href', /^https:\/\/github\.com\/ibrahimanahya\//);
       }
       // Code excerpts come from the public repositories and stay left-to-right.
@@ -392,23 +473,28 @@ test('320 px: no horizontal overflow on key pages in English and Arabic', async 
   }
 });
 
-test.describe('footer', () => {
+// Owner decision 20: no footer. Every former footer destination is still one step away.
+test.describe('no footer', () => {
   for (const path of ['/', '/ar/', '/lab/docutrail/', '/work/partial-external-sync/', '/contact/']) {
-    test(`footer on ${path}: honesty line, nav, language and contact links`, async ({ page }) => {
+    test(`no footer on ${path}; the header still reaches every section and the language`, async ({ page }) => {
       await page.goto(path);
-      const ar = path.startsWith('/ar/');
-      const footer = page.locator('.site-footer');
-      await expect(footer.getByTestId('footer-honesty')).toHaveText(
-        ar ? 'القصص المهنية مُجهَّلة، وDocuTrail مشروع وهمي.' : 'Professional stories are anonymized. DocuTrail is a fictional project.',
-      );
-      await expect(footer.locator('[data-footer-nav]')).toHaveCount(4);
-      await expect(footer.getByRole('link', { name: ar ? 'English' : 'العربية', exact: true })).toBeVisible();
-      const contacts = await footer.locator('[data-footer-contact]').evaluateAll((as) => as.map((a) => a.getAttribute('data-footer-contact')));
-      expect(contacts).toEqual(['email', 'linkedin', 'github', 'cv']);
-      // The developer line is gone (AUDIT L-4).
-      await expect(footer).not.toContainText('React');
+      await expect(page.locator('.site-footer, main ~ footer')).toHaveCount(0);
+      await expect(page.locator('.site-header [data-nav]')).toHaveCount(4);
+      await expect(page.locator('.site-header .lang-btn')).toHaveCount(1);
     });
   }
+
+  test('contact page carries what the footer used to, and the honesty notes live with their content', async ({ page }) => {
+    await page.goto('/contact/');
+    const ids = await page.locator('#contact [data-contact]').evaluateAll((as) => as.map((a) => a.getAttribute('data-contact')));
+    expect(ids.slice(0, 3)).toEqual(['email', 'linkedin', 'github']);
+    await expect(page.locator('#contact a[download]')).toHaveAttribute('href', '/downloads/Ibrahim-Nahya-QA-Engineer-CV.pdf');
+    await expect(page.locator('main')).toContainText('Open to on-site, hybrid and remote QA roles');
+    await page.goto('/work/');
+    await expect(page.locator('main')).toContainText(/anonymized/i);
+    await page.goto('/lab/');
+    await expect(page.locator('main')).toContainText(/fictional/i);
+  });
 });
 
 test.describe('DocuTrail explorer', () => {
@@ -620,7 +706,7 @@ test.describe('linking', () => {
       const crumbs = page.getByRole('navigation', { name: lang === 'ar' ? 'أنت هنا' : 'You are here' });
       await expect(crumbs.getByRole('link')).toHaveAttribute('href', `${p}/work/`);
       await expect(crumbs.locator('[aria-current="page"]')).toHaveText(await page.getByRole('heading', { level: 1 }).innerText());
-      await expect(page.locator('main .label-anon')).toBeVisible();
+      await expect(page.locator('main .cs-anon')).toBeVisible();
       await expect(page.locator('.cs-explore [data-testid$="-diagram"]').first()).toBeVisible();
       await expect(page.getByTestId('proposed-retest').locator('.label-proposed')).toBeVisible();
       await expect(page.getByTestId('next-case')).toHaveAttribute('href', `${p}/work/partial-external-sync/`);
@@ -677,9 +763,11 @@ test.describe('downloads', () => {
     expect(got).toBe(expected);
   });
 
-  test('public CV downloads as a PDF', async ({ page }) => {
-    await page.goto('/');
-    const [dl] = await Promise.all([page.waitForEvent('download'), page.getByTestId('cv-download').click()]);
+  test('public CV downloads as a PDF from Contact, in both languages', async ({ page }) => {
+    await page.goto('/ar/contact/');
+    await expect(page.locator('#contact a[download]')).toHaveAttribute('href', '/downloads/Ibrahim-Nahya-QA-Engineer-CV.pdf');
+    await page.goto('/contact/');
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('#contact a[download]').click()]);
     expect(dl.suggestedFilename()).toBe('Ibrahim-Nahya-QA-Engineer-CV.pdf');
     expect(readFileSync((await dl.path())!).subarray(0, 5).toString()).toBe('%PDF-');
   });

@@ -87,3 +87,7 @@ Audience key: R = recruiter / HR, T = technical hiring manager / QA lead, E = en
 
 - 46 rows reviewed. Six move to the CV (H4, A3–A7), three leave the public site (H12, A8, G2), five need Ibrahim (H2 choice, W8, L6, C2, and the personal narrative in CONTENT_STRATEGY §3).
 - After Phase 09, no section on the site exists only because it is in the CV.
+
+## Refinement changes (2026-12-18)
+
+See section G of `refinement/PORTFOLIO_V3_REFINEMENT_PLAN.md` for what was removed, rewritten and moved. New strings: `ui.lang`, `ui.hero` (rewritten), `home.approach` (stages), `home.ai`, `home.cases`, `home.lab.descriptor`, `home.contact`. Every string has EN and AR.

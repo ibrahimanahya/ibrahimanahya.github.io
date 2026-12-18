@@ -1,6 +1,6 @@
 # Portfolio 3.0 · Progress
 
-**Current phase:** 03 · **Status:** waiting for Ibrahim to pick a creative direction (2026-12-17)
+**Current phase:** Refinement R1–R6 done · **Status:** waiting for Ibrahim's review and deploy go-ahead (2026-12-18)
 
 | Phase | Description | Status | Owner approval |
 |---|---|---|---|
@@ -27,7 +27,14 @@
 | 09F | Motion refinement | Done: entrance, trace line, tabs, simulator, explorer; reduced motion respected | Approved in advance |
 | 10 | Independent visual review | Screenshots taken; waiting on Ibrahim's eye | Approved in advance |
 | 11 | Final QA | Done: unit 29/29, e2e 78/78, axe clean on 17 pages | Approved in advance |
-| 12 | Deployment | Not started | **Needs Ibrahim's explicit go-ahead** |
+| 12 | Deployment | Done 2026-12-18: PR #1 merged, live at main 4105317 | Yes («ارفعه اشوف») |
+| R1 | Verify live state, baseline screenshots | Done | Yes (V3-R-01) |
+| R2 | Header and language button | Done | Yes |
+| R3 | Hero and content reduction | Done | Yes |
+| R4 | How I test, AI and automation, section actions | Done | Yes |
+| R5 | Footer removal, Contact, motion | Done | Yes |
+| R6 | Tests, accessibility, docs | Done: unit 29/29, e2e 82/82, axe clean | Yes |
+| R-deploy | Deploy the refinement | Not started | **Needs Ibrahim's explicit go-ahead** |
 
 ## Log
 
@@ -38,10 +45,13 @@
 - 2026-12-17 — Phase 01 (CONTENT_INVENTORY, CONTENT_STRATEGY) and Phase 02 (IA) done.
 - 2026-12-17 — Phase 03: directions A Trace and B Workbench rendered in EN/AR at 1440 and 390 px; recommendation A + B's Lab panel.
 
+- 2026-12-18 — Phases 04–11 done, PR #1 merged and deployed on Ibrahim's word.
+- 2026-12-18 — Refinement brief received; Ibrahim approved R1–R6 at once. All six done (see `refinement/PORTFOLIO_V3_REFINEMENT_PLAN.md`).
+
 ## Blockers
 
-- Creative direction choice (V3-D-007).
+- Ibrahim's review of the refinement, and his word to deploy.
 
 ## Next action
 
-Phase 04A navigation design in the chosen direction.
+Ibrahim reviews the preview; on «انشر», merge the refinement PR and run the deploy workflow.

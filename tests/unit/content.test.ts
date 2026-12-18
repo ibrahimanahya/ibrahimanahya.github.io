@@ -90,13 +90,12 @@ describe('bilingual content', () => {
   });
 
   // D-025: the employer is named in the hero and in experience only, never in a professional story.
-  it('names the current employer only in the hero intro and the experience entry', () => {
+  // Refinement R2 (owner decision 11, brief §6.4): the employer no longer defines the hero; it stays in the experience entry and the CV.
+  it('names the current employer only in the experience entry', () => {
     const name = /fekra|فكرة للذكاء/i;
     const { ui, experience, stories, ...rest } = portfolio;
     const { hero, ...uiRest } = ui;
-    const { intro, ...heroRest } = hero;
-    expect(intro.en).toMatch(name);
-    expect(intro.ar).toMatch(name);
+    const heroRest = hero;
     expect(experience[0].org.en).toMatch(name);
     expect(experience[0].org.ar).toMatch(name);
     expect(JSON.stringify(stories)).not.toMatch(name);
