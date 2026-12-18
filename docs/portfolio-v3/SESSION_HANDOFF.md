@@ -1,24 +1,27 @@
 # Session handoff: Portfolio 3.0
 
-Updated 2026-12-17, branch `claude/project-thread-slwcut`. Nothing is deployed; live is still main `431dc1d`.
+Updated 2026-12-18, branch `claude/phase-10-visual-review` (docs only, from `main` `4105317`).
 
 ## Where things stand
 
-- Phases 00 to 11 are done in code (see PROGRESS.md). Phase 12 (deployment) waits for Ibrahim's explicit go-ahead.
-- Creative direction: "A Trace + B's Lab panel", confirmed by Ibrahim on 2026-12-18 (V3-D-015).
-- Checks: `npx tsc --noEmit -p .`, `npx vitest run` (29), `PW_CHROME_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome npx playwright test --trace off` (78, includes axe on 17 pages).
-- Rollback for the old design: commit `4f327b4`.
+- Portfolio 3.0 (phases 00–09F and 11) is merged into `main` (PR #1, `4105317`). **Not deployed**: CI on main runs tests only; deploy is a manual workflow_dispatch with deploy=true, and only on Ibrahim's word.
+- Checks on `4105317`, re-run 2026-12-18: `npm run build` OK (180 pages, 168 redirects), `npx vitest run` 29/29, `PW_CHROME_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome npx playwright test --trace off` 78/78.
+- Approval model changed (V3-D-017): one approved scope per session; the blanket approval V3-D-002 is no longer used.
 
-## What changed
+## This session
 
-- One light theme (V3-D-011), new header (About · Case Studies · QA Lab, language, CV, Contact button).
-- Home = About experience: hero, My approach tabs, payment simulator, three case cards, QA Lab board with a risk explorer, contact.
-- Eight case studies (three new from the CV, V3-D-010), new overview and case page layout.
-- QA Lab landing with DocuTrail as flagship and real repo excerpts (V3-D-013).
-- /about/ retired: static and in-app redirect to /#about; old home anchors re-pointed.
-- Contact: email, LinkedIn, GitHub, CV first; phone and WhatsApp after; services.
+- Scope: Phase 10 independent visual review only, at Ibrahim's request. No site code changed.
+- Output: `phase-10/VISUAL_REVIEW.md`, 10 annotated screenshots in `phase-10/screenshots/`, `phase-10/contact-sheet.png`.
+- Verdict: the home page works (personal hero, simulator, dark Lab board). Case pages, the case overview and DocuTrail still read as a documentation template and are mostly static. 13 findings: 4 Must, 6 Should, 3 Nice.
 
-## Open items
+## Waiting for Ibrahim
 
-- Old About strings and old home CSS are still in the codebase but unused; safe to remove in a cleanup pass.
-- Deployment: manual workflow_dispatch with deploy=true after merge to main, only on Ibrahim's word.
+1. Which fix session to approve: A case storytelling (recommended first), B Lab coherence, C home and Arabic polish, D rhythm and finish (V3-B-08…11). For each finding: fix, accept, or drop.
+2. Deployment (Phase 12): review recommends no deploy before Session A.
+3. Still open from before: V3-B-06 (CV PDF wording), B-22 (DocuTrail REQ-12 vs D-039).
+
+## Notes for the next session
+
+- Read `phase-10/VISUAL_REVIEW.md` first; every finding has a bounded fix that uses existing text and facts only.
+- Rollback for the pre-v3 design: commit `4f327b4`.
+- Housekeeping still open (V3-B-12): unused old About strings and home CSS; v3 DESIGN_SYSTEM.md and copy deck were never written.

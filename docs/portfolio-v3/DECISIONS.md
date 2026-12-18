@@ -19,6 +19,9 @@ Earlier decisions D-001…D-068 are in `docs/redesign/DECISIONS.md` and are not 
 | V3-D-013 | 2026-12-17 | The QA Lab shows two short excerpts copied verbatim from Ibrahim's public repositories (LoginPage.java, the Login test script in the Postman collection). No code is written for the site. | Real artefacts instead of descriptions; nothing invented. | Screenshots only. | Claude |
 | V3-D-014 | 2026-12-17 | The finding colour is #a8331b (4.5:1 on its soft background) and the figure allowlist is 500+, 750+, 95+, 100+, all from the CV. | Contrast test and the no-invented-figures test. | | Claude |
 | V3-D-015 | 2026-12-18 | Creative direction confirmed: A Trace + B's Lab panel, as built. Confirms V3-D-007. | Ibrahim picked it on the decision card. | A only; B Workbench. | Ibrahim |
+| V3-D-016 | 2026-12-18 | Portfolio 3.0 is on `main` (`4105317`, PR #1 merge). It is not deployed: push to main runs CI tests only; deploy stays a manual workflow_dispatch with deploy=true. | Recorded from the repository state. | — | Observed |
+| V3-D-017 | 2026-12-18 | From now on each session gets its own scope approval. The blanket approval V3-D-002 is no longer used. Claude proposes one independently reviewable scope, waits for approval, does not move to another phase on its own, and stops for review at the end. Supersedes V3-D-002. | Ibrahim: "Do not reuse previous blanket authorization." | Keep V3-D-002. | Ibrahim |
+| V3-D-018 | 2026-12-18 | Phase 10 review recorded (`phase-10/VISUAL_REVIEW.md`). Proposed fix sessions A–D are proposals only; none is approved yet. Recommendation: Session A first, and no deploy before it. | Ibrahim asked for a critical review without implementation. | Deploy as is. | Waiting for Ibrahim |
 
 ## Superseded by Portfolio 3.0 (pending the phase that replaces them)
 

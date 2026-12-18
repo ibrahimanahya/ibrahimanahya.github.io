@@ -54,7 +54,9 @@ CV stays one click away everywhere. Every existing URL keeps working (redirects 
 
 ## Approval model
 
-Ibrahim approved all phases in advance on 2026-12-17 («موافق عكل المراحل», V3-D-002). Claude works through the phases in order, records each in PROGRESS and DECISIONS, and still stops for:
+**Since 2026-12-18 (V3-D-017): one approved scope per session.** Claude proposes one independently reviewable scope, waits for Ibrahim's approval, does not move to another phase on its own, updates the records, and stops for review. The paragraph below describes the earlier model and is kept as history.
+
+Ibrahim approved all phases in advance on 2026-12-17 («موافق عكل المراحل», V3-D-002; superseded by V3-D-017). Claude works through the phases in order, records each in PROGRESS and DECISIONS, and still stops for:
 
 - facts and personal content only Ibrahim can give;
 - choices that change his identity or goal (creative direction, positioning line), asked once on a decision card while work continues on the recommended option;
@@ -64,4 +66,4 @@ Ibrahim approved all phases in advance on 2026-12-17 («موافق عكل الم
 
 - Portfolio 3.0 docs: `docs/portfolio-v3/` (this folder).
 - Previous redesign (history): `docs/redesign/`.
-- Working branch: `claude/project-thread-slwcut`. `main` is production.
+- `main` holds Portfolio 3.0 (`4105317`) but production (GitHub Pages) changes only on a manual deploy. Review branch: `claude/phase-10-visual-review` (docs only).
