@@ -231,8 +231,8 @@ export const ui = {
       { id: 'tickets', strong: l('750+', 'أكثر من 750'), rest: l('tickets verified', 'تذكرة تحققت منها'), figure: true },
     ],
     availability: l(
-      'Open to on-site, hybrid and remote QA roles, and to freelance testing.',
-      'متاح لوظائف ضمان الجودة حضوريًا أو بنظام هجين أو عن بُعد، ولمشاريع اختبار مستقلة.',
+      'Open to on-site, hybrid and remote QA roles, including relocation to the GCC, and to freelance testing.',
+      'متاح لوظائف ضمان الجودة حضوريًا أو بنظام هجين أو عن بُعد، ومستعد للانتقال إلى دول الخليج، ولمشاريع اختبار مستقلة.',
     ),
     viewWork: l('View selected work', 'شاهد أعمالًا مختارة'),
     downloadCv: l('Download CV (PDF)', 'تحميل السيرة الذاتية (PDF)'),
@@ -1624,8 +1624,8 @@ export const home = {
   contact: {
     title: l('Let’s talk', 'لنتحدث'),
     intro: l(
-      'Open to on-site, hybrid and remote QA roles, and to freelance testing. I reply in Arabic or English.',
-      'متاح لوظائف ضمان الجودة حضوريًا أو بنظام هجين أو عن بُعد، ولمشاريع اختبار مستقلة. أرد بالعربية أو الإنجليزية.',
+      'Open to on-site, hybrid and remote QA roles, including relocation to the GCC, and to freelance testing. I reply in Arabic or English.',
+      'متاح لوظائف ضمان الجودة حضوريًا أو بنظام هجين أو عن بُعد، ومستعد للانتقال إلى دول الخليج، ولمشاريع اختبار مستقلة. أرد بالعربية أو الإنجليزية.',
     ),
     email: l('Email me', 'راسلني'),
     cv: l('Download CV', 'تحميل السيرة الذاتية'),

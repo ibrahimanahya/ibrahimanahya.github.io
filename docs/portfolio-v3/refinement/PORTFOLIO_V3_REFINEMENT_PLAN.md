@@ -18,7 +18,7 @@ The site now opens with Ibrahim's name, four plain links and a round EN/AR butto
 | 8 | One light theme | unchanged (V3-D-011) |
 | 9, 10 | "Slightly wrong" hero and portrait notes removed | `Home.tsx` `Hero` |
 | 11 | No "only QA engineer" framing | hero, Case Studies intro, government case role |
-| 12 | Open to on-site, hybrid and remote | `ui.hero.availability` |
+| 12 | Open to on-site, hybrid and remote | `ui.hero.availability` (now also: relocation to the GCC, confirmed by Ibrahim) |
 | 13 | Full QA responsibilities | hero summary + How I test (understand, design, investigate, verify) |
 | 14, 15 | Less text, fewer chips | see G |
 | 16 | Stronger project visuals | case tiles keep their diagrams; payment simulator; DocuTrail board; race bars in AI section |
@@ -72,7 +72,7 @@ Headline options considered: A "Software QA Engineer in Amman" (plain, forgettab
 
 ## J. Remaining issues and questions for Ibrahim
 
-1. GCC / relocation: the old hero mentioned it. Removed until he confirms (brief: no invented relocation or work authorization).
+1. GCC / relocation: Ibrahim confirmed («رجعها»); restored in the availability line.
 2. Portrait is 400×400; shown at up to 22 rem. A larger photo would look sharper (V3-B-02).
 3. Contact page still lists phone/WhatsApp and the "Testing for your product" services block. Kept, both are true; could be trimmed.
 4. Old About strings and old home CSS are unused; cleanup pass later (V3-B-08).

@@ -25,7 +25,7 @@ Earlier decisions D-001…D-068 are in `docs/redesign/DECISIONS.md` and are not 
 | V3-R-04 | 2026-12-18 | Standalone footer removed; email, LinkedIn, GitHub and CV live in Contact. | Brief §17. | Slim footer. | Ibrahim |
 | V3-R-05 | 2026-12-18 | Home order: hero, How I test, AI and automation, Case Studies, QA Lab, Contact; each section has one primary action beside its heading. | Brief §15, §19. | | Ibrahim |
 | V3-R-06 | 2026-12-18 | AI and automation section with two tabs: AI-assisted workflow (assistant drafts, I decide) and real automation (CV stress test, two public repos). No simulated "generating" animation. | Brief item 17. | | Ibrahim |
-| V3-R-07 | 2026-12-18 | Availability: open to on-site, hybrid and remote roles, and freelance. GCC/relocation line removed until Ibrahim confirms it. | Brief items 12, no invented relocation. | Keep the old line. | Claude, pending Ibrahim |
+| V3-R-07 | 2026-12-18 | Availability: open to on-site, hybrid and remote roles, and freelance. GCC relocation line restored on Ibrahim's word («رجعها»). | Brief item 12; Ibrahim confirmed relocation. | | Ibrahim |
 | V3-R-08 | 2026-12-18 | "Only QA engineer" framing removed from hero, Case Studies intro and the government case role. | Brief item 11. | | Ibrahim |
 | V3-R-09 | 2026-12-18 | The trace scroll line is removed; the trace now lives in How I test as a line that fills to the chosen stage. | Brief §20.3. | Keep the scroll line. | Claude |
 | V3-R-10 | 2026-12-18 | Chips removed: Work label, case header, Lab "fictional", "Outcome so far", "From the repository". Disclosures stay as short sentences. | Brief item 15. | | Ibrahim |
