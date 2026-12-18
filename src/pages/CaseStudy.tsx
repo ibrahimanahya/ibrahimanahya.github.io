@@ -35,8 +35,8 @@ export function CaseStudyPage({ slug }: { slug: string }) {
       </nav>
       <header className="cs-head">
         <p className="cs-meta">
-          <span className="label label-anon">{t(ui.status.anonymized)}</span>
           <span className="cs-area">{t(st.area)}</span>
+          <span className="cs-anon">{t(ui.status.anonymized)}</span>
         </p>
         <h1 id={id}>{t(st.title)}</h1>
       </header>

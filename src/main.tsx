@@ -19,6 +19,7 @@ import './design/components.css';
 import './design/home.css';
 import './design/pages.css';
 import './design/v3.css';
+import './design/v3r.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

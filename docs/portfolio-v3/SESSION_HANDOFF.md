@@ -1,24 +1,14 @@
 # Session handoff: Portfolio 3.0
 
-Updated 2026-12-17, branch `claude/project-thread-slwcut`. Nothing is deployed; live is still main `431dc1d`.
+Updated 2026-12-18, branch `claude/project-thread-slwcut`. Live: main `4105317` (Portfolio 3.0 first version).
 
 ## Where things stand
 
-- Phases 00 to 11 are done in code (see PROGRESS.md). Phase 12 (deployment) waits for Ibrahim's explicit go-ahead.
-- Creative direction: "A Trace + B's Lab panel", confirmed by Ibrahim on 2026-12-18 (V3-D-015).
-- Checks: `npx tsc --noEmit -p .`, `npx vitest run` (29), `PW_CHROME_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome npx playwright test --trace off` (78, includes axe on 17 pages).
-- Rollback for the old design: commit `4f327b4`.
-
-## What changed
-
-- One light theme (V3-D-011), new header (About · Case Studies · QA Lab, language, CV, Contact button).
-- Home = About experience: hero, My approach tabs, payment simulator, three case cards, QA Lab board with a risk explorer, contact.
-- Eight case studies (three new from the CV, V3-D-010), new overview and case page layout.
-- QA Lab landing with DocuTrail as flagship and real repo excerpts (V3-D-013).
-- /about/ retired: static and in-app redirect to /#about; old home anchors re-pointed.
-- Contact: email, LinkedIn, GitHub, CV first; phone and WhatsApp after; services.
+- Refinement R1–R6 done on the branch (see `refinement/PORTFOLIO_V3_REFINEMENT_PLAN.md`), in a PR to main. Not deployed.
+- Deploy only on Ibrahim's word: merge the PR, then dispatch `ci.yml` on main with `deploy=true`.
+- Checks: `npx tsc --noEmit`, `npx vitest run` (29), `PW_CHROME_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome npx playwright test --trace off` (82, axe on 17 pages).
+- Styles for the refinement are in `src/design/v3r.css`, loaded last.
 
 ## Open items
 
-- Old About strings and old home CSS are still in the codebase but unused; safe to remove in a cleanup pass.
-- Deployment: manual workflow_dispatch with deploy=true after merge to main, only on Ibrahim's word.
+- GCC / relocation wording (V3-B-09), higher-resolution portrait (V3-B-02), cleanup (V3-B-08), prerendering (V3-B-10).

@@ -1,7 +1,7 @@
 import { Link } from '../lib/router';
 import { useLang } from '../lib/i18n';
 import { docutrail } from '../data/docutrail';
-import { DOCUTRAIL, aiWorkflow, futureProjects, home, pages, sections, ui, visibility } from '../data/portfolio';
+import { DOCUTRAIL, aiWorkflow, futureProjects, home, pages, sections, visibility } from '../data/portfolio';
 import { DocuTrailPreview } from './Home';
 
 /** The three AI workflow steps that show the rule best: data, evidence, approval. */
@@ -27,9 +27,8 @@ export function LabPage() {
       <div className="container lab-page">
         <section className="lab-board lab-flagship" aria-labelledby="lab-docutrail" data-testid="lab-docutrail">
           <div className="lab-board-text">
-            <p className="label label-fictional">{t(ui.status.fictional)}</p>
             <h2 id="lab-docutrail">DocuTrail</h2>
-            <p>{t(lab.docutrailIntro)}</p>
+            <p className="lab-desc">{t(L.descriptor)}</p>
             <dl className="lab-counts" data-testid="lab-counts">
               <div>
                 <dt>{t(L.designed)}</dt>
@@ -71,7 +70,7 @@ export function LabPage() {
               {projects.map((p) => (
                 <li key={p.id} className={p.excerpt ? 'lab-project has-code' : 'lab-project'}>
                   <div className="lab-project-text">
-                    <p className="label label-practice">{t(sections.labPreview.practiceLabel)}</p>
+                    <p className="meta lab-kind">{t(sections.labPreview.practiceLabel)}</p>
                     <h3>{t(p.title)}</h3>
                     <p>{t(p.summary)}</p>
                     <p className="lab-tools" dir="ltr">
@@ -86,7 +85,6 @@ export function LabPage() {
                   {p.excerpt && (
                     <figure className="lab-code">
                       <figcaption>
-                        <span>{t(lab.fromRepo)}</span>
                         <code dir="ltr">{p.excerpt.file}</code>
                       </figcaption>
                       <pre dir="ltr" tabIndex={0} aria-label={`${p.excerpt.lang}: ${p.excerpt.file}`}>

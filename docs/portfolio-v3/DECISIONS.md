@@ -19,6 +19,16 @@ Earlier decisions D-001…D-068 are in `docs/redesign/DECISIONS.md` and are not 
 | V3-D-013 | 2026-12-17 | The QA Lab shows two short excerpts copied verbatim from Ibrahim's public repositories (LoginPage.java, the Login test script in the Postman collection). No code is written for the site. | Real artefacts instead of descriptions; nothing invented. | Screenshots only. | Claude |
 | V3-D-014 | 2026-12-17 | The finding colour is #a8331b (4.5:1 on its soft background) and the figure allowlist is 500+, 750+, 95+, 100+, all from the CV. | Contrast test and the no-invented-figures test. | | Claude |
 | V3-D-015 | 2026-12-18 | Creative direction confirmed: A Trace + B's Lab panel, as built. Confirms V3-D-007. | Ibrahim picked it on the decision card. | A only; B Workbench. | Ibrahim |
+| V3-R-01 | 2026-12-18 | Refinement cycle R1–R6 approved in one message («موافق عكل اشي لما تخلص قلي»); deployment still needs his word. | Owner message. | Stop after R1. | Ibrahim |
+| V3-R-02 | 2026-12-18 | Headline D: "I test what software should do, and what it actually does." Supersedes the "slightly wrong" hero. | Personal, describes the whole job. Options A–C in the refinement plan. | A, B, C. | Claude, reversible |
+| V3-R-03 | 2026-12-18 | Header: name wordmark (no icon), About · Case Studies · QA Lab · Contact as equal links, round EN/AR button showing the current language; CV leaves the nav. Supersedes V3-D-008 header and D-061. | Brief §04 items 1–7. | | Ibrahim |
+| V3-R-04 | 2026-12-18 | Standalone footer removed; email, LinkedIn, GitHub and CV live in Contact. | Brief §17. | Slim footer. | Ibrahim |
+| V3-R-05 | 2026-12-18 | Home order: hero, How I test, AI and automation, Case Studies, QA Lab, Contact; each section has one primary action beside its heading. | Brief §15, §19. | | Ibrahim |
+| V3-R-06 | 2026-12-18 | AI and automation section with two tabs: AI-assisted workflow (assistant drafts, I decide) and real automation (CV stress test, two public repos). No simulated "generating" animation. | Brief item 17. | | Ibrahim |
+| V3-R-07 | 2026-12-18 | Availability: open to on-site, hybrid and remote roles, and freelance. GCC relocation line restored on Ibrahim's word («رجعها»). | Brief item 12; Ibrahim confirmed relocation. | | Ibrahim |
+| V3-R-08 | 2026-12-18 | "Only QA engineer" framing removed from hero, Case Studies intro and the government case role. | Brief item 11. | | Ibrahim |
+| V3-R-09 | 2026-12-18 | The trace scroll line is removed; the trace now lives in How I test as a line that fills to the chosen stage. | Brief §20.3. | Keep the scroll line. | Claude |
+| V3-R-10 | 2026-12-18 | Chips removed: Work label, case header, Lab "fictional", "Outcome so far", "From the repository". Disclosures stay as short sentences. | Brief item 15. | | Ibrahim |
 
 ## Superseded by Portfolio 3.0 (pending the phase that replaces them)
 

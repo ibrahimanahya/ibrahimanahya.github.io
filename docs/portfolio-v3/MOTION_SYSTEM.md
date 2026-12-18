@@ -61,3 +61,9 @@ Same-document navigation: the new main content fades in over 240 ms. No exit ani
 ## Reduced motion
 
 `prefers-reduced-motion: reduce`: all durations 0; the trace line is drawn fully; no highlighter sweep; no staggering; smooth scroll off. Tested in e2e by emulating the media feature.
+
+## Refinement (2026-12-18, V3-R-09)
+
+- The scroll-bound trace line on home is removed. The trace now lives in How I test: a line fills to the chosen stage and its dot lights up.
+- Nav underline slides between links; language switch fades the main content for 260 ms and keeps the route.
+- Hero: one rise on load, one highlighter sweep under "actually does". Automation race bars run once per selection. Nothing loops.

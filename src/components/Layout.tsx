@@ -1,17 +1,18 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { Link, useRouter, href as buildHref } from '../lib/router';
 import { useLang, otherLang, LANG_KEY } from '../lib/i18n';
-import { assets, contact, site, ui, visibility, type L } from '../data/portfolio';
+import { site, ui, type L } from '../data/portfolio';
 
 type Current = 'page' | 'true' | undefined;
 
 /**
- * Primary navigation, Portfolio 3.0 (IA v3 §3): About · Case Studies · QA Lab, then language, CV and Contact.
- * The wordmark goes home; About is the home page's first section. aria-current: "page" for the exact page,
- * "true" for a page inside that area. Case Studies keep their /work/ URLs (V3-D-006).
+ * Primary navigation (Refinement R2): About · Case Studies · QA Lab · Contact, all four in one
+ * style. The language button sits apart; the CV lives on Contact (owner decisions 3–7).
+ * aria-current is route-based: "page" for the exact page, "true" inside its area. Scrolling the
+ * home page never moves it. Case Studies keep their /work/ URLs (V3-D-006).
  */
 const NAV: { id: string; label: L; to: string; current: (path: string) => Current }[] = [
-  { id: 'about', label: ui.nav.about, to: '#about', current: (p) => (p === '' ? 'page' : undefined) },
+  { id: 'about', label: ui.nav.about, to: '', current: (p) => (p === '' ? 'page' : undefined) },
   {
     id: 'work',
     label: ui.nav.work,
@@ -24,32 +25,36 @@ const NAV: { id: string; label: L; to: string; current: (path: string) => Curren
     to: 'lab',
     current: (p) => (p === 'lab' ? 'page' : p.startsWith('lab/') ? 'true' : undefined),
   },
+  { id: 'contact', label: ui.nav.contact, to: 'contact', current: (p) => (p === 'contact' ? 'page' : undefined) },
 ];
-const CONTACT_NAV = { id: 'contact', label: ui.nav.contact, to: 'contact', current: (p: string): Current => (p === 'contact' ? 'page' : undefined) };
 
-/** Wordmark: a check mark in a square, then the name (Portfolio 3.0 direction A). */
+/** Wordmark: the name alone, set in two weights (owner decisions 1–2). */
 function Wordmark() {
   const { t, href } = useLang();
+  const [first, ...rest] = t(site.name).split(' ');
   return (
     <Link to={href('')} className="wordmark">
-      <span className="wordmark-mark" aria-hidden="true" />
-      {t(site.name)}
+      <span className="wm-first">{first}</span> <span className="wm-last">{rest.join(' ')}</span>
     </Link>
   );
 }
 
-function LangSwitch({ className = 'lang-link' }: { className?: string }) {
+/** Round EN/AR button: shows the current language; the name and tooltip say what a press does. */
+function LangSwitch() {
   const { lang, t } = useLang();
   const { route, navigate } = useRouter();
   const target = otherLang(lang);
   const query = route.search.toString();
   const to = buildHref(target, route.path) + (query ? `?${query}` : '') + (route.hash ? `#${route.hash}` : '');
+  const label = `${t(ui.lang.current)}, ${t(ui.lang.action)}`;
   return (
     <a
       href={to}
-      className={className}
-      lang={target}
+      className="lang-btn"
       hrefLang={target}
+      aria-label={label}
+      title={t(ui.lang.action)}
+      data-lang-switch
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault();
@@ -58,22 +63,38 @@ function LangSwitch({ className = 'lang-link' }: { className?: string }) {
         } catch {
           /* storage blocked */
         }
+        document.documentElement.classList.add('is-switching');
+        window.setTimeout(() => document.documentElement.classList.remove('is-switching'), 260);
         navigate(to, { replace: false, keepScroll: true });
       }}
     >
-      {t(ui.lang.switchTo)}
+      <span aria-hidden="true">{t(ui.lang.current)}</span>
     </a>
   );
 }
 
-function CvLink({ className }: { className: string }) {
-  const { t } = useLang();
-  if (!visibility.cvDownload) return null;
-  return (
-    <a href={assets.cv.path} download={assets.cv.fileName} className={`cv-link ${className}`}>
-      {t(ui.nav.cv)}
-    </a>
-  );
+/** One indicator that slides to the current link (MOTION_SYSTEM: Navigation). */
+function useNavIndicator(listRef: RefObject<HTMLUListElement | null>, key: string) {
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const place = () => {
+      const cur = list.querySelector<HTMLElement>('a[aria-current]');
+      if (!cur) {
+        list.style.setProperty('--ind-o', '0');
+        return;
+      }
+      const lr = list.getBoundingClientRect();
+      const r = cur.getBoundingClientRect();
+      list.style.setProperty('--ind-x', `${r.left - lr.left}px`);
+      list.style.setProperty('--ind-w', `${r.width}px`);
+      list.style.setProperty('--ind-o', '1');
+    };
+    place();
+    document.fonts?.ready.then(place);
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [listRef, key]);
 }
 
 function Header() {
@@ -108,13 +129,27 @@ function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navTo = (to: string) => (to.startsWith('#') ? href('') + to : href(to));
+  const listRef = useRef<HTMLUListElement>(null);
+  useNavIndicator(listRef, route.path + route.lang);
 
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
       <div className="container bar">
         <Wordmark />
-        <LangSwitch className="lang-link lang-link-bar" />
+        <div id="site-menu" ref={panelRef} className={`menu-panel${open ? ' is-open' : ''}`}>
+          <nav aria-label={t(ui.nav.primary)}>
+            <ul className="nav" ref={listRef}>
+              {NAV.map((n, i) => (
+                <li key={n.id} style={{ '--i': i } as CSSProperties}>
+                  <Link to={href(n.to)} aria-current={n.current(route.path)} data-nav={n.id}>
+                    {t(n.label)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+        <LangSwitch />
         <button
           ref={btnRef}
           type="button"
@@ -127,90 +162,8 @@ function Header() {
           {/* Same visible label open or closed; aria-expanded carries the state, the icon turns into a cross. */}
           {t(ui.nav.menu)}
         </button>
-        <div id="site-menu" ref={panelRef} className={`menu-panel${open ? ' is-open' : ''}`}>
-          <nav aria-label={t(ui.nav.primary)}>
-            <ul className="nav">
-              {NAV.map((n, i) => (
-                <li key={n.id} style={{ '--i': i } as CSSProperties}>
-                  <Link to={navTo(n.to)} aria-current={n.current(route.path)} data-nav={n.id}>
-                    {t(n.label)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="header-tools">
-            <LangSwitch className="lang-link lang-link-tools" />
-            <CvLink className="cv-link-tools" />
-            <Link to={href(CONTACT_NAV.to)} className="btn btn-primary nav-contact" aria-current={CONTACT_NAV.current(route.path)} data-nav="contact">
-              {t(CONTACT_NAV.label)}
-            </Link>
-          </div>
-        </div>
       </div>
     </header>
-  );
-}
-
-/**
- * Footer on every page (Phase 04C, IA §4): name, role and city; the honesty line; the four
- * nav links and the language link (on phones this is the only language link outside the menu);
- * email, LinkedIn, GitHub and CV. Replaces the developer line (AUDIT L-4).
- */
-function Footer() {
-  const { t, href } = useLang();
-  const links = ['email', 'linkedin', 'github']
-    .map((id) => contact.links.find((c) => c.id === id))
-    .filter((c): c is (typeof contact.links)[number] => Boolean(c));
-  return (
-    <footer className="site-footer">
-      <div className="container footer-grid">
-        <div className="footer-id">
-          <p className="footer-line">{t(ui.footer.line)}</p>
-          <p className="footer-honesty" data-testid="footer-honesty">
-            {t(ui.footer.honesty)}
-          </p>
-        </div>
-        <nav className="footer-nav" aria-label={t(ui.footer.navLabel)}>
-          <ul>
-            {[...NAV, CONTACT_NAV].map((n) => (
-              <li key={n.id}>
-                <Link to={n.to.startsWith('#') ? href('') + n.to : href(n.to)} data-footer-nav={n.id}>
-                  {t(n.label)}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <LangSwitch className="footer-lang" />
-            </li>
-          </ul>
-        </nav>
-        <ul className="footer-contact" aria-label={t(ui.footer.contactLabel)}>
-          {links.map((c) => {
-            const external = c.href.startsWith('http');
-            return (
-              <li key={c.id}>
-                <a
-                  href={c.href}
-                  data-footer-contact={c.id}
-                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                >
-                  {t(c.label)}
-                </a>
-              </li>
-            );
-          })}
-          {visibility.cvDownload && (
-            <li>
-              <a href={assets.cv.path} download={assets.cv.fileName} data-footer-contact="cv">
-                {t(ui.nav.cv)}
-              </a>
-            </li>
-          )}
-        </ul>
-        <p className="footer-copy">© {new Date().getFullYear()}</p>
-      </div>
-    </footer>
   );
 }
 
@@ -225,7 +178,6 @@ export function Layout({ children }: { children: ReactNode }) {
       <main id="main" tabIndex={-1}>
         {children}
       </main>
-      <Footer />
     </>
   );
 }

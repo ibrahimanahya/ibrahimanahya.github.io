@@ -11,3 +11,7 @@ Open items from the earlier redesign (B-07, B-09, B-10, B-15, B-21, B-22) remain
 | V3-B-05 | ~~Used at work, not much (V3-D-005).~~ Postman: daily work tool or personal/training? | Ibrahim | 01 | Low |
 | V3-B-06 | CV text differs from the site: "B2B SaaS Company" vs the named employer, and the government-integration line D-009 reworded. Update the CV PDF to match? | Ibrahim | 08 | Low |
 | V3-B-07 | Real project visuals for QA Lab: Postman collection (`portfolio/Postman-API-Testing-Automation-clean.zip`), automation reports, code excerpts from the GitHub repos. | Claude (from public repos) | 07C | Medium |
+| V3-B-08 | Remove unused old About strings, footer and old home CSS. | Claude | cleanup | Low |
+| V3-B-09 | ~~Confirmed, restored (V3-R-07).~~ GCC / relocation. | Ibrahim | R3 | Medium |
+| V3-B-10 | Static prerendering with renderToString at build time (proposal in the refinement plan). | Claude | SEO | Medium |
+| V3-B-11 | Optional: trim the Contact services block and the DocuTrail limits line. | Ibrahim | content | Low |
