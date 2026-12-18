@@ -1,5 +1,6 @@
 /* ==================================================================
-   Design tokens — Phase 03 ("Precision. Reliability. Personality.")
+   Design tokens — Portfolio 3.0, direction A "Trace" (one light theme, V3-D-011).
+   Earlier: Phase 03 ("Precision. Reliability. Personality.")
    Imported globally from Phase 04A (src/main.tsx). Old styles in src/styles.css
    read these values through bridged variables until each page is rebuilt.
    Every colour pair used for text is checked in docs/redesign/DESIGN_SYSTEM.md.
@@ -7,12 +8,12 @@
 
 :root {
   /* ---- Colour: light (default) ---- */
-  --color-bg: #f7f6f2;            /* page */
+  --color-bg: #f6f4ee;            /* warm paper */
   --color-surface: #ffffff;       /* raised areas: tables, menus */
-  --color-sunken: #efede6;        /* quiet bands, code, inputs at rest */
+  --color-sunken: #efebe1;        /* quiet bands, specimen boards, inputs at rest */
   --color-text: #17211f;
-  --color-text-muted: #646c68;
-  --color-border: #dadfda;        /* hairlines, decorative only */
+  --color-text-muted: #5c6561;
+  --color-border: #dcd8cd;        /* hairlines, decorative only */
   --color-border-strong: #7a837f; /* input and control outlines (≥ 3:1) */
   --color-accent: #176b5b;        /* links, focus, small markers */
   --color-accent-hover: #0f5244;
@@ -28,6 +29,17 @@
   --color-danger: #b42318;
   --color-danger-soft: #fbe9e6;
   --color-info: #1f5a8a;
+  /* Portfolio 3.0 accents: coral marks a finding (defect), the highlighter marks one word. */
+  --color-finding: #a8331b;
+  --color-finding-soft: #f7ddd6;
+  --color-mark: #f2e4a6;
+  /* QA Lab: application-like dark panel (direction B's Lab treatment, V3-D-007). */
+  --lab-bg: #0e3a31;
+  --lab-panel: #072a23;
+  --lab-text: #eef5f2;
+  --lab-muted: #b9d2c9;
+  --lab-accent: #c9f27a;
+  --lab-line: rgba(255, 255, 255, 0.12);
 
   /* Honesty labels */
   --label-anon-fg: var(--color-accent);
@@ -80,74 +92,25 @@
   /* ---- Shape and depth ---- */
   --radius-1: 2px;
   --radius-2: 4px;
-  --radius-3: 8px;                 /* largest radius in the system */
+  --radius-3: 8px;
+  --radius-4: 16px;                /* interactive surfaces (simulators, explorer) */
+  --radius-5: 28px;                /* section boards (QA Lab) */
+  --shadow-note: 0 6px 18px -10px rgba(23, 33, 31, 0.35); /* floating annotations only */
   --rule: 1px solid var(--color-border);
   --rule-strong: 1px solid var(--color-text);
 
   /* ---- Motion ---- */
   --dur-fast: 150ms;
-  --dur-base: 200ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
   --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out-back: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --stagger: 70ms;
 
   /* ---- Targets ---- */
   --target-min: 44px;
 
   color-scheme: light;
-}
-
-/* ---- Colour: dark (independent palette, not an inversion) ---- */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --color-bg: #111513;
-    --color-surface: #181d1b;
-    --color-sunken: #0c0f0e;
-    --color-text: #e8ece9;
-    --color-text-muted: #a2aba6;
-    --color-border: #2a312e;
-    --color-border-strong: #67716c;
-    --color-accent: #6cc4ac;
-    --color-accent-hover: #8ad6c0;
-    --color-on-accent: #0c1210;
-    --color-ink-button: #e8ece9;
-    --color-on-ink: #111513;
-    --color-focus: #8ad6c0;
-    --color-accent-soft: #16302a;
-    --color-success: #6fcf8e;
-    --color-warning: #e6b450;
-    --color-danger: #f2877c;
-    --color-danger-soft: #3b201c;
-    --color-info: #7db5e8;
-    --label-fictional-fg: #e6c27a;
-    --label-fictional-bg: #2e2615;
-    --label-notrun-bg: #222826;
-    color-scheme: dark;
-  }
-}
-/* Same values for an explicit choice. Kept in sync by tests/unit/design-tokens.test.ts. */
-:root[data-theme='dark'] {
-  --color-bg: #111513;
-  --color-surface: #181d1b;
-  --color-sunken: #0c0f0e;
-  --color-text: #e8ece9;
-  --color-text-muted: #a2aba6;
-  --color-border: #2a312e;
-  --color-border-strong: #67716c;
-  --color-accent: #6cc4ac;
-  --color-accent-hover: #8ad6c0;
-  --color-on-accent: #0c1210;
-  --color-ink-button: #e8ece9;
-  --color-on-ink: #111513;
-  --color-focus: #8ad6c0;
-  --color-accent-soft: #16302a;
-  --color-success: #6fcf8e;
-  --color-warning: #e6b450;
-  --color-danger: #f2877c;
-  --color-danger-soft: #3b201c;
-  --color-info: #7db5e8;
-  --label-fictional-fg: #e6c27a;
-  --label-fictional-bg: #2e2615;
-  --label-notrun-bg: #222826;
-  color-scheme: dark;
 }
 
 /* ---- Arabic ---- */
@@ -165,5 +128,7 @@
   :root {
     --dur-fast: 0ms;
     --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --stagger: 0ms;
   }
 }

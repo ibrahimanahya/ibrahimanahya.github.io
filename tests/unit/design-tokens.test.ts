@@ -1,10 +1,10 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 /**
  * Design tokens (Phase 03, src/design/tokens.css) and how the app loads them (Phase 04A).
- * - The dark palette is declared twice (system preference and explicit choice); both must match.
+ * - Portfolio 3.0 (V3-D-011): one light theme; no dark palette and no theme switch.
  * - Every text colour must reach WCAG AA 4.5:1 on every background; control borders and focus 3:1.
  */
 const css = readFileSync(join(__dirname, '../../src/design/tokens.css'), 'utf8');
@@ -27,8 +27,6 @@ function block(selectorStart: string): Record<string, string> {
 }
 
 const light = block(':root {');
-const darkMedia = block(":root:not([data-theme='light'])");
-const darkExplicit = block(":root[data-theme='dark']");
 
 function hex(v: string, theme: Record<string, string>): string {
   const ref = v.match(/^var\((--[\w-]+)\)$/);
@@ -49,13 +47,14 @@ const texts = ['--color-text', '--color-text-muted', '--color-accent', '--color-
 const backgrounds = ['--color-bg', '--color-surface', '--color-sunken'];
 
 describe('design tokens', () => {
-  it('dark palette is identical for system preference and explicit choice', () => {
-    const strip = (o: Record<string, string>) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v.toLowerCase()]));
-    expect(strip(darkExplicit)).toEqual(strip(darkMedia));
+  it('has one light theme: no dark palette, no theme attribute, no colour-scheme media query', () => {
+    expect(css).not.toMatch(/prefers-color-scheme/);
+    expect(css).not.toMatch(/data-theme/);
+    expect(existsSync(join(__dirname, '../../src/lib/theme.ts'))).toBe(false);
   });
 
-  for (const [name, overrides] of [['light', {}], ['dark', darkExplicit]] as const) {
-    const theme = { ...light, ...overrides };
+  for (const name of ['light'] as const) {
+    const theme: Record<string, string> = { ...light };
     it(`${name}: text colours reach 4.5:1 on every background`, () => {
       for (const fg of texts) for (const bg of backgrounds) {
         const r = ratio(hex(theme[fg], theme), hex(theme[bg], theme));
@@ -76,6 +75,13 @@ describe('design tokens', () => {
         ['--color-text', '--color-danger-soft'],
         ['--color-text', '--label-fictional-bg'],
         ['--color-bg', '--color-text'],
+        // Portfolio 3.0: finding text on its tint, QA Lab panel text.
+        ['--color-finding', '--color-finding-soft'],
+        ['--color-finding', '--color-surface'],
+        ['--lab-text', '--lab-bg'],
+        ['--lab-muted', '--lab-bg'],
+        ['--lab-muted', '--lab-panel'],
+        ['--lab-accent', '--lab-panel'],
       ];
       for (const [fg, bg] of pairs) {
         const r = ratio(hex(theme[fg], theme), hex(theme[bg], theme));
@@ -94,7 +100,7 @@ describe('design tokens', () => {
   // and the new chrome (header, hero) comes last so its class rules win.
   it('the app imports tokens, then the old stylesheet, then the new layers (chrome, components, home, pages)', () => {
     const main = readFileSync(join(__dirname, '../../src/main.tsx'), 'utf8');
-    const order = ["'./design/tokens.css'", "'./styles.css'", "'./design/chrome.css'", "'./design/components.css'", "'./design/home.css'", "'./design/pages.css'"].map((f) => main.indexOf(f));
+    const order = ["'./design/tokens.css'", "'./styles.css'", "'./design/chrome.css'", "'./design/components.css'", "'./design/home.css'", "'./design/pages.css'", "'./design/v3.css'"].map((f) => main.indexOf(f));
     expect(order.every((i) => i >= 0), order.join(',')).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
@@ -112,15 +118,18 @@ describe('design tokens', () => {
     expect(old).not.toMatch(/data-theme/);
   });
 
-  it('loads only IBM Plex weights 400 and 600, and only the Arabic subset of Plex Sans Arabic', () => {
+  it('loads only IBM Plex weights 400, 600 and 700 (mono 400/500), and only the Arabic subset of Plex Sans Arabic', () => {
     const main = readFileSync(join(__dirname, '../../src/main.tsx'), 'utf8');
     const fonts = [...main.matchAll(/@fontsource\/([\w-]+)\/([\w-]+)\.css/g)].map((m) => `${m[1]}/${m[2]}`);
     expect(fonts.sort()).toEqual([
       'ibm-plex-mono/latin-400',
+      'ibm-plex-mono/latin-500',
       'ibm-plex-sans-arabic/arabic-400',
       'ibm-plex-sans-arabic/arabic-600',
+      'ibm-plex-sans-arabic/arabic-700',
       'ibm-plex-sans/latin-400',
       'ibm-plex-sans/latin-600',
+      'ibm-plex-sans/latin-700',
     ]);
   });
 });

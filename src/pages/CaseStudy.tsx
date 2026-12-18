@@ -1,12 +1,14 @@
 import { useEffect } from 'react';
 import { Link, useRouter } from '../lib/router';
 import { useLang } from '../lib/i18n';
-import { WorkDiagram } from '../components/WorkDiagram';
-import { caseStudy as C, caseStudyPath, contact, pages, stories, storyLabels as S, ui } from '../data/portfolio';
+import { CaseDiagram } from '../components/CaseDiagram';
+import { PaymentSimulator } from './Home';
+import { ORDERED_STORIES } from './Work';
+import { caseStudy as C, caseStudyPath, contact, pages, storyLabels as S, ui } from '../data/portfolio';
 import { NotFound } from './NotFound';
 
-/** Featured first, then the others: the same order as the Work page. */
-const ORDER = [...stories.filter((s) => s.featured), ...stories.filter((s) => !s.featured)];
+/** Same order as the Case Studies page (caseOrder). */
+const ORDER = ORDERED_STORIES;
 
 /**
  * Case study template (Phase 05B, IA §11): you are here → label and area → title → summary →
@@ -37,70 +39,98 @@ export function CaseStudyPage({ slug }: { slug: string }) {
           <span className="cs-area">{t(st.area)}</span>
         </p>
         <h1 id={id}>{t(st.title)}</h1>
-        {st.summary && (
-          <dl className="cs-summary" aria-label={t(C.summary)} data-testid="case-summary">
-            <div>
-              <dt>{t(C.problem)}</dt>
-              <dd>{t(st.summary.problem)}</dd>
-            </div>
-            <div>
-              <dt>{t(C.role)}</dt>
-              <dd>{t(st.summary.role)}</dd>
-            </div>
-            <div>
-              <dt>{t(C.outcome)}</dt>
-              <dd>{t(st.summary.outcome)}</dd>
-            </div>
-          </dl>
-        )}
       </header>
 
-      <div className="cs-body">
-        {st.diagram && <WorkDiagram diagram={st.diagram} id={id} />}
-        <section aria-labelledby={`${id}-risk`}>
-          <h2 id={`${id}-risk`}>{t(S.risk)}</h2>
-          <p>{t(st.risk)}</p>
-        </section>
-        <section aria-labelledby={`${id}-role`}>
-          <h2 id={`${id}-role`}>{t(S.role)}</h2>
-          <p>{t(st.role)}</p>
-        </section>
-        <section aria-labelledby={`${id}-approach`}>
-          <h2 id={`${id}-approach`}>{t(S.approach)}</h2>
-          <ul>
-            {st.approach.map((x, k) => (
-              <li key={k}>{t(x)}</li>
-            ))}
-          </ul>
-        </section>
-        <section aria-labelledby={`${id}-observed`}>
-          <h2 id={`${id}-observed`}>{t(S.observed)}</h2>
-          <ul>
-            {st.observed.map((x, k) => (
-              <li key={k}>{t(x)}</li>
-            ))}
-          </ul>
-        </section>
-        {st.completedVerification.length > 0 && (
-          <section aria-labelledby={`${id}-done`} data-testid="completed-verification">
-            <h2 id={`${id}-done`}>{t(S.completed)}</h2>
+      <div className="cs-layout">
+        {st.summary && (
+          <aside className="cs-side">
+            <p className="cs-side-title" aria-hidden="true">
+              {t(C.summary)}
+            </p>
+            <dl className="cs-summary" aria-label={t(C.summary)} data-testid="case-summary">
+              <div>
+                <dt>{t(C.problem)}</dt>
+                <dd>{t(st.summary.problem)}</dd>
+              </div>
+              <div>
+                <dt>{t(C.role)}</dt>
+                <dd>{t(st.summary.role)}</dd>
+              </div>
+              <div>
+                <dt>{t(C.outcome)}</dt>
+                <dd>{t(st.summary.outcome)}</dd>
+              </div>
+            </dl>
+          </aside>
+        )}
+
+        <div className="cs-body">
+          {(st.diagram || st.slug === 'payment-disabled-service') && (
+            <section className="cs-explore" aria-labelledby={`${id}-explore`}>
+              <h2 id={`${id}-explore`}>{t(S.explore)}</h2>
+              {st.slug === 'payment-disabled-service' ? <PaymentSimulator /> : <CaseDiagram diagram={st.diagram!} />}
+            </section>
+          )}
+          <section aria-labelledby={`${id}-risk`}>
+            <h2 id={`${id}-risk`}>{t(S.risk3)}</h2>
+            <p>{t(st.risk)}</p>
+          </section>
+          <section aria-labelledby={`${id}-observed`} className="cs-found">
+            <h2 id={`${id}-observed`}>{t(S.found)}</h2>
             <ul>
-              {st.completedVerification.map((x, k) => (
+              {st.observed.map((x, k) => (
                 <li key={k}>{t(x)}</li>
               ))}
             </ul>
           </section>
-        )}
-        <section className="cs-proposed" aria-labelledby={`${id}-proposed`} data-testid="proposed-retest">
-          <h2 id={`${id}-proposed`}>{t(S.proposed)}</h2>
-          <p className="label label-proposed">{t(S.proposedNote)}</p>
-          <ol>
-            {st.proposedRetest.map((x, k) => (
-              <li key={k}>{t(x)}</li>
-            ))}
-          </ol>
-        </section>
-        {st.attribution && <p className="cs-note">{t(st.attribution)}</p>}
+          {st.outcome && st.outcome.length > 0 && (
+            <section aria-labelledby={`${id}-outcome`} className="cs-outcome" data-testid="case-outcome">
+              <h2 id={`${id}-outcome`}>{t(S.outcome)}</h2>
+              <ul>
+                {st.outcome.map((x, k) => (
+                  <li key={k}>{t(x)}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+          <details className="cs-detail" data-testid="case-detail">
+            <summary>{t(S.detail)}</summary>
+            <section aria-labelledby={`${id}-role`}>
+              <h3 id={`${id}-role`}>{t(S.role)}</h3>
+              <p>{t(st.role)}</p>
+            </section>
+            <section aria-labelledby={`${id}-approach`}>
+              <h3 id={`${id}-approach`}>{t(S.approach)}</h3>
+              <ul>
+                {st.approach.map((x, k) => (
+                  <li key={k}>{t(x)}</li>
+                ))}
+              </ul>
+            </section>
+          </details>
+          {st.completedVerification.length > 0 && (
+            <section aria-labelledby={`${id}-done`} data-testid="completed-verification">
+              <h2 id={`${id}-done`}>{t(S.completed)}</h2>
+              <ul>
+                {st.completedVerification.map((x, k) => (
+                  <li key={k}>{t(x)}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {st.proposedRetest.length > 0 && (
+            <section className="cs-proposed" aria-labelledby={`${id}-proposed`} data-testid="proposed-retest">
+              <h2 id={`${id}-proposed`}>{t(S.proposed)}</h2>
+              <p className="label label-proposed">{t(S.proposedNote)}</p>
+              <ol>
+                {st.proposedRetest.map((x, k) => (
+                  <li key={k}>{t(x)}</li>
+                ))}
+              </ol>
+            </section>
+          )}
+          {st.attribution && <p className="cs-note">{t(st.attribution)}</p>}
+        </div>
       </div>
 
       <footer className="cs-end">
@@ -128,7 +158,7 @@ export function CaseStudyPage({ slug }: { slug: string }) {
  * In-app alias for an old URL (IA §8). The static build also writes a redirect page for each old path;
  * this covers links followed inside the app. Query and hash are kept.
  */
-export function Redirect({ to, hashMap }: { to: string; hashMap?: Record<string, string> }) {
+export function Redirect({ to, hashMap, hash }: { to: string; hashMap?: Record<string, string>; hash?: string }) {
   const { t, href } = useLang();
   const { route, navigate } = useRouter();
   const query = route.search.toString();
@@ -136,7 +166,7 @@ export function Redirect({ to, hashMap }: { to: string; hashMap?: Record<string,
   const mapped = hashMap && route.hash && Object.prototype.hasOwnProperty.call(hashMap, route.hash) ? hashMap[route.hash].split('#') : null;
   const target = mapped
     ? href(mapped[0]) + (query ? `?${query}` : '') + (mapped[1] ? `#${mapped[1]}` : '')
-    : to + (query ? `?${query}` : '') + (route.hash ? `#${route.hash}` : '');
+    : to + (query ? `?${query}` : '') + (hash ? `#${hash}` : route.hash ? `#${route.hash}` : '');
   useEffect(() => {
     navigate(target, { replace: true });
   }, [navigate, target]);

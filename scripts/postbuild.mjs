@@ -45,7 +45,6 @@ export const routes = [
   `${DOCUTRAIL}/cases`,
   `${DOCUTRAIL}/requirements`,
   `${DOCUTRAIL}/reports`,
-  'about',
   'contact',
   ...stories.map((s) => `work/${s.slug}`),
   ...docutrailPaths.map((p) => `${DOCUTRAIL}/${p}`),
@@ -110,11 +109,14 @@ export const redirects = [
   { from: 'ai-workflow', to: 'lab/ai-workflow' },
   { from: 'work/docutrail', to: DOCUTRAIL, hashMap: docutrailHashMap },
   ...docutrailPaths.map((p) => ({ from: `work/docutrail/${p}`, to: `${DOCUTRAIL}/${p}` })),
+  // Portfolio 3.0 (V3-D-006): the About page retires; the home page is the About experience.
+  // Every old #anchor lands on #about, next to the CV link.
+  { from: 'about', to: '', hash: 'about' },
 ];
 
 const MOVED = { en: 'This page moved to', ar: 'نُقلت هذه الصفحة إلى' };
-function redirectPage(lang, to, hashMap) {
-  const target = (lang === 'ar' ? '/ar/' : '/') + to + '/';
+function redirectPage(lang, to, hashMap, hash) {
+  const target = (lang === 'ar' ? '/ar/' : '/') + (to ? to + '/' : '');
   const canonical = canonicalFor(lang, to);
   // hashMap values are paths without the language prefix and may carry their own #hash: the old
   // anchor picks the new page, the ?query is kept.
@@ -130,8 +132,8 @@ function redirectPage(lang, to, hashMap) {
 <title>${esc(MOVED[lang])} ${esc(target)}</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="${canonical}">
-<meta http-equiv="refresh" content="0; url=${target}">
-<script>${map}location.replace(${JSON.stringify(target)}+location.search+location.hash);</script>
+<meta http-equiv="refresh" content="0; url=${target}${hash ? '#' + hash : ''}">
+<script>${map}location.replace(${JSON.stringify(target)}+location.search+${hash ? JSON.stringify('#' + hash) : 'location.hash'});</script>
 </head>
 <body>
 <p>${esc(MOVED[lang])} <a href="${target}">${esc(target)}</a></p>
@@ -145,7 +147,7 @@ for (const lang of ['en', 'ar']) {
   for (const r of redirects) {
     const dir = join(dist, lang === 'ar' ? 'ar' : '', r.from);
     mkdirSync(dir, { recursive: true });
-    writeFileSync(join(dir, 'index.html'), redirectPage(lang, r.to, r.hashMap));
+    writeFileSync(join(dir, 'index.html'), redirectPage(lang, r.to, r.hashMap, r.hash));
     redirectCount++;
   }
 }

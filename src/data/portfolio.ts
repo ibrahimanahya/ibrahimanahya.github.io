@@ -95,6 +95,8 @@ export interface Project {
   href: string | null;
   /** Shown only when visible is true and href is a real, supplied link. */
   visible: boolean;
+  /** A short excerpt copied verbatim from the public repository (never written for the site). */
+  excerpt?: { file: string; lang: string; code: string; note: L };
 }
 
 /** Personal practice projects on GitHub. Not production work. */
@@ -109,6 +111,20 @@ export const futureProjects: Project[] = [
     tools: ['Java', 'Selenium WebDriver', 'TestNG', 'Maven', 'Page Object Model'],
     href: 'https://github.com/ibrahimanahya/AutomationExercise-POM-Framework',
     visible: true,
+    excerpt: {
+      file: 'src/pages/LoginPage.java',
+      lang: 'Java',
+      code: `By EmailAddress = By.cssSelector("input[data-qa='login-email']");
+By LoginButton = By.cssSelector("button[data-qa='login-button']");
+
+public void clickLoginButton() {
+    click(LoginButton);
+}`,
+      note: l(
+        'Locators live in the page object, so a changed selector is fixed in one place, not in every test.',
+        'المحددات داخل كائن الصفحة، فإذا تغيّر محدد يُصلَح في مكان واحد وليس في كل اختبار.',
+      ),
+    },
   },
   {
     id: 'selenium-testng',
@@ -131,6 +147,21 @@ export const futureProjects: Project[] = [
     tools: ['Postman', 'Newman', 'Jenkins', 'Slack'],
     href: 'https://github.com/ibrahimanahya/Postman-API-Testing-Automation',
     visible: true,
+    excerpt: {
+      file: 'Login-collection.json · Login › Tests',
+      lang: 'JavaScript',
+      code: `var jsondata = pm.response.json();
+var token = jsondata.accessToken;
+pm.environment.set("token", token);
+
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});`,
+      note: l(
+        'The login response hands its token to the next requests, so the collection runs as one chain in Newman and Jenkins.',
+        'استجابة تسجيل الدخول تمرّر الرمز للطلبات التالية، فتعمل المجموعة كسلسلة واحدة في Newman وJenkins.',
+      ),
+    },
   },
   {
     id: 'bug-reports',
@@ -152,33 +183,44 @@ export const futureProjects: Project[] = [
 export const ui = {
   skip: l('Skip to content', 'تخطَّ إلى المحتوى'),
   nav: {
-    work: l('Work', 'الأعمال'),
+    work: l('Case Studies', 'دراسات حالة'),
     lab: l('QA Lab', 'مختبر الجودة'),
     about: l('About', 'عني'),
-    contact: l('Contact', 'التواصل'),
-    cv: l('CV (PDF)', 'السيرة الذاتية (PDF)'),
+    contact: l('Contact', 'تواصل معي'),
+    cv: l('CV', 'السيرة الذاتية'),
     menu: l('Menu', 'القائمة'),
     primary: l('Main navigation', 'التنقل الرئيسي'),
   },
   lang: {
     /** Visible text is the accessible name (WCAG 2.5.3). */
-    switchTo: l('عربي', 'English'),
-  },
-  theme: {
-    label: l('Theme', 'المظهر'),
-    system: l('System', 'النظام'),
-    light: l('Light', 'فاتح'),
-    dark: l('Dark', 'داكن'),
+    switchTo: l('العربية', 'English'),
   },
   /** Button on the home DocuTrail block (unchanged until Phase 04B). */
   viewQaWork: l('View QA Work', 'شاهد أعمال الاختبار'),
   /** Home hero: copy approved in Phase 02 (COPY_DECK §1); headline chosen by Ibrahim in the 04A review (D-033); employer per D-025. */
   hero: {
     role: l('Software QA Engineer, Amman', 'مهندس ضمان جودة البرمجيات، عمّان'),
-    headline: l('Software QA for SaaS products in Arabic and English.', 'ضمان جودة لمنتجات SaaS بالعربية والإنجليزية.'),
+    /** Portfolio 3.0 positioning line P3 (CONTENT_STRATEGY §2). `mark` is the highlighted word. Earlier: D-033. */
+    headline: {
+      before: l('I test what happens when things go ', 'أختبر ما يحدث عندما يسير شيء ما بشكل خاطئ '),
+      mark: l('slightly', 'قليلًا'),
+      after: l(' wrong.', '.'),
+    },
+    /** Ibrahim's own words (V3-D-005, answer 1). */
+    ownLine: l(
+      'What I care about: that what ships is the best it can be, with as few problems as possible.',
+      'ما يهمّني أن يخرج المنتج بأفضل جودة، وبأقل مشاكل ممكنة.',
+    ),
+    notes: [
+      { k: l('role', 'الدور'), v: l('the only QA engineer', 'مهندس الجودة الوحيد') },
+      { k: l('based', 'المكان'), v: l('Amman · open to remote', 'عمّان · متاح عن بُعد') },
+      { k: l('cert', 'الشهادة'), v: l('ISTQB CTFL 4.0.1', 'ISTQB CTFL 4.0.1') },
+    ],
+    investigate: l('See how I investigate', 'شاهد كيف أحقّق'),
+    cvPdf: l('CV (PDF)', 'السيرة الذاتية (PDF)'),
     intro: l(
-      'I’m the only QA engineer at Fekra for Artificial Intelligence, a B2B SaaS company in Amman. I test from the requirement to the release: APIs and integrations, payments, and permissions between tenants.',
-      'أعمل مهندس ضمان الجودة الوحيد في شركة فكرة للذكاء الاصطناعي، وهي شركة برمجيات B2B في عمّان. أختبر من المتطلب حتى الإطلاق: واجهات API والتكامل، والمدفوعات، والصلاحيات بين المستأجرين.',
+      'I’m the only QA engineer at Fekra for Artificial Intelligence, a B2B SaaS company in Amman. I start from what could hurt a customer, and I keep “found”, “fixed” and “verified” apart.',
+      'أنا مهندس ضمان الجودة الوحيد في شركة فكرة للذكاء الاصطناعي، وهي شركة برمجيات B2B في عمّان. أبدأ مما قد يضرّ العميل، وأفصل دائمًا بين ما اكتُشف وما أُصلح وما تحقّقت منه.',
     ),
     /** Credibility line. Figures come from the CV and show only when visibility.personalMetrics is on. */
     proofLabel: l('Credentials and work volume', 'الشهادة وحجم العمل'),
@@ -249,6 +291,14 @@ export const ui = {
     template: l('Template', 'قالب'),
     fictional: l('Fictional project', 'مشروع وهمي'),
     anonymized: l('Anonymized professional work', 'عمل مهني مُجهَّل'),
+  },
+  caseOutcome: l('Outcome so far:', 'النتيجة حتى الآن:'),
+  /** Portfolio 3.0 diagram controls. */
+  diagram: {
+    expected: l('Expected', 'المتوقع'),
+    found: l('Found', 'ما وُجد'),
+    next: l('Next state', 'الحالة التالية'),
+    restart: l('Start again', 'من البداية'),
   },
   sourceLanguageNote: l(
     'Test data is written in English, as in the source workbook.',
@@ -394,9 +444,9 @@ export function caseStudyPath(slug: string) {
 /** Case study page strings (Phase 05B template). New wording by Claude except the labels already in `storyLabels`. */
 export const caseStudy = {
   youAreHere: l('You are here', 'أنت هنا'),
-  summary: l('Summary', 'الملخص'),
+  summary: l('In short', 'باختصار'),
   problem: l('Problem', 'المشكلة'),
-  role: l('My role', 'دوري'),
+  role: l('My part', 'دوري'),
   outcome: l('Outcome so far', 'النتيجة حتى الآن'),
   next: l('Next case study', 'دراسة الحالة التالية'),
   all: l('All case studies', 'كل دراسات الحالة'),
@@ -408,7 +458,7 @@ export const caseStudy = {
 export const pages = {
   /** Work overview (Phase 05A). Copy approved in Phase 02 (COPY_DECK §4). */
   work: {
-    title: l('Work', 'الأعمال'),
+    title: l('Case Studies', 'دراسات حالة'),
     intro: l(
       'Real problems from my current job as the only QA engineer at a B2B SaaS company. Each one shows the risk, how I tested it, what I found, and what is still open.',
       'مشكلات حقيقية من عملي الحالي كمهندس ضمان الجودة الوحيد في شركة برمجيات B2B. تعرض كل منها الخطر، وكيف اختبرته، وما وجدته، وما بقي مفتوحًا.',
@@ -418,8 +468,8 @@ export const pages = {
       'مُجهَّلة: بلا أسماء جهة العمل أو المنتجات أو العملاء، وبلا أرقام داخلية.',
     ),
     description: l(
-      'Five anonymized case studies from my work as a QA engineer: billing, bulk processing, integrations, tenant data and localization.',
-      'خمس دراسات حالة مُجهَّلة من عملي كمهندس ضمان جودة: الفوترة، والمعالجة المجمّعة، والتكامل، وبيانات المستأجرين، والتوطين.',
+      'Eight anonymized case studies from my work as a QA engineer: payments, a production issue, integrations, bulk processing, tenant data and localization.',
+      'ثماني دراسات حالة مُجهَّلة من عملي كمهندس ضمان جودة: المدفوعات، ومشكلة في الإنتاج، والتكامل، والمعالجة المجمّعة، وبيانات المستأجرين، والتوطين.',
     ),
     listLabel: l('Case studies', 'دراسات الحالة'),
   },
@@ -448,6 +498,13 @@ export const pages = {
       'المساعد يصوغ، وأنا أقرر، ولا تُعلَّم أي حالة ناجحة دون دليل.',
     ),
     onGithub: l('on GitHub', 'على GitHub'),
+    flagshipTitle: l('Flagship: DocuTrail', 'المشروع الرئيسي: DocuTrail'),
+    tryIt: l('Try it here: pick a risk and see the cases written for it.', 'جرّبه هنا: اختر خطرًا وشاهد الحالات المكتوبة له.'),
+    fromRepo: l('From the repository', 'من المستودع'),
+    viewRepo: l('View the code', 'اطّلع على الكود'),
+    aiWho: l('Who does what', 'من يفعل ماذا'),
+    aiAssistant: l('Assistant', 'المساعد'),
+    aiMe: l('Me', 'أنا'),
     description: l(
       'Work Ibrahim Nahya did outside paid work: DocuTrail, a fictional test design project, practice automation and API projects, and how he uses AI in QA.',
       'أعمال أنجزها ابراهيم نهيا خارج العمل المدفوع: DocuTrail، مشروع وهمي لتصميم الاختبارات، ومشاريع تدريبية في الأتمتة واختبار API، وطريقته في استخدام الذكاء الاصطناعي في الاختبار.',
@@ -517,6 +574,8 @@ export interface Story {
   completedVerification: L[];
   /** Retest steps that were planned or requested. Not claimed as done. */
   proposedRetest: L[];
+  /** Confirmed result after a fix, as stated in the CV (Portfolio 3.0 stories only). */
+  outcome?: L[];
   attribution?: L;
   /** Three-line summary at the top of the case study (COPY_DECK §5, Phase 05C). */
   summary?: { problem: L; role: L; outcome: L };
@@ -530,13 +589,15 @@ export interface Story {
 export type WorkDiagram =
   | { kind: 'decision'; title: L; head: [L, L]; rows: [L, L][]; failedRow: number; failNote: L }
   | { kind: 'boundary'; title: L; points: L[]; limitIndex: number }
-  | { kind: 'states'; title: L; states: L[]; failedInto: number; failNote: L };
+  | { kind: 'states'; title: L; states: L[]; failedInto: number; failNote: L }
+  | { kind: 'race'; title: L; lanes: number; expected: L; observed: L }
+  | { kind: 'bars'; title: L; before: number; after: number; beforeLabel: L; afterLabel: L };
 
 export const stories: Story[] = [
   {
     slug: 'payment-disabled-service',
     featured: true,
-    title: l('Payment taken for a disabled service', 'دفع مقابل خدمة موقوفة'),
+    title: l('The payment went through. The credits didn’t.', 'تمّ الدفع. ولم يُضف الرصيد.'),
     area: l('Billing and credits · Decision table testing', 'الفوترة والرصيد · اختبار جداول القرار'),
     // Three-line summary (COPY_DECK §5, Phase 05C): only what the sections below already say.
     summary: {
@@ -597,7 +658,7 @@ export const stories: Story[] = [
   {
     slug: 'bulk-splitting-ownership',
     featured: true,
-    title: l('Bulk splitting and document ownership', 'التقسيم التلقائي وملكية المستندات'),
+    title: l('A page in the wrong person’s group', 'صفحة في مجموعة الشخص الخطأ'),
     area: l('Bulk processing · Boundary and state testing', 'المعالجة المجمّعة · اختبار الحدود والحالات'),
     // Three-line summary (COPY_DECK §5, Phase 05C): only what the sections below already say.
     summary: {
@@ -661,7 +722,7 @@ export const stories: Story[] = [
   {
     slug: 'partial-external-sync',
     featured: true,
-    title: l('Partial external synchronization', 'مزامنة خارجية ناقصة'),
+    title: l('Two systems, two versions of one record', 'نظامان، ونسختان من السجل نفسه'),
     area: l('External integration · State transition testing', 'التكامل الخارجي · اختبار انتقال الحالات'),
     // Three-line summary (COPY_DECK §5, Phase 05C): only what the sections below already say.
     summary: {
@@ -730,7 +791,7 @@ export const stories: Story[] = [
   {
     slug: 'tenant-validation',
     featured: false,
-    title: l('Tenant validation across tenants', 'التحقق من البيانات عبر المستأجرين'),
+    title: l('Another tenant’s email, accepted', 'بريد مستأجر آخر، مقبول'),
     area: l('Tenant administration · Equivalence partitioning', 'إدارة المستأجرين · تقسيم فئات التكافؤ'),
     // Three-line summary (COPY_DECK §5, Phase 05C): only what the sections below already say.
     summary: {
@@ -763,7 +824,7 @@ export const stories: Story[] = [
   {
     slug: 'localization-name-parsing',
     featured: false,
-    title: l('Localization and name parsing', 'التوطين وتقسيم الأسماء'),
+    title: l('Middle names in the wrong field', 'الاسم الأوسط في الحقل الخطأ'),
     area: l('Localization · Data quality', 'التوطين · جودة البيانات'),
     // Three-line summary (COPY_DECK §5, Phase 05C): only what the sections below already say.
     summary: {
@@ -793,6 +854,109 @@ export const stories: Story[] = [
       l('Re-run the same document set per pattern and check every name field in UI, exports and print, in both languages.', 'إعادة تشغيل مجموعة المستندات نفسها لكل نمط وفحص كل حقل اسم في الواجهة والتصدير والطباعة باللغتين.'),
     ],
   },
+
+  /* Portfolio 3.0 (V3-D-010): three stories written only from the CV text, with Ibrahim's go-ahead. */
+  {
+    slug: 'concurrent-payments',
+    featured: false,
+    title: l('Twenty payments at the same moment', 'عشرون دفعة في اللحظة نفسها'),
+    area: l('Payments · Concurrency testing', 'المدفوعات · اختبار التزامن'),
+    summary: {
+      problem: l('When many customers pay at once, a payment system can create orders it should not, or show the wrong status.', 'عندما يدفع عملاء كثيرون في الوقت نفسه، قد ينشئ نظام الدفع طلبات لا يجب أن توجد، أو يعرض حالة خاطئة.'),
+      role: l('I tested payments end to end and ran a stress test of 20 payments sent at the same time.', 'اختبرت المدفوعات من البداية للنهاية، وشغّلت اختبار ضغط لعشرين دفعة تُرسل في الوقت نفسه.'),
+      outcome: l('The race condition that created duplicate open orders was fixed. A payment-link status error shown to customers was also found.', 'أُصلح خلل التسابق الذي كان ينشئ طلبات مفتوحة مكررة، وظهر أيضًا خطأ في حالة رابط الدفع يراه العملاء.'),
+    },
+    risk: l(
+      'Money paths under load: duplicate orders and a wrong payment status are both things a customer sees.',
+      'مسارات المال تحت الضغط: الطلبات المكررة وحالة الدفع الخاطئة كلاهما يراه العميل.',
+    ),
+    role: l(
+      'I tested the payment gateway end to end and wrote a Playwright stress test, with an AI assistant’s help, that sends 20 payments at the same time.',
+      'اختبرت بوابة الدفع من البداية للنهاية، وكتبت اختبار ضغط بـ Playwright، بمساعدة مساعد ذكاء اصطناعي، يرسل عشرين دفعة في الوقت نفسه.',
+    ),
+    approach: [
+      l('End-to-end payments: in-app checkout, payment links, 3-D Secure and declined cards.', 'مدفوعات من البداية للنهاية: الدفع داخل التطبيق، وروابط الدفع، و3-D Secure، والبطاقات المرفوضة.'),
+      l('A stress test of 20 concurrent payments, written in Playwright with AI assistance.', 'اختبار ضغط لعشرين دفعة متزامنة، مكتوب بـ Playwright بمساعدة الذكاء الاصطناعي.'),
+    ],
+    observed: [
+      l('A race condition created duplicate open orders.', 'خلل تسابق أنشأ طلبات مفتوحة مكررة.'),
+      l('A payment-link status error was shown to customers.', 'خطأ في حالة رابط الدفع ظهر للعملاء.'),
+    ],
+    completedVerification: [],
+    outcome: [l('The duplicate open orders were fixed.', 'أُصلحت مشكلة الطلبات المفتوحة المكررة.')],
+    proposedRetest: [],
+    diagram: {
+      kind: 'race',
+      title: l('Same moment, one order expected', 'في اللحظة نفسها، والمتوقع طلب واحد'),
+      lanes: 20,
+      expected: l('One order per payment', 'طلب واحد لكل دفعة'),
+      observed: l('Duplicate open orders', 'طلبات مفتوحة مكررة'),
+    },
+  },
+  {
+    slug: 'print-hang',
+    featured: false,
+    title: l('Print requests that hung for half an hour', 'طلبات طباعة تعلّقت نصف ساعة'),
+    area: l('Production issue · Investigation', 'مشكلة في الإنتاج · تحقيق'),
+    summary: {
+      problem: l('More than 100 document-print requests across several customers hung, some for up to 30 minutes.', 'أكثر من 100 طلب طباعة مستندات لدى عدة عملاء تعلّقت، بعضها حتى 30 دقيقة.'),
+      role: l('I investigated the production issue.', 'حقّقت في المشكلة على بيئة الإنتاج.'),
+      outcome: l('The fix that followed cut the longest hang from 30 to 5 minutes and stopped crashes under concurrent requests.', 'الإصلاح الذي تلا ذلك خفّض أطول تعليق من 30 دقيقة إلى 5، وأوقف الانهيار عند الطلبات المتزامنة.'),
+    },
+    risk: l(
+      'Customers waiting up to half an hour for a document, and a service that crashed when requests arrived together.',
+      'عملاء ينتظرون حتى نصف ساعة لمستند، وخدمة تنهار عندما تصل الطلبات معًا.',
+    ),
+    role: l('I investigated the issue in production, across the affected customers.', 'حقّقت في المشكلة على بيئة الإنتاج، عبر العملاء المتأثرين.'),
+    approach: [l('Production investigation across the affected requests and customers.', 'تحقيق على بيئة الإنتاج عبر الطلبات والعملاء المتأثرين.')],
+    observed: [
+      l('More than 100 document-print requests across several customers were affected.', 'تأثّر أكثر من 100 طلب طباعة مستندات لدى عدة عملاء.'),
+      l('The longest hang was 30 minutes, and concurrent requests could crash the service.', 'أطول تعليق كان 30 دقيقة، وكانت الطلبات المتزامنة قد تُسقط الخدمة.'),
+    ],
+    completedVerification: [],
+    outcome: [l('After the fix, the longest hang is 5 minutes and concurrent requests no longer crash the service.', 'بعد الإصلاح صار أطول تعليق 5 دقائق، ولم تعد الطلبات المتزامنة تُسقط الخدمة.')],
+    proposedRetest: [],
+    diagram: { kind: 'bars', title: l('Longest hang, in minutes', 'أطول تعليق، بالدقائق'), before: 30, after: 5, beforeLabel: l('Before', 'قبل'), afterLabel: l('After the fix', 'بعد الإصلاح') },
+  },
+  {
+    slug: 'government-integration',
+    featured: false,
+    title: l('Two systems that had to agree', 'نظامان يجب أن يتفقا'),
+    area: l('External integration · Integration testing', 'تكامل خارجي · اختبار التكامل'),
+    summary: {
+      problem: l('Registrations, invoices and statuses had to match between our platform and an external government platform.', 'كان يجب أن تتطابق التسجيلات والفواتير والحالات بين منصتنا ومنصة حكومية خارجية.'),
+      role: l('As the only QA engineer, I owned the integration testing.', 'بصفتي مهندس الجودة الوحيد، توليت اختبار التكامل.'),
+      outcome: l('I logged more than 95 integration defects.', 'سجّلت أكثر من 95 خللًا في التكامل.'),
+    },
+    risk: l(
+      'When two systems disagree about a registration or an invoice, the customer is the one who has to sort it out.',
+      'عندما يختلف نظامان على تسجيل أو فاتورة، يكون العميل هو من يتحمّل تصحيح الأمر.',
+    ),
+    role: l(
+      'I was the only QA engineer on the integration with an external government platform, and I owned its integration testing.',
+      'كنت مهندس الجودة الوحيد في التكامل مع منصة حكومية خارجية، وتوليت اختبار التكامل فيه.',
+    ),
+    approach: [
+      l('Individual and group registration.', 'التسجيل الفردي والجماعي.'),
+      l('Invoice and status synchronization.', 'مزامنة الفواتير والحالات.'),
+      l('Data consistency between the two systems.', 'اتساق البيانات بين النظامين.'),
+    ],
+    observed: [l('More than 95 integration defects, each logged.', 'أكثر من 95 خللًا في التكامل، سجّلتها كلها.')],
+    completedVerification: [],
+    proposedRetest: [],
+  },
+];
+
+/** Case study order, Portfolio 3.0: the interactive lead case, then the three stories with confirmed results from the CV, then the rest. */
+export const caseOrder = [
+  'payment-disabled-service',
+  'concurrent-payments',
+  'print-hang',
+  'government-integration',
+  'bulk-splitting-ownership',
+  'partial-external-sync',
+  'tenant-validation',
+  'localization-name-parsing',
 ];
 
 export const storyLabels = {
@@ -801,6 +965,12 @@ export const storyLabels = {
   observed: l('What I observed', 'ما لاحظته'),
   approach: l('How I tested it', 'كيف اختبرته'),
   completed: l('Completed verification', 'تحقق تم تنفيذه'),
+  /** Portfolio 3.0 case page. */
+  risk3: l('Why it mattered', 'لماذا كان مهمًا'),
+  explore: l('Explore it', 'جرّبها بنفسك'),
+  found: l('What I found', 'ما وجدته'),
+  outcome: l('Confirmed result', 'نتيجة مؤكدة'),
+  detail: l('Test detail: my part and how I tested it', 'تفاصيل الاختبار: دوري وكيف اختبرت'),
   proposed: l('Proposed retest', 'إعادة اختبار مقترحة'),
   proposedNote: l('Planned steps, not claimed as completed.', 'خطوات مخطط لها، لا يُدَّعى أنها نُفذت.'),
 };
@@ -1035,9 +1205,10 @@ export const docutrailHashMap: Record<string, string> = {
  * goes to the section's new place; the value is a path without language and may carry a #hash.
  */
 export const homeHashMap: Record<string, string> = {
-  experience: 'about#experience',
-  skills: 'about#skills',
-  'hero-glance': 'about#glance',
+  experience: '#about',
+  skills: '#about',
+  'hero-glance': '#about',
+  work: '#case-studies',
   'personal-projects': 'lab#lab-practice',
 };
 
@@ -1297,4 +1468,124 @@ export const valueLabels: Record<string, L> = {
   'Billing & Credits': l('Billing & Credits', 'الفوترة والرصيد'),
   'Data Extraction': l('Data Extraction', 'استخراج البيانات'),
   'Access Control': l('Access Control', 'التحكم بالوصول'),
+};
+
+/* ------------------------------------------------------------------ */
+/* Portfolio 3.0 home (direction A "Trace"). New wording by Claude     */
+/* from Ibrahim's own material (CONTENT_STRATEGY §2–§7); V3-D-008.     */
+/* ------------------------------------------------------------------ */
+
+export const home = {
+  approach: {
+    title: l('My approach', 'طريقتي'),
+    intro: l(
+      'Four habits I come back to on every feature. Pick one to see where it showed up in real work.',
+      'أربع عادات أعود إليها في كل ميزة. اختر واحدة لترى أين ظهرت في عمل حقيقي.',
+    ),
+    exampleLabel: l('Real example', 'مثال حقيقي'),
+    stages: [
+      {
+        id: 'hurt',
+        title: l('Ask what could hurt', 'اسأل ما الذي قد يضرّ'),
+        short: l('Money, data, access.', 'المال، البيانات، الصلاحيات.'),
+        lead: l('Money paths come first.', 'مسارات المال أولًا.'),
+        body: l(
+          'On a credits system I started from one question: can money move without the service being delivered? It could.',
+          'في نظام الرصيد بدأت من سؤال واحد: هل يمكن أن يتحرك المال دون أن تصل الخدمة؟ وكان الجواب نعم.',
+        ),
+        link: { to: 'work/payment-disabled-service', label: l('Read the case', 'اقرأ الحالة') },
+      },
+      {
+        id: 'rule',
+        title: l('Read the rule', 'اقرأ القاعدة'),
+        short: l('From the requirement and its acceptance criteria.', 'من المتطلب ومعايير القبول.'),
+        lead: l('Questions before test files.', 'الأسئلة قبل ملفات الاختبار.'),
+        body: l(
+          'Before I write a test, I list the rules, limits and roles in the requirement, and the questions it leaves open.',
+          'قبل أن أكتب أي اختبار، أستخرج القواعد والحدود والأدوار من المتطلب، والأسئلة التي يتركها مفتوحة.',
+        ),
+        link: { to: 'lab/ai-workflow', label: l('See my workflow', 'شاهد طريقة عملي') },
+      },
+      {
+        id: 'edges',
+        title: l('Push the edges', 'ادفع الحدود'),
+        short: l('Limits, states, roles, languages.', 'الحدود، الحالات، الأدوار، اللغات.'),
+        lead: l('The limit, and one past it.', 'عند الحد، وبعده بواحد.'),
+        body: l(
+          'Boundary tests at a group limit showed that a page could stay attached to the wrong person’s group.',
+          'أظهرت اختبارات القيم الحدّية عند حد المجموعة أن صفحة قد تبقى مرتبطة بمجموعة الشخص الخطأ.',
+        ),
+        link: { to: 'work/bulk-splitting-ownership', label: l('Read the case', 'اقرأ الحالة') },
+      },
+      {
+        id: 'truth',
+        title: l('Keep the truth separate', 'افصل الحقيقة'),
+        short: l('Nothing passes without evidence.', 'لا نجاح دون دليل.'),
+        lead: l('Designed is not executed.', 'المصمَّم ليس منفَّذًا.'),
+        body: l(
+          'In DocuTrail, 52 test cases are designed and none are executed, so the site shows no pass rate.',
+          'في DocuTrail صُممت 52 حالة اختبار ولم تُنفَّذ أي منها، لذلك لا يعرض الموقع أي نسبة نجاح.',
+        ),
+        link: { to: 'lab/docutrail', label: l('Open DocuTrail', 'افتح DocuTrail') },
+      },
+    ],
+  },
+  cases: {
+    title: l('Case studies', 'دراسات حالة'),
+    intro: l('Real problems from my current job, with names and internal figures removed.', 'مشكلات حقيقية من عملي الحالي، بعد حذف الأسماء والأرقام الداخلية.'),
+    lead: {
+      title: l('The payment went through. The credits didn’t.', 'تمّ الدفع. ولم يُضف الرصيد.'),
+      area: l('Billing · decision table', 'الفوترة · جدول قرار'),
+      body: l(
+        'Try both states: what should happen, and what I saw when the service was switched off.',
+        'جرّب الحالتين: ما الذي يجب أن يحدث، وما الذي رأيته عندما كانت الخدمة موقوفة.',
+      ),
+    },
+    sim: {
+      label: l('Service state', 'حالة الخدمة'),
+      off: l('Off', 'موقوفة'),
+      on: l('On', 'مفعّلة'),
+      expected: l('Expected', 'المتوقع'),
+      observed: l('What I saw', 'ما لاحظته'),
+      payment: l('Payment', 'الدفع'),
+      credits: l('Credits', 'الرصيد'),
+      service: l('Service', 'الخدمة'),
+      accepted: l('accepted', 'مقبول'),
+      added: l('added', 'يُضاف'),
+      notAdded: l('not added', 'لم يُضف'),
+      staysOff: l('off until turned on', 'موقوفة حتى التفعيل'),
+      off2: l('off', 'موقوفة'),
+      usable: l('can be used', 'تعمل'),
+      noFinding: l('No defect reported for this state. The finding is in the other one.', 'لم يُبلَّغ عن خلل في هذه الحالة. الخلل في الحالة الأخرى.'),
+      finding: l('Found: the payment went through and no credits were added. Reported; retest planned.', 'وُجد: تمّ الدفع ولم يُضف أي رصيد. أُبلغ عنه، وإعادة الاختبار مخطط لها.'),
+      simplified: l('Simplified from the case study.', 'مبسّط من دراسة الحالة.'),
+    },
+    more: ['concurrent-payments', 'print-hang', 'government-integration'],
+    all: l('All case studies', 'كل دراسات الحالة'),
+  },
+  lab: {
+    title: l('QA Lab', 'مختبر الجودة'),
+    intro: l('What I build outside work, to learn and to show my whole process.', 'ما أبنيه خارج العمل لأتعلم، ولأُظهر طريقتي كاملة.'),
+    docutrail: l(
+      'A full test design for a product that doesn’t exist, so every decision is visible.',
+      'تصميم اختبارات كامل لمنتج غير موجود، حتى يظهر كل قرار.',
+    ),
+    designed: l('cases designed', 'حالة مصممة'),
+    traced: l('requirements traced', 'متطلبات مربوطة'),
+    executed: l('executed', 'منفذة'),
+    pick: l('Pick a risk from the risk matrix', 'اختر خطرًا من مصفوفة المخاطر'),
+    risk: l('risk', 'الخطر'),
+    notRun: l('not run', 'لم يُنفَّذ'),
+    enter: l('Enter the Lab', 'ادخل المختبر'),
+    open: l('Open DocuTrail', 'افتح DocuTrail'),
+    projectsTitle: l('Also in the Lab', 'وفي المختبر أيضًا'),
+  },
+  contact: {
+    title: l('Got something worth breaking?', 'عندك شيء يستحق أن نكسره؟'),
+    intro: l(
+      'I reply in Arabic or English. Open to QA roles in Amman, remote or with relocation, and to freelance testing.',
+      'أرد بالعربية أو الإنجليزية. متاح لوظائف ضمان الجودة في عمّان أو عن بُعد أو مع الانتقال، ولمشاريع اختبار مستقلة.',
+    ),
+    email: l('Email me', 'راسلني'),
+  },
 };

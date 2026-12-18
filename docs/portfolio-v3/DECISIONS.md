@@ -1,0 +1,34 @@
+# Portfolio 3.0 · Decisions
+
+Earlier decisions D-001…D-068 are in `docs/redesign/DECISIONS.md` and are not rewritten. Where Portfolio 3.0 replaces one, it is listed under "Superseded" below.
+
+| ID | Date | Decision | Reason | Alternatives | Status |
+|---|---|---|---|---|---|
+| V3-D-001 | 2026-12-17 | Portfolio 3.0 docs live in `docs/portfolio-v3/`, separate from `docs/redesign/`. | Brief §22: a distinct plan so the new direction is not confused with the earlier phases. | Update `docs/redesign/` in place. | Claude |
+| V3-D-002 | 2026-12-17 | Ibrahim approved all Portfolio 3.0 phases in advance. Claude still stops for personal facts, identity choices (creative direction, positioning) and deployment. | Ibrahim: «موافق عكل المراحل». | Per-phase approval as written in the brief §21. | Approved by Ibrahim |
+| V3-D-003 | 2026-12-17 | Phase 00 judged the rendered local production build of `main`; the live site was opened in a browser to confirm it matches. | The live host is blocked from the build container; the code is identical (D-004). | Live screenshots only. | Claude |
+| V3-D-004 | 2026-12-17 | Annotated screenshots are drawn on the real rendered pages (overlay boxes from element positions), not by hand. | Annotations point at the exact elements. | Hand-drawn markup. | Claude |
+| V3-D-005 | 2026-12-17 | Ibrahim's answers: (1) why testing: he wants what ships to be the best quality with the fewest problems; (2) proud finds: many integration bugs with an external government platform, kept anonymized («عادي خليها مجهلة»); (3) no outside interests on the site; (4) no higher-resolution photo; (5) write the print-hang, concurrent-payments and integration stories from the CV text; (6) available for freelance; Postman used at work, not much. | Owner answers to V3-B-01…05. | — | Ibrahim |
+| V3-D-006 | 2026-12-17 | Phase 01 and 02 docs written (CONTENT_INVENTORY, CONTENT_STRATEGY, IA). `/work/` URLs kept, label becomes Case Studies; `/about/` retires to `/#about`. | Avoid chained redirects; home is the About experience. | Move to `/case-studies/` with redirects. | Claude (V3-D-002) |
+| V3-D-007 | 2026-12-17 | Two creative directions rendered: A Trace, B Workbench. Recommended: A with B's QA Lab panel. | See phase-03/CREATIVE_DIRECTION.md. | — | Waiting for Ibrahim |
+| V3-D-008 | 2026-12-17 | While Ibrahim chooses, work continues on the recommended direction (A Trace + B's QA Lab panel). Phases 04–08 are designed straight in code on the working branch, using the Phase 03 mockup as the high-fidelity reference, instead of separate static mockups per page. | All phases approved in advance (V3-D-002); a second set of mockups would duplicate the work. Everything stays on the branch until Ibrahim approves deployment. | Static mockups per phase. | Claude (V3-D-002) |
+| V3-D-009 | 2026-12-17 | Motion with CSS and the Web Animations API only; no animation library. | Small bundle; the motion needed (draw, fade, slide) does not need a library. | Framer Motion / GSAP. | Claude |
+| V3-D-010 | 2026-12-17 | Three new case studies written only from CV text (print hang, concurrent payments, government-platform integration), with the CV figures they need (100+ requests, 30 → 5 minutes, 20 concurrent payments, 95+ defects). The platform stays anonymized. | Ibrahim: «اكتب قصص ثانية عادي» and «عادي خليها مجهلة». | Wait for more details. | Ibrahim |
+| V3-D-011 | 2026-12-17 | One light theme. The Light/Dark/System switch and both dark token blocks are removed; a stored `in-portfolio-theme` key is cleared on load. Forced colours and reduced motion stay supported. | The brief asks for one light theme; it also removes three buttons from the header. | Keep the switch. | Brief §8 |
+| V3-D-012 | 2026-12-17 | Case studies S-01 to S-05 get plain-language titles (for example "The payment went through. The credits didn’t."). Slugs and URLs are unchanged. Supersedes "S-01 title kept for now". | Titles say what happened instead of naming the area. | Keep the old titles. | Claude, reversible in one word |
+| V3-D-013 | 2026-12-17 | The QA Lab shows two short excerpts copied verbatim from Ibrahim's public repositories (LoginPage.java, the Login test script in the Postman collection). No code is written for the site. | Real artefacts instead of descriptions; nothing invented. | Screenshots only. | Claude |
+| V3-D-014 | 2026-12-17 | The finding colour is #a8331b (4.5:1 on its soft background) and the figure allowlist is 500+, 750+, 95+, 100+, all from the CV. | Contrast test and the no-invented-figures test. | | Claude |
+| V3-D-015 | 2026-12-18 | Creative direction confirmed: A Trace + B's Lab panel, as built. Confirms V3-D-007. | Ibrahim picked it on the decision card. | A only; B Workbench. | Ibrahim |
+
+## Superseded by Portfolio 3.0 (pending the phase that replaces them)
+
+| Earlier decision | What changes | Phase |
+|---|---|---|
+| D-022 (hairlines only, no cards, surfaces, numbering) | Cards, surfaces and layered compositions allowed when they serve a purpose (brief §6). | 03 / 04C |
+| D-033 (headline "Software QA for SaaS products in Arabic and English.") | New personal positioning line. | 01 / 05 |
+| D-018 (portrait max 200 px, small) | Personal hero with a larger portrait, if a better source exists. | 03 / 05 |
+| D-030, D-019 (two CV figures shown on home) | CV figures leave the hero; may appear inside case studies. | 01 |
+| D-040, D-043, D-058, D-059 (About page holding the CV sections) | About becomes the home experience; CV sections move to the CV. | 01 / 02 |
+| D-012, D-046 (Work nav label and page) | Renamed Case Studies. | 02 |
+| Theme switch (Phase 04A header, three themes) | Removed; one light theme (brief §9.5). | 04A / 09A |
+| D-061 (language only in the phone menu) | Reviewed with the new nav. | 04A |

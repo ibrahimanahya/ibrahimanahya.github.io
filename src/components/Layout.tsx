@@ -1,16 +1,17 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, useRouter, href as buildHref } from '../lib/router';
 import { useLang, otherLang, LANG_KEY } from '../lib/i18n';
-import { useTheme, type ThemePref } from '../lib/theme';
 import { assets, contact, site, ui, visibility, type L } from '../data/portfolio';
 
 type Current = 'page' | 'true' | undefined;
 
 /**
- * Primary navigation (IA §4). Work goes to the Work page (05A), QA Lab to the QA Lab page (06A);
- * DocuTrail (/lab/docutrail/, 06B) and the AI workflow (/lab/ai-workflow/) count as inside QA Lab. About and Contact go to their pages (holding pages since 04C, D-040). aria-current: "page" for the exact page, "true" for a page inside that area.
+ * Primary navigation, Portfolio 3.0 (IA v3 §3): About · Case Studies · QA Lab, then language, CV and Contact.
+ * The wordmark goes home; About is the home page's first section. aria-current: "page" for the exact page,
+ * "true" for a page inside that area. Case Studies keep their /work/ URLs (V3-D-006).
  */
 const NAV: { id: string; label: L; to: string; current: (path: string) => Current }[] = [
+  { id: 'about', label: ui.nav.about, to: '#about', current: (p) => (p === '' ? 'page' : undefined) },
   {
     id: 'work',
     label: ui.nav.work,
@@ -23,22 +24,17 @@ const NAV: { id: string; label: L; to: string; current: (path: string) => Curren
     to: 'lab',
     current: (p) => (p === 'lab' ? 'page' : p.startsWith('lab/') ? 'true' : undefined),
   },
-  { id: 'about', label: ui.nav.about, to: 'about', current: (p) => (p === 'about' ? 'page' : undefined) },
-  { id: 'contact', label: ui.nav.contact, to: 'contact', current: (p) => (p === 'contact' ? 'page' : undefined) },
 ];
+const CONTACT_NAV = { id: 'contact', label: ui.nav.contact, to: 'contact', current: (p: string): Current => (p === 'contact' ? 'page' : undefined) };
 
-function ThemeControl() {
-  const { t } = useLang();
-  const [pref, setPref] = useTheme();
-  const options: ThemePref[] = ['system', 'light', 'dark'];
+/** Wordmark: a check mark in a square, then the name (Portfolio 3.0 direction A). */
+function Wordmark() {
+  const { t, href } = useLang();
   return (
-    <div className="segmented theme-control" role="group" aria-label={t(ui.theme.label)}>
-      {options.map((o) => (
-        <button key={o} type="button" aria-pressed={pref === o} onClick={() => setPref(o)} data-theme-option={o}>
-          {t(ui.theme[o])}
-        </button>
-      ))}
-    </div>
+    <Link to={href('')} className="wordmark">
+      <span className="wordmark-mark" aria-hidden="true" />
+      {t(site.name)}
+    </Link>
   );
 }
 
@@ -103,14 +99,22 @@ function Header() {
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
+  // The bar gets its background and hairline once the page scrolls (MOTION_SYSTEM: Navigation).
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const navTo = (to: string) => (to.startsWith('#') ? href('') + to : href(to));
+
   return (
-    <header className="site-header">
+    <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
       <div className="container bar">
-        <Link to={href('')} className="wordmark">
-          {t(site.name)}
-        </Link>
-        {/* Small screens: CV stays in the bar next to Menu. Large screens use the copy at the end of the tools. */}
-        <CvLink className="cv-link-bar" />
+        <Wordmark />
+        <LangSwitch className="lang-link lang-link-bar" />
         <button
           ref={btnRef}
           type="button"
@@ -126,9 +130,9 @@ function Header() {
         <div id="site-menu" ref={panelRef} className={`menu-panel${open ? ' is-open' : ''}`}>
           <nav aria-label={t(ui.nav.primary)}>
             <ul className="nav">
-              {NAV.map((n) => (
-                <li key={n.id}>
-                  <Link to={href(n.to)} aria-current={n.current(route.path)} data-nav={n.id}>
+              {NAV.map((n, i) => (
+                <li key={n.id} style={{ '--i': i } as CSSProperties}>
+                  <Link to={navTo(n.to)} aria-current={n.current(route.path)} data-nav={n.id}>
                     {t(n.label)}
                   </Link>
                 </li>
@@ -136,9 +140,11 @@ function Header() {
             </ul>
           </nav>
           <div className="header-tools">
-            <LangSwitch />
-            <ThemeControl />
+            <LangSwitch className="lang-link lang-link-tools" />
             <CvLink className="cv-link-tools" />
+            <Link to={href(CONTACT_NAV.to)} className="btn btn-primary nav-contact" aria-current={CONTACT_NAV.current(route.path)} data-nav="contact">
+              {t(CONTACT_NAV.label)}
+            </Link>
           </div>
         </div>
       </div>
@@ -167,9 +173,9 @@ function Footer() {
         </div>
         <nav className="footer-nav" aria-label={t(ui.footer.navLabel)}>
           <ul>
-            {NAV.map((n) => (
+            {[...NAV, CONTACT_NAV].map((n) => (
               <li key={n.id}>
-                <Link to={href(n.to)} data-footer-nav={n.id}>
+                <Link to={n.to.startsWith('#') ? href('') + n.to : href(n.to)} data-footer-nav={n.id}>
                   {t(n.label)}
                 </Link>
               </li>
