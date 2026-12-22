@@ -13,6 +13,7 @@ import {
   home,
   homeHashMap,
   riskMatrix,
+  site,
   stories,
   ui,
   visibility,
@@ -44,7 +45,7 @@ function Hero() {
     <section id="about" className="r-hero" aria-labelledby="hero-title">
       <div className="container r-hero-grid">
         <div className="r-hero-text">
-          <p className="hero-kicker">{t(ui.hero.role)}</p>
+          <p className="hero-kicker r-pill">{t(ui.hero.role)}</p>
           <h1 id="hero-title" className="hero-title">
             {t(h.before)}
             <mark className="hero-mark">{t(h.mark)}</mark>
@@ -65,6 +66,10 @@ function Hero() {
               {t(ui.hero.contactMe)}
             </Link>
           </div>
+          <p className="status-line" data-testid="hero-status">
+            <span className="status-dot" aria-hidden="true" />
+            {t(ui.hero.status)}
+          </p>
         </div>
         <div className="r-hero-figure">
           <Portrait />
@@ -465,6 +470,53 @@ function LabPreview() {
   );
 }
 
+function Tools() {
+  const { t } = useLang();
+  const T = home.tools;
+  return (
+    <section id="tools" className="r-section r-tools" aria-labelledby="tools-title">
+      <SectionHead id="tools-title" title={t(T.title)} lede={t(T.lede)} />
+      <ul className="tool-grid" data-testid="tool-grid">
+        {T.items.map((x) => (
+          <li key={x.id} className="tool-tile">
+            <span className="tool-mono" aria-hidden="true">{x.mono}</span>
+            <span className="tool-text">
+              <span className="tool-kind">{t(x.kind)}</span>
+              <bdi className="tool-name" dir="ltr">{x.name}</bdi>
+              <span className="tool-where">{t(x.where)}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function CopyEmail({ value }: { value: string }) {
+  const { t } = useLang();
+  const [done, setDone] = useState(false);
+  useEffect(() => {
+    if (!done) return;
+    const id = window.setTimeout(() => setDone(false), 1800);
+    return () => window.clearTimeout(id);
+  }, [done]);
+  return (
+    <button
+      type="button"
+      className="copy-btn"
+      data-testid="copy-email"
+      aria-label={t(done ? home.contact.copied : home.contact.copy)}
+      title={t(home.contact.copy)}
+      onClick={() => {
+        navigator.clipboard?.writeText(value).then(() => setDone(true), () => {});
+      }}
+    >
+      <span aria-hidden="true" className={done ? 'copy-ico is-done' : 'copy-ico'} />
+      <span className="sr-only" aria-live="polite">{done ? t(home.contact.copied) : ''}</span>
+    </button>
+  );
+}
+
 function ContactBlock() {
   const { t, href } = useLang();
   const c = home.contact;
@@ -478,6 +530,11 @@ function ContactBlock() {
         <a href={email.href} data-contact="email">
           <bdi dir="ltr">{email.value}</bdi>
         </a>
+        <CopyEmail value={email.value} />
+      </p>
+      <p className="status-line">
+        <span className="status-dot" aria-hidden="true" />
+        {t(c.status)}
       </p>
       <div className="hero-actions">
         {visibility.cvDownload && (
@@ -510,6 +567,16 @@ function useMovedSections() {
   }, [target, navigate]);
 }
 
+/** Closing signature: the name, large, as the last thing on the page (decorative; the name is in the header). */
+function SignOff() {
+  const { t } = useLang();
+  return (
+    <div className="r-signoff" aria-hidden="true">
+      <span>{t(site.name)}</span>
+    </div>
+  );
+}
+
 export function Home() {
   useMovedSections();
   return (
@@ -518,10 +585,12 @@ export function Home() {
       <div className="container">
         <Approach />
         <AiAutomation />
+        <Tools />
         <CaseStudies />
         <LabPreview />
         <ContactBlock />
       </div>
+      <SignOff />
     </div>
   );
 }

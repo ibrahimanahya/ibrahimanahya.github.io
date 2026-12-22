@@ -182,6 +182,7 @@ pm.test("Status code is 200", function () {
 
 export const ui = {
   skip: l('Skip to content', 'تخطَّ إلى المحتوى'),
+  toTop: l('Back to top', 'العودة إلى الأعلى'),
   nav: {
     work: l('Case Studies', 'دراسات حالة'),
     lab: l('QA Lab', 'مختبر الجودة'),
@@ -218,6 +219,7 @@ export const ui = {
     ),
     investigate: l('See how I test', 'شاهد كيف أختبر'),
     contactMe: l('Contact me', 'تواصل معي'),
+    status: l('Available · on-site, hybrid or remote', 'متاح · حضوري أو هجين أو عن بُعد'),
     cvPdf: l('CV (PDF)', 'السيرة الذاتية (PDF)'),
     intro: l(
       'I turn requirements into test scenarios, check intended and unexpected behaviour, and investigate defects until the evidence is clear. AI and automation make me faster; the judgement stays mine.',
@@ -1533,6 +1535,24 @@ export const home = {
    * Refinement R3: AI and automation on the home page (owner decision 17). AI-assisted QA and test
    * automation are kept apart. Every line comes from aiWorkflow, a case study or a public repo.
    */
+  /**
+   * Refinement round 2 (V3-R-12): the tools I use, as compact tiles. Every tile comes from the CV
+   * (experience bullets, skillGroups); the "where" line says honestly where each one is used.
+   */
+  tools: {
+    title: l('Tools I use', 'أدواتي'),
+    lede: l('What I work with every day, and what I use in my own projects.', 'ما أعمل به يوميًا، وما أستخدمه في مشاريعي الخاصة.'),
+    items: [
+      { id: 'jira', mono: 'Ji', name: 'Jira', kind: l('Defect tracking', 'تتبع الأخطاء'), where: l('Daily · bilingual bug reports', 'يوميًا · تقارير أخطاء بلغتين') },
+      { id: 'devtools', mono: 'Dt', name: 'Chrome DevTools', kind: l('Investigation', 'التحقيق'), where: l('Daily · frontend or backend?', 'يوميًا · واجهة أم خادم؟') },
+      { id: 'sheets', mono: 'Gs', name: 'Google Sheets', kind: l('Test cases', 'حالات الاختبار'), where: l('Daily at work', 'يوميًا في العمل') },
+      { id: 'ai', mono: 'AI', name: 'Claude · ChatGPT', kind: l('AI assistants', 'مساعدات ذكاء اصطناعي'), where: l('Daily · drafts I review', 'يوميًا · مسودات أراجعها') },
+      { id: 'playwright', mono: 'Pw', name: 'Playwright', kind: l('Automation', 'الأتمتة'), where: l('Learning · used for a stress test at work', 'أتعلمها · استخدمتها لاختبار ضغط في العمل') },
+      { id: 'selenium', mono: 'Se', name: 'Selenium · Java', kind: l('UI automation', 'أتمتة الواجهات'), where: l('Personal projects · Page Object Model', 'مشاريع شخصية · Page Object Model') },
+      { id: 'postman', mono: 'Pm', name: 'Postman · Newman', kind: l('API testing', 'اختبار API'), where: l('Personal project and training', 'مشروع شخصي وتدريب') },
+      { id: 'sql', mono: 'Sq', name: 'SQL', kind: l('Data checks', 'فحص البيانات'), where: l('Self-study', 'تعلم ذاتي') },
+    ],
+  },
   ai: {
     title: l('AI and automation', 'الذكاء الاصطناعي والأتمتة'),
     lede: l('The assistant drafts. I decide. Evidence settles the result.', 'المساعد يصوغ، وأنا أقرّر، والدليل يحسم النتيجة.'),
@@ -1630,5 +1650,8 @@ export const home = {
     email: l('Email me', 'راسلني'),
     cv: l('Download CV', 'تحميل السيرة الذاتية'),
     more: l('All contact details', 'كل وسائل التواصل'),
+    copy: l('Copy email', 'نسخ البريد'),
+    copied: l('Copied', 'تم النسخ'),
+    status: l('Available for QA roles', 'متاح لوظائف ضمان الجودة'),
   },
 };

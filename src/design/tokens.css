@@ -8,31 +8,31 @@
 
 :root {
   /* ---- Colour: light (default) ---- */
-  --color-bg: #f6f4ee;            /* warm paper */
-  --color-surface: #ffffff;       /* raised areas: tables, menus */
-  --color-sunken: #efebe1;        /* quiet bands, specimen boards, inputs at rest */
-  --color-text: #17211f;
-  --color-text-muted: #5c6561;
-  --color-border: #dcd8cd;        /* hairlines, decorative only */
-  --color-border-strong: #7a837f; /* input and control outlines (≥ 3:1) */
-  --color-accent: #176b5b;        /* links, focus, small markers */
-  --color-accent-hover: #0f5244;
-  --color-on-accent: #ffffff;
-  --color-ink-button: #17211f;    /* primary button fill */
-  --color-on-ink: #ffffff;
-  --color-focus: #176b5b;
-  --color-accent-soft: #e2eee9;   /* quiet tint behind accent or body text */
+  --color-bg: #131312;           /* charcoal (V3-R-11, inspired by a dark reference Ibrahim chose) */            /* warm paper */
+  --color-surface: #1c1c1b;       /* raised areas: tables, menus */
+  --color-sunken: #0f0f0e;        /* quiet bands, specimen boards, inputs at rest */
+  --color-text: #f2f2ef;
+  --color-text-muted: #adb5a9;
+  --color-border: #2f2f2d;        /* hairlines, decorative only */
+  --color-border-strong: #6f766b; /* input and control outlines (≥ 3:1) */
+  --color-accent: #8cc59a;        /* links, focus, small markers */
+  --color-accent-hover: #a9d9b4;
+  --color-on-accent: #0e120f;
+  --color-ink-button: #f2f2ef;    /* primary button fill */
+  --color-on-ink: #131312;
+  --color-focus: #a9d9b4;
+  --color-accent-soft: #1f2c22;   /* quiet tint behind accent or body text */
 
   /* Semantic */
-  --color-success: #1e6b3a;
-  --color-warning: #8a5a00;
-  --color-danger: #b42318;
-  --color-danger-soft: #fbe9e6;
-  --color-info: #1f5a8a;
+  --color-success: #7fd197;
+  --color-warning: #e6b450;
+  --color-danger: #f2877c;
+  --color-danger-soft: #3b201c;
+  --color-info: #86bdec;
   /* Portfolio 3.0 accents: coral marks a finding (defect), the highlighter marks one word. */
-  --color-finding: #a8331b;
-  --color-finding-soft: #f7ddd6;
-  --color-mark: #f2e4a6;
+  --color-finding: #f39a85;
+  --color-finding-soft: #3a211b;
+  --color-mark: #35513c;
   /* QA Lab: application-like dark panel (direction B's Lab treatment, V3-D-007). */
   --lab-bg: #0e3a31;
   --lab-panel: #072a23;
@@ -43,10 +43,10 @@
 
   /* Honesty labels */
   --label-anon-fg: var(--color-accent);
-  --label-fictional-fg: #7a4e00;
-  --label-fictional-bg: #f6ecd6;
+  --label-fictional-fg: #e6c27a;
+  --label-fictional-bg: #2e2615;
   --label-notrun-fg: var(--color-text);
-  --label-notrun-bg: #ecebe6;
+  --label-notrun-bg: #252523;
   --label-illustrative-fg: var(--color-info);
 
   /* ---- Typography ---- */
@@ -95,7 +95,7 @@
   --radius-3: 8px;
   --radius-4: 16px;                /* interactive surfaces (simulators, explorer) */
   --radius-5: 28px;                /* section boards (QA Lab) */
-  --shadow-note: 0 6px 18px -10px rgba(23, 33, 31, 0.35); /* floating annotations only */
+  --shadow-note: 0 6px 18px -10px rgba(0, 0, 0, 0.6); /* floating annotations only */
   --rule: 1px solid var(--color-border);
   --rule-strong: 1px solid var(--color-text);
 
@@ -110,7 +110,7 @@
   /* ---- Targets ---- */
   --target-min: 44px;
 
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 /* ---- Arabic ---- */

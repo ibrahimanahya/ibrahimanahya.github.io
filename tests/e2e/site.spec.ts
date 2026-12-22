@@ -36,7 +36,7 @@ test.describe('first screen', () => {
     await expect(page.getByTestId('hero-own')).toHaveText('I aim to find defects and risks early, and to give every release decision clear evidence.');
     // Owner decisions 9–12: no "slightly", no portrait annotations, no only-QA or remote-only claims, no employer in the hero.
     await expect(hero).not.toContainText('slightly');
-    await expect(hero).not.toContainText(/only QA engineer|remote|Fekra/i);
+    await expect(hero).not.toContainText(/only QA engineer|remote-only|remote only|Fekra/i);
     await expect(page.getByTestId('hero-notes')).toHaveCount(0);
     await expect(hero.locator('.hero-actions').getByRole('link')).toHaveCount(2);
     await expect(hero.getByRole('link', { name: 'See how I test' })).toHaveAttribute('href', '/#approach');
@@ -297,7 +297,7 @@ test.describe('one light theme', () => {
     });
     await page.goto('/');
     const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(bg).toBe('rgb(246, 244, 238)'); // --color-bg, #f6f4ee
+    expect(bg).toBe('rgb(19, 19, 18)'); // --color-bg, #131312 (one dark theme, V3-R-11)
     await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.+/);
     expect(await page.evaluate(() => localStorage.getItem('in-portfolio-theme'))).toBeNull();
     await ctx.close();
@@ -474,6 +474,41 @@ test('320 px: no horizontal overflow on key pages in English and Arabic', async 
 });
 
 // Owner decision 20: no footer. Every former footer destination is still one step away.
+test.describe('refinement round 2 (dark theme, tools, status)', () => {
+  test('home shows the tools grid, the available status and the closing name', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByTestId('hero-status')).toContainText('Available');
+    const tiles = page.getByTestId('tool-grid').locator('li');
+    await expect(tiles).toHaveCount(8);
+    await expect(page.getByTestId('tool-grid')).toContainText('Playwright');
+    await expect(page.getByTestId('tool-grid')).toContainText('Self-study');
+    await expect(page.locator('.r-signoff')).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.locator('.r-signoff')).toHaveText('Ibrahim Nahya');
+  });
+
+  test('copy email button copies the address and says so', async ({ page, context, browserName }) => {
+    test.skip(browserName !== 'chromium');
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto('/');
+    const btn = page.getByTestId('copy-email');
+    await expect(btn).toHaveAttribute('aria-label', 'Copy email');
+    await btn.click();
+    await expect(btn).toHaveAttribute('aria-label', 'Copied');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('@gmail.com');
+  });
+
+  test('back to top appears after scrolling and returns to the top', async ({ page }) => {
+    await page.goto('/ar/');
+    const btn = page.getByTestId('to-top');
+    await expect(btn).toHaveAttribute('aria-hidden', 'true');
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect(btn).toHaveAttribute('aria-label', 'العودة إلى الأعلى');
+    await expect(btn).not.toHaveAttribute('aria-hidden', 'true');
+    await btn.click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
+  });
+});
+
 test.describe('no footer', () => {
   for (const path of ['/', '/ar/', '/lab/docutrail/', '/work/partial-external-sync/', '/contact/']) {
     test(`no footer on ${path}; the header still reaches every section and the language`, async ({ page }) => {
@@ -882,6 +917,6 @@ test.describe('phase 09', () => {
 
   test('the favicon uses the site ink colour', async ({ request }) => {
     const svg = await (await request.get('/favicon.svg')).text();
-    expect(svg).toContain('#17211f');
+    expect(svg).toContain('#f2f2ef');
   });
 });

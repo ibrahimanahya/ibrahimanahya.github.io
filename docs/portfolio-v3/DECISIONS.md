@@ -29,6 +29,8 @@ Earlier decisions D-001…D-068 are in `docs/redesign/DECISIONS.md` and are not 
 | V3-R-08 | 2026-12-18 | "Only QA engineer" framing removed from hero, Case Studies intro and the government case role. | Brief item 11. | | Ibrahim |
 | V3-R-09 | 2026-12-18 | The trace scroll line is removed; the trace now lives in How I test as a line that fills to the chosen stage. | Brief §20.3. | Keep the scroll line. | Claude |
 | V3-R-10 | 2026-12-18 | Chips removed: Work label, case header, Lab "fictional", "Outcome so far", "From the repository". Disclosures stay as short sentences. | Brief item 15. | | Ibrahim |
+| V3-R-11 | 2026-12-22 | One dark theme: charcoal #131312, off-white text, sage grey #adb5a9, green accent. Supersedes V3-D-011 (one light theme). Contrast tested (unit test) and axe clean. | Ibrahim asked for the colours of a dark reference site («خشلي افكار منه والالوان»). | Keep light. | Ibrahim |
+| V3-R-12 | 2026-12-22 | Ideas adapted from the same reference, built in our own way: floating pill header, alternating section bands, "Tools I use" tiles (from the CV, each says where it is used), available status with a green dot, copy-email button, back-to-top, the name large at the end of home. No text, images, logos or code copied. | Same request. | | Ibrahim |
 
 ## Superseded by Portfolio 3.0 (pending the phase that replaces them)
 

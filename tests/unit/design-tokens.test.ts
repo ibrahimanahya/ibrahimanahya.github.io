@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 /**
  * Design tokens (Phase 03, src/design/tokens.css) and how the app loads them (Phase 04A).
- * - Portfolio 3.0 (V3-D-011): one light theme; no dark palette and no theme switch.
+ * - Portfolio 3.0 (V3-D-011): one theme (dark since V3-R-11); no theme switch.
  * - Every text colour must reach WCAG AA 4.5:1 on every background; control borders and focus 3:1.
  */
 const css = readFileSync(join(__dirname, '../../src/design/tokens.css'), 'utf8');
@@ -47,7 +47,7 @@ const texts = ['--color-text', '--color-text-muted', '--color-accent', '--color-
 const backgrounds = ['--color-bg', '--color-surface', '--color-sunken'];
 
 describe('design tokens', () => {
-  it('has one light theme: no dark palette, no theme attribute, no colour-scheme media query', () => {
+  it('has one theme: no theme attribute, no colour-scheme media query', () => {
     expect(css).not.toMatch(/prefers-color-scheme/);
     expect(css).not.toMatch(/data-theme/);
     expect(existsSync(join(__dirname, '../../src/lib/theme.ts'))).toBe(false);
