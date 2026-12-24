@@ -167,6 +167,36 @@ function Header() {
   );
 }
 
+/** Back to top: appears after one screen of scrolling. */
+function ToTop() {
+  const { t } = useLang();
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const on = () => setShow(window.scrollY > window.innerHeight);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
+  return (
+    <button
+      type="button"
+      className={`to-top${show ? ' is-shown' : ''}`}
+      aria-label={t(ui.toTop)}
+      title={t(ui.toTop)}
+      tabIndex={show ? 0 : -1}
+      aria-hidden={!show}
+      data-testid="to-top"
+      onClick={() => {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        document.getElementById('main')?.focus({ preventScroll: true });
+      }}
+    >
+      <span aria-hidden="true">↑</span>
+    </button>
+  );
+}
+
 export function Layout({ children }: { children: ReactNode }) {
   const { t } = useLang();
   return (
@@ -178,6 +208,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <main id="main" tabIndex={-1}>
         {children}
       </main>
+      <ToTop />
     </>
   );
 }

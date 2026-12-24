@@ -1,18 +1,16 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useRouter } from '../lib/router';
 import { useLang } from '../lib/i18n';
-import { docutrail, findCase } from '../data/docutrail';
 import { CaseDiagram } from '../components/CaseDiagram';
 import {
   aiWorkflow,
   assets,
   caseStudyPath,
   contact,
-  DOCUTRAIL,
   futureProjects,
   home,
   homeHashMap,
-  riskMatrix,
+  site,
   stories,
   ui,
   visibility,
@@ -25,18 +23,6 @@ import {
 /* somewhere bigger, one action beside its heading. No footer.          */
 /* ------------------------------------------------------------------ */
 
-function Portrait() {
-  const p = assets.portrait;
-  if (!p) return null;
-  return (
-    <picture className="hero-photo">
-      <source srcSet={p.webp} type="image/webp" />
-      {/* Decorative: the name is in the header and the heading sits beside it. */}
-      <img src={p.jpg} alt="" width={p.size} height={p.size} decoding="async" fetchPriority="high" />
-    </picture>
-  );
-}
-
 function Hero() {
   const { t, href } = useLang();
   const h = ui.hero.headline;
@@ -44,7 +30,7 @@ function Hero() {
     <section id="about" className="r-hero" aria-labelledby="hero-title">
       <div className="container r-hero-grid">
         <div className="r-hero-text">
-          <p className="hero-kicker">{t(ui.hero.role)}</p>
+          <p className="hero-kicker r-pill">{t(ui.hero.role)}</p>
           <h1 id="hero-title" className="hero-title">
             {t(h.before)}
             <mark className="hero-mark">{t(h.mark)}</mark>
@@ -65,9 +51,10 @@ function Hero() {
               {t(ui.hero.contactMe)}
             </Link>
           </div>
-        </div>
-        <div className="r-hero-figure">
-          <Portrait />
+          <p className="status-line" data-testid="hero-status">
+            <span className="status-dot" aria-hidden="true" />
+            {t(ui.hero.status)}
+          </p>
         </div>
       </div>
     </section>
@@ -378,90 +365,75 @@ function CaseStudies() {
   );
 }
 
-/** DocuTrail mini-explorer: pick a risk from the workbook's risk matrix, see its real cases (all Not Run). */
-export function DocuTrailPreview({ dark = true }: { dark?: boolean }) {
-  const { t, v, href } = useLang();
-  const L = home.lab;
-  const risks = [...riskMatrix].sort((a, b) => b.impact * b.likelihood - a.impact * a.likelihood).slice(0, 4);
-  const [pick, setPick] = useState(0);
-  const r = risks[pick];
-  const cases = docutrail.cases.filter((c) => r.reqs.includes(c.requirementId)).slice(0, 4);
-  const groupId = useId();
-  return (
-    <div className={`explorer-mini${dark ? ' is-dark' : ''}`} data-testid="docutrail-preview">
-      <div className="ex-head">
-        <span id={groupId} className="ex-label">
-          {t(L.pick)}
-        </span>
-        <div className="ex-chips" role="group" aria-labelledby={groupId}>
-          {risks.map((x, i) => (
-            <button key={i} type="button" className="chip" aria-pressed={i === pick} onClick={() => setPick(i)}>
-              {t(x.risk)}
-            </button>
-          ))}
-        </div>
-      </div>
-      <p className="ex-meta">
-        <bdi dir="ltr">{r.reqs.join(' · ')}</bdi> · {t(L.risk)} {r.impact * r.likelihood}
-      </p>
-      <ul className="ex-list" aria-live="polite" key={pick}>
-        {cases.map((c, i) => (
-          <li key={c.id} style={{ ['--i' as string]: i }}>
-            <Link to={href(`${DOCUTRAIL}/cases/${c.id}`)} className="ex-row">
-              <bdi dir="ltr" className="ex-id">
-                {c.id}
-              </bdi>
-              <span className="ex-title" lang="en">
-                {findCase(c.id)?.title}
-              </span>
-              <span className="ex-nr">{v(c.execution)}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
+/** QA Lab preview: the public practice projects, each linking to its code (V3-R-13). */
 function LabPreview() {
   const { t, href } = useLang();
   const L = home.lab;
-  const s = docutrail.stats;
+  const projects = futureProjects.filter((p) => p.visible && p.href);
   return (
     <section id="lab" className="r-section r-lab" aria-labelledby="lab-title">
       <SectionHead id="lab-title" title={t(L.title)} lede={t(L.intro)} action={{ to: href('lab'), label: t(L.enter), testId: 'enter-lab' }} />
-      <div className="lab-board">
-        <div className="lab-board-text">
-          <h3>
-            DocuTrail <span className="lab-desc">{t(L.descriptor)}</span>
-          </h3>
-          <dl className="lab-counts" data-testid="lab-counts">
-            <div>
-              <dt>{t(L.designed)}</dt>
-              <dd>{s.caseCount}</dd>
-            </div>
-            <div>
-              <dt>{t(L.traced)}</dt>
-              <dd>
-                <bdi dir="ltr">
-                  {s.linkedRequirementCount}/{s.requirementCount}
-                </bdi>
-              </dd>
-            </div>
-            <div>
-              <dt>{t(L.executed)}</dt>
-              <dd>{s.executedCount}</dd>
-            </div>
-          </dl>
-          <p className="lab-links">
-            <Link to={href(DOCUTRAIL)} className="arrow">
-              {t(L.open)}
-            </Link>
-          </p>
-        </div>
-        <DocuTrailPreview />
-      </div>
+      <ul className="lab-board lab-repos" data-testid="lab-repos">
+        {projects.map((p) => (
+          <li key={p.id} className="lab-repo">
+            <h3>{t(p.title)}</h3>
+            <p className="lab-repo-tools" dir="ltr">
+              {p.tools.join(' · ')}
+            </p>
+            <a href={p.href!} target="_blank" rel="noopener noreferrer" className="arrow">
+              {t(L.code)} <span className="sr-only">({t(p.title)}, GitHub)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
+  );
+}
+
+function Tools() {
+  const { t } = useLang();
+  const T = home.tools;
+  return (
+    <section id="tools" className="r-section r-tools" aria-labelledby="tools-title">
+      <SectionHead id="tools-title" title={t(T.title)} lede={t(T.lede)} />
+      <ul className="tool-grid" data-testid="tool-grid">
+        {T.items.map((x) => (
+          <li key={x.id} className="tool-tile">
+            <span className="tool-mono" aria-hidden="true">{x.mono}</span>
+            <span className="tool-text">
+              <span className="tool-kind">{t(x.kind)}</span>
+              <bdi className="tool-name" dir="ltr">{x.name}</bdi>
+              <span className="tool-where">{t(x.where)}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function CopyEmail({ value }: { value: string }) {
+  const { t } = useLang();
+  const [done, setDone] = useState(false);
+  useEffect(() => {
+    if (!done) return;
+    const id = window.setTimeout(() => setDone(false), 1800);
+    return () => window.clearTimeout(id);
+  }, [done]);
+  return (
+    <button
+      type="button"
+      className="copy-btn"
+      data-testid="copy-email"
+      aria-label={t(done ? home.contact.copied : home.contact.copy)}
+      title={t(home.contact.copy)}
+      onClick={() => {
+        navigator.clipboard?.writeText(value).then(() => setDone(true), () => {});
+      }}
+    >
+      <span aria-hidden="true" className={done ? 'copy-ico is-done' : 'copy-ico'} />
+      <span className="sr-only" aria-live="polite">{done ? t(home.contact.copied) : ''}</span>
+    </button>
   );
 }
 
@@ -478,6 +450,11 @@ function ContactBlock() {
         <a href={email.href} data-contact="email">
           <bdi dir="ltr">{email.value}</bdi>
         </a>
+        <CopyEmail value={email.value} />
+      </p>
+      <p className="status-line">
+        <span className="status-dot" aria-hidden="true" />
+        {t(c.status)}
       </p>
       <div className="hero-actions">
         {visibility.cvDownload && (
@@ -510,6 +487,16 @@ function useMovedSections() {
   }, [target, navigate]);
 }
 
+/** Closing signature: the name, large, as the last thing on the page (decorative; the name is in the header). */
+function SignOff() {
+  const { t } = useLang();
+  return (
+    <div className="r-signoff" aria-hidden="true">
+      <span>{t(site.name)}</span>
+    </div>
+  );
+}
+
 export function Home() {
   useMovedSections();
   return (
@@ -518,10 +505,12 @@ export function Home() {
       <div className="container">
         <Approach />
         <AiAutomation />
+        <Tools />
         <CaseStudies />
         <LabPreview />
         <ContactBlock />
       </div>
+      <SignOff />
     </div>
   );
 }

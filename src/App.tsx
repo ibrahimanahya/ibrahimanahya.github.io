@@ -2,8 +2,6 @@ import { useEffect } from 'react';
 import { useRouter } from './lib/router';
 import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
-import { CasePage, CasesPage, DocuTrailPage, ReportPage, ReportsPage, RequirementPage, RequirementsPage } from './pages/DocuTrail';
-import { DOCUTRAIL, docutrailHashMap } from './data/portfolio';
 import { AiWorkflowPage } from './pages/Other';
 import { LabPage } from './pages/Lab';
 import { CaseStudyPage, Redirect } from './pages/CaseStudy';
@@ -11,26 +9,15 @@ import { href } from './lib/router';
 import { WorkPage } from './pages/Work';
 import { ContactPage } from './pages/Contact';
 import { NotFound } from './pages/NotFound';
-import { pageMeta, type DetailName } from './lib/meta';
-import { findCase, findRequirement } from './data/docutrail';
-
-const detailName: DetailName = (kind, id) => (kind === 'case' ? findCase(id)?.title : findRequirement(id)?.text);
+import { pageMeta } from './lib/meta';
 
 function resolve(segments: string[], lang: 'en' | 'ar') {
-  const [a, b, c, d] = segments;
+  const [a, b, c] = segments;
   if (segments.length > 4) return <NotFound />;
   if (!a) return <Home />;
   if (a === 'work' && !b) return <WorkPage />;
-  // DocuTrail under the QA Lab (Phase 06B, IA §8).
-  if (a === 'lab' && b === 'docutrail') {
-    if (!c) return <DocuTrailPage />;
-    if (c === 'cases') return d ? <CasePage id={d} /> : <CasesPage />;
-    if (c === 'requirements') return d ? <RequirementPage id={d} /> : <RequirementsPage />;
-    if (c === 'reports') return d ? <ReportPage id={d} /> : <ReportsPage />;
-  }
-  // Old DocuTrail URLs: /work/docutrail/… → /lab/docutrail/…; old one-page anchors go to their pages.
-  if (a === 'work' && b === 'docutrail' && (!c || (['cases', 'requirements', 'reports'].includes(c) && d)))
-    return <Redirect to={href(lang, [DOCUTRAIL, c, d].filter(Boolean).join('/'))} hashMap={c ? undefined : docutrailHashMap} />;
+  // The fictional DocuTrail project was removed (V3-R-13): every old DocuTrail URL goes to the QA Lab.
+  if ((a === 'lab' || a === 'work') && b === 'docutrail') return <Redirect to={href(lang, 'lab')} />;
   if (a === 'work' && b && b !== 'docutrail' && !c) return <CaseStudyPage slug={b} />;
   // Old case study URLs (IA §8): /stories/<slug>/ → /work/<slug>/.
   if (a === 'stories' && b && !c) return <Redirect to={href(lang, `work/${b}`)} />;
@@ -51,7 +38,7 @@ export function App() {
     const root = document.documentElement;
     root.lang = route.lang;
     root.dir = route.lang === 'ar' ? 'rtl' : 'ltr';
-    const meta = pageMeta(route.lang, route.path, detailName);
+    const meta = pageMeta(route.lang, route.path);
     document.title = meta.title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', meta.canonical);
