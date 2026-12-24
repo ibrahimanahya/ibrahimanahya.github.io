@@ -52,7 +52,7 @@ export const assets = {
 };
 
 export const visibility = {
-  /** Public CV PDF: generated from approved content, text verified (scripts/build_cv_pdf.py). */
+  /** Public CV PDF: Ibrahim's own file with the portfolio link; text checked by scripts/verify_cv_pdf.py. */
   cvDownload: true,
   /** Ibrahim approved the two CV figures in Phase 02 (Q-1). Off hides them from the hero. */
   personalMetrics: true,

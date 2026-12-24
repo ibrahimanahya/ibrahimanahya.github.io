@@ -10,7 +10,7 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "cv:pdf": "python3 -I scripts/build_cv_pdf.py public/downloads/Ibrahim-Nahya-QA-Engineer-CV.pdf"
+    "cv:check": "python3 -I scripts/verify_cv_pdf.py public/downloads/Ibrahim-Nahya-QA-Engineer-CV.pdf"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",

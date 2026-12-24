@@ -33,6 +33,7 @@ Earlier decisions D-001…D-068 are in `docs/redesign/DECISIONS.md` and are not 
 | V3-R-12 | 2026-12-22 | Ideas adapted from the same reference, built in our own way: floating pill header, alternating section bands, "Tools I use" tiles (from the CV, each says where it is used), available status with a green dot, copy-email button, back-to-top, the name large at the end of home. No text, images, logos or code copied. | Same request. | | Ibrahim |
 | V3-R-13 | 2026-12-24 | The fictional DocuTrail project is removed: its pages, data, workbook download and home/Lab blocks. The QA Lab now shows the four public practice projects. Old DocuTrail URLs redirect to /lab/. | Ibrahim: «بدي نشيل المشروع الوهمي». | Keep it labelled as fictional. | Ibrahim |
 | V3-R-14 | 2026-12-24 | Portrait removed from the hero; the headline takes the full width. | Ibrahim: «وبدي نشيل صورتي». | | Ibrahim |
+| V3-R-15 | 2026-12-24 | The site offers Ibrahim's new CV with a clickable portfolio link. The employer is named; the government platform and product wording are generic. The old CV generator script is removed. | Ibrahim: «بس الشركة تاعتي خليها بالcv». | Hide the employer too. | Ibrahim |
 
 ## Superseded by Portfolio 3.0 (pending the phase that replaces them)
 
