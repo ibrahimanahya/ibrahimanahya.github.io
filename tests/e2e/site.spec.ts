@@ -1,7 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const EXPECTED_EXTERNAL = new Set([
   'https://github.com/ibrahimanahya',
@@ -43,15 +42,10 @@ test.describe('first screen', () => {
     await expect(hero.getByRole('link', { name: 'Contact me' })).toHaveAttribute('href', '/contact/');
     // The CV lives on Contact, not in the hero (owner decision 5).
     await expect(hero.locator('a[download]')).toHaveCount(0);
-    await expect(hero.locator('img')).toHaveAttribute('alt', '');
+    // V3-R-13: Ibrahim asked to remove his photo.
+    await expect(hero.locator('img, picture')).toHaveCount(0);
   });
 
-  // Phase 04C: the sample test case panel left the home page; the case keeps its own page.
-  test('sample test case TC-021 is still published, Not Run', async ({ page }) => {
-    await page.goto('/lab/docutrail/cases/TC-021/');
-    await expect(page.locator('main')).toContainText('Buy credits for a disabled service');
-    await expect(page.locator('main')).toContainText('Not Run');
-  });
 
   test('Arabic switch: RTL, persisted, IDs stay LTR', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -65,10 +59,9 @@ test.describe('first screen', () => {
     await expect(page.getByTestId('hero-summary')).toContainText('أحوّل المتطلبات إلى سيناريوهات اختبار');
     await expect(page.locator('.site-header .lang-btn')).toHaveText('AR');
     await expect(page.locator('.site-header .lang-btn')).toHaveAttribute('aria-label', 'AR, التبديل إلى الإنجليزية');
-    await expect(page.locator('#lab .lab-desc')).toContainText('وهمية');
-    await expect(page.getByTestId('lab-counts')).toContainText('52');
-    // Case IDs stay left-to-right inside Arabic text.
-    await expect(page.locator('.ex-id').first()).toHaveAttribute('dir', 'ltr');
+    // Tool names and repo tools stay left-to-right inside Arabic text.
+    await expect(page.locator('.tool-name').first()).toHaveAttribute('dir', 'ltr');
+    await expect(page.locator('.lab-repo-tools').first()).toHaveAttribute('dir', 'ltr');
     // Preference survives a visit to the root URL.
     await page.goto('/');
     await expect(page).toHaveURL(/\/ar\/$/);
@@ -132,27 +125,6 @@ test.describe('home sections', () => {
     });
   }
 
-  test('QA Lab preview: DocuTrail explained, counts from the CSV, risk explorer, action beside the heading', async ({ page }) => {
-    await page.goto('/');
-    const lab = page.locator('#lab');
-    await expect(lab.getByRole('heading', { level: 2 })).toHaveText('QA Lab');
-    await expect(page.getByTestId('enter-lab')).toHaveText('Enter the QA Lab');
-    await expect(page.getByTestId('enter-lab')).toHaveAttribute('href', '/lab/');
-    await expect(lab.locator('.r-head').getByTestId('enter-lab')).toHaveCount(1);
-    // DocuTrail says what it is before the visitor opens it (brief §14.3).
-    await expect(lab.locator('.lab-desc')).toHaveText('Test design and requirements traceability for a fictional document platform.');
-    await expect(page.getByTestId('lab-counts').locator('dd')).toHaveText(['52', '15/15', '0']);
-    await expect(lab.getByRole('link', { name: 'Open DocuTrail' })).toHaveAttribute('href', '/lab/docutrail/');
-    const explorer = page.getByTestId('docutrail-preview');
-    const chips = explorer.locator('.chip');
-    await expect(chips).toHaveCount(4);
-    await expect(chips.nth(0)).toHaveAttribute('aria-pressed', 'true');
-    const first = await explorer.locator('.ex-id').first().textContent();
-    await chips.nth(2).click();
-    await expect(chips.nth(2)).toHaveAttribute('aria-pressed', 'true');
-    await expect(explorer.locator('.ex-id').first()).not.toHaveText(first!);
-    for (const s of await explorer.locator('.ex-nr').allTextContents()) expect(s).toBe('Not Run');
-  });
 
   test('AI and automation: its own home section, AI help and automation kept apart', async ({ page }) => {
     await page.goto('/');
@@ -257,11 +229,7 @@ test.describe('header', () => {
     const nav = page.getByRole('navigation', { name: 'Main navigation' });
     await page.goto('/lab/');
     await expect(nav.getByRole('link', { name: 'QA Lab' })).toHaveAttribute('aria-current', 'page');
-    await page.goto('/lab/docutrail/');
-    await expect(nav.getByRole('link', { name: 'QA Lab' })).toHaveAttribute('aria-current', 'true');
     await page.goto('/lab/ai-workflow/');
-    await expect(nav.getByRole('link', { name: 'QA Lab' })).toHaveAttribute('aria-current', 'true');
-    await page.goto('/lab/docutrail/cases/TC-021/');
     await expect(nav.getByRole('link', { name: 'QA Lab' })).toHaveAttribute('aria-current', 'true');
     await page.goto('/work/payment-disabled-service/');
     await expect(nav.getByRole('link', { name: 'Case Studies' })).toHaveAttribute('aria-current', 'true');
@@ -285,7 +253,7 @@ test.describe('header', () => {
   });
 });
 
-test.describe('one light theme', () => {
+test.describe('one theme', () => {
   test('a dark system scheme still gets the light paper, and the old theme key is cleared', async ({ browser }) => {
     const ctx = await browser.newContext({ colorScheme: 'dark' });
     const page = await ctx.newPage();
@@ -378,17 +346,13 @@ test.describe('Case Studies page', () => {
 // QA Lab landing (Portfolio 3.0, 09D).
 test.describe('QA Lab page', () => {
   for (const lang of ['en', 'ar'] as const) {
-    test(`DocuTrail with its limits and explorer, four labelled practice projects, the AI workflow (${lang})`, async ({ page }) => {
+    test(`four labelled practice projects and the AI workflow, no fictional project (${lang})`, async ({ page }) => {
       const p = lang === 'ar' ? '/ar' : '';
       await page.goto(`${p}/lab/`);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(lang === 'ar' ? 'مختبر الجودة' : 'QA Lab');
       await expect(page).toHaveTitle(lang === 'ar' ? 'مختبر الجودة · ابراهيم نهيا' : 'QA Lab · Ibrahim Nahya');
-      const dt = page.getByTestId('lab-docutrail');
-      await expect(dt.locator('.lab-desc')).toContainText(lang === 'ar' ? 'وهمية' : 'fictional');
-      await expect(page.getByTestId('lab-counts').locator('dd')).toHaveText(['52', '15/15', '0']);
-      await expect(page.getByTestId('lab-limits')).toBeVisible();
-      await expect(dt.locator('.lab-link')).toHaveAttribute('href', `${p}/lab/docutrail/`);
-      await expect(dt.getByTestId('docutrail-preview')).toBeVisible();
+      await expect(page.getByTestId('lab-docutrail')).toHaveCount(0);
+      await expect(page.locator('main')).not.toContainText(lang === 'ar' ? 'وهمي' : 'DocuTrail');
       const projects = page.getByTestId('lab-projects').locator(':scope > li');
       await expect(projects).toHaveCount(4);
       for (let i = 0; i < 4; i++) {
@@ -466,7 +430,7 @@ test.describe('About and Contact', () => {
 // Phase 08: the narrowest supported phone (320 px) in both languages; nothing scrolls sideways.
 test('320 px: no horizontal overflow on key pages in English and Arabic', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
-  for (const path of ['/', '/ar/', '/work/', '/ar/work/concurrent-payments/', '/ar/work/partial-external-sync/', '/lab/', '/ar/lab/', '/lab/docutrail/cases/', '/ar/lab/docutrail/', '/ar/contact/']) {
+  for (const path of ['/', '/ar/', '/work/', '/ar/work/concurrent-payments/', '/ar/work/partial-external-sync/', '/lab/', '/ar/lab/', '/ar/contact/']) {
     await page.goto(path);
     const [sw, cw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     expect(sw, path).toBeLessThanOrEqual(cw);
@@ -509,8 +473,34 @@ test.describe('refinement round 2 (dark theme, tools, status)', () => {
   });
 });
 
+test.describe('fictional project removed (V3-R-13)', () => {
+  test('home QA Lab shows the public practice projects', async ({ page }) => {
+    await page.goto('/');
+    const repos = page.getByTestId('lab-repos').locator(':scope > li');
+    await expect(repos).toHaveCount(4);
+    for (const a of await repos.locator('a').all()) await expect(a).toHaveAttribute('href', /^https:\/\/github\.com\/ibrahimanahya\//);
+    await expect(page.locator('main')).not.toContainText('DocuTrail');
+    await expect(page.locator('#about img, #about picture')).toHaveCount(0);
+  });
+
+  test('old DocuTrail URLs go to the QA Lab', async ({ page, request }) => {
+    for (const [from, to] of [
+      ['/lab/docutrail/', /\/lab\/$/],
+      ['/ar/lab/docutrail/cases/', /\/ar\/lab\/$/],
+      ['/work/docutrail/', /\/lab\/$/],
+      ['/lab/docutrail/cases/TC-021/', /\/lab\/$/],
+    ] as const) {
+      await page.goto(from);
+      await expect(page, from).toHaveURL(to);
+    }
+    const xml = await (await request.get('/sitemap.xml')).text();
+    expect(xml).not.toContain('docutrail');
+    expect(existsSync('dist/downloads/DocuTrail-QA-Classic.xlsx')).toBe(false);
+  });
+});
+
 test.describe('no footer', () => {
-  for (const path of ['/', '/ar/', '/lab/docutrail/', '/work/partial-external-sync/', '/contact/']) {
+  for (const path of ['/', '/ar/', '/lab/', '/work/partial-external-sync/', '/contact/']) {
     test(`no footer on ${path}; the header still reaches every section and the language`, async ({ page }) => {
       await page.goto(path);
       await expect(page.locator('.site-footer, main ~ footer')).toHaveCount(0);
@@ -527,201 +517,26 @@ test.describe('no footer', () => {
     await expect(page.locator('main')).toContainText('Open to on-site, hybrid and remote QA roles');
     await page.goto('/work/');
     await expect(page.locator('main')).toContainText(/anonymized/i);
+    // V3-R-13: the fictional project is gone; the Lab says its projects are practice projects.
     await page.goto('/lab/');
-    await expect(page.locator('main')).toContainText(/fictional/i);
+    await expect(page.locator('main')).not.toContainText(/fictional|DocuTrail/i);
+    await expect(page.locator('main')).toContainText(/practice/i);
   });
 });
 
-test.describe('DocuTrail explorer', () => {
-  test('counts come from the CSV and no pass rate is shown', async ({ page }) => {
-    await page.goto('/lab/docutrail/');
-    await expect(page.locator('[data-stat="cases"]')).toHaveText('52');
-    await expect(page.locator('[data-stat="requirements"]')).toHaveText('15');
-    await expect(page.locator('[data-stat="executed"]')).toHaveText('0');
-    await expect(page.getByTestId('docutrail-stats')).not.toContainText('%');
-    await expect(page.locator('main')).not.toContainText(/pass rate:/i);
-    await page.goto('/lab/docutrail/cases/');
-    expect(await caseCount(page)).toBe(52);
-  });
 
-  test('filters by module, category, priority and search; reset', async ({ page }) => {
-    await page.goto('/lab/docutrail/cases/');
-    await page.getByLabel('Category').selectOption('Permissions');
-    expect(await caseCount(page)).toBe(4);
-    await page.getByLabel('Reset filters').or(page.getByRole('button', { name: 'Reset filters' })).first().click();
-    expect(await caseCount(page)).toBe(52);
-    await page.getByLabel('Priority').selectOption('Highest');
-    expect(await caseCount(page)).toBe(2);
-    await page.getByRole('button', { name: 'Reset filters' }).first().click();
-    await page.getByLabel('Module').selectOption('Billing & Credits');
-    expect(await caseCount(page)).toBe(3);
-    await page.getByRole('button', { name: 'Reset filters' }).first().click();
-    await page.getByLabel('Search cases').fill('TC-021');
-    expect(await caseCount(page)).toBe(1);
-    await expect(page.getByTestId('results-count')).toHaveText('1 of 52 cases');
-    // Filter state is in the URL, so it can be shared.
-    expect(page.url()).toContain('q=TC-021');
-  });
-
-  test('no-results state and recovery', async ({ page }) => {
-    await page.goto('/lab/docutrail/cases/?q=zzzz-no-match');
-    await expect(page.getByTestId('empty-state')).toBeVisible();
-    await page.getByTestId('empty-state').getByRole('button').click();
-    expect(await caseCount(page)).toBe(52);
-  });
-
-  test('case details open with the keyboard', async ({ page }) => {
-    await page.goto('/lab/docutrail/cases/?q=TC-021');
-    const toggle = page.getByTestId('case-row').getByRole('button');
-    await toggle.focus();
-    await page.keyboard.press('Enter');
-    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    const row = page.getByTestId('case-row');
-    await expect(row.getByText('Steps')).toBeVisible();
-    await expect(row.getByText('Expected result')).toBeVisible();
-    await expect(row.locator('.steps li')).toHaveCount(3);
-    await page.keyboard.press('Space');
-    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-  });
-
-  // Phase 06C: explorer and case page use labels and hairlines, not badges, pills or cards.
-  test('explorer page: trail, labels, rows without pills; a row links to its case page', async ({ page }) => {
-    await page.goto('/lab/docutrail/cases/?q=TC-046');
-    await expect(page.getByRole('navigation', { name: 'You are here' }).getByRole('link')).toHaveText(['QA Lab', 'DocuTrail']);
-    await expect(page.locator('main').locator('.badge, .tag, .card, .chevron')).toHaveCount(0);
-    await expect(page.getByTestId('case-row').locator('.case-tags')).toHaveText('Negative · Highest');
-    await page.getByTestId('case-row').getByRole('button').click();
-    await page.getByTestId('case-row').getByRole('link', { name: 'Link to this case' }).click();
-    await expect(page).toHaveURL(/\/lab\/docutrail\/cases\/TC-046\/$/);
-    const cp = page.getByTestId('case-page');
-    await expect(cp.locator('.label-fictional')).toBeVisible();
-    await expect(cp.locator('.cs-meta .label-notrun')).toHaveText('Not Run');
-    await expect(cp.locator('.badge, .notice')).toHaveCount(0);
-  });
-
-  test('Arabic explorer works and keeps IDs LTR', async ({ page }) => {
-    await page.goto('/ar/lab/docutrail/cases/');
-    await page.getByLabel('الفئة').selectOption('Localization');
-    expect(await caseCount(page)).toBe(4);
-    await expect(page.locator('.case-toggle .code').first()).toHaveAttribute('dir', 'ltr');
-    await page.getByLabel('ابحث في الحالات').fill('لا يوجد شيء');
-    await expect(page.getByTestId('empty-state')).toContainText('لا توجد حالات');
-  });
-});
-
-// Phase 06B: DocuTrail moved to /lab/docutrail/ (IA §8). Overview, three pages, trails, redirects.
-test.describe('DocuTrail under QA Lab', () => {
-  for (const lang of ['en', 'ar'] as const) {
-    test(`overview: trail, label, limits, links to the three pages, sample case, workbook (${lang})`, async ({ page }) => {
-      const p = lang === 'ar' ? '/ar' : '';
-      await page.goto(`${p}/lab/docutrail/`);
-      const trail = page.getByRole('navigation', { name: lang === 'ar' ? 'أنت هنا' : 'You are here' });
-      await expect(trail.getByRole('link')).toHaveAttribute('href', `${p}/lab/`);
-      await expect(page.locator('main .label-fictional').first()).toBeVisible();
-      await expect(page.getByTestId('docutrail-limits')).toBeVisible();
-      const inside = page.getByTestId('docutrail-inside').getByRole('link');
-      expect(await inside.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual([
-        `${p}/lab/docutrail/cases/`,
-        `${p}/lab/docutrail/requirements/`,
-        `${p}/lab/docutrail/reports/`,
-      ]);
-      await expect(page.getByTestId('sample-case')).toContainText('TC-021');
-      await expect(page.getByTestId('sample-case').getByRole('link').last()).toHaveAttribute('href', `${p}/lab/docutrail/cases/TC-021/`);
-      await expect(page.getByTestId('workbook-download')).toBeVisible();
-      await expect(page.locator('main').getByText(lang === 'ar' ? 'العودة إلى الأعمال' : 'Back to work')).toHaveCount(0);
-    });
-  }
-
-  test('detail pages carry the trail back through DocuTrail', async ({ page }) => {
-    await page.goto('/lab/docutrail/requirements/REQ-12/');
-    const trail = page.getByRole('navigation', { name: 'You are here' });
-    await expect(trail.getByRole('link')).toHaveText(['QA Lab', 'DocuTrail', 'Requirements']);
-    await trail.getByRole('link', { name: 'Requirements' }).click();
-    await expect(page).toHaveURL(/\/lab\/docutrail\/requirements\/$/);
-    await expect(page.locator('[data-req-id]')).toHaveCount(15);
-  });
-
-  test('old /work/docutrail/ URLs and anchors land on the new pages, keeping the query', async ({ page, request }) => {
-    for (const [from, to] of [
-      ['/work/docutrail/', /\/lab\/docutrail\/$/],
-      ['/work/docutrail/#why', /\/lab\/docutrail\/#why$/],
-      ['/work/docutrail/?q=TC-021#explorer', /\/lab\/docutrail\/cases\/\?q=TC-021$/],
-      ['/ar/work/docutrail/#requirements', /\/ar\/lab\/docutrail\/requirements\/$/],
-      ['/work/docutrail/#bug-template', /\/lab\/docutrail\/reports\/#bug-template$/],
-      ['/ar/work/docutrail/#files', /\/ar\/lab\/docutrail\/reports\/#files$/],
-      ['/work/docutrail/cases/TC-011/', /\/lab\/docutrail\/cases\/TC-011\/$/],
-      ['/ar/work/docutrail/requirements/REQ-03/', /\/ar\/lab\/docutrail\/requirements\/REQ-03\/$/],
-      ['/work/docutrail/reports/BUG-004/', /\/lab\/docutrail\/reports\/BUG-004\/$/],
-    ] as const) {
-      await page.goto(from);
-      await expect(page, from).toHaveURL(to);
-      await expect(page.getByTestId('not-found')).toHaveCount(0);
-    }
-    await page.goto('/work/docutrail/?q=TC-021#explorer');
-    expect(await caseCount(page)).toBe(1);
-    const html = await (await request.get('/work/docutrail/cases/TC-011/')).text();
-    expect(html).toContain('<meta http-equiv="refresh" content="0; url=/lab/docutrail/cases/TC-011/">');
-    expect(html).toContain('noindex');
-    const xml = await (await request.get('/sitemap.xml')).text();
-    expect(xml).toContain('https://ibrahimanahya.github.io/lab/docutrail/cases/');
-    expect(xml).not.toContain('/work/docutrail/');
-  });
-});
 
 test.describe('linking', () => {
-  test('requirement links to its cases and back', async ({ page }) => {
-    await page.goto('/lab/docutrail/requirements/REQ-12/');
-    const linked = page.getByTestId('linked-cases');
-    await expect(linked.locator('a')).toHaveText(['TC-021', 'TC-022', 'TC-046']);
-    await linked.getByRole('link', { name: 'TC-021' }).click();
-    await expect(page).toHaveURL(/\/lab\/docutrail\/cases\/TC-021\/$/);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('TC-021');
-    await expect(page.locator('main')).toContainText('Not Run');
-    await page.getByRole('link', { name: 'BUG-001' }).click();
-    await expect(page.locator('main')).toContainText('Illustrative');
-    await page.getByRole('link', { name: 'REQ-12' }).click();
-    await expect(page).toHaveURL(/requirements\/REQ-12\/$/);
-  });
 
-  // Phase 06D: requirements and reports pages use hairline lists and labels, no cards or chips.
-  test('requirements and reports pages: lists, labels, templates and files', async ({ page }) => {
-    await page.goto('/lab/docutrail/requirements/');
-    await expect(page.locator('.req-item')).toHaveCount(15);
-    await expect(page.locator('main').locator('.card, .badge, .notice')).toHaveCount(0);
-    await expect(page.locator('[data-req-id="REQ-12"] .label-notrun')).toHaveText('Not Run');
-    await page.goto('/lab/docutrail/reports/');
-    await expect(page.locator('.report-item')).toHaveCount(6);
-    await expect(page.locator('.report-item .label-illustrative')).toHaveCount(6);
-    await expect(page.locator('main').locator('.card, .badge, .notice')).toHaveCount(0);
-    await expect(page.getByTestId('bug-template').locator('.label-template')).toBeVisible();
-    await expect(page.locator('#files').getByTestId('workbook-download')).toBeVisible();
-    await page.goto('/lab/docutrail/reports/BUG-001/');
-    await expect(page.getByRole('navigation', { name: 'You are here' }).getByRole('link')).toHaveText(['QA Lab', 'DocuTrail', 'Illustrative reports']);
-    await expect(page.getByTestId('report-page').locator('.cs-meta .label-illustrative')).toBeVisible();
-  });
 
-  test('every illustrative report is labelled and links to matching cases', async ({ page }) => {
-    await page.goto('/lab/docutrail/reports/');
-    const cards = page.locator('[data-report-id]');
-    await expect(cards).toHaveCount(6);
-    for (let i = 0; i < 6; i++) await expect(cards.nth(i)).toContainText('Illustrative');
-    await expect(page.getByTestId('bug-template')).toContainText('Bug report template');
-    await expect(page.getByTestId('bug-template')).toContainText('Steps to reproduce');
-    await page.goto('/lab/docutrail/reports/BUG-006/');
-    const full = page.getByTestId('full-report');
-    await expect(full).toContainText('AHMAD BIN YUSOF RAHMAN');
-    await expect(full.locator('.steps li')).toHaveCount(2);
-    await page.goto('/ar/lab/docutrail/reports/BUG-001/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('شراء الرصيد');
-  });
 
   test('deep links load directly in both languages', async ({ page }) => {
-    for (const url of ['/ar/lab/docutrail/cases/TC-011/', '/lab/docutrail/requirements/', '/ar/lab/docutrail/reports/', '/work/partial-external-sync/', '/ar/work/tenant-validation/', '/ar/lab/ai-workflow/', '/lab/']) {
+    for (const url of ['/work/partial-external-sync/', '/ar/work/tenant-validation/', '/ar/lab/ai-workflow/', '/lab/']) {
       const res = await page.goto(url);
       expect(res?.status()).toBe(200);
       await expect(page.getByTestId('not-found')).toHaveCount(0);
     }
-    await page.goto('/lab/docutrail/cases/TC-999/');
+    await page.goto('/work/no-such-case/');
     await expect(page.getByTestId('not-found')).toBeVisible();
   });
 
@@ -789,14 +604,6 @@ test.describe('linking', () => {
 });
 
 test.describe('downloads', () => {
-  test('workbook downloads byte-for-byte unchanged', async ({ page }) => {
-    await page.goto('/lab/docutrail/reports/#files');
-    const [dl] = await Promise.all([page.waitForEvent('download'), page.getByTestId('workbook-download').click()]);
-    expect(dl.suggestedFilename()).toBe('DocuTrail-QA-Classic.xlsx');
-    const got = createHash('sha256').update(readFileSync((await dl.path())!)).digest('hex');
-    const expected = readFileSync('src/content/docutrail/DocuTrail-QA-Classic.xlsx.sha256', 'utf8').trim();
-    expect(got).toBe(expected);
-  });
 
   test('public CV downloads as a PDF from Contact, in both languages', async ({ page }) => {
     await page.goto('/ar/contact/');
@@ -809,7 +616,7 @@ test.describe('downloads', () => {
 });
 
 test('no broken internal links, and only approved external links', async ({ page, request }) => {
-  const pages = ['/', '/ar/', '/work/', '/lab/', '/ar/lab/', '/lab/docutrail/', '/ar/lab/docutrail/', '/lab/docutrail/cases/', '/lab/docutrail/requirements/', '/ar/lab/docutrail/reports/', '/lab/ai-workflow/', '/work/tenant-validation/', '/work/concurrent-payments/', '/contact/', '/ar/contact/'];
+  const pages = ['/', '/ar/', '/work/', '/lab/', '/ar/lab/', '/lab/ai-workflow/', '/work/tenant-validation/', '/work/concurrent-payments/', '/contact/', '/ar/contact/'];
   const internal = new Set<string>();
   for (const p of pages) {
     await page.goto(p);
@@ -823,7 +630,7 @@ test('no broken internal links, and only approved external links', async ({ page
       internal.add(h.split('#')[0]);
     }
   }
-  expect(internal.size).toBeGreaterThan(50);
+  expect(internal.size).toBeGreaterThan(15);
   for (const h of internal) {
     const res = await request.get(h);
     expect(res.status(), h).toBe(200);
@@ -835,15 +642,10 @@ test('no broken internal links, and only approved external links', async ({ page
   }
 });
 
-// One light theme (V3-D-011): axe runs on the light page only.
+// One theme (dark since V3-R-11): axe runs on every listed page.
 for (const [lang, path] of [
   ['en', '/'],
   ['ar', '/ar/'],
-  ['en', '/lab/docutrail/'],
-  ['ar', '/ar/lab/docutrail/'],
-  ['en', '/lab/docutrail/cases/'],
-  ['ar', '/ar/lab/docutrail/requirements/'],
-  ['en', '/lab/docutrail/reports/'],
   ['en', '/contact/'],
   ['ar', '/ar/contact/'],
   ['en', '/work/'],
@@ -898,22 +700,6 @@ test.describe('phase 09', () => {
     for (const f of [...preloads(en), ...preloads(ar)]) expect((await request.get(f)).status(), f).toBe(200);
   });
 
-  test('DocuTrail detail pages have their own description, in the static page and in the app', async ({ page, request }) => {
-    const description = page.locator('meta[name="description"]');
-    for (const [path, start] of [
-      ['/lab/docutrail/cases/TC-001/', 'TC-001: Create user with an email not used on the platform.'],
-      ['/ar/lab/docutrail/requirements/REQ-02/', 'REQ-02: '],
-      ['/lab/docutrail/reports/BUG-002/', 'BUG-002: '],
-    ] as const) {
-      const html = await (await request.get(path)).text();
-      const staticText = html.match(/<meta name="description" content="([^"]*)"/)![1];
-      expect(staticText.startsWith(start), path).toBe(true);
-      await page.goto(path);
-      const live = await description.getAttribute('content');
-      expect(live!.startsWith(start), path).toBe(true);
-      expect(live!.length, path).toBeLessThanOrEqual(200);
-    }
-  });
 
   test('the favicon uses the site ink colour', async ({ request }) => {
     const svg = await (await request.get('/favicon.svg')).text();

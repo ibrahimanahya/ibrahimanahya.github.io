@@ -1,18 +1,15 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useRouter } from '../lib/router';
 import { useLang } from '../lib/i18n';
-import { docutrail, findCase } from '../data/docutrail';
 import { CaseDiagram } from '../components/CaseDiagram';
 import {
   aiWorkflow,
   assets,
   caseStudyPath,
   contact,
-  DOCUTRAIL,
   futureProjects,
   home,
   homeHashMap,
-  riskMatrix,
   site,
   stories,
   ui,
@@ -25,18 +22,6 @@ import {
 /* QA Lab → Let's talk. Each section has one job and, where it leads    */
 /* somewhere bigger, one action beside its heading. No footer.          */
 /* ------------------------------------------------------------------ */
-
-function Portrait() {
-  const p = assets.portrait;
-  if (!p) return null;
-  return (
-    <picture className="hero-photo">
-      <source srcSet={p.webp} type="image/webp" />
-      {/* Decorative: the name is in the header and the heading sits beside it. */}
-      <img src={p.jpg} alt="" width={p.size} height={p.size} decoding="async" fetchPriority="high" />
-    </picture>
-  );
-}
 
 function Hero() {
   const { t, href } = useLang();
@@ -70,9 +55,6 @@ function Hero() {
             <span className="status-dot" aria-hidden="true" />
             {t(ui.hero.status)}
           </p>
-        </div>
-        <div className="r-hero-figure">
-          <Portrait />
         </div>
       </div>
     </section>
@@ -383,89 +365,27 @@ function CaseStudies() {
   );
 }
 
-/** DocuTrail mini-explorer: pick a risk from the workbook's risk matrix, see its real cases (all Not Run). */
-export function DocuTrailPreview({ dark = true }: { dark?: boolean }) {
-  const { t, v, href } = useLang();
-  const L = home.lab;
-  const risks = [...riskMatrix].sort((a, b) => b.impact * b.likelihood - a.impact * a.likelihood).slice(0, 4);
-  const [pick, setPick] = useState(0);
-  const r = risks[pick];
-  const cases = docutrail.cases.filter((c) => r.reqs.includes(c.requirementId)).slice(0, 4);
-  const groupId = useId();
-  return (
-    <div className={`explorer-mini${dark ? ' is-dark' : ''}`} data-testid="docutrail-preview">
-      <div className="ex-head">
-        <span id={groupId} className="ex-label">
-          {t(L.pick)}
-        </span>
-        <div className="ex-chips" role="group" aria-labelledby={groupId}>
-          {risks.map((x, i) => (
-            <button key={i} type="button" className="chip" aria-pressed={i === pick} onClick={() => setPick(i)}>
-              {t(x.risk)}
-            </button>
-          ))}
-        </div>
-      </div>
-      <p className="ex-meta">
-        <bdi dir="ltr">{r.reqs.join(' · ')}</bdi> · {t(L.risk)} {r.impact * r.likelihood}
-      </p>
-      <ul className="ex-list" aria-live="polite" key={pick}>
-        {cases.map((c, i) => (
-          <li key={c.id} style={{ ['--i' as string]: i }}>
-            <Link to={href(`${DOCUTRAIL}/cases/${c.id}`)} className="ex-row">
-              <bdi dir="ltr" className="ex-id">
-                {c.id}
-              </bdi>
-              <span className="ex-title" lang="en">
-                {findCase(c.id)?.title}
-              </span>
-              <span className="ex-nr">{v(c.execution)}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
+/** QA Lab preview: the public practice projects, each linking to its code (V3-R-13). */
 function LabPreview() {
   const { t, href } = useLang();
   const L = home.lab;
-  const s = docutrail.stats;
+  const projects = futureProjects.filter((p) => p.visible && p.href);
   return (
     <section id="lab" className="r-section r-lab" aria-labelledby="lab-title">
       <SectionHead id="lab-title" title={t(L.title)} lede={t(L.intro)} action={{ to: href('lab'), label: t(L.enter), testId: 'enter-lab' }} />
-      <div className="lab-board">
-        <div className="lab-board-text">
-          <h3>
-            DocuTrail <span className="lab-desc">{t(L.descriptor)}</span>
-          </h3>
-          <dl className="lab-counts" data-testid="lab-counts">
-            <div>
-              <dt>{t(L.designed)}</dt>
-              <dd>{s.caseCount}</dd>
-            </div>
-            <div>
-              <dt>{t(L.traced)}</dt>
-              <dd>
-                <bdi dir="ltr">
-                  {s.linkedRequirementCount}/{s.requirementCount}
-                </bdi>
-              </dd>
-            </div>
-            <div>
-              <dt>{t(L.executed)}</dt>
-              <dd>{s.executedCount}</dd>
-            </div>
-          </dl>
-          <p className="lab-links">
-            <Link to={href(DOCUTRAIL)} className="arrow">
-              {t(L.open)}
-            </Link>
-          </p>
-        </div>
-        <DocuTrailPreview />
-      </div>
+      <ul className="lab-board lab-repos" data-testid="lab-repos">
+        {projects.map((p) => (
+          <li key={p.id} className="lab-repo">
+            <h3>{t(p.title)}</h3>
+            <p className="lab-repo-tools" dir="ltr">
+              {p.tools.join(' · ')}
+            </p>
+            <a href={p.href!} target="_blank" rel="noopener noreferrer" className="arrow">
+              {t(L.code)} <span className="sr-only">({t(p.title)}, GitHub)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

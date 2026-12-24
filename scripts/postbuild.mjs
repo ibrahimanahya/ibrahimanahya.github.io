@@ -9,45 +9,24 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import Papa from 'papaparse';
-import { stories, illustrativeReports, site, DOCUTRAIL, docutrailHashMap } from '../src/data/portfolio.ts';
+import { stories, site } from '../src/data/portfolio.ts';
 import { pageMeta, canonicalFor } from '../src/lib/meta.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
 
-const csv = (p) =>
-  Papa.parse(readFileSync(join(root, p), 'utf8').replace(/^\uFEFF/, ''), { header: true, skipEmptyLines: 'greedy' }).data;
-const caseRows = csv('src/content/docutrail/test-cases.csv');
-const reqRows = csv('src/content/docutrail/rtm.csv');
-const caseIds = caseRows.map((r) => r['TC ID']);
-const reqIds = reqRows.map((r) => r['Requirement ID']);
-// Same names the app reads from its data model (src/App.tsx), for per-page descriptions.
-const detailName = (kind, id) =>
-  kind === 'case'
-    ? caseRows.find((r) => r['TC ID'] === id)?.['Test Case']
-    : reqRows.find((r) => r['Requirement ID'] === id)?.['Requirement'];
-
-// DocuTrail moved from /work/docutrail/ to /lab/docutrail/ in Phase 06B (IA §8); old paths get redirect pages below.
-const docutrailPaths = [
-  ...caseIds.map((id) => `cases/${id}`),
-  ...reqIds.map((id) => `requirements/${id}`),
-  ...illustrativeReports.map((r) => `reports/${r.id}`),
-];
+// The fictional DocuTrail project was removed (V3-R-13). Its old top-level URLs get redirect pages
+// to the QA Lab below; deeper ones fall through to 404.html, where the app redirects them too.
+const removedDocutrail = ['lab/docutrail', 'lab/docutrail/cases', 'lab/docutrail/requirements', 'lab/docutrail/reports', 'work/docutrail'];
 
 export const routes = [
   '',
   'work',
   'lab',
   'lab/ai-workflow',
-  DOCUTRAIL,
-  `${DOCUTRAIL}/cases`,
-  `${DOCUTRAIL}/requirements`,
-  `${DOCUTRAIL}/reports`,
   'contact',
   ...stories.map((s) => `work/${s.slug}`),
-  ...docutrailPaths.map((p) => `${DOCUTRAIL}/${p}`),
 ];
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -71,7 +50,7 @@ const preloadTags = (lang) =>
   PRELOAD[lang].map((f) => `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>`).join('\n    ');
 
 function render(lang, path) {
-  const m = pageMeta(lang, path, detailName);
+  const m = pageMeta(lang, path);
   const en = canonicalFor('en', path);
   const ar = canonicalFor('ar', path);
   let html = template
@@ -102,13 +81,12 @@ for (const lang of ['en', 'ar']) {
 /*
  * Redirect pages for old URLs (IA §8). Each one: meta refresh (no JS), canonical to the new URL,
  * noindex, a script that keeps ?query and #hash (and can map an old #hash to a new page), and a
- * visible link in the page language. Later phases add DocuTrail entries.
+ * visible link in the page language.
  */
 export const redirects = [
   ...stories.map((s) => ({ from: `stories/${s.slug}`, to: `work/${s.slug}` })),
   { from: 'ai-workflow', to: 'lab/ai-workflow' },
-  { from: 'work/docutrail', to: DOCUTRAIL, hashMap: docutrailHashMap },
-  ...docutrailPaths.map((p) => ({ from: `work/docutrail/${p}`, to: `${DOCUTRAIL}/${p}` })),
+  ...removedDocutrail.map((from) => ({ from, to: 'lab' })),
   // Portfolio 3.0 (V3-D-006): the About page retires; the home page is the About experience.
   // Every old #anchor lands on #about, next to the CV link.
   { from: 'about', to: '', hash: 'about' },

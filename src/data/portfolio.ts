@@ -3,8 +3,6 @@
  *
  * - Every visible string has an English and an Arabic version.
  * - Asset paths, visibility switches and future projects live here.
- * - DocuTrail numbers are NOT typed here: they are derived from the CSV files
- *   in src/data/docutrail.ts.
  *
  * Public boundary: no partner, product or customer names, no production
  * figures, no internal rules, endpoints or ticket keys. Professional stories
@@ -45,21 +43,11 @@ export const site = {
 };
 
 export const assets = {
-  /** Supplied by Ibrahim (400 × 400). Shown next to his name, so the alt text is empty. */
-  portrait: {
-    webp: '/images/portrait.webp',
-    jpg: '/images/portrait.jpg',
-    size: 400,
-  } as { webp: string; jpg: string; size: number } | null,
   favicon: '/favicon.svg',
   ogImage: '/og-image.png',
   cv: {
     path: '/downloads/Ibrahim-Nahya-QA-Engineer-CV.pdf',
     fileName: 'Ibrahim-Nahya-QA-Engineer-CV.pdf',
-  },
-  workbook: {
-    path: '/downloads/DocuTrail-QA-Classic.xlsx',
-    fileName: 'DocuTrail-QA-Classic.xlsx',
   },
 };
 
@@ -199,7 +187,6 @@ export const ui = {
     /** Old text link label, kept for the footer-less fallback in tests and redirects. */
     switchTo: l('العربية', 'English'),
   },
-  /** Button on the home DocuTrail block (unchanged until Phase 04B). */
   viewQaWork: l('View QA Work', 'شاهد أعمال الاختبار'),
   /** Home hero: copy approved in Phase 02 (COPY_DECK §1); headline chosen by Ibrahim in the 04A review (D-033); employer per D-025. */
   hero: {
@@ -263,14 +250,6 @@ export const ui = {
     languages: l('Languages', 'اللغات'),
     languagesValue: l('Arabic (native), English (professional)', 'العربية (اللغة الأم)، الإنجليزية (مهنية)'),
   },
-  panel: {
-    title: l('Test case from DocuTrail', 'حالة اختبار من DocuTrail'),
-    note: l(
-      'Design sample from a fictional project. Not executed.',
-      'نموذج تصميم من مشروع وهمي. لم يُنفَّذ.',
-    ),
-    open: l('Open in the test explorer', 'افتحها في مستكشف الحالات'),
-  },
   fields: {
     id: l('ID', 'المعرّف'),
     category: l('Category', 'الفئة'),
@@ -292,7 +271,6 @@ export const ui = {
     notRun: l('Not Run', 'لم يُنفَّذ'),
     illustrative: l('Illustrative', 'توضيحي'),
     template: l('Template', 'قالب'),
-    fictional: l('Fictional project', 'مشروع وهمي'),
     anonymized: l('Anonymized professional work', 'عمل مهني مُجهَّل'),
   },
   caseOutcome: l('Outcome so far:', 'النتيجة حتى الآن:'),
@@ -303,25 +281,20 @@ export const ui = {
     next: l('Next state', 'الحالة التالية'),
     restart: l('Start again', 'من البداية'),
   },
-  sourceLanguageNote: l(
-    'Test data is written in English, as in the source workbook.',
-    'بيانات الاختبار مكتوبة بالإنجليزية كما في ملف المصدر.',
-  ),
   notFound: {
     title: l('Page not found', 'الصفحة غير موجودة'),
     body: l('This link does not match any page.', 'هذا الرابط لا يطابق أي صفحة.'),
     home: l('Back to home', 'العودة إلى الرئيسية'),
   },
   back: l('Back', 'رجوع'),
-  backToDocutrail: l('Back to DocuTrail', 'العودة إلى DocuTrail'),
   backToWork: l('Back to work', 'العودة إلى الأعمال'),
   readStory: l('Read the story', 'اقرأ القصة'),
   /** Footer (Phase 04C, COPY_DECK §2). Replaces the developer line (AUDIT L-4). */
   footer: {
     line: l('Ibrahim Nahya · Software QA Engineer · Amman, Jordan', 'ابراهيم نهيا · مهندس ضمان جودة البرمجيات · عمّان، الأردن'),
     honesty: l(
-      'Professional stories are anonymized. DocuTrail is a fictional project.',
-      'القصص المهنية مُجهَّلة، وDocuTrail مشروع وهمي.',
+      'Professional stories are anonymized.',
+      'القصص المهنية مُجهَّلة.',
     ),
     contactLabel: l('Contact links', 'روابط التواصل'),
     navLabel: l('Site', 'الموقع'),
@@ -352,8 +325,8 @@ export const sections = {
   lab: {
     title: l('QA Lab', 'مختبر الجودة'),
     intro: l(
-      'Work I did outside my job: a full test design for a fictional product, and practice automation and API projects on GitHub.',
-      'أعمال أنجزتها خارج وظيفتي: تصميم اختبارات كامل لمنتج وهمي، ومشاريع تدريبية في الأتمتة واختبار API على GitHub.',
+      'Work I did outside my job: automation and API practice projects on GitHub.',
+      'أعمال أنجزتها خارج وظيفتي: مشاريع تدريبية في الأتمتة واختبار API على GitHub.',
     ),
   },
   /**
@@ -364,8 +337,8 @@ export const sections = {
   work: {
     title: l('Work', 'الأعمال'),
     intro: l(
-      'Real problems from my current role, anonymized, followed by a fictional test design project you can explore in full.',
-      'مشكلات حقيقية من عملي الحالي بعد إخفاء التفاصيل، يليها مشروع تصميم اختبارات وهمي يمكنك استكشافه كاملًا.',
+      'Real problems from my current role, anonymized.',
+      'مشكلات حقيقية من عملي الحالي بعد إخفاء التفاصيل.',
     ),
     professional: l('Professional stories', 'قصص من العمل'),
     professionalNote: l(
@@ -404,11 +377,11 @@ export const sections = {
       'أسرع طريقة للتواصل هي البريد الإلكتروني أو واتساب. أرد بالعربية أو الإنجليزية.',
     ),
   },
-  /** Home QA Lab preview (Phase 04C). DocuTrail line from COPY_DECK §3; label from §9. */
+  /** Home QA Lab preview (Phase 04C). */
   labPreview: {
     designed: l('test cases designed', 'حالة اختبار مصممة'),
     executed: l('executed', 'منفذة'),
-    open: l('Open DocuTrail', 'افتح DocuTrail'),
+    code: l('View the code', 'اطّلع على الكود'),
     practiceTitle: l('Practice projects', 'مشاريع تدريبية'),
     practiceLabel: l('Practice project', 'مشروع تدريبي'),
   },
@@ -480,16 +453,8 @@ export const pages = {
   lab: {
     title: l('QA Lab', 'مختبر الجودة'),
     intro: l(
-      'Everything here was done outside paid work. Each item says what it is: a fictional project, a practice project, or an illustrative example.',
-      'كل ما هنا أُنجز خارج العمل المدفوع. ويوضح كل عنصر طبيعته: مشروع وهمي، أو مشروع تدريبي، أو مثال توضيحي.',
-    ),
-    docutrailIntro: l(
-      'A fictional document-processing SaaS that I specified so I could show my full test design process: risks, requirements, 52 test cases, traceability and example bug reports.',
-      'منصة SaaS وهمية لمعالجة المستندات، وضعت مواصفاتها لأعرض طريقتي الكاملة في تصميم الاختبارات: المخاطر، والمتطلبات، و52 حالة اختبار، والتتبع، وتقارير أخطاء نموذجية.',
-    ),
-    docutrailLimits: l(
-      'There is no running application. No test was executed, so there is no pass rate. Data is synthetic.',
-      'لا يوجد تطبيق فعلي. لم يُنفَّذ أي اختبار، لذلك لا توجد نسبة نجاح. البيانات مصطنعة.',
+      'Projects I built outside paid work to practise automation and API testing. The code is public on GitHub.',
+      'مشاريع بنيتها خارج العمل المدفوع للتدرّب على الأتمتة واختبار API، والكود متاح للجميع على GitHub.',
     ),
     practiceIntro: l(
       'Automation and API projects I built to learn, against public practice sites.',
@@ -501,16 +466,14 @@ export const pages = {
       'المساعد يصوغ، وأنا أقرر، ولا تُعلَّم أي حالة ناجحة دون دليل.',
     ),
     onGithub: l('on GitHub', 'على GitHub'),
-    flagshipTitle: l('Flagship: DocuTrail', 'المشروع الرئيسي: DocuTrail'),
-    tryIt: l('Try it here: pick a risk and see the cases written for it.', 'جرّبه هنا: اختر خطرًا وشاهد الحالات المكتوبة له.'),
     fromRepo: l('From the repository', 'من المستودع'),
     viewRepo: l('View the code', 'اطّلع على الكود'),
     aiWho: l('Who does what', 'من يفعل ماذا'),
     aiAssistant: l('Assistant', 'المساعد'),
     aiMe: l('Me', 'أنا'),
     description: l(
-      'Work Ibrahim Nahya did outside paid work: DocuTrail, a fictional test design project, practice automation and API projects, and how he uses AI in QA.',
-      'أعمال أنجزها ابراهيم نهيا خارج العمل المدفوع: DocuTrail، مشروع وهمي لتصميم الاختبارات، ومشاريع تدريبية في الأتمتة واختبار API، وطريقته في استخدام الذكاء الاصطناعي في الاختبار.',
+      'Practice automation and API projects Ibrahim Nahya built outside paid work, and how he uses AI in QA.',
+      'مشاريع تدريبية في الأتمتة واختبار API أنجزها ابراهيم نهيا خارج العمل المدفوع، وطريقته في استخدام الذكاء الاصطناعي في الاختبار.',
     ),
     homeLink: l('See the whole QA Lab', 'اطّلع على مختبر الجودة كاملًا'),
   },
@@ -1045,7 +1008,6 @@ export const skillGroups: SkillGroup[] = [
     ],
     evidence: [
       { to: 'work', label: l('Case studies', 'دراسات الحالة') },
-      { to: 'lab/docutrail', label: l('DocuTrail test design', 'تصميم اختبارات DocuTrail') },
     ],
   },
   {
@@ -1185,292 +1147,12 @@ export const aiWorkflow = {
 };
 
 /* ------------------------------------------------------------------ */
-/* DocuTrail editorial content                                         */
-/* ------------------------------------------------------------------ */
-
-/** DocuTrail lives under the QA Lab since Phase 06B (IA §8, D-011 option A). Paths have no language prefix. */
-export const DOCUTRAIL = 'lab/docutrail';
-
-/**
- * Old one-page anchors on /work/docutrail/ → the pages that hold them now (IA §8). Used by the
- * static redirect page and the in-app redirect; a value may carry its own #hash.
- */
-export const docutrailHashMap: Record<string, string> = {
-  explorer: `${DOCUTRAIL}/cases`,
-  requirements: `${DOCUTRAIL}/requirements`,
-  reports: `${DOCUTRAIL}/reports`,
-  'bug-template': `${DOCUTRAIL}/reports#bug-template`,
-  files: `${DOCUTRAIL}/reports#files`,
-};
-
-/**
- * Sections that left the home page in Phase 04C (B-24). An old link such as /#experience
- * goes to the section's new place; the value is a path without language and may carry a #hash.
- */
 export const homeHashMap: Record<string, string> = {
   experience: '#about',
   skills: '#about',
   'hero-glance': '#about',
   work: '#case-studies',
   'personal-projects': 'lab#lab-practice',
-};
-
-export const docutrailText = {
-  title: l('DocuTrail: manual test design', 'DocuTrail: تصميم اختبارات يدوية'),
-  /** Overview and its pages under /lab/docutrail/ (Phase 06B). New wording by Claude (D-045); counts come from the CSV. */
-  inside: {
-    title: l('Inside the project', 'داخل المشروع'),
-    cases: l('All {n} test cases, with search and filters by module, category and priority.', 'كل حالات الاختبار ({n})، مع البحث والتصفية حسب الوحدة والفئة والأولوية.'),
-    requirements: l('{n} requirements, each with the cases that cover it.', '{n} متطلبًا، ولكل منها الحالات التي تغطيه.'),
-    reports: l('{n} example bug reports, the bug report template and the test summary template.', '{n} تقارير أخطاء نموذجية، وقالب تقرير الخطأ، وقالب ملخص الاختبار.'),
-  },
-  statsTitle: l('In numbers', 'بالأرقام'),
-  sample: {
-    title: l('A sample test case', 'نموذج حالة اختبار'),
-    open: l('Open the full case', 'افتح الحالة كاملة'),
-  },
-  meta: {
-    cases: l(
-      'Search and filter the 52 designed test cases of DocuTrail, a fictional project. None was executed.',
-      'ابحث وصفِّ حالات الاختبار الـ52 المصممة لمشروع DocuTrail الوهمي. لم يُنفَّذ أي منها.',
-    ),
-    // Detail pages (Phase 09): the item's own name comes first, then one of these.
-    caseDetail: l('A designed test case from DocuTrail, a fictional project. Not executed.', 'حالة اختبار مصممة من مشروع DocuTrail الوهمي. لم تُنفَّذ.'),
-    requirementDetail: l(
-      'A requirement from DocuTrail, a fictional project, with the test cases designed for it.',
-      'متطلب من مشروع DocuTrail الوهمي مع حالات الاختبار المصممة له.',
-    ),
-    reportDetail: l(
-      'An illustrative bug report written for DocuTrail, a fictional project. Not from a real test run.',
-      'تقرير خطأ توضيحي كُتب لمشروع DocuTrail الوهمي، وليس من تنفيذ حقيقي.',
-    ),
-  },
-  tagline: l(
-    'A fictional multi-tenant document-processing SaaS, specified for this portfolio to show how I plan and design tests.',
-    'منصة SaaS وهمية متعددة المستأجرين لمعالجة المستندات، صُممت لهذا الملف لتوضيح طريقتي في تخطيط الاختبارات وتصميمها.',
-  ),
-  disclaimer: l(
-    'There is no running application and no test was executed. Every case is Not Run, so there is no pass rate. Data is synthetic.',
-    'لا يوجد تطبيق فعلي ولم يُنفَّذ أي اختبار. كل الحالات "لم تُنفَّذ"، لذلك لا توجد نسبة نجاح. البيانات مصطنعة.',
-  ),
-  stats: {
-    cases: l('test cases', 'حالة اختبار'),
-    requirements: l('requirements', 'متطلبًا'),
-    linked: l('requirements linked to cases', 'متطلبات مرتبطة بحالات'),
-    executed: l('executed', 'حالة منفذة'),
-    linkedNote: l('Design linkage only, not execution.', 'ربط في التصميم فقط، لا تنفيذ.'),
-    executedNote: l('No pass rate is shown because nothing ran.', 'لا تُعرض نسبة نجاح لأن شيئًا لم يُنفَّذ.'),
-  },
-  tabs: {
-    why: l('Why these cases', 'لماذا هذه الحالات'),
-    explorer: l('Test explorer', 'مستكشف الحالات'),
-    requirements: l('Requirements', 'المتطلبات'),
-    reports: l('Illustrative reports', 'تقارير توضيحية'),
-    files: l('Files', 'الملفات'),
-  },
-  why: {
-    intro: l(
-      'The test plan starts from what can hurt a customer, then uses decision tables and a risk matrix to decide where cases go.',
-      'تبدأ خطة الاختبار مما قد يضر العميل، ثم تستخدم جداول القرار ومصفوفة المخاطر لتحديد أين توضع الحالات.',
-    ),
-    risksTitle: l('Risk matrix (from the workbook)', 'مصفوفة المخاطر (من ملف العمل)'),
-    decisionTitle: l('Decision tables (from the workbook)', 'جداول القرار (من ملف العمل)'),
-    techniquesTitle: l('Techniques from the test plan', 'الأساليب من خطة الاختبار'),
-    columns: {
-      risk: l('Risk', 'الخطر'),
-      reqs: l('Requirements', 'المتطلبات'),
-      impact: l('Impact', 'الأثر'),
-      likelihood: l('Likelihood', 'الاحتمال'),
-      score: l('Score', 'الدرجة'),
-      mitigation: l('How cases target it', 'كيف تستهدفه الحالات'),
-      rule: l('Rule', 'القاعدة'),
-      condition: l('Condition', 'الشرط'),
-      input: l('Input / state', 'المدخل / الحالة'),
-      decision: l('Expected decision', 'القرار المتوقع'),
-      tests: l('Test IDs', 'معرّفات الحالات'),
-    },
-  },
-  explorer: {
-    search: l('Search cases', 'ابحث في الحالات'),
-    searchPlaceholder: l('ID, title, data or expected result', 'المعرّف أو العنوان أو البيانات أو النتيجة'),
-    module: l('Module', 'الوحدة'),
-    category: l('Category', 'الفئة'),
-    priority: l('Priority', 'الأولوية'),
-    all: l('All', 'الكل'),
-    reset: l('Reset filters', 'إعادة ضبط الفلاتر'),
-    results: l('{n} of {total} cases', '{n} من {total} حالة'),
-    emptyTitle: l('No cases match these filters.', 'لا توجد حالات تطابق هذه الفلاتر.'),
-    emptyBody: l('Try a different word or reset the filters.', 'جرّب كلمة أخرى أو أعد ضبط الفلاتر.'),
-    showDetails: l('Show details', 'عرض التفاصيل'),
-    permalink: l('Link to this case', 'رابط هذه الحالة'),
-  },
-  requirements: {
-    intro: l(
-      'Each requirement joins to its cases through the Requirement / AC column. Linkage shows design coverage. Execution is listed separately and is Not Run for all.',
-      'يرتبط كل متطلب بحالاته عبر عمود Requirement / AC. الربط يوضح تغطية التصميم، والتنفيذ معروض بشكل منفصل وهو "لم يُنفَّذ" للجميع.',
-    ),
-    linkage: l('Linked in design', 'مرتبط في التصميم'),
-  },
-  reports: {
-    intro: l(
-      'Six example bug reports written against the fictional app to show reporting style. They are not real findings.',
-      'ستة تقارير أخطاء نموذجية كُتبت للتطبيق الوهمي لتوضيح أسلوب كتابة التقارير. ليست نتائج حقيقية.',
-    ),
-  },
-  bugTemplate: {
-    title: l('Bug report template', 'قالب تقرير الخطأ'),
-    intro: l(
-      'The format every report above follows. Severity reflects impact; priority reflects urgency, each with a one-line reason.',
-      'الصيغة التي تتبعها كل التقارير أعلاه. الخطورة تعكس الأثر، والأولوية تعكس الإلحاح، ولكلٍّ منهما سبب في سطر واحد.',
-    ),
-    fields: [
-      { name: l('Title (English | Arabic)', 'العنوان (إنجليزي | عربي)'), hint: l('What breaks, where, and under which condition.', 'ما الذي يتعطل وأين وتحت أي شرط.') },
-      { name: l('Severity', 'الخطورة'), hint: l('Critical / Major / Minor / Trivial, with the reason.', 'حرجة / كبيرة / بسيطة / شكلية، مع السبب.') },
-      { name: l('Priority', 'الأولوية'), hint: l('Highest / High / Medium / Low, with the reason.', 'الأعلى / عالية / متوسطة / منخفضة، مع السبب.') },
-      { name: l('Reproducibility', 'قابلية التكرار'), hint: l('Always, or the exact condition when it happens.', 'دائمًا، أو الشرط الدقيق لحدوثه.') },
-      { name: l('Linked', 'الربط'), hint: l('Requirement and test case IDs.', 'معرّفات المتطلب وحالة الاختبار.') },
-      { name: l('Environment', 'البيئة'), hint: l('Environment, build, device and browser.', 'البيئة والإصدار والجهاز والمتصفح.') },
-      { name: l('Description', 'الوصف'), hint: l('One or two sentences on the behavior.', 'جملة أو جملتان عن السلوك.') },
-      { name: l('Preconditions', 'الشروط المسبقة'), hint: l('Roles, data and state needed before step 1.', 'الأدوار والبيانات والحالة المطلوبة قبل الخطوة الأولى.') },
-      { name: l('Steps to reproduce', 'خطوات إعادة الإنتاج'), hint: l('Numbered, one action per step, with the exact data.', 'مرقّمة، إجراء واحد في كل خطوة، مع البيانات بالضبط.') },
-      { name: l('Expected result', 'النتيجة المتوقعة'), hint: l('Taken from the requirement, not from opinion.', 'مأخوذة من المتطلب، لا من الرأي.') },
-      { name: l('Actual result', 'النتيجة الفعلية'), hint: l('What happened; unconfirmed points written as "appears".', 'ما حدث فعلًا، والنقاط غير المؤكدة تُكتب بصيغة "يبدو".') },
-      { name: l('Business impact', 'الأثر على العمل'), hint: l('Who is affected and what it costs them.', 'من يتأثر وما الكلفة عليه.') },
-      { name: l('Evidence', 'الأدلة'), hint: l('Recording, screenshots, times, records.', 'تسجيل شاشة، لقطات، أوقات، سجلات.') },
-    ],
-    severityTitle: l('Severity guide', 'دليل الخطورة'),
-  },
-  reportPage: {
-    description: l('Description', 'الوصف'),
-    preconditions: l('Preconditions', 'الشروط المسبقة'),
-    steps: l('Steps to reproduce', 'خطوات إعادة الإنتاج'),
-    impact: l('Business impact', 'الأثر على العمل'),
-    evidence: l('Evidence reference', 'مرجع الأدلة'),
-    environment: l('Environment', 'البيئة'),
-    reproducibility: l('Reproducibility', 'قابلية التكرار'),
-    sourceNote: l('Full report text in English, as in the source file.', 'نص التقرير الكامل بالإنجليزية كما في ملف المصدر.'),
-  },
-  summaryTemplate: {
-    title: l('Test summary report', 'تقرير ملخص الاختبار'),
-    body: l(
-      'The project includes a test summary report template for a future cycle: execution by category, defects by severity, exit criteria and a Go / No-Go recommendation. All fields are empty because nothing was executed.',
-      'يتضمن المشروع قالب تقرير ملخص لدورة اختبار مستقبلية: التنفيذ حسب الفئة، الأخطاء حسب الخطورة، معايير الخروج، وتوصية بالإطلاق أو عدمه. كل الحقول فارغة لأن شيئًا لم يُنفَّذ.',
-    ),
-  },
-  downloads: {
-    workbook: l('Download the workbook (.xlsx)', 'تحميل ملف العمل (.xlsx)'),
-    workbookNote: l(
-      'Original file, unchanged: Test Cases, RTM, Summary, Decision Tables and Risk Matrix sheets.',
-      'الملف الأصلي دون تعديل: أوراق الحالات، مصفوفة التتبع، الملخص، جداول القرار، ومصفوفة المخاطر.',
-    ),
-  },
-  techniques: [
-    { name: l('Equivalence partitioning', 'تقسيم فئات التكافؤ'), use: l('Latin vs non-Latin input, readable vs unreadable documents, service on vs off.', 'إدخال لاتيني وغير لاتيني، مستندات مقروءة وغير مقروءة، خدمة مفعّلة وموقوفة.') },
-    { name: l('Boundary value analysis', 'تحليل القيم الحدية'), use: l('Upload limit at 100 and 101; batch limit at 25, 26 and 27 with a supplementary page.', 'حد الرفع عند 100 و101؛ حد الدفعة عند 25 و26 و27 مع صفحة إضافية.') },
-    { name: l('Decision tables', 'جداول القرار'), use: l('Credits purchase: service state × role × package.', 'شراء الرصيد: حالة الخدمة × الدور × الباقة.') },
-    { name: l('State transitions', 'انتقال الحالات'), use: l('Batch: Draft → Submitted → Accepted / Rejected, delete and re-submit.', 'الدفعة: مسودة ← مُرسلة ← مقبولة / مرفوضة، والحذف وإعادة الإرسال.') },
-  ],
-};
-
-/** Values copied from the workbook's Risk Matrix sheet. Score = impact × likelihood. */
-export const riskMatrix = [
-  { risk: l('Unauthorized charge', 'خصم غير مستحق'), reqs: ['REQ-12'], impact: 5, likelihood: 3, mitigation: l('Recheck service eligibility before charging.', 'إعادة فحص أهلية الخدمة قبل الخصم.') },
-  { risk: l('Tenant exposure', 'انكشاف بيانات المستأجر'), reqs: ['REQ-01', 'REQ-15'], impact: 5, likelihood: 3, mitigation: l('Check role permissions and direct navigation.', 'فحص صلاحيات الأدوار والوصول المباشر بالرابط.') },
-  { risk: l('Wrong document owner', 'مالك مستند خاطئ'), reqs: ['REQ-05', 'REQ-06', 'REQ-14'], impact: 5, likelihood: 3, mitigation: l('Compare owner fields across split boundaries.', 'مقارنة حقول المالك عبر حدود التقسيم.') },
-  { risk: l('Stale partner data', 'بيانات شريك قديمة'), reqs: ['REQ-08', 'REQ-09', 'REQ-10', 'REQ-11'], impact: 4, likelihood: 4, mitigation: l('Compare local and partner references after sync.', 'مقارنة المراجع المحلية ومراجع الشريك بعد المزامنة.') },
-  { risk: l('Processing stalls', 'تعثر المعالجة'), reqs: ['REQ-03', 'REQ-04', 'REQ-07'], impact: 4, likelihood: 3, mitigation: l('Exercise retries, failed extraction and paging.', 'اختبار إعادة المحاولة وفشل الاستخراج والتنقل بين الصفحات.') },
-  { risk: l('Input or locale errors', 'أخطاء الإدخال أو اللغة'), reqs: ['REQ-02', 'REQ-13'], impact: 3, likelihood: 3, mitigation: l('Check field validation and both report directions.', 'فحص التحقق من الحقول واتجاهَي التقارير.') },
-];
-
-/** Values copied from the workbook's Decision Tables sheet. */
-export const decisionTable = [
-  { rule: 'D1', condition: l('Service disabled', 'الخدمة موقوفة'), input: l('Before checkout', 'قبل الدفع'), decision: l('Reject before charge', 'الرفض قبل الخصم'), tests: ['TC-021'] },
-  { rule: 'D2', condition: l('Service enabled', 'الخدمة مفعّلة'), input: l('Valid purchase', 'شراء صالح'), decision: l('Allow purchase', 'السماح بالشراء'), tests: ['TC-022'] },
-  { rule: 'D3', condition: l('Service disabled', 'الخدمة موقوفة'), input: l('At confirmation', 'عند التأكيد'), decision: l('Reject before charge', 'الرفض قبل الخصم'), tests: ['TC-046'] },
-  { rule: 'D4', condition: l('Operator', 'المشغّل'), input: l('Settings or billing', 'الإعدادات أو الفوترة'), decision: l('Deny both direct URLs', 'منع الرابطين المباشرين'), tests: ['TC-027', 'TC-052'] },
-  { rule: 'D5', condition: l('Tenant Admin', 'مدير المستأجر'), input: l('Own tenant', 'مستأجره'), decision: l('Allow both pages', 'السماح بالصفحتين'), tests: ['TC-051'] },
-  { rule: 'D6', condition: l('Platform Admin', 'مدير المنصة'), input: l('Tenant records', 'سجلات المستأجر'), decision: l('Deny record access', 'منع الوصول للسجلات'), tests: ['TC-028'] },
-  { rule: 'D7', condition: l('Temporary conflict', 'تعارض مؤقت'), input: l('Retry budget available', 'رصيد إعادة المحاولة متاح'), decision: l('Retry processing', 'إعادة المعالجة'), tests: ['TC-008', 'TC-034'] },
-  { rule: 'D8', condition: l('Temporary conflict', 'تعارض مؤقت'), input: l('Three retries exhausted', 'استُنفدت ثلاث محاولات'), decision: l('Mark Failed', 'التعليم كفاشل'), tests: ['TC-033'] },
-];
-
-/** Six illustrative bug reports from bug-reports/illustrative-bug-reports.md. */
-export const illustrativeReports = [
-  {
-    id: 'BUG-001',
-    title: l('Credits purchase takes payment while the service is disabled for the tenant', 'شراء الرصيد يخصم الدفعة بينما الخدمة موقوفة للجهة'),
-    severity: 'Critical', priority: 'Highest', requirement: 'REQ-12', cases: ['TC-021'],
-    expected: l('Purchase refused before the payment step. No payment recorded.', 'يُرفض الشراء قبل خطوة الدفع، ولا تُسجَّل أي دفعة.'),
-    actual: l('Payment succeeds and the credit balance is unchanged.', 'ينجح الدفع ولا يتغير الرصيد.'),
-    impact: l('Customers pay for a service they cannot use.', 'يدفع العملاء ثمن خدمة لا يمكنهم استخدامها.'),
-  },
-  {
-    id: 'BUG-002',
-    title: l('Supplementary page stays in the first batch after auto-split', 'الصفحة الإضافية تبقى في الدفعة الأولى بعد التقسيم'),
-    severity: 'Major', priority: 'High', requirement: 'REQ-06', cases: ['TC-013', 'TC-014'],
-    expected: l('The page is linked to its owner inside batch "- 2"; review lists show only the current batch.', 'ترتبط الصفحة بمالكها داخل الدفعة "- 2"، وتعرض قوائم المراجعة الدفعة الحالية فقط.'),
-    actual: l('Batch "- 1" shows the page as Needs review and offers records from "- 2".', 'تعرض الدفعة "- 1" الصفحة كبحاجة لمراجعة وتقترح سجلات من "- 2".'),
-    impact: l('Documents can be attached to records in the wrong batch.', 'قد تُرفق مستندات بسجلات في دفعة خاطئة.'),
-  },
-  {
-    id: 'BUG-003',
-    title: l('Records table fails to load after splitting from the last page', 'فشل تحميل جدول السجلات بعد التقسيم من الصفحة الأخيرة'),
-    severity: 'Minor', priority: 'Medium', requirement: 'REQ-07', cases: ['TC-015'],
-    expected: l('The table loads the last valid page.', 'يحمّل الجدول آخر صفحة صالحة.'),
-    actual: l('"Failed to load table data" until the user goes to page 1.', 'تظهر "Failed to load table data" حتى ينتقل المستخدم للصفحة 1.'),
-    impact: l('Users think the split lost their records.', 'يظن المستخدمون أن التقسيم أضاع سجلاتهم.'),
-  },
-  {
-    id: 'BUG-004',
-    title: l('Deleting a batch returns partner-deleted records to the list without a batch', 'حذف الدفعة يعيد سجلات محذوفة عند الشريك بدون دفعة'),
-    severity: 'Major', priority: 'High', requirement: 'REQ-09', cases: ['TC-018'],
-    expected: l('"Record not found" from the partner counts as already deleted.', 'رد "Record not found" من الشريك يُعد حذفًا مسبقًا.'),
-    actual: l('The record reappears with no batch and a "Delete failed" label.', 'يعود السجل دون دفعة مع وسم "Delete failed".'),
-    impact: l('Orphan records pile up.', 'تتراكم سجلات يتيمة.'),
-  },
-  {
-    id: 'BUG-005',
-    title: l('Re-submitting after deletion at the partner fails on the first attempt', 'أول محاولة لإعادة الإرسال تفشل بعد حذف الدفعة عند الشريك'),
-    severity: 'Major', priority: 'High', requirement: 'REQ-10', cases: ['TC-019'],
-    expected: l('The first attempt succeeds with a new partner reference.', 'تنجح المحاولة الأولى بمرجع شريك جديد.'),
-    actual: l('The first attempt fails and the old reference is still shown; the second succeeds.', 'تفشل المحاولة الأولى ويبقى المرجع القديم ظاهرًا، وتنجح الثانية.'),
-    impact: l('Users learn to submit twice.', 'يتعلم المستخدمون الإرسال مرتين.'),
-  },
-  {
-    id: 'BUG-006',
-    title: l('Middle-name particle "BIN" is moved into the last name', 'نقل "BIN" من الاسم الأوسط إلى اسم العائلة'),
-    severity: 'Major', priority: 'High', requirement: 'REQ-14', cases: ['TC-025'],
-    expected: l('First "AHMAD", Middle "BIN YUSOF", Last "RAHMAN".', 'الأول "AHMAD"، الأوسط "BIN YUSOF"، العائلة "RAHMAN".'),
-    actual: l('Middle is empty; Last is "BIN YUSOF RAHMAN".', 'الأوسط فارغ، والعائلة "BIN YUSOF RAHMAN".'),
-    impact: l('Records need manual correction before submission.', 'تحتاج السجلات لتصحيح يدوي قبل الإرسال.'),
-  },
-];
-
-/** Labels for raw data values (categories, priorities, modules) shown in Arabic. */
-export const valueLabels: Record<string, L> = {
-  'Happy Path': l('Happy Path', 'المسار السليم'),
-  Negative: l('Negative', 'سلبي'),
-  'Edge Case': l('Edge Case', 'حالة طرفية'),
-  Regression: l('Regression', 'انحداري'),
-  Localization: l('Localization', 'توطين'),
-  Permissions: l('Permissions', 'صلاحيات'),
-  Highest: l('Highest', 'الأعلى'),
-  High: l('High', 'عالية'),
-  Medium: l('Medium', 'متوسطة'),
-  Low: l('Low', 'منخفضة'),
-  Critical: l('Critical', 'حرجة'),
-  Major: l('Major', 'كبيرة'),
-  Minor: l('Minor', 'بسيطة'),
-  'Not Run': l('Not Run', 'لم يُنفَّذ'),
-  Covered: l('Covered', 'مغطّى'),
-  'User Management': l('User Management', 'إدارة المستخدمين'),
-  'Bulk Processing': l('Bulk Processing', 'المعالجة المجمّعة'),
-  'Batch Management': l('Batch Management', 'إدارة الدفعات'),
-  'Partner Integration': l('Partner Integration', 'التكامل مع الشريك'),
-  'Status Sync': l('Status Sync', 'مزامنة الحالة'),
-  'Billing & Credits': l('Billing & Credits', 'الفوترة والرصيد'),
-  'Data Extraction': l('Data Extraction', 'استخراج البيانات'),
-  'Access Control': l('Access Control', 'التحكم بالوصول'),
 };
 
 /* ------------------------------------------------------------------ */
@@ -1625,21 +1307,10 @@ export const home = {
   },
   lab: {
     title: l('QA Lab', 'مختبر الجودة'),
-    intro: l('Projects I build outside work, where every step of my process is open to inspect.', 'مشاريع أبنيها خارج العمل، تستطيع فيها فحص كل خطوة من طريقتي.'),
-    descriptor: l('Test design and requirements traceability for a fictional document platform.', 'تصميم اختبارات وتتبّع متطلبات لمنصة مستندات وهمية.'),
-    docutrail: l(
-      'A full test design for a product that doesn’t exist, so every decision is visible.',
-      'تصميم اختبارات كامل لمنتج غير موجود، حتى يظهر كل قرار.',
-    ),
-    designed: l('cases designed', 'حالة مصممة'),
-    traced: l('requirements traced', 'متطلبات مربوطة'),
-    executed: l('executed', 'منفذة'),
-    pick: l('Pick a risk from the risk matrix', 'اختر خطرًا من مصفوفة المخاطر'),
-    risk: l('risk', 'الخطر'),
-    notRun: l('not run', 'لم يُنفَّذ'),
+    intro: l('Practice projects I build outside work. The code is open on GitHub.', 'مشاريع تدريبية أبنيها خارج العمل، والكود متاح على GitHub.'),
     enter: l('Enter the QA Lab', 'ادخل مختبر الجودة'),
-    open: l('Open DocuTrail', 'افتح DocuTrail'),
-    projectsTitle: l('Also in the Lab', 'وفي المختبر أيضًا'),
+    code: l('View the code', 'اطّلع على الكود'),
+    projectsTitle: l('Practice projects', 'مشاريع تدريبية'),
   },
   contact: {
     title: l('Let’s talk', 'لنتحدث'),
