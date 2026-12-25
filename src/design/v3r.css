@@ -38,6 +38,7 @@ html.is-switching main { animation: lang-swap 260ms var(--ease); }
 .theme-btn + .lang-btn { margin-inline-start: calc(-1 * var(--space-2)); }
 @media (max-width: 1023px) {
   .site-header .theme-btn { margin-inline-start: auto; }
+  .theme-btn + .lang-btn { margin-inline-start: 0; }
   .menu-panel { margin-inline-start: 0; }
   .nav { gap: 0; }
   .nav::after { content: none; }
