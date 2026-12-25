@@ -185,7 +185,7 @@ test.describe('home sections', () => {
 });
 
 test.describe('header', () => {
-  test('desktop: name-only wordmark, four links, round language button, no CV', async ({ page }) => {
+  test('desktop: name-only wordmark, four links, round theme and language buttons, no CV', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/');
     const header = page.locator('.site-header');
@@ -253,21 +253,68 @@ test.describe('header', () => {
   });
 });
 
-test.describe('one theme', () => {
-  test('a dark system scheme still gets the light paper, and the old theme key is cleared', async ({ browser }) => {
+// V3-R-16: Navy & Teal, light by default, dark by choice.
+test.describe('theme', () => {
+  const LIGHT = 'rgb(248, 250, 252)'; // --color-background, #f8fafc
+  const DARK = 'rgb(11, 17, 32)'; // #0b1120
+  const bodyBg = (page: Page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+
+  test('a first visit is light, even when the system is dark', async ({ browser }) => {
     const ctx = await browser.newContext({ colorScheme: 'dark' });
     const page = await ctx.newPage();
-    await page.addInitScript(() => {
-      if (!sessionStorage.getItem('seeded')) {
-        localStorage.setItem('in-portfolio-theme', 'dark');
-        sessionStorage.setItem('seeded', '1');
-      }
-    });
     await page.goto('/');
-    const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(bg).toBe('rgb(19, 19, 18)'); // --color-bg, #131312 (one dark theme, V3-R-11)
-    await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.+/);
-    expect(await page.evaluate(() => localStorage.getItem('in-portfolio-theme'))).toBeNull();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    expect(await bodyBg(page)).toBe(LIGHT);
+    await ctx.close();
+  });
+
+  for (const lang of ['en', 'ar'] as const) {
+    test(`the switch works by keyboard, names its action and lasts across reloads and pages (${lang})`, async ({ page }) => {
+      const p = lang === 'ar' ? '/ar' : '';
+      const [toDark, toLight] = lang === 'ar' ? ['التبديل إلى الوضع الداكن', 'التبديل إلى الوضع الفاتح'] : ['Switch to dark mode', 'Switch to light mode'];
+      await page.goto(`${p}/`);
+      const btn = page.locator('.site-header').getByTestId('theme-switch');
+      await expect(btn).toHaveAttribute('aria-label', toDark);
+      await btn.focus();
+      await page.keyboard.press('Enter');
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+      await expect(btn).toHaveAttribute('aria-label', toLight);
+      await expect(btn).toBeFocused();
+      await expect.poll(() => bodyBg(page)).toBe(DARK);
+      await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#0b1120');
+      await page.reload();
+      expect(await bodyBg(page)).toBe(DARK);
+      for (const path of ['/work/', '/work/print-hang/', '/lab/', '/lab/ai-workflow/', '/contact/', '/no-such-page/']) {
+        await page.goto(p + path);
+        expect(await bodyBg(page), path).toBe(DARK);
+      }
+      await page.getByTestId('theme-switch').press('Space');
+      await expect.poll(() => bodyBg(page)).toBe(LIGHT);
+      await page.reload();
+      expect(await bodyBg(page)).toBe(LIGHT);
+    });
+  }
+
+  test('a saved dark theme is set before the first paint', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('in-portfolio-theme', 'dark'));
+    // Without the app bundle only the inline script and the stylesheet run, as in the first frame.
+    await page.route(/\/assets\/.*\.js$/, (r) => r.abort());
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    expect(await bodyBg(page)).toBe(DARK);
+  });
+
+  test('switching does not move the layout, and reduced motion skips the fade', async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready); // a late font also changes the height
+    const height = () => page.evaluate(() => document.documentElement.scrollHeight);
+    const before = await height();
+    await page.getByTestId('theme-switch').click();
+    expect(await page.evaluate(() => parseFloat(getComputedStyle(document.body).transitionDuration))).toBeLessThan(0.001);
+    await expect.poll(() => bodyBg(page)).toBe(DARK);
+    expect(await height()).toBe(before);
     await ctx.close();
   });
 });
@@ -438,7 +485,7 @@ test('320 px: no horizontal overflow on key pages in English and Arabic', async 
 });
 
 // Owner decision 20: no footer. Every former footer destination is still one step away.
-test.describe('refinement round 2 (dark theme, tools, status)', () => {
+test.describe('refinement round 2 (tools, status)', () => {
   test('home shows the tools grid, the available status and the closing name', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByTestId('hero-status')).toContainText('Available');
@@ -642,8 +689,8 @@ test('no broken internal links, and only approved external links', async ({ page
   }
 });
 
-// One theme (dark since V3-R-11): axe runs on every listed page.
-for (const [lang, path] of [
+// axe runs on every listed page in both themes.
+for (const theme of ['light', 'dark']) for (const [lang, path] of [
   ['en', '/'],
   ['ar', '/ar/'],
   ['en', '/contact/'],
@@ -657,7 +704,8 @@ for (const [lang, path] of [
   ['ar', '/ar/lab/'],
   ['ar', '/ar/lab/ai-workflow/'],
 ] as const) {
-  test(`accessibility: ${path}`, async ({ page }) => {
+  test(`accessibility: ${path} (${theme})`, async ({ page }) => {
+    await page.addInitScript((t) => localStorage.setItem('in-portfolio-theme', t), theme);
     await page.goto(path);
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     // Let entrance animations finish so axe measures the final colours.
@@ -701,8 +749,9 @@ test.describe('phase 09', () => {
   });
 
 
-  test('the favicon uses the site ink colour', async ({ request }) => {
+  test('the favicon uses the site navy and teal', async ({ request }) => {
     const svg = await (await request.get('/favicon.svg')).text();
-    expect(svg).toContain('#f2f2ef');
+    expect(svg).toContain('#0f172a');
+    expect(svg).toContain('#2dd4bf');
   });
 });

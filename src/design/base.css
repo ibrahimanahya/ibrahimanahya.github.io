@@ -12,8 +12,8 @@
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
 body {
   margin: 0;
-  background: var(--color-bg);
-  color: var(--color-text);
+  background: var(--color-background);
+  color: var(--color-heading);
   font-family: var(--font-sans);
   font-size: var(--step-0);
   line-height: var(--leading-body);
@@ -37,12 +37,12 @@ h2 { font-size: var(--step-3); }
 h3 { font-size: var(--step-2); }
 h4 { font-size: var(--step-1); }
 p { margin: 0 0 var(--space-4); max-width: var(--measure); text-wrap: pretty; }
-.lead { font-size: var(--step-1); color: var(--color-text); max-width: 58ch; }
-.muted { color: var(--color-text-muted); }
+.lead { font-size: var(--step-1); color: var(--color-heading); max-width: 58ch; }
+.muted { color: var(--color-text-secondary); }
 .meta {
   font-size: var(--step--1);
   font-weight: var(--weight-semibold);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   margin: 0 0 var(--space-3);
 }
 code, kbd, .id {
@@ -60,8 +60,8 @@ a {
   transition: color var(--dur-fast) var(--ease), text-decoration-thickness var(--dur-fast) var(--ease);
 }
 a:hover { color: var(--color-accent-hover); text-decoration-thickness: 2px; }
-a:active { color: var(--color-text); }
-.link-quiet { color: inherit; text-decoration-color: var(--color-border-strong); }
+a:active { color: var(--color-heading); }
+.link-quiet { color: inherit; text-decoration-color: var(--color-border-interactive); }
 .link-quiet:hover { color: var(--color-accent); text-decoration-color: currentColor; }
 /* .arrow: moved to components.css in Phase 04B. */
 
@@ -94,11 +94,11 @@ a:active { color: var(--color-text); }
   display: grid; grid-template-columns: 6rem minmax(0, 1fr) minmax(0, 14rem); gap: var(--grid-gap);
   padding-block: var(--space-5); border-bottom: var(--rule); position: relative;
 }
-.index-row .area { font-size: var(--step--1); color: var(--color-text-muted); padding-top: 0.45em; }
+.index-row .area { font-size: var(--step--1); color: var(--color-text-secondary); padding-top: 0.45em; }
 /* Arabic words never use the mono font or letter-spacing (both break letter joining). Mono is for Latin IDs only (.id). */
 [lang='ar'] .state-cap { font-family: var(--font-arabic); letter-spacing: 0; }
 .index-row h3 { font-size: var(--step-2); margin-bottom: var(--space-2); }
-.index-row h3 a { color: var(--color-text); text-decoration: none; }
+.index-row h3 a { color: var(--color-heading); text-decoration: none; }
 .index-row h3 a::after { content: ''; position: absolute; inset: 0; }   /* whole row clickable */
 .index-row:hover h3 a { color: var(--color-accent); }
 .index-row:focus-within { outline: 2px solid var(--color-focus); outline-offset: 4px; }
@@ -110,48 +110,48 @@ a:active { color: var(--color-text); }
 /* ---- Figures / stats (only real, sourced numbers) ---- */
 .figures > div { display: flex; flex-direction: column-reverse; gap: var(--space-1); }
 .figures { display: flex; flex-wrap: wrap; gap: var(--space-6); margin: 0; padding: 0; list-style: none; }
-.figures dt, .figures .fig-label { font-size: var(--step--1); color: var(--color-text-muted); }
+.figures dt, .figures .fig-label { font-size: var(--step--1); color: var(--color-text-secondary); }
 .figures dd, .figures .fig-value { margin: 0; font-family: var(--font-display); font-size: var(--step-3); font-weight: var(--weight-semibold); line-height: 1; font-variant-numeric: tabular-nums; }
 
 /* ---- Notes (honesty / context) ---- */
 .note { border-inline-start: 3px solid var(--color-accent); padding: var(--space-2) var(--space-4); background: transparent; max-width: var(--measure); }
-.note-fictional { border-inline-start-color: var(--label-fictional-fg); }
+.note-fictional { border-inline-start-color: var(--color-warning); }
 
 /* ---- Tables ---- */
 .table-wrap { overflow-x: auto; border-block: var(--rule-strong); }
 .table-wrap:focus-visible { outline-offset: 2px; }
 table { border-collapse: collapse; width: 100%; font-size: var(--step--1); font-variant-numeric: tabular-nums; }
 th, td { text-align: start; padding: var(--space-3) var(--space-4); border-bottom: var(--rule); vertical-align: top; }
-thead th { font-weight: var(--weight-semibold); color: var(--color-text-muted); background: var(--color-bg); position: sticky; top: 0; }
-tbody tr:hover { background: var(--color-sunken); }
+thead th { font-weight: var(--weight-semibold); color: var(--color-text-secondary); background: var(--color-background); position: sticky; top: 0; }
+tbody tr:hover { background: var(--color-surface-secondary); }
 td.num, th.num { text-align: end; }
 
 /* ---- Form controls ---- */
 .field { display: grid; gap: var(--space-1); }
 .field label { font-size: var(--step--1); font-weight: var(--weight-semibold); }
 .input, .select {
-  font: inherit; font-size: var(--step-0); color: var(--color-text);
+  font: inherit; font-size: var(--step-0); color: var(--color-heading);
   min-height: var(--target-min); padding: var(--space-2) var(--space-3);
-  background: var(--color-surface); border: 1px solid var(--color-border-strong); border-radius: var(--radius-2);
+  background: var(--color-surface); border: 1px solid var(--color-border-interactive); border-radius: var(--radius-2);
   transition: border-color var(--dur-fast) var(--ease);
 }
-.input:hover, .select:hover { border-color: var(--color-text); }
+.input:hover, .select:hover { border-color: var(--color-heading); }
 .input:focus-visible, .select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; border-color: var(--color-focus); }
-.input:disabled, .select:disabled { background: var(--color-sunken); color: var(--color-text-muted); border-color: var(--color-border); cursor: not-allowed; }
-.input[aria-invalid='true'] { border-color: var(--color-danger); }
-.field-error { color: var(--color-danger); font-size: var(--step--1); }
-.field-hint { color: var(--color-text-muted); font-size: var(--step--1); }
+.input:disabled, .select:disabled { background: var(--color-surface-secondary); color: var(--color-text-secondary); border-color: var(--color-border); cursor: not-allowed; }
+.input[aria-invalid='true'] { border-color: var(--color-error); }
+.field-error { color: var(--color-error); font-size: var(--step--1); }
+.field-hint { color: var(--color-text-secondary); font-size: var(--step--1); }
 .filters { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: end; }
-.results { font-size: var(--step--1); color: var(--color-text-muted); }
+.results { font-size: var(--step--1); color: var(--color-text-secondary); }
 
 /* ---- Empty state ---- */
-.empty { border: 1px dashed var(--color-border-strong); padding: var(--space-6); text-align: center; border-radius: var(--radius-2); }
+.empty { border: 1px dashed var(--color-border-interactive); padding: var(--space-6); text-align: center; border-radius: var(--radius-2); }
 .empty p { margin-inline: auto; }
 
 /* ---- Timeline ---- */
 .timeline { list-style: none; margin: 0; padding: 0; border-inline-start: var(--rule-strong); }
 .timeline li { padding-inline-start: var(--space-5); padding-bottom: var(--space-6); position: relative; }
-.timeline li::before { content: ''; position: absolute; inset-inline-start: -5px; top: 0.6em; width: 9px; height: 9px; background: var(--color-bg); border: 2px solid var(--color-text); }
+.timeline li::before { content: ''; position: absolute; inset-inline-start: -5px; top: 0.6em; width: 9px; height: 9px; background: var(--color-background); border: 2px solid var(--color-heading); }
 .timeline li.current::before { background: var(--color-accent); border-color: var(--color-accent); }
 
 /* ---- Portrait (generic; the hero version lives in chrome.css) ---- */
@@ -161,7 +161,7 @@ td.num, th.num { text-align: end; }
 
 /* ---- Utilities ---- */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.skip-link { position: absolute; inset-inline-start: var(--space-4); top: -100px; background: var(--color-text); color: var(--color-bg); padding: var(--space-2) var(--space-4); z-index: 10; }
+.skip-link { position: absolute; inset-inline-start: var(--space-4); top: -100px; background: var(--color-heading); color: var(--color-background); padding: var(--space-2) var(--space-4); z-index: 10; }
 .skip-link:focus { top: var(--space-2); }
 
 @media print {

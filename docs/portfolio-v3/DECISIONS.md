@@ -34,6 +34,7 @@ Earlier decisions D-001…D-068 are in `docs/redesign/DECISIONS.md` and are not 
 | V3-R-13 | 2026-12-24 | The fictional DocuTrail project is removed: its pages, data, workbook download and home/Lab blocks. The QA Lab now shows the four public practice projects. Old DocuTrail URLs redirect to /lab/. | Ibrahim: «بدي نشيل المشروع الوهمي». | Keep it labelled as fictional. | Ibrahim |
 | V3-R-14 | 2026-12-24 | Portrait removed from the hero; the headline takes the full width. | Ibrahim: «وبدي نشيل صورتي». | | Ibrahim |
 | V3-R-15 | 2026-12-24 | The site offers Ibrahim's new CV with a clickable portfolio link. The employer is named; the government platform and product wording are generic. The old CV generator script is removed. | Ibrahim: «بس الشركة تاعتي خليها بالcv». | Hide the employer too. | Ibrahim |
+| V3-R-16 | 2026-12-25 | Navy & Teal colour system with light (default) and dark (by choice, saved). Supersedes V3-R-11 and the "no theme switch" part of V3-D-011. QA statuses are separate from the brand accent. Rules and measured contrast: `docs/COLOR_SYSTEM.md`. | Ibrahim's colour brief. | Follow the system setting on a first visit. | Ibrahim |
 
 ## Superseded by Portfolio 3.0 (pending the phase that replaces them)
 

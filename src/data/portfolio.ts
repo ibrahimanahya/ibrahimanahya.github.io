@@ -281,6 +281,11 @@ export const ui = {
     next: l('Next state', 'الحالة التالية'),
     restart: l('Start again', 'من البداية'),
   },
+  /** Theme button: the name says what a press does. */
+  theme: {
+    toDark: l('Switch to dark mode', 'التبديل إلى الوضع الداكن'),
+    toLight: l('Switch to light mode', 'التبديل إلى الوضع الفاتح'),
+  },
   notFound: {
     title: l('Page not found', 'الصفحة غير موجودة'),
     body: l('This link does not match any page.', 'هذا الرابط لا يطابق أي صفحة.'),

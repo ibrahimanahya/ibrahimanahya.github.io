@@ -1,5 +1,6 @@
 import { Link } from '../lib/router';
 import { useLang } from '../lib/i18n';
+import { Code } from '../components/Code';
 import { aiWorkflow, futureProjects, home, pages, sections, visibility } from '../data/portfolio';
 
 /** The three AI workflow steps that show the rule best: data, evidence, approval. */
@@ -47,7 +48,7 @@ export function LabPage() {
                         <code dir="ltr">{p.excerpt.file}</code>
                       </figcaption>
                       <pre dir="ltr" tabIndex={0} aria-label={`${p.excerpt.lang}: ${p.excerpt.file}`}>
-                        <code>{p.excerpt.code}</code>
+                        <Code source={p.excerpt.code} />
                       </pre>
                       <p className="lab-code-note">{t(p.excerpt.note)}</p>
                     </figure>

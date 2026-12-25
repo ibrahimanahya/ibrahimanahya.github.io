@@ -11,8 +11,8 @@
     <link rel="alternate" hreflang="x-default" href="https://ibrahimanahya.github.io/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#131312" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f8fafc" />
+    <meta name="color-scheme" content="light dark" />
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Ibrahim Nahya" />
     <meta property="og:title" content="Ibrahim Nahya · Software QA Engineer" />
@@ -37,8 +37,15 @@
       }
     </script>
     <script>
-      // Runs before paint: language direction and saved language. One light theme since Portfolio 3.0 (V3-D-011).
+      // Runs before paint, so neither the theme nor the direction flashes. Light is the default for
+      // every first visit; the system setting is not followed. Keep in step with src/lib/theme.ts.
       (function () {
+        var theme = 'light';
+        try {
+          if (localStorage.getItem('in-portfolio-theme') === 'dark') theme = 'dark';
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', theme);
+        if (theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#0b1120';
         try {
           var p = location.pathname;
           var ar = p === '/ar' || p.indexOf('/ar/') === 0;
@@ -48,7 +55,6 @@
           }
           document.documentElement.lang = ar ? 'ar' : 'en';
           document.documentElement.dir = ar ? 'rtl' : 'ltr';
-          localStorage.removeItem('in-portfolio-theme');
         } catch (e) {}
       })();
     </script>

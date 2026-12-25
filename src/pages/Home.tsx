@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useRouter } from '../lib/router';
 import { useLang } from '../lib/i18n';
 import { CaseDiagram } from '../components/CaseDiagram';
+import { Code } from '../components/Code';
 import {
   aiWorkflow,
   assets,
@@ -243,7 +244,7 @@ function AiAutomation() {
                   <code dir="ltr">{proj.excerpt.file}</code>
                 </figcaption>
                 <pre dir="ltr" tabIndex={0} aria-label={`${proj.excerpt.lang}: ${proj.excerpt.file}`}>
-                  <code>{proj.excerpt.code}</code>
+                  <Code source={proj.excerpt.code} />
                 </pre>
                 <p className="lab-code-note">{t(proj.excerpt.note)}</p>
                 <a href={proj.href!} target="_blank" rel="noopener noreferrer" className="arrow">
@@ -300,15 +301,15 @@ export function PaymentSimulator() {
         </div>
       </div>
       <div className="sim-cols" aria-live="polite">
-        <div className="sim-col">
+        <div className="sim-col sim-col-expected">
           <p className="sim-col-head">{t(m.expected)}</p>
           <dl>
-            {row(t(m.payment), t(m.accepted), 'ok')}
-            {row(t(m.credits), t(m.added), 'ok')}
-            {row(t(m.service), off ? t(m.staysOff) : t(m.usable))}
+            {row(t(m.payment), t(m.accepted), 'want')}
+            {row(t(m.credits), t(m.added), 'want')}
+            {row(t(m.service), off ? t(m.staysOff) : t(m.usable), 'want')}
           </dl>
         </div>
-        <div className="sim-col" key={off ? 'off' : 'on'}>
+        <div className="sim-col sim-col-observed" key={off ? 'off' : 'on'}>
           <p className="sim-col-head">{t(m.observed)}</p>
           {off ? (
             <dl>

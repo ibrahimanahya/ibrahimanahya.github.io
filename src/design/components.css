@@ -15,16 +15,16 @@
   display: inline-flex; align-items: center; gap: 0.45em;
   font-size: var(--step--1); font-weight: var(--weight-semibold); line-height: 1.3;
   padding: 0.2em 0.5em; border-radius: var(--radius-1);
-  color: var(--color-text);
+  color: var(--color-heading);
 }
 .label::before { content: ''; width: 0.55em; height: 0.55em; background: currentColor; flex: none; }
-.label-anon { color: var(--label-anon-fg); padding-inline: 0; }
-.label-fictional { color: var(--label-fictional-fg); background: var(--label-fictional-bg); }
-.label-notrun { color: var(--label-notrun-fg); background: var(--label-notrun-bg); }
+.label-anon { color: var(--color-accent); padding-inline: 0; }
+.label-fictional { color: var(--color-warning); background: var(--color-warning-soft); }
+.label-notrun { color: var(--color-text-secondary); background: var(--color-muted-soft); }
 .label-notrun::before { background: transparent; border: 1.5px solid currentColor; }
-.label-illustrative { color: var(--label-illustrative-fg); padding-inline: 0; }
-.label-practice { color: var(--color-text-muted); padding-inline: 0; }
-.label-proposed { color: var(--color-warning); padding-inline: 0; }
+.label-illustrative { color: var(--color-info); padding-inline: 0; }
+.label-practice { color: var(--color-text-secondary); padding-inline: 0; }
+.label-proposed { color: var(--color-retest); padding-inline: 0; }
 .label-proposed::before { background: transparent; border: 1.5px dashed currentColor; }
 
 

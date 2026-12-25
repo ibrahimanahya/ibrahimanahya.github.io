@@ -1,5 +1,5 @@
 /* Preview page scaffolding only (not part of the design system). */
-.pv-bar{position:sticky;top:0;z-index:5;background:var(--color-sunken);border-bottom:var(--rule);font-size:var(--step--1)}
+.pv-bar{position:sticky;top:0;z-index:5;background:var(--color-surface-secondary);border-bottom:var(--rule);font-size:var(--step--1)}
 .pv-bar .container{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center;min-height:3rem}
 .pv-bar strong{font-family:var(--font-mono)}
 .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:var(--space-4);list-style:none;padding:0;margin:0}
@@ -8,11 +8,11 @@
 .specimen{display:grid;gap:var(--space-4)}
 .specimen .row{display:grid;grid-template-columns:8rem 1fr;gap:var(--space-4);align-items:baseline;border-bottom:var(--rule);padding-bottom:var(--space-3)}
 .states{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center}
-.btn-primary.is-hover{background:var(--color-accent-hover);color:var(--color-on-accent)}
-.btn-secondary.is-hover{border-color:var(--color-text);background:var(--color-sunken)}
+.btn-primary.is-hover{background:var(--color-accent-hover);color:var(--color-button-text)}
+.btn-secondary.is-hover{border-color:var(--color-heading);background:var(--color-surface-secondary)}
 .is-focus{outline:2px solid var(--color-focus);outline-offset:3px}
 .btn-primary.is-active{background:var(--color-accent)}
-.state-cap{display:block;font-family:var(--font-mono);font-size:11px;color:var(--color-text-muted);margin-top:4px;text-align:center}
+.state-cap{display:block;font-family:var(--font-mono);font-size:11px;color:var(--color-text-secondary);margin-top:4px;text-align:center}
 .hero-demo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-7);align-items:start}
 @media (max-width:899px){.hero-demo{grid-template-columns:1fr}.hero-demo .portrait{order:-1}}
 .mock-mobile{width:390px;max-width:100%;border:var(--rule-strong)}
