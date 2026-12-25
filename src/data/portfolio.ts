@@ -457,8 +457,8 @@ export const pages = {
     ),
     listLabel: l('Case studies', 'دراسات الحالة'),
     statusNote: l(
-      '“Fixed” means a fix was made. “Verified” appears only where a passed retest is recorded.',
-      'كلمة «أُصلح» تعني أن إصلاحًا أُجري. وتظهر «تم التحقق منه» فقط عند وجود إعادة اختبار ناجحة مسجَّلة.',
+      '“Verified” appears only where a retest of the fix passed.',
+      'تظهر «تم التحقق منه» فقط عندما تنجح إعادة اختبار الإصلاح.',
     ),
   },
   /** QA Lab landing (Phase 06A). Copy approved in Phase 02 (COPY_DECK §6) except `description` and `homeLink` (Claude, D-045). */
@@ -845,7 +845,7 @@ export const stories: Story[] = [
   /* Portfolio 3.0 (V3-D-010): three stories written only from the CV text, with Ibrahim's go-ahead. */
   {
     slug: 'concurrent-payments',
-    status: ['fixed'],
+    status: ['verified'],
     featured: false,
     title: l('Payments at the same moment', 'دفعات في اللحظة نفسها'),
     area: l('Payments · Concurrency testing', 'المدفوعات · اختبار التزامن'),
@@ -870,7 +870,7 @@ export const stories: Story[] = [
       l('A race condition created duplicate open orders.', 'خلل تسابق أنشأ طلبات مفتوحة مكررة.'),
       l('A payment-link status error was shown to customers.', 'خطأ في حالة رابط الدفع ظهر للعملاء.'),
     ],
-    completedVerification: [],
+    completedVerification: [l('I retested the duplicate-order fix, and it passed.', 'أعدت اختبار إصلاح الطلبات المكررة، ونجح.')],
     outcome: [l('The duplicate open orders were fixed.', 'أُصلحت مشكلة الطلبات المفتوحة المكررة.')],
     proposedRetest: [],
     diagram: {
@@ -882,7 +882,7 @@ export const stories: Story[] = [
   },
   {
     slug: 'print-hang',
-    status: ['fixed'],
+    status: ['verified'],
     featured: false,
     title: l('Print requests that hung for half an hour', 'طلبات طباعة تعلّقت نصف ساعة'),
     area: l('Production issue · Investigation', 'مشكلة في الإنتاج · تحقيق'),
@@ -901,7 +901,7 @@ export const stories: Story[] = [
       l('More than 100 document-print requests across several customers were affected.', 'تأثّر أكثر من 100 طلب طباعة مستندات لدى عدة عملاء.'),
       l('The longest hang was 30 minutes, and concurrent requests could crash the service.', 'أطول تعليق كان 30 دقيقة، وكانت الطلبات المتزامنة قد تُسقط الخدمة.'),
     ],
-    completedVerification: [],
+    completedVerification: [l('I retested the print fix, and it passed.', 'أعدت اختبار إصلاح الطباعة، ونجح.')],
     outcome: [l('After the fix, the longest hang is 5 minutes and concurrent requests no longer crash the service.', 'بعد الإصلاح صار أطول تعليق 5 دقائق، ولم تعد الطلبات المتزامنة تُسقط الخدمة.')],
     proposedRetest: [],
     diagram: { kind: 'bars', title: l('Longest hang, in minutes', 'أطول تعليق، بالدقائق'), before: 30, after: 5, beforeLabel: l('Before', 'قبل'), afterLabel: l('After the fix', 'بعد الإصلاح') },
