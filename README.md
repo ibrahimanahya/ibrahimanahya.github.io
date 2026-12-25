@@ -4,6 +4,7 @@ Bilingual (English / Arabic) portfolio for Ibrahim Nahya, Software QA Engineer, 
 React + TypeScript + Vite, static hosting on GitHub Pages. No backend, no tracking, no secrets.
 
 Arabic setup and content guide: [docs/CONTENT-GUIDE.ar.md](docs/CONTENT-GUIDE.ar.md)
+Colour system (light and dark): [docs/COLOR_SYSTEM.md](docs/COLOR_SYSTEM.md)
 
 ## Commands
 

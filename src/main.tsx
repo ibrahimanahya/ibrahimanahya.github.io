@@ -21,6 +21,7 @@ import './design/pages.css';
 import './design/v3.css';
 import './design/v3r.css';
 import './design/v3d.css';
+import './design/v3e.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

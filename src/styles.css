@@ -5,19 +5,18 @@
    The header and home hero now live in src/design/chrome.css.
 ------------------------------------------------------------------- */
 :root {
-  --bg: var(--color-bg);
+  --bg: var(--color-background);
   --surface: var(--color-surface);
-  --surface-2: var(--color-sunken);
+  --surface-2: var(--color-surface-secondary);
   --border: var(--color-border);
   --ink: var(--color-text);
-  --muted: var(--color-text-muted);
+  --muted: var(--color-text-secondary);
   --blue: var(--color-accent);
-  --blue-ink: var(--color-on-accent);
+  --blue-ink: var(--color-button-text);
   --blue-soft: var(--color-accent-soft);
-  --red: var(--color-danger);
-  --red-soft: var(--color-danger-soft);
-  --amber-soft: var(--label-fictional-bg);
-  --focus: var(--color-focus);
+  --red: var(--color-error);
+  --red-soft: var(--color-error-soft);
+  --amber-soft: var(--color-warning-soft);
   --radius: var(--radius-3);
   --shadow: none;
   --font: var(--font-sans);
@@ -51,6 +50,21 @@ strong,
 th {
   font-weight: var(--weight-semibold);
 }
+::selection {
+  background: var(--color-accent);
+  color: var(--color-button-text);
+}
+/* Light/dark change: every colour moves together for 200 ms. The class is only there during the
+   change (src/lib/theme.ts), so hover and focus keep their own timing. Off with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition: background-color var(--dur-theme) ease, border-color var(--dur-theme) ease, color var(--dur-theme) ease,
+      box-shadow var(--dur-theme) ease, text-decoration-color var(--dur-theme) ease !important;
+  }
+}
 img {
   max-width: 100%;
   height: auto;
@@ -67,6 +81,7 @@ h4 {
   margin: 0 0 0.5em;
   font-weight: var(--weight-semibold);
   text-wrap: balance;
+  color: var(--color-heading);
 }
 h1 {
   font-size: clamp(2rem, 5vw, 3rem);
@@ -86,7 +101,7 @@ p {
 }
 
 :focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 2px solid var(--color-focus);
   outline-offset: 3px;
   border-radius: var(--radius-1);
 }

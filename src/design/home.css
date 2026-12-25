@@ -10,13 +10,13 @@
   font-size: var(--step-3); line-height: var(--leading-heading); letter-spacing: var(--tracking-tight);
   font-weight: var(--weight-semibold); margin: 0 0 var(--space-3);
 }
-.sw-intro { font-size: var(--step-0); color: var(--color-text-muted); margin: 0 0 var(--space-3); max-width: 58ch; }
+.sw-intro { font-size: var(--step-0); color: var(--color-text-secondary); margin: 0 0 var(--space-3); max-width: 58ch; }
 .sw-label { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-4); }
-.sw-note { font-size: var(--step--1); color: var(--color-text-muted); }
+.sw-note { font-size: var(--step--1); color: var(--color-text-secondary); }
 
 .sw-list { list-style: none; margin: 0; padding: 0; display: grid; row-gap: var(--space-5); }
 .sw-case article { border-top: var(--rule-strong); padding-top: var(--space-5); }
-.sw-area { font-size: var(--step--1); font-weight: var(--weight-semibold); color: var(--color-text-muted); margin: 0 0 var(--space-2); }
+.sw-area { font-size: var(--step--1); font-weight: var(--weight-semibold); color: var(--color-text-secondary); margin: 0 0 var(--space-2); }
 .sw-case h3 {
   font-size: var(--step-2); line-height: var(--leading-heading); letter-spacing: var(--tracking-tight);
   font-weight: var(--weight-semibold); margin: 0 0 var(--space-3);
@@ -68,7 +68,7 @@
 .wd {
   margin: 0 0 var(--space-3);
   padding: var(--space-3);
-  background: var(--color-sunken);
+  background: var(--color-surface-secondary);
   border-radius: var(--radius-2);
   font-size: 0.9375rem;
   line-height: 1.5;
@@ -82,15 +82,15 @@
   padding: var(--space-2) var(--space-3); padding-inline-start: 0;
   border-bottom: var(--rule); background: none;
 }
-.wd-table thead th { font-size: var(--step--1); font-weight: var(--weight-semibold); color: var(--color-text-muted); border-bottom: 1px solid var(--color-border-strong); }
+.wd-table thead th { font-size: var(--step--1); font-weight: var(--weight-semibold); color: var(--color-text-secondary); border-bottom: 1px solid var(--color-border-interactive); }
 .wd-table tbody th { font-weight: var(--weight-semibold); white-space: nowrap; }
 .wd-table tbody tr:last-child > * { border-bottom: 0; }
 /* Row where the defect showed up: dashed marker plus words */
 .wd-defect {
   display: flex; align-items: baseline; gap: var(--space-2); margin-top: var(--space-1);
-  font-size: var(--step--1); font-weight: var(--weight-semibold); color: var(--color-danger);
+  font-size: var(--step--1); font-weight: var(--weight-semibold); color: var(--color-error);
 }
-.wd-defect::before { content: ''; flex: none; width: 0.8em; height: 0.8em; border: 2px dashed var(--color-danger); align-self: center; }
+.wd-defect::before { content: '\2715'; content: '\2715' / ''; flex: none; }
 
 /* Boundary scale: a line with four marks; the limit itself is filled */
 .wd-scale {
@@ -98,30 +98,30 @@
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   position: relative;
 }
-.wd-scale::before { content: ''; position: absolute; inset-inline: 0; top: 6px; border-top: 2px solid var(--color-border-strong); }
+.wd-scale::before { content: ''; position: absolute; inset-inline: 0; top: 6px; border-top: 2px solid var(--color-border-interactive); }
 .wd-scale li { position: relative; padding-top: var(--space-5); padding-inline-end: var(--space-2); font-size: var(--step--1); line-height: 1.35; }
 .wd-scale li::before {
   content: ''; position: absolute; top: 0; inset-inline-start: 0;
-  width: 14px; height: 14px; background: var(--color-sunken); border: 2px solid var(--color-text);
+  width: 14px; height: 14px; background: var(--color-surface-secondary); border: 2px solid var(--color-heading);
 }
 .wd-scale li.is-limit { font-weight: var(--weight-semibold); }
-.wd-scale li.is-limit::before { background: var(--color-text); }
+.wd-scale li.is-limit::before { background: var(--color-accent); border-color: var(--color-accent); }
 
 /* State chain: the state where the failure happened is dashed, and the note below says what failed */
 .wd-states { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) 0; }
 .wd-states li { display: inline-flex; align-items: center; }
-.wd-states li + li::before { content: '\2192'; content: '\2192' / ''; margin-inline: var(--space-2); color: var(--color-text-muted); }
+.wd-states li + li::before { content: '\2192'; content: '\2192' / ''; margin-inline: var(--space-2); color: var(--color-text-secondary); }
 [dir='rtl'] .wd-states li + li::before { content: '\2190'; content: '\2190' / ''; }
 .wd-state {
   padding: 2px var(--space-2); font-size: var(--step--1);
-  border: 1px solid var(--color-border-strong); border-radius: var(--radius-1);
+  border: 1px solid var(--color-border-interactive); border-radius: var(--radius-1);
   background: var(--color-surface);
 }
-.wd-states li.is-failed .wd-state { border: 2px dashed var(--color-danger); color: var(--color-danger); font-weight: var(--weight-semibold); }
+.wd-states li.is-failed .wd-state { border: 2px dashed var(--color-error); color: var(--color-error); font-weight: var(--weight-semibold); }
 .wd-fail { margin: var(--space-3) 0 0; display: flex; gap: var(--space-2); }
 .wd-fail::before {
   content: ''; flex: none; width: 0.8em; height: 0.8em; margin-top: 0.35em;
-  border: 2px dashed var(--color-danger);
+  border: 2px dashed var(--color-error);
 }
 
 /* ==================================================================
@@ -135,7 +135,7 @@
 }
 .hp h3 { font-size: var(--step-1); line-height: var(--leading-heading); font-weight: var(--weight-semibold); margin: 0 0 var(--space-2); }
 .hp-head { margin-bottom: var(--space-5); }
-.hp-intro { color: var(--color-text-muted); margin: 0; max-width: 58ch; }
+.hp-intro { color: var(--color-text-secondary); margin: 0; max-width: 58ch; }
 .hp-link { display: inline-flex; align-items: center; min-height: var(--target-min); font-weight: var(--weight-semibold); }
 
 /* QA Lab preview */
@@ -145,7 +145,7 @@
 .hp-labels { margin-bottom: var(--space-2) !important; }
 .hp-counts { font-variant-numeric: tabular-nums; }
 .hp-counts strong { font-size: var(--step-1); font-weight: var(--weight-semibold); }
-.hp-note { font-size: var(--step--1); color: var(--color-text-muted); }
+.hp-note { font-size: var(--step--1); color: var(--color-text-secondary); }
 .hp-practice { border-top: var(--rule-strong); padding-top: var(--space-5); }
 .hp-practice .hp-labels { margin: 0 0 var(--space-2); }
 .hp-projects { list-style: none; margin: 0; padding: 0; }
@@ -154,7 +154,7 @@
 .hp-projects p { margin: 0; }
 .hp-project-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); font-weight: var(--weight-semibold); }
 .hp-project-summary { font-size: var(--step--1); margin-top: var(--space-1) !important; max-width: 62ch; }
-.hp-tools { font-size: var(--step--1); color: var(--color-text-muted); margin-top: var(--space-1) !important; text-align: start; }
+.hp-tools { font-size: var(--step--1); color: var(--color-text-secondary); margin-top: var(--space-1) !important; text-align: start; }
 /* Phones: project titles and tools only; each summary is on /lab/ (B-25, D-051). */
 @media (max-width: 599px) {
   .hp-project-summary { display: none; }
@@ -168,13 +168,13 @@
 .hp-body { margin: 0 0 var(--space-3); max-width: 60ch; }
 .hp-facts { margin: 0; border-top: var(--rule-strong); }
 .hp-facts > div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--space-3); padding-block: var(--space-3); border-bottom: var(--rule); }
-.hp-facts dt { color: var(--color-text-muted); font-size: var(--step--1); padding-top: 0.15em; }
+.hp-facts dt { color: var(--color-text-secondary); font-size: var(--step--1); padding-top: 0.15em; }
 .hp-facts dd { margin: 0; font-weight: var(--weight-semibold); }
 
 /* Contact block */
 .hp-contact { border-bottom: 0; }
 .hp-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
-.hp-direct { margin: var(--space-4) 0 0; color: var(--color-text-muted); }
+.hp-direct { margin: var(--space-4) 0 0; color: var(--color-text-secondary); }
 .hp-direct a { font-weight: var(--weight-semibold); }
 .hp-freelance { margin: var(--space-4) 0 0; }
 /* A sentence-long link: inline, so the arrow follows the last word when it wraps (inline links are exempt from WCAG 2.5.8). */

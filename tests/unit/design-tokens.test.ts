@@ -1,10 +1,10 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 /**
  * Design tokens (Phase 03, src/design/tokens.css) and how the app loads them (Phase 04A).
- * - Portfolio 3.0 (V3-D-011): one theme (dark since V3-R-11); no theme switch.
+ * - V3-R-16: Navy & Teal, light by default, dark by choice (data-theme on <html>).
  * - Every text colour must reach WCAG AA 4.5:1 on every background; control borders and focus 3:1.
  */
 const css = readFileSync(join(__dirname, '../../src/design/tokens.css'), 'utf8');
@@ -27,15 +27,16 @@ function block(selectorStart: string): Record<string, string> {
 }
 
 const light = block(':root {');
+const dark = { ...light, ...block(":root[data-theme='dark'] {") };
 
 function hex(v: string, theme: Record<string, string>): string {
   const ref = v.match(/^var\((--[\w-]+)\)$/);
-  if (ref) return hex(theme[ref[1]] ?? light[ref[1]], theme);
+  if (ref) return hex(theme[ref[1]], theme);
   expect(v).toMatch(/^#[0-9a-f]{6}$/i);
   return v;
 }
 function lum(h: string) {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 function ratio(a: string, b: string) {
@@ -43,56 +44,64 @@ function ratio(a: string, b: string) {
   return (x + 0.05) / (y + 0.05);
 }
 
-const texts = ['--color-text', '--color-text-muted', '--color-accent', '--color-accent-hover', '--color-success', '--color-warning', '--color-danger', '--color-info', '--label-fictional-fg'];
-const backgrounds = ['--color-bg', '--color-surface', '--color-sunken'];
+/** Every pair the stylesheets use: [foregrounds, backgrounds, minimum ratio]. Listed in docs/COLOR_SYSTEM.md. */
+const PAGE = ['background', 'surface', 'surface-secondary', 'band'].map((n) => `--color-${n}`);
+const STATUSES = ['passed', 'failed', 'blocked', 'in-progress', 'not-run', 'retest'];
+const PAIRS: [string[], string[], number][] = [
+  // Text
+  [['--color-heading', '--color-text', '--color-text-secondary', '--color-accent', '--color-accent-hover'], PAGE, 4.5],
+  [['--color-heading', '--color-text', '--color-accent'], ['--color-accent-soft'], 4.5],
+  [['--color-button-text'], ['--color-accent', '--color-accent-hover', '--status-failed'], 4.5],
+  // Statuses as text: on cards, on the page, and on their own tint
+  [STATUSES.map((s) => `--status-${s}`), ['--color-background', '--color-surface'], 4.5],
+  [STATUSES.filter((s) => s !== 'not-run').map((s) => `--status-${s}`), PAGE, 4.5],
+  ...STATUSES.map((s): [string[], string[], number] => [['--color-heading', '--color-text', `--status-${s}`], [`--status-${s}-soft`], 4.5]),
+  // Navy panel and code
+  [['--color-panel-heading', '--color-panel-text', '--color-panel-accent'], ['--color-panel', '--color-panel-raised'], 4.5],
+  [['text', 'keyword', 'string', 'function', 'number', 'punctuation'].map((n) => `--color-code-${n}`), ['--color-code-background'], 4.5],
+  // Control outlines, focus rings, dots
+  [['--color-border-interactive', '--color-focus', '--color-available'], PAGE, 3],
+  [['--color-signature'], ['--color-background'], 3], // large decorative text
+];
 
 describe('design tokens', () => {
-  it('has one theme: no theme attribute, no colour-scheme media query', () => {
+  it('light is the default; dark needs data-theme and never follows the system by itself', () => {
     expect(css).not.toMatch(/prefers-color-scheme/);
-    expect(css).not.toMatch(/data-theme/);
-    expect(existsSync(join(__dirname, '../../src/lib/theme.ts'))).toBe(false);
+    expect(light['--color-background']).toBe('#f8fafc');
+    expect(dark['--color-background']).toBe('#0b1120');
   });
 
-  for (const name of ['light'] as const) {
-    const theme: Record<string, string> = { ...light };
-    it(`${name}: text colours reach 4.5:1 on every background`, () => {
-      for (const fg of texts) for (const bg of backgrounds) {
+  it('dark overrides only colours that exist in light', () => {
+    for (const name of Object.keys(block(":root[data-theme='dark'] {"))) expect(Object.keys(light)).toContain(name);
+  });
+
+  it('no stylesheet or component outside tokens.css has a colour of its own', () => {
+    const src = join(__dirname, '../../src');
+    const files = readdirSync(src, { recursive: true, encoding: 'utf8' }).filter((f) => /\.(css|tsx)$/.test(f) && !/tokens\.css$/.test(f));
+    expect(files.length).toBeGreaterThan(10);
+    for (const f of files) {
+      if (f.endsWith('base.css')) continue; // not imported by the app; its print rule is black on white
+      expect(readFileSync(join(src, f), 'utf8'), f).not.toMatch(/#[0-9a-f]{3,8}\b(?=[;,) ])|\b(rgb|hsl)a?\(/i);
+    }
+  });
+
+  it('the browser bar colours in theme.ts and index.html match the page background', () => {
+    for (const f of ['src/lib/theme.ts', 'index.html']) {
+      const text = readFileSync(join(__dirname, '../..', f), 'utf8');
+      expect(text, f).toContain(light['--color-background']);
+      expect(text, f).toContain(dark['--color-background']);
+    }
+  });
+
+  for (const [name, theme] of Object.entries({ light, dark })) {
+    it(`${name}: every colour pair in use reaches its WCAG 2.2 AA ratio`, () => {
+      const low: string[] = [];
+      for (const [fgs, bgs, min] of PAIRS) for (const fg of fgs) for (const bg of bgs) {
         const r = ratio(hex(theme[fg], theme), hex(theme[bg], theme));
-        expect(r, `${fg} on ${bg} = ${r.toFixed(2)}`).toBeGreaterThanOrEqual(4.5);
+        if (process.env.CONTRAST_TABLE) console.log(`CT|${name}|${fg}|${hex(theme[fg], theme)}|${bg}|${hex(theme[bg], theme)}|${r.toFixed(2)}|${min}`);
+        if (r < min) low.push(`${fg} on ${bg} = ${r.toFixed(2)}, needs ${min}`);
       }
-    });
-    it(`${name}: buttons and labels reach 4.5:1`, () => {
-      const pairs: [string, string][] = [
-        ['--color-on-ink', '--color-ink-button'],
-        ['--color-on-accent', '--color-accent'],
-        ['--color-on-accent', '--color-accent-hover'],
-        ['--label-fictional-fg', '--label-fictional-bg'],
-        ['--color-text', '--label-notrun-bg'],
-        // Phase 04A: soft tints used by the old stylesheet (ID links, badges) and the pressed theme button.
-        ['--color-accent', '--color-accent-soft'],
-        ['--color-text', '--color-accent-soft'],
-        ['--color-danger', '--color-danger-soft'],
-        ['--color-text', '--color-danger-soft'],
-        ['--color-text', '--label-fictional-bg'],
-        ['--color-bg', '--color-text'],
-        // Portfolio 3.0: finding text on its tint, QA Lab panel text.
-        ['--color-finding', '--color-finding-soft'],
-        ['--color-finding', '--color-surface'],
-        ['--lab-text', '--lab-bg'],
-        ['--lab-muted', '--lab-bg'],
-        ['--lab-muted', '--lab-panel'],
-        ['--lab-accent', '--lab-panel'],
-      ];
-      for (const [fg, bg] of pairs) {
-        const r = ratio(hex(theme[fg], theme), hex(theme[bg], theme));
-        expect(r, `${fg} on ${bg} = ${r.toFixed(2)}`).toBeGreaterThanOrEqual(4.5);
-      }
-    });
-    it(`${name}: control borders and focus reach 3:1`, () => {
-      for (const fg of ['--color-border-strong', '--color-focus']) for (const bg of backgrounds) {
-        const r = ratio(hex(theme[fg], theme), hex(theme[bg], theme));
-        expect(r, `${fg} on ${bg} = ${r.toFixed(2)}`).toBeGreaterThanOrEqual(3);
-      }
+      expect(low).toEqual([]);
     });
   }
 

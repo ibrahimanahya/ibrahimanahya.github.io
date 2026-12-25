@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { Link, useRouter, href as buildHref } from '../lib/router';
 import { useLang, otherLang, LANG_KEY } from '../lib/i18n';
+import { useTheme } from '../lib/theme';
 import { site, ui, type L } from '../data/portfolio';
 
 type Current = 'page' | 'true' | undefined;
@@ -70,6 +71,28 @@ function LangSwitch() {
     >
       <span aria-hidden="true">{t(ui.lang.current)}</span>
     </a>
+  );
+}
+
+/** Round light/dark button next to the language button: shows the theme a press switches to. */
+function ThemeSwitch() {
+  const { t } = useLang();
+  const [theme, setTheme] = useTheme();
+  const target = theme === 'dark' ? 'light' : 'dark';
+  const label = t(target === 'dark' ? ui.theme.toDark : ui.theme.toLight);
+  return (
+    <button type="button" className="theme-btn" aria-label={label} title={label} data-testid="theme-switch" onClick={() => setTheme(target)}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+        {target === 'dark' ? (
+          <path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z" />
+        ) : (
+          <>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" />
+          </>
+        )}
+      </svg>
+    </button>
   );
 }
 
@@ -149,6 +172,7 @@ function Header() {
             </ul>
           </nav>
         </div>
+        <ThemeSwitch />
         <LangSwitch />
         <button
           ref={btnRef}
@@ -160,7 +184,7 @@ function Header() {
         >
           <span className="menu-icon" aria-hidden="true" />
           {/* Same visible label open or closed; aria-expanded carries the state, the icon turns into a cross. */}
-          {t(ui.nav.menu)}
+          <span className="menu-label">{t(ui.nav.menu)}</span>
         </button>
       </div>
     </header>
