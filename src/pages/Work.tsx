@@ -1,7 +1,8 @@
 import { Link } from '../lib/router';
 import { useLang } from '../lib/i18n';
 import { CaseDiagram } from '../components/CaseDiagram';
-import { caseOrder, caseStudyPath, pages, stories } from '../data/portfolio';
+import { CaseStatus } from '../components/CaseStatus';
+import { caseOrder, caseStudyPath, home, pages, stories } from '../data/portfolio';
 
 export const ORDERED_STORIES = caseOrder.map((slug) => stories.find((s) => s.slug === slug)!).filter(Boolean);
 
@@ -20,6 +21,7 @@ export function WorkPage() {
         <h1>{t(w.title)}</h1>
         <p className="page-intro">{t(w.intro)}</p>
         <p className="page-label-note">{t(w.anonNote)}</p>
+        <p className="page-label-note">{t(w.statusNote)}</p>
       </header>
       <section className="container page-body" aria-label={t(w.listLabel)}>
         <ol className="cs-grid" data-testid="work-list">
@@ -31,10 +33,18 @@ export function WorkPage() {
                   {t(st.title)}
                 </Link>
               </h2>
-              {st.diagram && <CaseDiagram diagram={st.diagram} compact />}
-              {st.summary && (
-                <p className="cs-card-out">{t(st.summary.outcome)}</p>
+              {st.summary && <p className="cs-card-problem">{t(st.summary.problem)}</p>}
+              {st.diagram ? (
+                <CaseDiagram diagram={st.diagram} compact />
+              ) : (
+                <p className="cs-card-part">
+                  <b>{t(home.cases.fields.investigation)}</b> {t(st.summary!.role)}
+                </p>
               )}
+              <div className="cs-card-end">
+                <CaseStatus status={st.status} />
+                {st.summary && <p className="cs-card-out">{t(st.summary.outcome)}</p>}
+              </div>
             </li>
           ))}
         </ol>

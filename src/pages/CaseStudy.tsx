@@ -2,7 +2,8 @@ import { useEffect } from 'react';
 import { Link, useRouter } from '../lib/router';
 import { useLang } from '../lib/i18n';
 import { CaseDiagram } from '../components/CaseDiagram';
-import { PaymentSimulator } from './Home';
+import { CaseStatus } from '../components/CaseStatus';
+import { Investigation } from '../components/Investigation';
 import { ORDERED_STORIES } from './Work';
 import { caseStudy as C, caseStudyPath, contact, pages, storyLabels as S, ui } from '../data/portfolio';
 import { NotFound } from './NotFound';
@@ -58,7 +59,10 @@ export function CaseStudyPage({ slug }: { slug: string }) {
               </div>
               <div>
                 <dt>{t(C.outcome)}</dt>
-                <dd>{t(st.summary.outcome)}</dd>
+                <dd>
+                  <CaseStatus status={st.status} />
+                  {t(st.summary.outcome)}
+                </dd>
               </div>
             </dl>
           </aside>
@@ -68,7 +72,7 @@ export function CaseStudyPage({ slug }: { slug: string }) {
           {(st.diagram || st.slug === 'payment-disabled-service') && (
             <section className="cs-explore" aria-labelledby={`${id}-explore`}>
               <h2 id={`${id}-explore`}>{t(S.explore)}</h2>
-              {st.slug === 'payment-disabled-service' ? <PaymentSimulator /> : <CaseDiagram diagram={st.diagram!} />}
+              {st.slug === 'payment-disabled-service' ? <Investigation /> : <CaseDiagram diagram={st.diagram!} />}
             </section>
           )}
           <section aria-labelledby={`${id}-risk`}>

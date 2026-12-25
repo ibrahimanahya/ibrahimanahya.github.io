@@ -2,7 +2,10 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useRouter } from '../lib/router';
 import { useLang } from '../lib/i18n';
 import { CaseDiagram } from '../components/CaseDiagram';
+import { CaseStatus } from '../components/CaseStatus';
 import { Code } from '../components/Code';
+import { Icon } from '../components/Icon';
+import { Investigation } from '../components/Investigation';
 import {
   aiWorkflow,
   assets,
@@ -15,12 +18,13 @@ import {
   stories,
   ui,
   visibility,
+  type WorkDiagram,
 } from '../data/portfolio';
 
 /* ------------------------------------------------------------------ */
 /* Home, Refinement R2–R5 (docs/portfolio-v3/refinement).               */
-/* Meet Ibrahim → How I test → AI and automation → Case studies →       */
-/* QA Lab → Let's talk. Each section has one job and, where it leads    */
+/* Meet Ibrahim and one investigation → Case studies → How I test →     */
+/* AI and automation → Tools → QA Lab → Let's talk (V3-R-17). Each section has one job and, where it leads    */
 /* somewhere bigger, one action beside its heading. No footer.          */
 /* ------------------------------------------------------------------ */
 
@@ -31,7 +35,10 @@ function Hero() {
     <section id="about" className="r-hero" aria-labelledby="hero-title">
       <div className="container r-hero-grid">
         <div className="r-hero-text">
-          <p className="hero-kicker r-pill">{t(ui.hero.role)}</p>
+          <div className="hero-id">
+            <p className="hero-name">{t(site.name)}</p>
+            <p className="hero-kicker">{t(ui.hero.role)}</p>
+          </div>
           <h1 id="hero-title" className="hero-title">
             {t(h.before)}
             <mark className="hero-mark">{t(h.mark)}</mark>
@@ -44,19 +51,32 @@ function Hero() {
             {t(ui.hero.ownLine)}
           </p>
           <div className="hero-actions">
-            <Link to={href('#approach')} className="btn btn-primary">
-              {t(ui.hero.investigate)}
-              <span aria-hidden="true" className="btn-arrow-down" />
+            <Link to={href('work')} className="btn btn-primary" data-testid="hero-cases">
+              {t(ui.hero.viewCases)}
+              <Icon name="arrow" />
             </Link>
-            <Link to={href('contact')} className="btn btn-secondary">
+            {visibility.cvDownload && (
+              <a href={assets.cv.path} download={assets.cv.fileName} className="btn btn-secondary" aria-label={t(ui.hero.downloadCv)} data-testid="hero-cv">
+                <Icon name="download" />
+                {t(ui.hero.getCv)}
+              </a>
+            )}
+            <Link to={href('contact')} className="hero-link" data-testid="hero-contact">
               {t(ui.hero.contactMe)}
             </Link>
           </div>
-          <p className="status-line" data-testid="hero-status">
-            <span className="status-dot" aria-hidden="true" />
-            {t(ui.hero.status)}
-          </p>
+          <div className="hero-foot">
+            <p className="status-line" data-testid="hero-status">
+              <span className="status-dot" aria-hidden="true" />
+              {t(ui.hero.status)}
+            </p>
+            <Link to={href('#approach')} className="hero-link hero-how" data-testid="hero-approach">
+              {t(ui.hero.investigate)}
+              <Icon name="arrowDown" />
+            </Link>
+          </div>
         </div>
+        <Investigation inHero />
       </div>
     </section>
   );
@@ -73,7 +93,7 @@ function SectionHead({ id, title, lede, action }: { id: string; title: string; l
       {action && (
         <Link to={action.to} className="btn btn-primary r-head-action" data-testid={action.testId}>
           {action.label}
-          <span aria-hidden="true" className="btn-arrow" />
+          <Icon name="arrow" />
         </Link>
       )}
     </div>
@@ -140,7 +160,7 @@ function Approach() {
         <p className="flow-case">
           <span>{t(a.scenario)}</span>
           <Link to={href(caseStudyPath('payment-disabled-service'))} className="text-link">
-            {t(home.cases.lead.title)}
+            {t(home.cases.leadTitle)}
           </Link>
         </p>
         <div className="flow-card" key={st.id} data-stage={st.id}>
@@ -259,106 +279,100 @@ function AiAutomation() {
   );
 }
 
-/** S-01 simulator: expected vs what Ibrahim saw, per service state (rule corrected in D-039). */
-export function PaymentSimulator() {
+const story = (slug: string) => stories.find((s) => s.slug === slug)!;
+
+/**
+ * Selected case studies (V3-R-17). Every row is an existing line of the case study; a case only shows
+ * the rows it has material for. The payment case is not here because the hero already shows it.
+ */
+function selectedCases() {
+  const hang = story('print-hang');
+  const race = story('concurrent-payments');
+  const sync = story('partial-external-sync');
+  return [
+    { s: hang, investigation: hang.role, finding: hang.observed[1], impact: hang.risk },
+    { s: race, investigation: race.summary!.role, finding: null, impact: race.risk },
+    { s: sync, investigation: sync.summary!.role, finding: null, impact: null },
+  ];
+}
+
+/** A measured result, before and after, from the story's own figures. */
+function Outcome({ diagram }: { diagram: Extract<WorkDiagram, { kind: 'bars' }> }) {
   const { t } = useLang();
-  const m = home.cases.sim;
-  const [off, setOff] = useState(true);
-  const groupId = useId();
-  const row = (label: string, value: string, cls?: string) => (
-    <div className="sim-row">
-      <dt>{label}</dt>
-      <dd className={cls}>{value}</dd>
-    </div>
-  );
+  const c = home.cases;
   return (
-    <div className="sim" data-testid="payment-sim" data-state={off ? 'off' : 'on'}>
-      <div className="sim-top">
-        <span id={groupId} className="sim-label">
-          {t(m.label)}
-        </span>
-        <div className="switch" role="radiogroup" aria-labelledby={groupId}>
-          {[true, false].map((isOff) => (
-            <button
-              key={String(isOff)}
-              type="button"
-              role="radio"
-              aria-checked={off === isOff}
-              className="switch-opt"
-              onClick={() => setOff(isOff)}
-              onKeyDown={(e) => {
-                if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
-                  e.preventDefault();
-                  setOff((o) => !o);
-                  (e.currentTarget.parentElement?.querySelector('[aria-checked="false"]') as HTMLElement | null)?.focus();
-                }
-              }}
-              tabIndex={off === isOff ? 0 : -1}
-            >
-              {t(isOff ? m.off : m.on)}
-            </button>
-          ))}
+    <figure className="outcome" data-testid="case-outcome-figure">
+      <figcaption>{t(c.longestHang)}</figcaption>
+      <dl>
+        <div>
+          <dt>{t(diagram.beforeLabel)}</dt>
+          <dd>
+            <bdi>{diagram.before}</bdi> <span>{t(c.minutesBefore)}</span>
+          </dd>
         </div>
-      </div>
-      <div className="sim-cols" aria-live="polite">
-        <div className="sim-col sim-col-expected">
-          <p className="sim-col-head">{t(m.expected)}</p>
-          <dl>
-            {row(t(m.payment), t(m.accepted), 'want')}
-            {row(t(m.credits), t(m.added), 'want')}
-            {row(t(m.service), off ? t(m.staysOff) : t(m.usable), 'want')}
-          </dl>
+        <Icon name="arrow" />
+        <div className="is-after">
+          <dt>{t(diagram.afterLabel)}</dt>
+          <dd>
+            <bdi>{diagram.after}</bdi> <span>{t(c.minutesAfter)}</span>
+          </dd>
         </div>
-        <div className="sim-col sim-col-observed" key={off ? 'off' : 'on'}>
-          <p className="sim-col-head">{t(m.observed)}</p>
-          {off ? (
-            <dl>
-              {row(t(m.payment), t(m.accepted), 'ok')}
-              {row(t(m.credits), t(m.notAdded), 'bad flash')}
-              {row(t(m.service), t(m.off2))}
-            </dl>
-          ) : (
-            <p className="sim-none">{t(m.noFinding)}</p>
-          )}
-        </div>
-      </div>
-      {off && <p className="finding">{t(m.finding)}</p>}
-      <p className="sim-note">{t(m.simplified)}</p>
-    </div>
+      </dl>
+    </figure>
   );
 }
 
 function CaseStudies() {
   const { t, href } = useLang();
   const c = home.cases;
-  const more = c.more.map((slug) => stories.find((s) => s.slug === slug)).filter((s): s is (typeof stories)[number] => Boolean(s));
+  const cases = selectedCases();
   return (
     <section id="case-studies" className="r-section r-cases" aria-labelledby="cases-title">
       <span id="work" className="anchor-alias" aria-hidden="true" />
       <SectionHead id="cases-title" title={t(c.title)} lede={t(c.intro)} action={{ to: href('work'), label: t(c.all), testId: 'all-case-studies' }} />
-      <div className="lead-case" data-testid="lead-case">
-        <div className="lead-case-text">
-          <p className="meta">{t(c.lead.area)}</p>
-          <h3>
-            <Link to={href(caseStudyPath('payment-disabled-service'))}>{t(c.lead.title)}</Link>
-          </h3>
-          <p>{t(c.lead.body)}</p>
-        </div>
-        <PaymentSimulator />
-      </div>
-      <ul className="case-pair" data-testid="case-cards">
-        {more.map((s) => (
-          <li key={s.slug} className="case-tile">
-            {s.diagram && <CaseDiagram diagram={s.diagram} compact />}
-            <div className="case-tile-text">
+      <ul className="case-picks" role="list" data-testid="case-cards">
+        {cases.map(({ s, investigation, finding, impact }, i) => (
+          <li key={s.slug} className={`case-tile${i === 0 ? ' is-lead' : ''}`}>
+            <div className="case-tile-top">
               <p className="meta">{t(s.area)}</p>
               <h3>
                 <Link to={href(caseStudyPath(s.slug))} className="stretched">
                   {t(s.title)}
                 </Link>
               </h3>
-              <p>{t(s.summary!.outcome)}</p>
+              {s.diagram?.kind === 'bars' && <Outcome diagram={s.diagram} />}
             </div>
+            <dl className="case-facts">
+              <div>
+                <dt>{t(c.fields.problem)}</dt>
+                <dd>{t(s.summary!.problem)}</dd>
+              </div>
+              <div>
+                <dt>{t(c.fields.investigation)}</dt>
+                <dd>{t(investigation)}</dd>
+              </div>
+              <div>
+                <dt>{t(c.fields.finding)}</dt>
+                <dd>{finding ? t(finding) : <CaseDiagram diagram={s.diagram!} compact />}</dd>
+              </div>
+              {impact && (
+                <div>
+                  <dt>{t(c.fields.impact)}</dt>
+                  <dd>{t(impact)}</dd>
+                </div>
+              )}
+              <div className="case-facts-status">
+                <dt>{t(c.fields.status)}</dt>
+                <dd>
+                  <CaseStatus status={s.status} />
+                  <p>{t(s.outcome?.[0] ?? s.summary!.outcome)}</p>
+                </dd>
+              </div>
+            </dl>
+            <span className="case-go" aria-hidden="true">
+              {t(c.read)}
+              <Icon name="arrow" />
+            </span>
           </li>
         ))}
       </ul>
@@ -504,10 +518,10 @@ export function Home() {
     <div className="r-home">
       <Hero />
       <div className="container">
+        <CaseStudies />
         <Approach />
         <AiAutomation />
         <Tools />
-        <CaseStudies />
         <LabPreview />
         <ContactBlock />
       </div>

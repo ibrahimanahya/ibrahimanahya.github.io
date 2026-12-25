@@ -3,12 +3,18 @@
    each one is first used). Phase 04B: honesty labels, arrow links.
    ================================================================== */
 
-/* ---- Arrow links: the arrow flips in Arabic. The second `content` hides the
-   arrow from screen readers; browsers that do not support it keep the first. ---- */
-.arrow::after { content: '\2192'; content: '\2192' / ''; display: inline-block; margin-inline-start: 0.35em; transition: transform var(--dur-fast) var(--ease); }
-[dir='rtl'] .arrow::after { content: '\2190'; content: '\2190' / ''; }
-.arrow:hover::after { transform: translateX(3px); }
-[dir='rtl'] .arrow:hover::after { transform: translateX(-3px); }
+/* ---- Icons (components/Icon.tsx) and arrow links. The same arrow everywhere; it points the other way in Arabic. ---- */
+.ico { flex: none; width: 1.15em; height: 1.15em; vertical-align: -0.2em; transition: transform var(--dur-fast) var(--ease); }
+.arrow::after {
+  content: ''; display: inline-block; width: 1.05em; height: 1.05em; margin-inline-start: 0.35em; vertical-align: -0.17em;
+  background: currentColor; -webkit-mask: var(--ico-arrow) center / contain no-repeat; mask: var(--ico-arrow) center / contain no-repeat;
+  transition: transform var(--dur-fast) var(--ease);
+}
+[dir='rtl'] .ico-arrow, [dir='rtl'] .arrow::after { transform: scaleX(-1); }
+.btn:hover .ico-arrow, .arrow:hover::after { transform: translateX(3px); }
+[dir='rtl'] .btn:hover .ico-arrow, [dir='rtl'] .arrow:hover::after { transform: translateX(-3px) scaleX(-1); }
+.btn:hover .ico-download, .hero-how:hover .ico-arrowDown { transform: translateY(2px); }
+@media (forced-colors: active) { .arrow::after { background: LinkText; forced-color-adjust: none; } }
 
 /* ---- Honesty labels (text first, small square marker, no pills) ---- */
 .label {

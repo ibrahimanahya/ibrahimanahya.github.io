@@ -204,8 +204,11 @@ export const ui = {
       'I aim to find defects and risks early, and to give every release decision clear evidence.',
       'هدفي أن أكتشف الأخطاء والمخاطر مبكرًا، وأن أقدّم لكل قرار إطلاق دليلًا واضحًا.',
     ),
+    /** Actions in recruiter order (V3-R-17): evidence, CV, contact. */
+    viewCases: l('View Case Studies', 'شاهد دراسات الحالة'),
+    getCv: l('Download CV', 'تحميل السيرة الذاتية'),
+    contactMe: l('Contact Me', 'تواصل معي'),
     investigate: l('See how I test', 'شاهد كيف أختبر'),
-    contactMe: l('Contact me', 'تواصل معي'),
     status: l('Available · on-site, hybrid or remote', 'متاح · حضوري أو هجين أو عن بُعد'),
     cvPdf: l('CV (PDF)', 'السيرة الذاتية (PDF)'),
     intro: l(
@@ -453,6 +456,10 @@ export const pages = {
       'ثماني دراسات حالة مُجهَّلة من عملي كمهندس ضمان جودة: المدفوعات، ومشكلة في الإنتاج، والتكامل، والمعالجة المجمّعة، وبيانات المستأجرين، والتوطين.',
     ),
     listLabel: l('Case studies', 'دراسات الحالة'),
+    statusNote: l(
+      '“Fixed” means a fix was made. “Verified” appears only where a passed retest is recorded.',
+      'كلمة «أُصلح» تعني أن إصلاحًا أُجري. وتظهر «تم التحقق منه» فقط عند وجود إعادة اختبار ناجحة مسجَّلة.',
+    ),
   },
   /** QA Lab landing (Phase 06A). Copy approved in Phase 02 (COPY_DECK §6) except `description` and `homeLink` (Claude, D-045). */
   lab: {
@@ -532,6 +539,8 @@ export const pages = {
 /* Professional stories (anonymized)                                   */
 /* ------------------------------------------------------------------ */
 
+export type CaseStatus = 'reported' | 'fixed' | 'verified' | 'partlyFixed' | 'retestPlanned' | 'retestProposed';
+
 export interface Story {
   slug: string;
   featured: boolean;
@@ -548,6 +557,8 @@ export interface Story {
   /** Confirmed result after a fix, as stated in the CV (Portfolio 3.0 stories only). */
   outcome?: L[];
   attribution?: L;
+  /** Where the work stands, from this story's own text. "Verified" needs an entry in completedVerification that passed. */
+  status: CaseStatus[];
   /** Three-line summary at the top of the case study (COPY_DECK §5, Phase 05C). */
   summary?: { problem: L; role: L; outcome: L };
   /** Home teaser (Phase 02 copy, COPY_DECK §3). Featured stories only. */
@@ -567,6 +578,7 @@ export type WorkDiagram =
 export const stories: Story[] = [
   {
     slug: 'payment-disabled-service',
+    status: ['reported', 'retestPlanned'],
     featured: true,
     title: l('The payment went through. The credits didn’t.', 'تمّ الدفع. ولم يُضف الرصيد.'),
     area: l('Billing and credits · Decision table testing', 'الفوترة والرصيد · اختبار جداول القرار'),
@@ -628,6 +640,7 @@ export const stories: Story[] = [
   },
   {
     slug: 'bulk-splitting-ownership',
+    status: ['reported', 'retestProposed'],
     featured: true,
     title: l('A page in the wrong person’s group', 'صفحة في مجموعة الشخص الخطأ'),
     area: l('Bulk processing · Boundary and state testing', 'المعالجة المجمّعة · اختبار الحدود والحالات'),
@@ -692,6 +705,7 @@ export const stories: Story[] = [
   },
   {
     slug: 'partial-external-sync',
+    status: ['partlyFixed', 'retestProposed'],
     featured: true,
     title: l('Two systems, two versions of one record', 'نظامان، ونسختان من السجل نفسه'),
     area: l('External integration · State transition testing', 'التكامل الخارجي · اختبار انتقال الحالات'),
@@ -761,6 +775,7 @@ export const stories: Story[] = [
   },
   {
     slug: 'tenant-validation',
+    status: ['reported', 'retestProposed'],
     featured: false,
     title: l('Another tenant’s email, accepted', 'بريد مستأجر آخر، مقبول'),
     area: l('Tenant administration · Equivalence partitioning', 'إدارة المستأجرين · تقسيم فئات التكافؤ'),
@@ -794,6 +809,7 @@ export const stories: Story[] = [
   },
   {
     slug: 'localization-name-parsing',
+    status: ['reported', 'retestProposed'],
     featured: false,
     title: l('Middle names in the wrong field', 'الاسم الأوسط في الحقل الخطأ'),
     area: l('Localization · Data quality', 'التوطين · جودة البيانات'),
@@ -829,6 +845,7 @@ export const stories: Story[] = [
   /* Portfolio 3.0 (V3-D-010): three stories written only from the CV text, with Ibrahim's go-ahead. */
   {
     slug: 'concurrent-payments',
+    status: ['fixed'],
     featured: false,
     title: l('Twenty payments at the same moment', 'عشرون دفعة في اللحظة نفسها'),
     area: l('Payments · Concurrency testing', 'المدفوعات · اختبار التزامن'),
@@ -866,6 +883,7 @@ export const stories: Story[] = [
   },
   {
     slug: 'print-hang',
+    status: ['fixed'],
     featured: false,
     title: l('Print requests that hung for half an hour', 'طلبات طباعة تعلّقت نصف ساعة'),
     area: l('Production issue · Investigation', 'مشكلة في الإنتاج · تحقيق'),
@@ -891,6 +909,7 @@ export const stories: Story[] = [
   },
   {
     slug: 'government-integration',
+    status: ['reported'],
     featured: false,
     title: l('Two systems that had to agree', 'نظامان يجب أن يتفقا'),
     area: l('External integration · Integration testing', 'تكامل خارجي · اختبار التكامل'),
@@ -929,6 +948,16 @@ export const caseOrder = [
   'tenant-validation',
   'localization-name-parsing',
 ];
+
+/** Status words on case cards (V3-R-17). Fixed is not Verified. */
+export const caseStatusLabels: Record<CaseStatus, L> = {
+  reported: l('Reported', 'أُبلغ عنه'),
+  fixed: l('Fixed', 'أُصلح'),
+  verified: l('Verified', 'تم التحقق منه'),
+  partlyFixed: l('Retested: partly fixed', 'أُعيد اختباره: أُصلح جزئيًا'),
+  retestPlanned: l('Retest planned', 'إعادة الاختبار مخطط لها'),
+  retestProposed: l('Retest proposed', 'إعادة الاختبار مقترحة'),
+};
 
 export const storyLabels = {
   risk: l('Risk', 'الخطر'),
@@ -1165,6 +1194,12 @@ export const homeHashMap: Record<string, string> = {
 /* from Ibrahim's own material (CONTENT_STRATEGY §2–§7); V3-D-008.     */
 /* ------------------------------------------------------------------ */
 
+export interface InvestigationCheck {
+  expected: L;
+  /** null: the case study records no result for this check. */
+  actual: { text: L; pass: boolean } | null;
+}
+
 export const home = {
   /**
    * Refinement R3: four stages, one question each, walked through one real case (S-01, rule
@@ -1276,39 +1311,68 @@ export const home = {
       },
     ],
   },
+  /**
+   * QA Investigation (V3-R-17): S-01 as three checks, shown in the hero and on its case page.
+   * Expected and actual come only from the case study (rule corrected in D-039). The case records no
+   * result for the "on" state, so `actual` is null there and the summary counts no passes.
+   */
+  investigation: {
+    label: l('QA Investigation', 'تحقيق جودة'),
+    title: l('Payment & Credits Validation', 'التحقق من الدفع والرصيد'),
+    hint: l(
+      'Try both states: what should happen, and what I saw when the service was switched off.',
+      'جرّب الحالتين: ما الذي يجب أن يحدث، وما الذي رأيته عندما كانت الخدمة موقوفة.',
+    ),
+    environment: l('Environment', 'البيئة'),
+    simulated: l('Simulated scenario', 'سيناريو محاكاة'),
+    serviceStatus: l('Service status', 'حالة الخدمة'),
+    off: l('Off', 'موقوفة'),
+    on: l('On', 'مفعّلة'),
+    expected: l('Expected result', 'النتيجة المتوقعة'),
+    actual: l('Actual result', 'النتيجة الفعلية'),
+    passed: l('Passed', 'ناجح'),
+    failed: l('Failed', 'فاشل'),
+    states: {
+      off: [
+        { expected: l('Payment accepted', 'الدفع مقبول'), actual: { text: l('Payment accepted', 'الدفع مقبول'), pass: true } },
+        { expected: l('Credits added', 'أُضيف الرصيد'), actual: { text: l('Credits not added', 'لم يُضف الرصيد'), pass: false } },
+        { expected: l('Existing service state preserved', 'حالة الخدمة لم تتغير'), actual: { text: l('Service remains disabled', 'بقيت الخدمة موقوفة'), pass: true } },
+      ],
+      on: [
+        { expected: l('Payment accepted', 'الدفع مقبول'), actual: null },
+        { expected: l('Credits added', 'أُضيف الرصيد'), actual: null },
+        { expected: l('Service can be used', 'الخدمة تعمل'), actual: null },
+      ],
+    } as Record<'off' | 'on', InvestigationCheck[]>,
+    notRecorded: l('Not recorded', 'غير مسجَّل'),
+    summary: l('Test summary', 'ملخص الاختبار'),
+    checks: l('3 checks', '3 فحوص'),
+    passedCount: l('2 passed', 'نجح 2'),
+    failedCount: l('1 failed', 'فشل 1'),
+    noResults: l('no results recorded', 'لا نتائج مسجَّلة'),
+    finding: l('Found: the payment went through and no credits were added. Reported; retest planned.', 'وُجد: تمّ الدفع ولم يُضف أي رصيد. أُبلغ عنه، وإعادة الاختبار مخطط لها.'),
+    noFinding: l('No defect reported for this state. The finding is in the other one.', 'لم يُبلَّغ عن خلل في هذه الحالة. الخلل في الحالة الأخرى.'),
+    explore: l('Explore the full case study', 'استكشف دراسة الحالة كاملة'),
+    simplified: l('Simplified from the case study.', 'مبسّط من دراسة الحالة.'),
+  },
   cases: {
     title: l('Case studies', 'دراسات حالة'),
     intro: l('Real problems from my current role at a B2B SaaS company. Names and internal figures removed.', 'مشكلات حقيقية من عملي الحالي في شركة برمجيات B2B، بعد حذف الأسماء والأرقام الداخلية.'),
-    lead: {
-      title: l('The payment went through. The credits didn’t.', 'تمّ الدفع. ولم يُضف الرصيد.'),
-      area: l('Billing · decision table', 'الفوترة · جدول قرار'),
-      body: l(
-        'Try both states: what should happen, and what I saw when the service was switched off.',
-        'جرّب الحالتين: ما الذي يجب أن يحدث، وما الذي رأيته عندما كانت الخدمة موقوفة.',
-      ),
+    /** The payment case leads the page inside the hero, so it is not repeated as a card here. */
+    leadTitle: l('The payment went through. The credits didn’t.', 'تمّ الدفع. ولم يُضف الرصيد.'),
+    fields: {
+      problem: l('Problem', 'المشكلة'),
+      investigation: l('Investigation', 'التحقيق'),
+      finding: l('Finding', 'ما وُجد'),
+      impact: l('Impact', 'الأثر'),
+      status: l('Status', 'الحالة'),
     },
-    sim: {
-      label: l('Service state', 'حالة الخدمة'),
-      off: l('Off', 'موقوفة'),
-      on: l('On', 'مفعّلة'),
-      expected: l('Expected', 'المتوقع'),
-      observed: l('What I saw', 'ما لاحظته'),
-      payment: l('Payment', 'الدفع'),
-      credits: l('Credits', 'الرصيد'),
-      service: l('Service', 'الخدمة'),
-      accepted: l('accepted', 'مقبول'),
-      added: l('added', 'يُضاف'),
-      notAdded: l('not added', 'لم يُضف'),
-      staysOff: l('off until turned on', 'موقوفة حتى التفعيل'),
-      off2: l('off', 'موقوفة'),
-      usable: l('can be used', 'تعمل'),
-      noFinding: l('No defect reported for this state. The finding is in the other one.', 'لم يُبلَّغ عن خلل في هذه الحالة. الخلل في الحالة الأخرى.'),
-      finding: l('Found: the payment went through and no credits were added. Reported; retest planned.', 'وُجد: تمّ الدفع ولم يُضف أي رصيد. أُبلغ عنه، وإعادة الاختبار مخطط لها.'),
-      simplified: l('Simplified from the case study.', 'مبسّط من دراسة الحالة.'),
-    },
-    more: ['concurrent-payments', 'print-hang'],
+    /** Units for the two figures of the print case (30 and 5). */
+    minutesBefore: l('minutes', 'دقيقة'),
+    minutesAfter: l('minutes', 'دقائق'),
+    longestHang: l('Longest hang', 'أطول تعليق'),
+    read: l('Read the case', 'اقرأ الحالة'),
     all: l('View all case studies', 'كل دراسات الحالة'),
-    try: l('Try it', 'جرّبها'),
   },
   lab: {
     title: l('QA Lab', 'مختبر الجودة'),

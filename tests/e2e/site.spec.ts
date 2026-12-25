@@ -23,13 +23,14 @@ const HEADLINE_EN = 'I test what software should do, and what it actually does.'
 const HEADLINE_AR = 'أختبر ما يجب أن يفعله البرنامج، وما يفعله فعلًا.';
 
 test.describe('first screen', () => {
-  test('English hero: headline, role, introduction, clean portrait, two actions', async ({ page }) => {
+  test('English hero: name, title, headline, introduction, three actions in recruiter order', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(HEADLINE_EN);
     await expect(page.locator('.hero-mark')).toHaveText('actually does');
     const hero = page.locator('#about');
+    await expect(hero.locator('.hero-name')).toHaveText('Ibrahim Nahya');
     await expect(hero.locator('.hero-kicker')).toHaveText('Software QA Engineer · Amman, Jordan');
     await expect(page.getByTestId('hero-summary')).toContainText('I turn requirements into test scenarios');
     await expect(page.getByTestId('hero-own')).toHaveText('I aim to find defects and risks early, and to give every release decision clear evidence.');
@@ -37,11 +38,13 @@ test.describe('first screen', () => {
     await expect(hero).not.toContainText('slightly');
     await expect(hero).not.toContainText(/only QA engineer|remote-only|remote only|Fekra/i);
     await expect(page.getByTestId('hero-notes')).toHaveCount(0);
-    await expect(hero.locator('.hero-actions').getByRole('link')).toHaveCount(2);
+    // V3-R-17: evidence first, then the CV (supersedes owner decision 5), then contact.
+    await expect(hero.locator('.hero-actions').getByRole('link')).toHaveText(['View Case Studies', 'Download CV', 'Contact Me']);
+    await expect(hero.getByRole('link', { name: 'View Case Studies' })).toHaveAttribute('href', '/work/');
+    await expect(hero.locator('.hero-actions .btn-primary')).toHaveText('View Case Studies');
+    await expect(hero.getByRole('link', { name: 'Download CV (PDF)' })).toHaveAttribute('href', '/downloads/Ibrahim-Nahya-QA-Engineer-CV.pdf');
+    await expect(hero.getByRole('link', { name: 'Contact Me' })).toHaveAttribute('href', '/contact/');
     await expect(hero.getByRole('link', { name: 'See how I test' })).toHaveAttribute('href', '/#approach');
-    await expect(hero.getByRole('link', { name: 'Contact me' })).toHaveAttribute('href', '/contact/');
-    // The CV lives on Contact, not in the hero (owner decision 5).
-    await expect(hero.locator('a[download]')).toHaveCount(0);
     // V3-R-13: Ibrahim asked to remove his photo.
     await expect(hero.locator('img, picture')).toHaveCount(0);
   });
@@ -98,33 +101,43 @@ test.describe('home sections', () => {
   });
 
   for (const lang of ['en', 'ar'] as const) {
-    test(`case studies: action beside the heading, payment simulator, two visual cases (${lang})`, async ({ page }) => {
-      const p = lang === 'ar' ? '/ar' : '';
+    test(`case studies: action beside the heading, three cases with facts and an honest status (${lang})`, async ({ page }) => {
+      const ar = lang === 'ar';
+      const p = ar ? '/ar' : '';
       await page.goto(`${p}/`);
       const section = page.locator('#case-studies');
-      await expect(section.getByRole('heading', { level: 2 })).toHaveText(lang === 'ar' ? 'دراسات حالة' : 'Case studies');
+      await expect(section.getByRole('heading', { level: 2 })).toHaveText(ar ? 'دراسات حالة' : 'Case studies');
       // The section action sits in the heading row, styled as a primary button (owner decision 19).
       const all = page.getByTestId('all-case-studies');
       await expect(all).toHaveAttribute('href', `${p}/work/`);
       await expect(all).toHaveClass(/btn-primary/);
       await expect(section.locator('.r-head').getByTestId('all-case-studies')).toHaveCount(1);
-      await expect(section.locator('.r-lede')).toContainText(lang === 'ar' ? 'بعد حذف الأسماء' : 'Names and internal figures removed');
-      const sim = page.getByTestId('payment-sim');
-      await expect(sim).toHaveAttribute('data-state', 'off');
-      await expect(sim.locator('.finding')).toContainText(lang === 'ar' ? 'تمّ الدفع ولم يُضف أي رصيد' : 'the payment went through and no credits were added');
-      await sim.getByRole('radio', { name: lang === 'ar' ? 'مفعّلة' : 'On' }).click();
-      await expect(sim).toHaveAttribute('data-state', 'on');
-      await expect(sim.locator('.finding')).toHaveCount(0);
-      await expect(page.getByTestId('lead-case').getByRole('link')).toHaveAttribute('href', `${p}/work/payment-disabled-service/`);
+      await expect(section.locator('.r-lede')).toContainText(ar ? 'بعد حذف الأسماء' : 'Names and internal figures removed');
       const cards = page.getByTestId('case-cards').locator(':scope > li');
-      await expect(cards).toHaveCount(2);
-      for (const [i, slug] of ['concurrent-payments', 'print-hang'].entries()) {
+      const want = [
+        ['print-hang', ['fixed']],
+        ['concurrent-payments', ['fixed']],
+        ['partial-external-sync', ['partlyFixed', 'retestProposed']],
+      ] as const;
+      await expect(cards).toHaveCount(want.length);
+      for (const [i, [slug, status]] of want.entries()) {
         await expect(cards.nth(i).getByRole('link')).toHaveAttribute('href', `${p}/work/${slug}/`);
-        await expect(cards.nth(i).getByTestId('case-diagram')).toBeVisible();
+        await expect(cards.nth(i).locator('.case-facts > div > dt')).toContainText(ar ? ['المشكلة', 'التحقيق', 'ما وُجد', 'الحالة'] : ['Problem', 'Investigation', 'Finding', 'Status']);
+        expect(await cards.nth(i).locator('[data-status]').evaluateAll((els) => els.map((e) => e.getAttribute('data-status')))).toEqual([...status]);
       }
+      // The documented improvement, and no simulator repeated from the hero.
+      await expect(page.getByTestId('case-outcome-figure').locator('bdi')).toHaveText(['30', '5']);
+      await expect(section.getByTestId('payment-sim')).toHaveCount(0);
+      await expect(page.getByTestId('payment-sim')).toHaveCount(1);
     });
   }
 
+  test('sections run from evidence to practice: cases, how I test, AI, tools, QA Lab, contact', async ({ page }) => {
+    for (const path of ['/', '/ar/']) {
+      await page.goto(path);
+      expect(await page.locator('.r-home section[id]').evaluateAll((els) => els.map((e) => e.id))).toEqual(['about', 'case-studies', 'approach', 'ai', 'tools', 'lab', 'contact']);
+    }
+  });
 
   test('AI and automation: its own home section, AI help and automation kept apart', async ({ page }) => {
     await page.goto('/');
@@ -253,6 +266,136 @@ test.describe('header', () => {
   });
 });
 
+// V3-R-17: the QA investigation. Expected and actual come from the payment case study (D-039).
+test.describe('QA investigation', () => {
+  const COPY = {
+    en: {
+      off: { expected: ['Payment accepted', 'Credits added', 'Existing service state preserved'], actual: ['Passed: Payment accepted', 'Failed: Credits not added', 'Passed: Service remains disabled'] },
+      on: { expected: ['Payment accepted', 'Credits added', 'Service can be used'], actual: ['Not recorded', 'Not recorded', 'Not recorded'] },
+      names: ['Off', 'On'], simulated: 'Simulated scenario', summary: ['3 checks', '2 passed', '1 failed'], none: 'no results recorded',
+    },
+    ar: {
+      off: { expected: ['الدفع مقبول', 'أُضيف الرصيد', 'حالة الخدمة لم تتغير'], actual: ['ناجح: الدفع مقبول', 'فاشل: لم يُضف الرصيد', 'ناجح: بقيت الخدمة موقوفة'] },
+      on: { expected: ['الدفع مقبول', 'أُضيف الرصيد', 'الخدمة تعمل'], actual: ['غير مسجَّل', 'غير مسجَّل', 'غير مسجَّل'] },
+      names: ['موقوفة', 'مفعّلة'], simulated: 'سيناريو محاكاة', summary: ['3 فحوص', 'نجح 2', 'فشل 1'], none: 'لا نتائج مسجَّلة',
+    },
+  } as const;
+
+  for (const lang of ['en', 'ar'] as const) for (const where of ['hero', 'case page'] as const) {
+    test(`expected and actual results per service state, by mouse and keyboard (${lang}, ${where})`, async ({ page }) => {
+      const c = COPY[lang];
+      const p = lang === 'ar' ? '/ar' : '';
+      await page.goto(where === 'hero' ? `${p}/` : `${p}/work/payment-disabled-service/`);
+      const inv = page.getByTestId('payment-sim');
+      const expected = inv.locator('.inv-want');
+      const actual = inv.locator('.inv-got');
+      const summary = page.getByTestId('inv-summary');
+      await expect(inv).toContainText(c.simulated);
+      // Off: the documented finding. The summary matches the rows.
+      await expect(inv).toHaveAttribute('data-state', 'off');
+      await expect(expected).toHaveText([...c.off.expected]);
+      await expect(actual).toHaveText([...c.off.actual]);
+      expect(await inv.locator('tbody tr').evaluateAll((r) => r.map((x) => x.getAttribute('data-result')))).toEqual(['pass', 'fail', 'pass']);
+      for (const x of c.summary) await expect(summary).toContainText(x);
+      await expect(inv.locator('.finding')).toContainText(lang === 'ar' ? 'تمّ الدفع ولم يُضف أي رصيد' : 'the payment went through and no credits were added');
+      // On: the case study records no result, so nothing is shown as passed.
+      await inv.getByRole('radio', { name: c.names[1] }).click();
+      await expect(inv).toHaveAttribute('data-state', 'on');
+      await expect(expected).toHaveText([...c.on.expected]);
+      await expect(actual).toHaveText([...c.on.actual]);
+      await expect(summary).toContainText(c.none);
+      await expect(summary).not.toContainText(c.summary[1]);
+      await expect(inv.locator('.finding')).toHaveCount(0);
+      // Keyboard: arrows move the choice and the focus.
+      await page.keyboard.press('ArrowRight');
+      await expect(inv).toHaveAttribute('data-state', 'off');
+      await expect(inv.getByRole('radio', { name: c.names[0] })).toBeFocused();
+      await expect(inv.getByRole('radio', { name: c.names[0] })).toBeChecked();
+      const link = page.getByTestId('inv-case');
+      if (where === 'hero') await expect(link).toHaveAttribute('href', `${p}/work/payment-disabled-service/`);
+      else await expect(link).toHaveCount(0);
+    });
+  }
+
+  test('switching the state does not move the switch or the page on desktop', async ({ page }) => {
+    for (const [width, height] of [[1024, 768], [1280, 720], [1440, 900], [1920, 1080]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto('/', { waitUntil: 'networkidle' });
+      await page.evaluate(() => document.fonts.ready);
+      const at = () => page.evaluate(() => [document.querySelector('.inv .switch')!.getBoundingClientRect().top, document.documentElement.scrollHeight].map(Math.round));
+      const before = await at();
+      await page.getByRole('radio', { name: 'On' }).click();
+      expect(await at(), `${width}`).toEqual(before);
+    }
+  });
+});
+
+// V3-R-17: hero layout and header at the sizes in Ibrahim's brief, in both languages.
+const SIZES = [[320, 568], [360, 800], [375, 812], [390, 844], [768, 1024], [1024, 768], [1280, 720], [1366, 768], [1440, 900], [1920, 1080]];
+for (const lang of ['en', 'ar'] as const) {
+  test(`hero layout at ten screen sizes (${lang})`, async ({ page }) => {
+    for (const [width, height] of SIZES) {
+      const at = `${width} × ${height}`;
+      await page.setViewportSize({ width, height });
+      await page.goto(lang === 'ar' ? '/ar/' : '/');
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(350); // entrance animation
+      const m = await page.evaluate(() => {
+        const box = (s: string) => { const r = document.querySelector(s)!.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height }; };
+        const bar = box('.site-header .bar');
+        const inBar = ['.wordmark', '.theme-btn', '.lang-btn', '.menu-btn', '.nav a[data-nav="about"]', '.nav a[data-nav="contact"]']
+          .map((s) => [s, document.querySelector(`.site-header ${s}`) as HTMLElement] as const)
+          .filter(([, e]) => e && e.checkVisibility({ visibilityProperty: true }) && e.offsetWidth)
+          .map(([s, e]) => { const r = e.getBoundingClientRect(); return { s, l: r.left, r: r.right }; });
+        return {
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          bar, inBar, text: box('.r-hero-text'), inv: box('.inv'), name: box('.hero-name'),
+          actions: ['hero-cases', 'hero-cv', 'hero-contact'].map((id) => box(`[data-testid="${id}"]`)),
+        };
+      });
+      expect(m.overflow, `${at}: sideways scroll`).toBeLessThanOrEqual(0);
+      expect(m.name.t, `${at}: header covers the name`).toBeGreaterThanOrEqual(m.bar.b);
+      for (const [i, a] of m.inBar.entries()) {
+        expect(a.l, `${at}: ${a.s} leaves the header`).toBeGreaterThanOrEqual(m.bar.l);
+        expect(a.r, `${at}: ${a.s} leaves the header`).toBeLessThanOrEqual(m.bar.r);
+        for (const b of m.inBar.slice(i + 1)) expect(a.r <= b.l + 0.5 || b.r <= a.l + 0.5, `${at}: ${a.s} and ${b.s} overlap`).toBe(true);
+      }
+      // One height for all three actions, large enough to touch.
+      for (const a of m.actions) expect(a.h, `${at}: action height`).toBeGreaterThanOrEqual(44);
+      expect(new Set(m.actions.map((a) => Math.round(a.h))).size, `${at}: action heights`).toBe(1);
+      if (width >= 1024) {
+        // Two columns, 55–60% for the text, actions on the first screen.
+        const share = m.text.w / (m.text.w + m.inv.w);
+        expect(share, `${at}: text column`).toBeGreaterThanOrEqual(0.55);
+        expect(share, `${at}: text column`).toBeLessThanOrEqual(0.6);
+        expect(lang === 'ar' ? m.inv.r <= m.text.l : m.text.r <= m.inv.l, `${at}: columns`).toBe(true);
+        for (const a of m.actions) expect(a.b, `${at}: actions on the first screen`).toBeLessThanOrEqual(height);
+      } else {
+        expect(m.inv.t, `${at}: the panel follows the actions`).toBeGreaterThan(m.actions[2].b);
+      }
+    }
+  });
+
+  test(`hero actions work by keyboard and lead where they say (${lang})`, async ({ page }) => {
+    const p = lang === 'ar' ? '/ar' : '';
+    for (const [id, url] of [['hero-cases', `${p}/work/`], ['hero-contact', `${p}/contact/`], ['inv-case', `${p}/work/payment-disabled-service/`]]) {
+      await page.goto(`${p}/`);
+      await page.getByTestId(id).focus();
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(new RegExp(`${url}$`));
+      await expect(page.getByTestId('not-found')).toHaveCount(0);
+    }
+    await page.goto(`${p}/`);
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.getByTestId('hero-cv').click()]);
+    expect(readFileSync((await dl.path())!).subarray(0, 5).toString()).toBe('%PDF-');
+    await page.getByTestId('hero-approach').click();
+    await expect(page.locator('#approach-title')).toBeInViewport();
+    // The forward arrow points along the reading direction.
+    const flip = await page.locator('[data-testid="hero-cases"] .ico').evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).a);
+    expect(flip).toBe(lang === 'ar' ? -1 : 1);
+  });
+}
+
 // V3-R-16: Navy & Teal, light by default, dark by choice.
 test.describe('theme', () => {
   const LIGHT = 'rgb(248, 250, 252)'; // --color-background, #f8fafc
@@ -370,12 +513,17 @@ test.describe('Case Studies page', () => {
       await page.goto(lang === 'ar' ? '/ar/work/' : '/work/');
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(lang === 'ar' ? 'دراسات حالة' : 'Case Studies');
       await expect(page).toHaveTitle(lang === 'ar' ? 'دراسات حالة · ابراهيم نهيا' : 'Case Studies · Ibrahim Nahya');
-      await expect(page.locator('main .page-label-note')).toBeVisible();
+      await expect(page.locator('main .page-label-note')).toHaveCount(2); // anonymized, and what the statuses mean
       const items = page.getByTestId('work-list').locator(':scope > li');
       await expect(items).toHaveCount(8);
       const slugs = await items.locator('h2 a').evaluateAll((as) => as.map((a) => a.getAttribute('href')!.replace(/^\/ar/, '').split('/').filter(Boolean).pop()));
       expect(slugs).toEqual(CASE_ORDER);
-      for (let i = 0; i < 8; i++) await expect(items.nth(i).locator('.cs-card-out')).not.toBeEmpty();
+      for (let i = 0; i < 8; i++) {
+        await expect(items.nth(i).locator('.cs-card-out')).not.toBeEmpty();
+        await expect(items.nth(i).locator('[data-status]')).not.toHaveCount(0);
+      }
+      // No case records a retest that fully passed, so none may say Verified.
+      await expect(page.locator('[data-status="verified"]')).toHaveCount(0);
       await expect(page.locator('.site-header a[data-nav="work"]')).toHaveAttribute('aria-current', 'page');
     });
   }

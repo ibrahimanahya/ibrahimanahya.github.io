@@ -10,7 +10,8 @@ Other stylesheets use only the tokens; `tests/unit/design-tokens.test.ts` fails 
 - **AI drafts** are quiet and dashed; **my decisions** are solid with the accent outline.
 - `--status-not-run` in light is 4.34:1 on `--color-surface-secondary`, so use it as text only on the background, a card or its own tint.
 - `--color-border` is decorative. Anything a person can press uses `--color-border-interactive`.
-- Blocked, In Progress and Not Run have tokens but no content on the site uses them yet.
+- **Case statuses** (`components/CaseStatus.tsx`): Reported is the in-progress blue, Fixed a green outline, Verified a filled green, Retested: partly fixed the blocked amber, Retest planned or proposed dashed purple. Verified is ready but unused, because no case records a retest that fully passed.
+- In the QA Investigation, expected ticks are grey. Only actual results use pass and fail colours.
 
 ## Palette
 
