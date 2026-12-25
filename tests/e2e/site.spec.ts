@@ -363,6 +363,7 @@ for (const lang of ['en', 'ar'] as const) {
       // One height for all three actions, large enough to touch.
       for (const a of m.actions) expect(a.h, `${at}: action height`).toBeGreaterThanOrEqual(44);
       expect(new Set(m.actions.map((a) => Math.round(a.h))).size, `${at}: action heights`).toBe(1);
+      expect(m.actions[0].b, `${at}: main button on the first screen`).toBeLessThanOrEqual(height);
       if (width >= 1024) {
         // Two columns, 55–60% for the text, actions on the first screen.
         const share = m.text.w / (m.text.w + m.inv.w);
