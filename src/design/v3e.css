@@ -163,3 +163,11 @@
 .cs-summary .case-status { margin-bottom: var(--space-2); }
 
 @media (forced-colors: active) { .inv, .case-tile, .st { border: 1px solid CanvasText; } }
+
+/* Printing: no half-played animations, cards and headings stay whole, and the full-width bands do not cover the next section. */
+@media print {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .inv, .case-tile, .cs-card, .tool-tile, .lab-repo, .flow-card, .ai-step { break-inside: avoid; box-shadow: none; }
+  .r-home .r-section:nth-child(even) { background: none; box-shadow: none; clip-path: none; }
+  h1, h2, h3 { break-after: avoid; }
+}

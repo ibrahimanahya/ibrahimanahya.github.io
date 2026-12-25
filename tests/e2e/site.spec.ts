@@ -903,3 +903,19 @@ test.describe('phase 09', () => {
     expect(svg).toContain('#2dd4bf');
   });
 });
+
+test('printing from dark mode uses light colors, no running animations, and no band over the next section', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('in-portfolio-theme', 'dark'));
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.emulateMedia({ media: 'print' });
+  const p = await page.evaluate(() => ({
+    heading: getComputedStyle(document.querySelector('#ai-title')!).color,
+    animated: Array.from(document.querySelectorAll('main *')).filter((el) => getComputedStyle(el).animationName !== 'none').length,
+    bands: Array.from(document.querySelectorAll('.r-home .r-section')).map((el) => getComputedStyle(el).boxShadow),
+  }));
+  expect(p.heading).toBe('rgb(15, 23, 42)');
+  expect(p.animated).toBe(0);
+  expect(p.bands.length).toBeGreaterThan(3);
+  expect(p.bands.every((s) => s === 'none')).toBe(true);
+});
