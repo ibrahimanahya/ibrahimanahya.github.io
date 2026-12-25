@@ -115,8 +115,8 @@ test.describe('home sections', () => {
       await expect(section.locator('.r-lede')).toContainText(ar ? 'بعد حذف الأسماء' : 'Names and internal figures removed');
       const cards = page.getByTestId('case-cards').locator(':scope > li');
       const want = [
-        ['print-hang', ['fixed']],
-        ['concurrent-payments', ['fixed']],
+        ['print-hang', ['verified']],
+        ['concurrent-payments', ['verified']],
         ['partial-external-sync', ['partlyFixed', 'retestProposed']],
       ] as const;
       await expect(cards).toHaveCount(want.length);
@@ -523,11 +523,20 @@ test.describe('Case Studies page', () => {
         await expect(items.nth(i).locator('.cs-card-out')).not.toBeEmpty();
         await expect(items.nth(i).locator('[data-status]')).not.toHaveCount(0);
       }
-      // No case records a retest that fully passed, so none may say Verified.
-      await expect(page.locator('[data-status="verified"]')).toHaveCount(0);
+      // Verified only where the case itself records a passed retest (V3-R-19).
+      const verified = await items.filter({ has: page.locator('[data-status="verified"]') }).locator('h2 a').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
+      expect(verified.map((h) => h.split('/').filter(Boolean).pop()).sort()).toEqual(['concurrent-payments', 'print-hang']);
       await expect(page.locator('.site-header a[data-nav="work"]')).toHaveAttribute('aria-current', 'page');
     });
   }
+
+  test('a case marked Verified records the passed retest on its own page', async ({ page }) => {
+    for (const [path, retest] of [['/work/print-hang/', 'I retested the print fix, and it passed.'], ['/ar/work/print-hang/', 'أعدت اختبار إصلاح الطباعة، ونجح.'], ['/work/concurrent-payments/', 'I retested the duplicate-order fix, and it passed.'], ['/ar/work/concurrent-payments/', 'أعدت اختبار إصلاح الطلبات المكررة، ونجح.']]) {
+      await page.goto(path);
+      await expect(page.locator('[data-status="verified"]').first()).toBeVisible();
+      await expect(page.getByTestId('completed-verification')).toContainText(retest);
+    }
+  });
 
   test('a case study links back to the overview and marks Case Studies as the current area', async ({ page }) => {
     await page.goto('/work/');
