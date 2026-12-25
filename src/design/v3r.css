@@ -133,7 +133,7 @@ html.is-switching main { animation: lang-swap 260ms var(--ease); }
 .auto-where { font-size: 0.8125rem; color: var(--color-text-secondary); }
 .auto-view { min-width: 0; }
 .auto-view > p { margin: var(--space-3) 0; }
-.auto-race { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; padding: var(--space-4); border: 1px solid var(--color-code-border); border-radius: var(--radius-3); background: var(--color-code-background); }
+.auto-race { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: var(--space-4); border: 1px solid var(--color-code-border); border-radius: var(--radius-3); background: var(--color-code-background); }
 .auto-race span { height: 10px; border-radius: 3px; background: var(--color-panel-accent); opacity: 0.9; }
 @media (prefers-reduced-motion: no-preference) {
   .auto-race span { animation: lane-go 900ms var(--ease) both; animation-delay: calc(var(--i) * 18ms); transform-origin: left center; }

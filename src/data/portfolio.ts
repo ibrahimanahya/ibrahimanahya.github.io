@@ -572,7 +572,7 @@ export type WorkDiagram =
   | { kind: 'decision'; title: L; head: [L, L]; rows: [L, L][]; failedRow: number; failNote: L }
   | { kind: 'boundary'; title: L; points: L[]; limitIndex: number }
   | { kind: 'states'; title: L; states: L[]; failedInto: number; failNote: L }
-  | { kind: 'race'; title: L; lanes: number; expected: L; observed: L }
+  | { kind: 'race'; title: L; expected: L; observed: L }
   | { kind: 'bars'; title: L; before: number; after: number; beforeLabel: L; afterLabel: L };
 
 export const stories: Story[] = [
@@ -847,11 +847,11 @@ export const stories: Story[] = [
     slug: 'concurrent-payments',
     status: ['fixed'],
     featured: false,
-    title: l('Twenty payments at the same moment', 'عشرون دفعة في اللحظة نفسها'),
+    title: l('Payments at the same moment', 'دفعات في اللحظة نفسها'),
     area: l('Payments · Concurrency testing', 'المدفوعات · اختبار التزامن'),
     summary: {
       problem: l('When many customers pay at once, a payment system can create orders it should not, or show the wrong status.', 'عندما يدفع عملاء كثيرون في الوقت نفسه، قد ينشئ نظام الدفع طلبات لا يجب أن توجد، أو يعرض حالة خاطئة.'),
-      role: l('I tested payments end to end and ran a stress test of 20 payments sent at the same time.', 'اختبرت المدفوعات من البداية للنهاية، وشغّلت اختبار ضغط لعشرين دفعة تُرسل في الوقت نفسه.'),
+      role: l('I tested payments end to end and ran a stress test of payments sent at the same time.', 'اختبرت المدفوعات من البداية للنهاية، وشغّلت اختبار ضغط لدفعات تُرسل في الوقت نفسه.'),
       outcome: l('The race condition that created duplicate open orders was fixed. A payment-link status error shown to customers was also found.', 'أُصلح خلل التسابق الذي كان ينشئ طلبات مفتوحة مكررة، وظهر أيضًا خطأ في حالة رابط الدفع يراه العملاء.'),
     },
     risk: l(
@@ -859,12 +859,12 @@ export const stories: Story[] = [
       'مسارات المال تحت الضغط: الطلبات المكررة وحالة الدفع الخاطئة كلاهما يراه العميل.',
     ),
     role: l(
-      'I tested the payment gateway end to end and wrote a Playwright stress test, with an AI assistant’s help, that sends 20 payments at the same time.',
-      'اختبرت بوابة الدفع من البداية للنهاية، وكتبت اختبار ضغط بـ Playwright، بمساعدة مساعد ذكاء اصطناعي، يرسل عشرين دفعة في الوقت نفسه.',
+      'I tested the payment gateway end to end and wrote a Playwright stress test, with an AI assistant’s help, that sends payments at the same time.',
+      'اختبرت بوابة الدفع من البداية للنهاية، وكتبت اختبار ضغط بـ Playwright، بمساعدة مساعد ذكاء اصطناعي، يرسل دفعات في الوقت نفسه.',
     ),
     approach: [
       l('End-to-end payments: in-app checkout, payment links, 3-D Secure and declined cards.', 'مدفوعات من البداية للنهاية: الدفع داخل التطبيق، وروابط الدفع، و3-D Secure، والبطاقات المرفوضة.'),
-      l('A stress test of 20 concurrent payments, written in Playwright with AI assistance.', 'اختبار ضغط لعشرين دفعة متزامنة، مكتوب بـ Playwright بمساعدة الذكاء الاصطناعي.'),
+      l('A stress test of concurrent payments, written in Playwright with AI assistance.', 'اختبار ضغط لدفعات متزامنة، مكتوب بـ Playwright بمساعدة الذكاء الاصطناعي.'),
     ],
     observed: [
       l('A race condition created duplicate open orders.', 'خلل تسابق أنشأ طلبات مفتوحة مكررة.'),
@@ -876,7 +876,6 @@ export const stories: Story[] = [
     diagram: {
       kind: 'race',
       title: l('Same moment, one order expected', 'في اللحظة نفسها، والمتوقع طلب واحد'),
-      lanes: 20,
       expected: l('One order per payment', 'طلب واحد لكل دفعة'),
       observed: l('Duplicate open orders', 'طلبات مفتوحة مكررة'),
     },
@@ -1288,11 +1287,11 @@ export const home = {
     autoItems: [
       {
         id: 'playwright',
-        title: l('20 payments at once', 'عشرون دفعة في اللحظة نفسها'),
+        title: l('Payments at the same moment', 'دفعات في اللحظة نفسها'),
         where: l('At work · Playwright, written with an AI assistant', 'في العمل · Playwright، كُتب بمساعدة مساعد ذكاء اصطناعي'),
         body: l(
-          'A stress test that sends 20 payments at the same time. It exposed a race condition that created duplicate open orders, since fixed.',
-          'اختبار ضغط يرسل عشرين دفعة في الوقت نفسه. كشف خلل تسابق كان ينشئ طلبات مفتوحة مكررة، وقد أُصلح.',
+          'A stress test that sends payments at the same time. It exposed a race condition that created duplicate open orders, since fixed.',
+          'اختبار ضغط يرسل دفعات في الوقت نفسه. كشف خلل تسابق كان ينشئ طلبات مفتوحة مكررة، وقد أُصلح.',
         ),
         link: 'work/concurrent-payments',
         linkLabel: l('Read the case', 'اقرأ الحالة'),

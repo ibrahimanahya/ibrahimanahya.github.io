@@ -7,7 +7,7 @@ import { ui, type WorkDiagram as Diagram } from '../data/portfolio';
  * Portfolio 3.0 case diagrams. Built only from each story's own text (no new facts).
  * - decision / boundary: the Phase 04B diagrams (WorkDiagram).
  * - states: a stepper the visitor walks through; the failing step shows the finding.
- * - race: 20 payments at the same moment, expected vs what was found.
+ * - race: payments at the same moment (the bars are a drawing, not a count), expected vs what was found.
  * - bars: before and after a fix, from the CV figures (V3-D-010).
  */
 export function CaseDiagram({ diagram, compact = false }: { diagram: Diagram; compact?: boolean }) {
@@ -19,7 +19,7 @@ export function CaseDiagram({ diagram, compact = false }: { diagram: Diagram; co
       <figure className={`cd cd-race${compact ? ' is-compact' : ''}`} data-testid="case-diagram">
         <figcaption className="cd-title">{t(diagram.title)}</figcaption>
         <div className="race-lanes" aria-hidden="true">
-          {Array.from({ length: diagram.lanes }, (_, i) => (
+          {Array.from({ length: 12 }, (_, i) => (
             <span key={i} style={{ ['--i' as string]: i }} />
           ))}
         </div>

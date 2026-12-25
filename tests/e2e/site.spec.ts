@@ -157,7 +157,7 @@ test.describe('home sections', () => {
     await expect(page.getByTestId('ai-pipe')).toBeHidden();
     const picks = ai.locator('.auto-pick');
     await expect(picks).toHaveCount(3);
-    await expect(ai.locator('.auto-view')).toContainText('20 payments at the same time');
+    await expect(ai.locator('.auto-view')).toContainText('A stress test that sends payments at the same time');
     await expect(ai.locator('.auto-view a')).toHaveAttribute('href', '/work/concurrent-payments/');
     await picks.nth(1).click();
     await expect(picks.nth(1)).toHaveAttribute('aria-pressed', 'true');
@@ -919,4 +919,18 @@ test('printing from dark mode uses light colors, no running animations, and no b
   expect(p.animated).toBe(0);
   expect(p.bands.length).toBeGreaterThan(3);
   expect(p.bands.every((s) => s === 'none')).toBe(true);
+});
+
+test('the stress test is described without a payment count, in both languages', async ({ page }) => {
+  const count = /\b20\b|٢٠|twenty|عشرين|عشرون/i;
+  for (const base of ['', '/ar']) {
+    for (const path of ['/', '/work/', '/work/concurrent-payments/']) {
+      await page.goto(base + path);
+      if (path === '/') await page.locator('.ai-tab').nth(1).click();
+      const seen = await page.evaluate(() => [document.title, document.querySelector('meta[name="description"]')?.getAttribute('content'), document.querySelector('main')!.innerText].join('\n'));
+      expect(seen, base + path).not.toMatch(count);
+      expect(seen, base + path).toMatch(base ? /دفعات/ : /payments/i);
+    }
+    await expect(page.locator('main')).toContainText(base ? 'اختبار ضغط' : 'stress test');
+  }
 });

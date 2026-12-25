@@ -235,7 +235,7 @@
 .cd { margin: var(--space-2) 0; padding: var(--space-4); border-radius: var(--radius-4); background: var(--color-surface-secondary); }
 .cd.is-compact { padding: var(--space-3); }
 .cd-title { font-size: var(--step--1); font-weight: var(--weight-semibold); margin-bottom: var(--space-3); }
-.race-lanes { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-bottom: var(--space-3); }
+.race-lanes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-bottom: var(--space-3); }
 .race-lanes span { height: 8px; border-radius: 4px; background: var(--color-border-interactive); }
 @media (prefers-reduced-motion: no-preference) {
   .race-lanes span { animation: lane 1.6s var(--ease) 3; animation-delay: calc(var(--i) * 25ms); }

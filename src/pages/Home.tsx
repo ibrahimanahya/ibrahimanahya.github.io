@@ -249,7 +249,7 @@ function AiAutomation() {
             {'body' in it && it.body ? (
               <>
                 <div className="auto-race" aria-hidden="true">
-                  {Array.from({ length: 20 }, (_, i) => (
+                  {Array.from({ length: 12 }, (_, i) => (
                     <span key={i} style={{ ['--i' as string]: i }} />
                   ))}
                 </div>
