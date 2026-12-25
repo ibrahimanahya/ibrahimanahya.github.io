@@ -14,7 +14,7 @@ const ORDER = ORDERED_STORIES;
 /**
  * Case study template (Phase 05B, IA §11): you are here → label and area → title → summary →
  * diagram → risk → my role → how I tested it → what I observed → completed verification →
- * proposed retest (always labelled, never collapsed) → attribution → next case study → contact line.
+ * retest plan (always labelled, never collapsed) → attribution → next case study → contact line.
  */
 export function CaseStudyPage({ slug }: { slug: string }) {
   const { t, href } = useLang();

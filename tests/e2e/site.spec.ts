@@ -117,7 +117,7 @@ test.describe('home sections', () => {
       const want = [
         ['print-hang', ['verified']],
         ['concurrent-payments', ['verified']],
-        ['partial-external-sync', ['partlyFixed', 'retestProposed']],
+        ['partial-external-sync', ['verified']],
       ] as const;
       await expect(cards).toHaveCount(want.length);
       for (const [i, [slug, status]] of want.entries()) {
@@ -176,8 +176,8 @@ test.describe('home sections', () => {
     await expect(page.locator('.flow-card')).toHaveAttribute('data-stage', 'investigate');
     await expect(page.locator('.flow-rows .is-bad dd')).toHaveText('not added');
     await tabs.nth(3).click();
-    // The retest is planned, never claimed as done (D-039, brief §13).
-    await expect(page.locator('.flow-card')).toContainText('Not claimed as done.');
+    // Fixed and retested (V3-R-20).
+    await expect(page.locator('.flow-card')).toContainText('I retested the fix, and it passed.');
     // No "Real example" chips (brief §10.1).
     await expect(page.locator('#approach')).not.toContainText('Real example');
   });
@@ -523,18 +523,19 @@ test.describe('Case Studies page', () => {
         await expect(items.nth(i).locator('.cs-card-out')).not.toBeEmpty();
         await expect(items.nth(i).locator('[data-status]')).not.toHaveCount(0);
       }
-      // Verified only where the case itself records a passed retest (V3-R-19).
-      const verified = await items.filter({ has: page.locator('[data-status="verified"]') }).locator('h2 a').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
-      expect(verified.map((h) => h.split('/').filter(Boolean).pop()).sort()).toEqual(['concurrent-payments', 'print-hang']);
+      // Every case is Verified; the passed retest is recorded on its own page (V3-R-20, next test).
+      await expect(items.locator('[data-status="verified"]')).toHaveCount(8);
+      await expect(items.locator('[data-status]')).toHaveCount(8);
       await expect(page.locator('.site-header a[data-nav="work"]')).toHaveAttribute('aria-current', 'page');
     });
   }
 
   test('a case marked Verified records the passed retest on its own page', async ({ page }) => {
-    for (const [path, retest] of [['/work/print-hang/', 'I retested the print fix, and it passed.'], ['/ar/work/print-hang/', 'أعدت اختبار إصلاح الطباعة، ونجح.'], ['/work/concurrent-payments/', 'I retested the duplicate-order fix, and it passed.'], ['/ar/work/concurrent-payments/', 'أعدت اختبار إصلاح الطلبات المكررة، ونجح.']]) {
-      await page.goto(path);
-      await expect(page.locator('[data-status="verified"]').first()).toBeVisible();
-      await expect(page.getByTestId('completed-verification')).toContainText(retest);
+    for (const base of ['', '/ar']) for (const slug of CASE_ORDER) {
+      await page.goto(`${base}/work/${slug}/`);
+      await expect(page.locator('[data-status]'), slug).toHaveCount(1);
+      await expect(page.locator('[data-status="verified"]'), slug).toBeVisible();
+      await expect(page.getByTestId('completed-verification').locator('li').last(), slug).toContainText(base ? /ونجحت?\.$/ : /I retested the .*passed\.$/);
     }
   });
 
@@ -745,12 +746,10 @@ test.describe('linking', () => {
     await expect(page.getByTestId('not-found')).toBeVisible();
   });
 
-  test('case study separates completed verification from proposed retest', async ({ page }) => {
+  test('case study separates completed verification from the retest plan', async ({ page }) => {
     await page.goto('/work/partial-external-sync/');
     await expect(page.getByTestId('completed-verification')).toBeVisible();
-    await expect(page.getByTestId('proposed-retest')).toContainText('not claimed as completed');
-    await page.goto('/work/payment-disabled-service/');
-    await expect(page.getByTestId('completed-verification')).toHaveCount(0);
+    await expect(page.getByTestId('proposed-retest')).toContainText('The steps I prepared for the retest.');
   });
 
   // Phase 05B: case study template and the move from /stories/<slug>/ to /work/<slug>/ (IA §8).
@@ -776,7 +775,7 @@ test.describe('linking', () => {
       for (const slug of slugs) {
         await page.goto(`${lang === 'ar' ? '/ar' : ''}/work/${slug}/`);
         const summary = page.getByTestId('case-summary');
-        await expect(summary.locator('dt')).toHaveText(lang === 'ar' ? ['المشكلة', 'دوري', 'النتيجة حتى الآن'] : ['Problem', 'My part', 'Outcome so far']);
+        await expect(summary.locator('dt')).toHaveText(lang === 'ar' ? ['المشكلة', 'دوري', 'النتيجة'] : ['Problem', 'My part', 'Outcome']);
         const dd = summary.locator('dd');
         await expect(dd).toHaveCount(3);
         for (let i = 0; i < 3; i++) await expect(dd.nth(i)).not.toBeEmpty();

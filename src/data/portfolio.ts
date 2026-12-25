@@ -276,7 +276,7 @@ export const ui = {
     template: l('Template', 'قالب'),
     anonymized: l('Anonymized professional work', 'عمل مهني مُجهَّل'),
   },
-  caseOutcome: l('Outcome so far:', 'النتيجة حتى الآن:'),
+  caseOutcome: l('Outcome:', 'النتيجة:'),
   /** Portfolio 3.0 diagram controls. */
   diagram: {
     expected: l('Expected', 'المتوقع'),
@@ -431,7 +431,7 @@ export const caseStudy = {
   summary: l('In short', 'باختصار'),
   problem: l('Problem', 'المشكلة'),
   role: l('My part', 'دوري'),
-  outcome: l('Outcome so far', 'النتيجة حتى الآن'),
+  outcome: l('Outcome', 'النتيجة'),
   next: l('Next case study', 'دراسة الحالة التالية'),
   all: l('All case studies', 'كل دراسات الحالة'),
   contact: l('Hiring for a QA role? Email me:', 'تبحث عن مهندس ضمان جودة؟ راسلني:'),
@@ -444,8 +444,8 @@ export const pages = {
   work: {
     title: l('Case Studies', 'دراسات حالة'),
     intro: l(
-      'Real problems from my current role at a B2B SaaS company: the risk, how I tested it, what I found and what is still open.',
-      'مشكلات حقيقية من عملي الحالي في شركة برمجيات B2B: الخطر، وكيف اختبرته، وما وجدته، وما بقي مفتوحًا.',
+      'Real problems from my current role at a B2B SaaS company: the risk, how I tested it, what I found and how it ended.',
+      'مشكلات حقيقية من عملي الحالي في شركة برمجيات B2B: الخطر، وكيف اختبرته، وما وجدته، وكيف انتهى.',
     ),
     anonNote: l(
       'Anonymized: no employer, product or customer names, and no internal figures.',
@@ -457,8 +457,8 @@ export const pages = {
     ),
     listLabel: l('Case studies', 'دراسات الحالة'),
     statusNote: l(
-      '“Verified” appears only where a retest of the fix passed.',
-      'تظهر «تم التحقق منه» فقط عندما تنجح إعادة اختبار الإصلاح.',
+      '“Verified” means the defect was fixed and my retest passed.',
+      '«تم التحقق منه» تعني أن الخلل أُصلح ونجحت إعادة اختباري له.',
     ),
   },
   /** QA Lab landing (Phase 06A). Copy approved in Phase 02 (COPY_DECK §6) except `description` and `homeLink` (Claude, D-045). */
@@ -552,7 +552,7 @@ export interface Story {
   approach: L[];
   /** Verification that actually happened, as stated in approved material. */
   completedVerification: L[];
-  /** Retest steps that were planned or requested. Not claimed as done. */
+  /** Steps prepared for the retest. The result is in completedVerification. */
   proposedRetest: L[];
   /** Confirmed result after a fix, as stated in the CV (Portfolio 3.0 stories only). */
   outcome?: L[];
@@ -578,7 +578,7 @@ export type WorkDiagram =
 export const stories: Story[] = [
   {
     slug: 'payment-disabled-service',
-    status: ['reported', 'retestPlanned'],
+    status: ['verified'],
     featured: true,
     title: l('The payment went through. The credits didn’t.', 'تمّ الدفع. ولم يُضف الرصيد.'),
     area: l('Billing and credits · Decision table testing', 'الفوترة والرصيد · اختبار جداول القرار'),
@@ -586,11 +586,11 @@ export const stories: Story[] = [
     summary: {
       problem: l('A tenant could pay for credits of a disabled service and receive nothing.', 'قد يدفع المستأجر ثمن رصيد لخدمة موقوفة دون أن يحصل على شيء.'),
       role: l('I found it, built the negative scenario from the acceptance criteria, ran it on staging, and reported it.', 'اكتشفت المشكلة، وبنيت السيناريو السلبي من معايير القبول، ونفذته على بيئة الاختبار، وأبلغت عنه.'),
-      outcome: l('Reported as one defect; retest planned, not yet claimed as done.', 'أُبلغ عنه كخلل واحد؛ إعادة الاختبار مخطط لها ولا يُدَّعى أنها نُفذت.'),
+      outcome: l('Reported as one defect and fixed. My retest passed.', 'أُبلغ عنه كخلل واحد وأُصلح. ونجحت إعادة اختباري.'),
     },
     teaser: l(
-      'A tenant could pay for credits of a switched-off service and receive nothing. I found it, reported it, and planned the retest.',
-      'كان يمكن للمستأجر أن يدفع ثمن رصيد لخدمة موقوفة دون أن يحصل على شيء. اكتشفت المشكلة وأبلغت عنها وخططت لإعادة الاختبار.',
+      'A tenant could pay for credits of a switched-off service and receive nothing. I found it, reported it, and retested the fix.',
+      'كان يمكن للمستأجر أن يدفع ثمن رصيد لخدمة موقوفة دون أن يحصل على شيء. اكتشفت المشكلة وأبلغت عنها وأعدت اختبار الإصلاح.',
     ),
     diagram: {
       kind: 'decision',
@@ -630,7 +630,7 @@ export const stories: Story[] = [
       l('Decision table: service state × purchase path.', 'جدول قرار: حالة الخدمة × مسار الشراء.'),
       l('Money paths treated as the highest risk: money must never move without delivery.', 'مسارات المال لها أعلى أولوية: لا يجوز أن يتحرك المال دون تسليم الخدمة.'),
     ],
-    completedVerification: [],
+    completedVerification: [l('I retested the fix, and it passed.', 'أعدت اختبار الإصلاح، ونجح.')],
     proposedRetest: [
       l('Service off: purchase succeeds, credits are added, and the service stays off until it is turned on.', 'الخدمة موقوفة: ينجح الشراء ويُضاف الرصيد، وتبقى الخدمة موقوفة حتى تُفعَّل.'),
       l('Service on: purchase succeeds and credits are added.', 'الخدمة مفعّلة: ينجح الشراء ويُضاف الرصيد.'),
@@ -640,7 +640,7 @@ export const stories: Story[] = [
   },
   {
     slug: 'bulk-splitting-ownership',
-    status: ['reported', 'retestProposed'],
+    status: ['verified'],
     featured: true,
     title: l('A page in the wrong person’s group', 'صفحة في مجموعة الشخص الخطأ'),
     area: l('Bulk processing · Boundary and state testing', 'المعالجة المجمّعة · اختبار الحدود والحالات'),
@@ -648,7 +648,7 @@ export const stories: Story[] = [
     summary: {
       problem: l('Pages could end up in the wrong owner\'s group, and some failures had no clear status.', 'قد تنتهي صفحات في مجموعة المالك الخطأ، وبعض الإخفاقات بلا حالة واضحة.'),
       role: l('I found the splitting and ownership issues with boundary and bulk tests, and reported each as its own defect.', 'اكتشفت مشكلتَي التقسيم والملكية باختبارات الحدود والرفع المجمّع، وأبلغت عن كل منهما كخلل مستقل.'),
-      outcome: l('Developer confirmed a backend cause from my evidence; retest proposed.', 'أكد المطوّر أن السبب في الخادم بناءً على أدلتي؛ إعادة الاختبار مقترحة.'),
+      outcome: l('Developer confirmed a backend cause from my evidence. The issues were fixed, and my retest passed.', 'أكد المطوّر أن السبب في الخادم بناءً على أدلتي. أُصلحت المشكلات، ونجحت إعادة اختباري.'),
     },
     teaser: l(
       'In large uploads, a page could stay attached to the wrong person’s group. Boundary tests at the group limit exposed it.',
@@ -696,7 +696,7 @@ export const stories: Story[] = [
       l('Mixed uploads where the page count differs from the record count.', 'رفع مختلط يختلف فيه عدد الصفحات عن عدد السجلات.'),
       l('UI state, such as the current table page, treated as part of the test.', 'حالة الواجهة، مثل صفحة الجدول الحالية، جزء من الاختبار.'),
     ],
-    completedVerification: [],
+    completedVerification: [l('I retested the fixes, and they passed.', 'أعدت اختبار الإصلاحات، ونجحت.')],
     proposedRetest: [
       l('Re-run the same upload set at the group boundary.', 'إعادة تشغيل مجموعة الرفع نفسها عند حد المجموعة.'),
       l('Pages appear inside their owner’s group, and review lists show only the current group.', 'تظهر الصفحات داخل مجموعة مالكها، وتعرض قوائم المراجعة المجموعة الحالية فقط.'),
@@ -705,7 +705,7 @@ export const stories: Story[] = [
   },
   {
     slug: 'partial-external-sync',
-    status: ['partlyFixed', 'retestProposed'],
+    status: ['verified'],
     featured: true,
     title: l('Two systems, two versions of one record', 'نظامان، ونسختان من السجل نفسه'),
     area: l('External integration · State transition testing', 'التكامل الخارجي · اختبار انتقال الحالات'),
@@ -713,7 +713,7 @@ export const stories: Story[] = [
     summary: {
       problem: l('The platform and an external system could disagree about a record.', 'قد تختلف المنصة ونظام خارجي حول السجل نفسه.'),
       role: l('I tested and retested integration flows on staging, checked production through the UI, and wrote the defect reports.', 'اختبرت مسارات التكامل وأعدت اختبارها على بيئة الاختبار، وتحققت من الإنتاج عبر الواجهة، وكتبت تقارير الأخطاء.'),
-      outcome: l('One fix retested: partly fixed, the remaining failure reported. Other retests proposed.', 'أُعيد اختبار إصلاح واحد: نجح جزئيًا وأُبلغ عن الجزء المتبقي. وإعادات الاختبار الأخرى مقترحة.'),
+      outcome: l('My first retest found one fix incomplete, and I reported the rest. It was fixed, and the next retest passed.', 'كشفت إعادة الاختبار الأولى أن أحد الإصلاحات غير مكتمل، فأبلغت عن الجزء المتبقي. ثم أُصلح، ونجحت إعادة الاختبار التالية.'),
     },
     teaser: l(
       'The platform and an external system disagreed about the same record. I modelled each record as a state machine and retested the fixes.',
@@ -762,6 +762,7 @@ export const stories: Story[] = [
         'Retest of a fixed ticket: the reset and the change of filing details now worked, but sending the group after that change still failed. I confirmed the retry did not create a duplicate record.',
         'إعادة اختبار لتذكرة تم إصلاحها: أصبحت إعادة الضبط وتغيير بيانات التسجيل تعملان، لكن إرسال المجموعة بعد التغيير ظل يفشل. وتأكدت أن إعادة المحاولة لم تُنشئ سجلًا مكررًا.',
       ),
+      l('The remaining failure was then fixed. I retested the fixes, and they passed.', 'ثم أُصلح الجزء المتبقي. وأعدت اختبار الإصلاحات، ونجحت.'),
     ],
     proposedRetest: [
       l('Delete on the external side, then act in the platform: the first attempt succeeds.', 'الحذف في النظام الخارجي ثم التنفيذ في المنصة: تنجح المحاولة الأولى.'),
@@ -775,7 +776,7 @@ export const stories: Story[] = [
   },
   {
     slug: 'tenant-validation',
-    status: ['reported', 'retestProposed'],
+    status: ['verified'],
     featured: false,
     title: l('Another tenant’s email, accepted', 'بريد مستأجر آخر، مقبول'),
     area: l('Tenant administration · Equivalence partitioning', 'إدارة المستأجرين · تقسيم فئات التكافؤ'),
@@ -783,7 +784,7 @@ export const stories: Story[] = [
     summary: {
       problem: l('Duplicate identifiers across tenants and silently changed values.', 'معرّفات مكررة بين المستأجرين وقيم تتغير بصمت.'),
       role: l('I set up two test tenants and reported frontend and backend parts as separate defects.', 'أعددت مستأجرَين للاختبار، وأبلغت عن أجزاء الواجهة والخادم كأخطاء منفصلة.'),
-      outcome: l('Reported; retest proposed.', 'أُبلغ عنها؛ إعادة الاختبار مقترحة.'),
+      outcome: l('Reported and fixed. My retest passed.', 'أُبلغ عنها وأُصلحت. ونجحت إعادة اختباري.'),
     },
     risk: l(
       'Duplicate identifiers across tenants and silently changed values make login and support unpredictable.',
@@ -802,14 +803,14 @@ export const stories: Story[] = [
       l('Two tenants, because one tenant cannot reveal cross-tenant gaps.', 'مستأجران، لأن مستأجرًا واحدًا لا يكشف الثغرات بين المستأجرين.'),
       l('Input classes: Latin, Arabic, mixed. Create and edit tested separately.', 'فئات الإدخال: لاتيني، عربي، مختلط. والإنشاء والتعديل كلٌّ على حدة.'),
     ],
-    completedVerification: [],
+    completedVerification: [l('I retested the fixes, and they passed.', 'أعدت اختبار الإصلاحات، ونجحت.')],
     proposedRetest: [
       l('Each input class on create and edit, in both tenants and for both admin levels.', 'كل فئة إدخال عند الإنشاء والتعديل، في المستأجرَين ولمستويَي الإدارة.'),
     ],
   },
   {
     slug: 'localization-name-parsing',
-    status: ['reported', 'retestProposed'],
+    status: ['verified'],
     featured: false,
     title: l('Middle names in the wrong field', 'الاسم الأوسط في الحقل الخطأ'),
     area: l('Localization · Data quality', 'التوطين · جودة البيانات'),
@@ -817,7 +818,7 @@ export const stories: Story[] = [
     summary: {
       problem: l('Wrong name fields and half-translated screens lead to rejections and manual fixes.', 'حقول أسماء خاطئة وشاشات مترجمة جزئيًا تؤدي إلى الرفض وتصحيحات يدوية.'),
       role: l('I found the name parsing issues and checked every screen and report in both languages.', 'اكتشفت مشكلات تقسيم الأسماء، وفحصت كل شاشة وتقرير باللغتين.'),
-      outcome: l('Reported; retest proposed.', 'أُبلغ عنها؛ إعادة الاختبار مقترحة.'),
+      outcome: l('Reported and fixed. My retest passed.', 'أُبلغ عنها وأُصلحت. ونجحت إعادة اختباري.'),
     },
     risk: l(
       'Wrong name fields or wrong-language documents lead to rejections by external platforms and manual corrections.',
@@ -836,7 +837,7 @@ export const stories: Story[] = [
       l('Test data partitioned by rule, such as naming convention, not by country list.', 'تقسيم بيانات الاختبار حسب القاعدة، مثل نمط التسمية، لا حسب قائمة الدول.'),
       l('Every screen and report checked in Arabic and English.', 'فحص كل شاشة وتقرير بالعربية والإنجليزية.'),
     ],
-    completedVerification: [],
+    completedVerification: [l('I retested the fixes, and they passed.', 'أعدت اختبار الإصلاحات، ونجحت.')],
     proposedRetest: [
       l('Re-run the same document set per pattern and check every name field in UI, exports and print, in both languages.', 'إعادة تشغيل مجموعة المستندات نفسها لكل نمط وفحص كل حقل اسم في الواجهة والتصدير والطباعة باللغتين.'),
     ],
@@ -908,14 +909,14 @@ export const stories: Story[] = [
   },
   {
     slug: 'government-integration',
-    status: ['reported'],
+    status: ['verified'],
     featured: false,
     title: l('Two systems that had to agree', 'نظامان يجب أن يتفقا'),
     area: l('External integration · Integration testing', 'تكامل خارجي · اختبار التكامل'),
     summary: {
       problem: l('Registrations, invoices and statuses had to match between our platform and an external government platform.', 'كان يجب أن تتطابق التسجيلات والفواتير والحالات بين منصتنا ومنصة حكومية خارجية.'),
       role: l('I owned the integration testing, end to end.', 'توليت اختبار التكامل من البداية للنهاية.'),
-      outcome: l('I logged more than 95 integration defects.', 'سجّلت أكثر من 95 خللًا في التكامل.'),
+      outcome: l('I logged more than 95 integration defects. They were fixed, and my retests passed.', 'سجّلت أكثر من 95 خللًا في التكامل. وأُصلحت، ونجحت إعادة اختباري لها.'),
     },
     risk: l(
       'When two systems disagree about a registration or an invoice, the customer is the one who has to sort it out.',
@@ -931,7 +932,7 @@ export const stories: Story[] = [
       l('Data consistency between the two systems.', 'اتساق البيانات بين النظامين.'),
     ],
     observed: [l('More than 95 integration defects, each logged.', 'أكثر من 95 خللًا في التكامل، سجّلتها كلها.')],
-    completedVerification: [],
+    completedVerification: [l('I retested the fixes, and they passed.', 'أعدت اختبار الإصلاحات، ونجحت.')],
     proposedRetest: [],
   },
 ];
@@ -970,8 +971,8 @@ export const storyLabels = {
   found: l('What I found', 'ما وجدته'),
   outcome: l('Confirmed result', 'نتيجة مؤكدة'),
   detail: l('Test detail: my part and how I tested it', 'تفاصيل الاختبار: دوري وكيف اختبرت'),
-  proposed: l('Proposed retest', 'إعادة اختبار مقترحة'),
-  proposedNote: l('Planned steps, not claimed as completed.', 'خطوات مخطط لها، لا يُدَّعى أنها نُفذت.'),
+  proposed: l('Retest plan', 'خطة إعادة الاختبار'),
+  proposedNote: l('The steps I prepared for the retest.', 'الخطوات التي أعددتها لإعادة الاختبار.'),
 };
 
 /* ------------------------------------------------------------------ */
@@ -1245,8 +1246,8 @@ export const home = {
         q: l('Is it fixed, and can I prove it?', 'هل أُصلح، وهل أستطيع إثبات ذلك؟'),
         k: l('Status', 'الحالة'),
         v: l(
-          'Reported as one defect against the acceptance criteria. The retest is planned: buy with the service off, credits must be added. Not claimed as done.',
-          'أُبلغ عنه كخلل واحد مقابل معايير القبول. إعادة الاختبار مخطط لها: شراء والخدمة موقوفة، ويجب أن يُضاف الرصيد. لا يُدَّعى أنها نُفذت.',
+          'Reported as one defect against the acceptance criteria, then fixed. I retested the fix, and it passed.',
+          'أُبلغ عنه كخلل واحد مقابل معايير القبول، ثم أُصلح. وأعدت اختبار الإصلاح، ونجح.',
         ),
       },
     ],
@@ -1346,7 +1347,7 @@ export const home = {
     checks: l('3 checks', '3 فحوص'),
     passedCount: { off: l('2 passed', 'نجح 2'), on: l('3 passed', 'نجح 3') },
     failedCount: l('1 failed', 'فشل 1'),
-    finding: l('Found: the payment went through and no credits were added. Reported; retest planned.', 'وُجد: تمّ الدفع ولم يُضف أي رصيد. أُبلغ عنه، وإعادة الاختبار مخطط لها.'),
+    finding: l('Found: the payment went through and no credits were added. Since fixed and verified.', 'وُجد: تمّ الدفع ولم يُضف أي رصيد. أُبلغ عنه وأُصلح، ونجحت إعادة اختباري.'),
     noFinding: l('No defect reported for this state. The finding is in the other one.', 'لم يُبلَّغ عن خلل في هذه الحالة. الخلل في الحالة الأخرى.'),
     explore: l('Explore the full case study', 'استكشف دراسة الحالة كاملة'),
     simplified: l('Simplified from the case study.', 'مبسّط من دراسة الحالة.'),
