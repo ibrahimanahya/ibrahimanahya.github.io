@@ -83,7 +83,6 @@
 [data-result='pass'] .inv-got .ico { color: var(--status-passed); }
 [data-result='fail'] td { background: var(--status-failed-soft); }
 [data-result='fail'] .inv-got { color: var(--status-failed); }
-[data-result='none'] .inv-got { font-weight: 400; color: var(--color-text-secondary); }
 
 .inv-result { padding: var(--space-3) var(--space-5) 0; border-top: 1px solid var(--color-border); }
 .inv-summary { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); margin-bottom: var(--space-2) !important; font-weight: var(--weight-semibold); color: var(--color-heading); }

@@ -266,18 +266,18 @@ test.describe('header', () => {
   });
 });
 
-// V3-R-17: the QA investigation. Expected and actual come from the payment case study (D-039).
+// V3-R-17: the QA investigation. Off comes from the payment case study (D-039), on from Ibrahim (V3-R-18).
 test.describe('QA investigation', () => {
   const COPY = {
     en: {
       off: { expected: ['Payment accepted', 'Credits added', 'Existing service state preserved'], actual: ['Passed: Payment accepted', 'Failed: Credits not added', 'Passed: Service remains disabled'] },
-      on: { expected: ['Payment accepted', 'Credits added', 'Service can be used'], actual: ['Not recorded', 'Not recorded', 'Not recorded'] },
-      names: ['Off', 'On'], simulated: 'Simulated scenario', summary: ['3 checks', '2 passed', '1 failed'], none: 'no results recorded',
+      on: { expected: ['Payment accepted', 'Credits added', 'Service can be used'], actual: ['Passed: Payment accepted', 'Passed: Credits added', 'Passed: Service works'] },
+      names: ['Off', 'On'], simulated: 'Simulated scenario', summary: ['3 checks', '2 passed', '1 failed'], onSummary: '3 passed',
     },
     ar: {
       off: { expected: ['الدفع مقبول', 'أُضيف الرصيد', 'حالة الخدمة لم تتغير'], actual: ['ناجح: الدفع مقبول', 'فاشل: لم يُضف الرصيد', 'ناجح: بقيت الخدمة موقوفة'] },
-      on: { expected: ['الدفع مقبول', 'أُضيف الرصيد', 'الخدمة تعمل'], actual: ['غير مسجَّل', 'غير مسجَّل', 'غير مسجَّل'] },
-      names: ['موقوفة', 'مفعّلة'], simulated: 'سيناريو محاكاة', summary: ['3 فحوص', 'نجح 2', 'فشل 1'], none: 'لا نتائج مسجَّلة',
+      on: { expected: ['الدفع مقبول', 'أُضيف الرصيد', 'الخدمة تعمل'], actual: ['ناجح: الدفع مقبول', 'ناجح: أُضيف الرصيد', 'ناجح: الخدمة تعمل'] },
+      names: ['موقوفة', 'مفعّلة'], simulated: 'سيناريو محاكاة', summary: ['3 فحوص', 'نجح 2', 'فشل 1'], onSummary: 'نجح 3',
     },
   } as const;
 
@@ -298,13 +298,13 @@ test.describe('QA investigation', () => {
       expect(await inv.locator('tbody tr').evaluateAll((r) => r.map((x) => x.getAttribute('data-result')))).toEqual(['pass', 'fail', 'pass']);
       for (const x of c.summary) await expect(summary).toContainText(x);
       await expect(inv.locator('.finding')).toContainText(lang === 'ar' ? 'تمّ الدفع ولم يُضف أي رصيد' : 'the payment went through and no credits were added');
-      // On: the case study records no result, so nothing is shown as passed.
+      // On: all three passed (result given by Ibrahim, V3-R-18).
       await inv.getByRole('radio', { name: c.names[1] }).click();
       await expect(inv).toHaveAttribute('data-state', 'on');
       await expect(expected).toHaveText([...c.on.expected]);
       await expect(actual).toHaveText([...c.on.actual]);
-      await expect(summary).toContainText(c.none);
-      await expect(summary).not.toContainText(c.summary[1]);
+      await expect(summary).toContainText(c.onSummary);
+      await expect(summary).not.toContainText(c.summary[2]);
       await expect(inv.locator('.finding')).toHaveCount(0);
       // Keyboard: arrows move the choice and the focus.
       await page.keyboard.press('ArrowRight');

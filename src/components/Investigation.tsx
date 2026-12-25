@@ -6,7 +6,7 @@ import { caseStudyPath, home } from '../data/portfolio';
 
 /**
  * QA Investigation (V3-R-17): the payment and credits case as three checks, per service state.
- * One component for the hero and the case page; every line comes from the case study.
+ * One component for the hero and the case page; the lines are in home.investigation.
  */
 export function Investigation({ inHero = false }: { inHero?: boolean }) {
   const { t, href } = useLang();
@@ -14,7 +14,7 @@ export function Investigation({ inHero = false }: { inHero?: boolean }) {
   const [state, setState] = useState<'off' | 'on'>('off');
   const id = useId();
   const checks = m.states[state];
-  const recorded = checks.some((c) => c.actual);
+  const failed = checks.some((c) => !c.actual.pass);
   const Title = inHero ? 'h2' : 'h3';
   const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
@@ -72,7 +72,7 @@ export function Investigation({ inHero = false }: { inHero?: boolean }) {
         </thead>
         <tbody>
           {checks.map((c, i) => {
-            const result = c.actual ? (c.actual.pass ? 'pass' : 'fail') : 'none';
+            const result = c.actual.pass ? 'pass' : 'fail';
             return (
               <tr key={i} data-result={result}>
                 <td className="inv-want">
@@ -83,10 +83,10 @@ export function Investigation({ inHero = false }: { inHero?: boolean }) {
                 </td>
                 <td className="inv-got" key={state}>
                   <span className="inv-cell">
-                    <Icon name={result === 'pass' ? 'check' : result === 'fail' ? 'cross' : 'dash'} />
+                    <Icon name={result === 'pass' ? 'check' : 'cross'} />
                     <span>
-                      {c.actual && <span className="sr-only">{t(c.actual.pass ? m.passed : m.failed)}: </span>}
-                      {t(c.actual ? c.actual.text : m.notRecorded)}
+                      <span className="sr-only">{t(c.actual.pass ? m.passed : m.failed)}: </span>
+                      {t(c.actual.text)}
                     </span>
                   </span>
                 </td>
@@ -100,17 +100,11 @@ export function Investigation({ inHero = false }: { inHero?: boolean }) {
         <p className="inv-summary" data-testid="inv-summary">
           <span className="sr-only">{t(m.summary)}: </span>
           <span>{t(m.checks)}</span>
-          {recorded ? (
-            <>
-              <span className="is-pass">{t(m.passedCount)}</span>
-              <span className="is-fail">{t(m.failedCount)}</span>
-            </>
-          ) : (
-            <span>{t(m.noResults)}</span>
-          )}
+          <span className="is-pass">{t(m.passedCount[state])}</span>
+          {failed && <span className="is-fail">{t(m.failedCount)}</span>}
         </p>
-        <p className={recorded ? 'finding' : 'inv-none'} key={state}>
-          {t(recorded ? m.finding : m.noFinding)}
+        <p className={failed ? 'finding' : 'inv-none'} key={state}>
+          {t(failed ? m.finding : m.noFinding)}
         </p>
       </div>
 

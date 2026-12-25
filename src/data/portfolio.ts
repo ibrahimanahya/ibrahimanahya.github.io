@@ -1195,8 +1195,7 @@ export const homeHashMap: Record<string, string> = {
 
 export interface InvestigationCheck {
   expected: L;
-  /** null: the case study records no result for this check. */
-  actual: { text: L; pass: boolean } | null;
+  actual: { text: L; pass: boolean };
 }
 
 export const home = {
@@ -1312,15 +1311,15 @@ export const home = {
   },
   /**
    * QA Investigation (V3-R-17): S-01 as three checks, shown in the hero and on its case page.
-   * Expected and actual come only from the case study (rule corrected in D-039). The case records no
-   * result for the "on" state, so `actual` is null there and the summary counts no passes.
+   * The "off" state comes from the case study (rule corrected in D-039). The "on" results were given by
+   * Ibrahim on 2026-12-25 (V3-R-18): payment accepted, credits added, service working.
    */
   investigation: {
     label: l('QA Investigation', 'تحقيق جودة'),
     title: l('Payment & Credits Validation', 'التحقق من الدفع والرصيد'),
     hint: l(
-      'Try both states: what should happen, and what I saw when the service was switched off.',
-      'جرّب الحالتين: ما الذي يجب أن يحدث، وما الذي رأيته عندما كانت الخدمة موقوفة.',
+      'Try both states: what should happen, and what I saw.',
+      'جرّب الحالتين: ما الذي يجب أن يحدث، وما الذي رأيته.',
     ),
     environment: l('Environment', 'البيئة'),
     simulated: l('Simulated scenario', 'سيناريو محاكاة'),
@@ -1338,17 +1337,15 @@ export const home = {
         { expected: l('Existing service state preserved', 'حالة الخدمة لم تتغير'), actual: { text: l('Service remains disabled', 'بقيت الخدمة موقوفة'), pass: true } },
       ],
       on: [
-        { expected: l('Payment accepted', 'الدفع مقبول'), actual: null },
-        { expected: l('Credits added', 'أُضيف الرصيد'), actual: null },
-        { expected: l('Service can be used', 'الخدمة تعمل'), actual: null },
+        { expected: l('Payment accepted', 'الدفع مقبول'), actual: { text: l('Payment accepted', 'الدفع مقبول'), pass: true } },
+        { expected: l('Credits added', 'أُضيف الرصيد'), actual: { text: l('Credits added', 'أُضيف الرصيد'), pass: true } },
+        { expected: l('Service can be used', 'الخدمة تعمل'), actual: { text: l('Service works', 'الخدمة تعمل'), pass: true } },
       ],
     } as Record<'off' | 'on', InvestigationCheck[]>,
-    notRecorded: l('Not recorded', 'غير مسجَّل'),
     summary: l('Test summary', 'ملخص الاختبار'),
     checks: l('3 checks', '3 فحوص'),
-    passedCount: l('2 passed', 'نجح 2'),
+    passedCount: { off: l('2 passed', 'نجح 2'), on: l('3 passed', 'نجح 3') },
     failedCount: l('1 failed', 'فشل 1'),
-    noResults: l('no results recorded', 'لا نتائج مسجَّلة'),
     finding: l('Found: the payment went through and no credits were added. Reported; retest planned.', 'وُجد: تمّ الدفع ولم يُضف أي رصيد. أُبلغ عنه، وإعادة الاختبار مخطط لها.'),
     noFinding: l('No defect reported for this state. The finding is in the other one.', 'لم يُبلَّغ عن خلل في هذه الحالة. الخلل في الحالة الأخرى.'),
     explore: l('Explore the full case study', 'استكشف دراسة الحالة كاملة'),
