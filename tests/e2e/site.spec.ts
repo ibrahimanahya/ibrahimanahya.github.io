@@ -372,9 +372,9 @@ test.describe('hero drawing', () => {
 });
 
 // V3-R-17: hero layout and header at the sizes in Ibrahim's brief, in both languages.
-const SIZES = [[320, 568], [360, 800], [375, 812], [390, 844], [768, 1024], [1024, 768], [1280, 720], [1366, 768], [1440, 900], [1920, 1080]];
+const SIZES = [[320, 568], [360, 800], [375, 812], [390, 844], [412, 915], [430, 932], [480, 900], [768, 1024], [1024, 768], [1280, 720], [1366, 768], [1440, 900], [1920, 1080]];
 for (const lang of ['en', 'ar'] as const) {
-  test(`hero layout at ten screen sizes (${lang})`, async ({ page }) => {
+  test(`hero layout at thirteen screen sizes (${lang})`, async ({ page }) => {
     for (const [width, height] of SIZES) {
       const at = `${width} × ${height}`;
       await page.setViewportSize({ width, height });
