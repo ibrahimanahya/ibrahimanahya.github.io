@@ -47,7 +47,8 @@ export const assets = {
   ogImage: '/og-image.png',
   cv: {
     path: '/downloads/Ibrahim-Nahya-QA-Engineer-CV.pdf',
-    fileName: 'Ibrahim-Nahya-QA-Engineer-CV.pdf',
+    /** The name the file is saved under. The path stays the same, so links already shared keep working. */
+    fileName: 'Ibrahim_Nahya_CV.pdf',
   },
 };
 
@@ -83,9 +84,61 @@ export interface Project {
   href: string | null;
   /** Shown only when visible is true and href is a real, supplied link. */
   visible: boolean;
-  /** A short excerpt copied verbatim from the public repository (never written for the site). */
-  excerpt?: { file: string; lang: string; code: string; note: L };
 }
+
+/**
+ * Four tests of the POM framework, traced to the line that does the work. Copied verbatim from
+ * src/automationexercise/MyTest.java and src/pages/*.java in the public repository (commit 463a3bf):
+ * [call in the test, locator in the page object, action in the base page].
+ */
+export interface TracedTest {
+  name: string;
+  file: string;
+  calls: [string, string, string][];
+  /** Code or a plain description of what the test expects. */
+  expects: string | L;
+  note?: L;
+}
+export const tracedTests: TracedTest[] = [
+  {
+    name: 'Signup',
+    file: 'SignupPage.java',
+    calls: [
+      ['signupPage.enterName(TheName)', "input[data-qa='signup-name']", 'type'],
+      ['signupPage.enterEmail(Email)', "input[data-qa='signup-email']", 'type'],
+      ['signupPage.clickSignupButton()', "button[data-qa='signup-button']", 'click'],
+      ['signupPage.selectDay(5)', 'id = days', 'selectByIndex'],
+      ['signupPage.clickCreateAccount()', "button[data-qa='create-account']", 'click'],
+    ],
+    expects: '"ACCOUNT CREATED!"',
+    note: l('5 of its 18 steps shown.', '5 من خطواته الـ18.'),
+  },
+  {
+    name: 'Logout',
+    file: 'LoginPage.java',
+    calls: [['loginPage.clickLogoutButton()', 'linkText = Logout', 'click']],
+    expects: l('the address contains LoginPageUrl', 'العنوان يحتوي LoginPageUrl'),
+  },
+  {
+    name: 'Login',
+    file: 'LoginPage.java',
+    calls: [
+      ['loginPage.enterLEmailAddress(Email)', "input[data-qa='login-email']", 'type'],
+      ['loginPage.enterPassword(Password)', "input[placeholder='Password']", 'type'],
+      ['loginPage.clickLoginButton()', "button[data-qa='login-button']", 'click'],
+    ],
+    expects: l('the Logout link is visible', 'رابط Logout ظاهر'),
+  },
+  {
+    name: 'DeleteAccount',
+    file: 'LoginPage.java',
+    calls: [
+      ['loginPage.clickDeleteAccountButton()', 'linkText = Delete Account', 'click'],
+      ['loginPage.clickContinueButton()', "a[data-qa='continue-button']", 'click'],
+    ],
+    expects: '"ACCOUNT DELETED!"',
+  },
+];
 
 /** Personal practice projects on GitHub. Not production work. */
 export const futureProjects: Project[] = [
@@ -99,20 +152,6 @@ export const futureProjects: Project[] = [
     tools: ['Java', 'Selenium WebDriver', 'TestNG', 'Maven', 'Page Object Model'],
     href: 'https://github.com/ibrahimanahya/AutomationExercise-POM-Framework',
     visible: true,
-    excerpt: {
-      file: 'src/pages/LoginPage.java',
-      lang: 'Java',
-      code: `By EmailAddress = By.cssSelector("input[data-qa='login-email']");
-By LoginButton = By.cssSelector("button[data-qa='login-button']");
-
-public void clickLoginButton() {
-    click(LoginButton);
-}`,
-      note: l(
-        'Locators live in the page object, so a changed selector is fixed in one place, not in every test.',
-        'المحددات داخل كائن الصفحة، فإذا تغيّر محدد يُصلَح في مكان واحد وليس في كل اختبار.',
-      ),
-    },
   },
   {
     id: 'selenium-testng',
@@ -135,21 +174,6 @@ public void clickLoginButton() {
     tools: ['Postman', 'Newman', 'Jenkins', 'Slack'],
     href: 'https://github.com/ibrahimanahya/Postman-API-Testing-Automation',
     visible: true,
-    excerpt: {
-      file: 'Login-collection.json · Login › Tests',
-      lang: 'JavaScript',
-      code: `var jsondata = pm.response.json();
-var token = jsondata.accessToken;
-pm.environment.set("token", token);
-
-pm.test("Status code is 200", function () {
-    pm.response.to.have.status(200);
-});`,
-      note: l(
-        'The login response hands its token to the next requests, so the collection runs as one chain in Newman and Jenkins.',
-        'استجابة تسجيل الدخول تمرّر الرمز للطلبات التالية، فتعمل المجموعة كسلسلة واحدة في Newman وJenkins.',
-      ),
-    },
   },
   {
     id: 'bug-reports',
@@ -188,54 +212,24 @@ export const ui = {
     switchTo: l('العربية', 'English'),
   },
   viewQaWork: l('View QA Work', 'شاهد أعمال الاختبار'),
-  /** Home hero: copy approved in Phase 02 (COPY_DECK §1); headline chosen by Ibrahim in the 04A review (D-033); employer per D-025. */
+  /** Home hero copy (V3-R-21). The headline carries the drawing rule: `should` is underlined with a dashed line, `does` with a solid one. */
   hero: {
-    role: l('Software QA Engineer · Amman, Jordan', 'مهندس ضمان جودة البرمجيات · عمّان، الأردن'),
-    /**
-     * Refinement R2 headline (option D in PORTFOLIO_V3_REFINEMENT_PLAN §3): the whole job, intended
-     * and actual behaviour. Replaces "slightly wrong" (owner decision 9). `mark` is the accent.
-     */
+    role: l('Software QA Engineer, Amman', 'مهندس ضمان جودة البرمجيات، عمّان'),
     headline: {
-      before: l('I test what software should do, and what it ', 'أختبر ما يجب أن يفعله البرنامج، وما '),
-      mark: l('actually does', 'يفعله فعلًا'),
+      before: l('I test what software ', 'أختبر ما '),
+      should: l('should do', 'يجب أن يفعله'),
+      between: l(', and what it ', ' البرنامج، وما '),
+      does: l('actually does', 'يفعله فعلًا'),
       after: l('.', '.'),
     },
-    ownLine: l(
-      'I aim to find defects and risks early, and to give every release decision clear evidence.',
-      'هدفي أن أكتشف الأخطاء والمخاطر مبكرًا، وأن أقدّم لكل قرار إطلاق دليلًا واضحًا.',
-    ),
-    /** Actions in recruiter order (V3-R-17): evidence, CV, contact. */
-    viewCases: l('View Case Studies', 'شاهد دراسات الحالة'),
-    getCv: l('Download CV', 'تحميل السيرة الذاتية'),
-    contactMe: l('Contact Me', 'تواصل معي'),
-    investigate: l('See how I test', 'شاهد كيف أختبر'),
-    status: l('Available · on-site, hybrid or remote', 'متاح · حضوري أو هجين أو عن بُعد'),
-    cvPdf: l('CV (PDF)', 'السيرة الذاتية (PDF)'),
     intro: l(
-      'I turn requirements into test scenarios, check intended and unexpected behaviour, and investigate defects until the evidence is clear. AI and automation make me faster; the judgement stays mine.',
-      'أحوّل المتطلبات إلى سيناريوهات اختبار، وأفحص السلوك المقصود وغير المتوقع، وأحقّق في الأخطاء حتى يكتمل الدليل. الذكاء الاصطناعي والأتمتة يجعلانني أسرع، ويبقى الحكم لي.',
+      'I turn requirements into test scenarios, investigate until the evidence is clear, and retest the fix. AI and automation make me faster; the judgement stays mine.',
+      'أحوّل المتطلبات إلى سيناريوهات اختبار، وأحقّق حتى يكتمل الدليل، وأعيد اختبار الإصلاح. الذكاء الاصطناعي والأتمتة يجعلانني أسرع، ويبقى الحكم لي.',
     ),
-    /** Credibility line. Figures come from the CV and show only when visibility.personalMetrics is on. */
-    proofLabel: l('Credentials and work volume', 'الشهادة وحجم العمل'),
-    proof: [
-      { id: 'istqb', strong: l('ISTQB CTFL 4.0.1', 'ISTQB CTFL 4.0.1'), rest: null, figure: false },
-      { id: 'defects', strong: l('500+', 'أكثر من 500'), rest: l('bilingual defect reports', 'تقرير خلل ثنائي اللغة'), figure: true },
-      { id: 'tickets', strong: l('750+', 'أكثر من 750'), rest: l('tickets verified', 'تذكرة تحققت منها'), figure: true },
-    ],
-    availability: l(
-      'Open to on-site, hybrid and remote QA roles, including relocation to the GCC, and to freelance testing.',
-      'متاح لوظائف ضمان الجودة حضوريًا أو بنظام هجين أو عن بُعد، ومستعد للانتقال إلى دول الخليج، ولمشاريع اختبار مستقلة.',
-    ),
-    viewWork: l('View selected work', 'شاهد أعمالًا مختارة'),
+    viewCases: l('View case studies', 'شاهد دراسات الحالة'),
+    getCv: l('Download CV', 'السيرة الذاتية'),
+    /** Full name of the CV link for screen readers. */
     downloadCv: l('Download CV (PDF)', 'تحميل السيرة الذاتية (PDF)'),
-    /**
-     * Earlier hero lines, kept until their new homes are built (CONTENT_INVENTORY C-08):
-     * the freelance half moves to Contact (services) in Phase 07.
-     */
-    audience: l(
-      'Open to QA roles with GCC and remote teams, and to freelance test work.',
-      'متاح لوظائف ضمان الجودة مع فرق خليجية وفرق عن بُعد، ولمشاريع اختبار مستقلة.',
-    ),
   },
   glance: {
     title: l('At a glance', 'نظرة سريعة'),
@@ -461,33 +455,64 @@ export const pages = {
       '«تم التحقق منه» تعني أن الخلل أُصلح ونجحت إعادة اختباري له.',
     ),
   },
-  /** QA Lab landing (Phase 06A). Copy approved in Phase 02 (COPY_DECK §6) except `description` and `homeLink` (Claude, D-045). */
+  /** QA Lab (V3-R-21): a test traced to its last line, a defect to find, a recorded run, then the public repositories. */
   lab: {
     title: l('QA Lab', 'مختبر الجودة'),
-    intro: l(
-      'Projects I built outside paid work to practise automation and API testing. The code is public on GitHub.',
-      'مشاريع بنيتها خارج العمل المدفوع للتدرّب على الأتمتة واختبار API، والكود متاح للجميع على GitHub.',
-    ),
-    practiceIntro: l(
-      'Automation and API projects I built to learn, against public practice sites.',
-      'مشاريع أتمتة واختبار API بنيتها للتعلم، على مواقع تدريبية عامة.',
-    ),
-    /** COPY_DECK §6 AI teaser without its "How I use AI in QA:" lead-in, which is the heading right above it. */
-    aiTeaser: l(
-      'The assistant drafts, I decide, and nothing is marked passed without evidence.',
-      'المساعد يصوغ، وأنا أقرر، ولا تُعلَّم أي حالة ناجحة دون دليل.',
-    ),
-    onGithub: l('on GitHub', 'على GitHub'),
-    fromRepo: l('From the repository', 'من المستودع'),
+    intro: l('Practice projects outside work, from my public repositories.', 'مشاريع تدريبية خارج العمل، من مستودعاتي العامة.'),
+    trace: {
+      title: l('Follow a test down to the line it uses', 'تتبّع اختبارًا حتى آخر سطر'),
+      intro: l('Java, Selenium and TestNG. Pick a test.', 'Java وSelenium وTestNG. اختر اختبارًا.'),
+      tests: l('Tests', 'الاختبارات'),
+      heads: [
+        l('The test says', 'الاختبار يقول'),
+        l('The page object knows where', 'كائن الصفحة يعرف المكان'),
+        l('The base page waits, then acts', 'الصفحة الأساسية تنتظر ثم تنفّذ'),
+      ],
+      expects: l('Expects', 'يتوقع'),
+      whatIf: l('What if the site changes this element?', 'ماذا لو غيّر الموقع هذا العنصر؟'),
+      break: l('Break a selector', 'اكسر محددًا'),
+      restore: l('Put it back', 'أعده كما كان'),
+      broken: l('One line to fix, in {file}. The test itself does not change.', 'سطر واحد للإصلاح في {file}. الاختبار نفسه لا يتغير.'),
+      code: l('Code on GitHub', 'الكود على GitHub'),
+    },
+    defect: {
+      title: l('Can you see the defect in this message?', 'هل ترى الخلل في هذه الرسالة؟'),
+      intro: l('Tap the part that is wrong.', 'اضغط على الجزء الخطأ.'),
+      icon: l('The green success icon', 'أيقونة النجاح الخضراء'),
+      message: l('Something went wrong', 'حدث خطأ'),
+      ask: l('One small thing here would mislead a user.', 'هناك شيء صغير هنا يضلّل المستخدم.'),
+      wrong: l('The words are right. Look at what sits next to them.', 'الكلمات صحيحة. انظر إلى ما بجانبها.'),
+      right: l('Yes. A failure that looks like a success.', 'نعم. فشل يبدو كأنه نجاح.'),
+      expected: l('Expected', 'المتوقع'),
+      expectedText: l('An error message with an error icon that matches it', 'رسالة خطأ مع أيقونة خطأ تطابقها'),
+      actual: l('Actual', 'الفعلي'),
+      actualText: l('An error message with a success icon', 'رسالة خطأ مع أيقونة نجاح'),
+      report: l(
+        'Report CH-05. Severity low, priority medium. Android 14, in Arabic and English.',
+        'التقرير CH-05. الخطورة منخفضة، الأولوية متوسطة. أندرويد 14، بالعربية والإنجليزية.',
+      ),
+      open: l('Open all five reports', 'افتح التقارير الخمسة'),
+      note: l('Screen redrawn from the report, not a capture of the app.', 'شاشة معاد رسمها من التقرير، وليست لقطة من التطبيق.'),
+    },
+    run: {
+      title: l('A real run report', 'تقرير تشغيل حقيقي'),
+      intro: l(
+        'The login collection: six requests, eight assertions, no failures. Newman, 23 April 2026.',
+        'مجموعة تسجيل الدخول: ستة طلبات وثمانية تأكيدات ولا فشل، بأداة Newman في 23 نيسان 2026.',
+      ),
+      alt: l(
+        'Newman run dashboard, 23 April 2026: 6 requests, 8 assertions, 0 failed tests, 0 skipped tests',
+        'لوحة تشغيل Newman، ‏23 نيسان 2026: ‏6 طلبات، 8 تأكيدات، لا اختبارات فاشلة ولا متخطاة',
+      ),
+      open: l('Collection on GitHub', 'المجموعة على GitHub'),
+    },
+    projects: l('Practice projects', 'مشاريع تدريبية'),
     viewRepo: l('View the code', 'اطّلع على الكود'),
-    aiWho: l('Who does what', 'من يفعل ماذا'),
-    aiAssistant: l('Assistant', 'المساعد'),
-    aiMe: l('Me', 'أنا'),
+    onGithub: l('on GitHub', 'على GitHub'),
     description: l(
       'Practice automation and API projects Ibrahim Nahya built outside paid work, and how he uses AI in QA.',
       'مشاريع تدريبية في الأتمتة واختبار API أنجزها ابراهيم نهيا خارج العمل المدفوع، وطريقته في استخدام الذكاء الاصطناعي في الاختبار.',
     ),
-    homeLink: l('See the whole QA Lab', 'اطّلع على مختبر الجودة كاملًا'),
   },
   /** About (Phase 07A). Intro and "How I work" approved in Phase 02 (COPY_DECK §7). */
   about: {
@@ -517,16 +542,32 @@ export const pages = {
   /** Contact (Phase 07C). Copy approved in Phase 02 (COPY_DECK §8) except `examples` (Claude, D-045). */
   contact: {
     title: l('Contact', 'التواصل'),
-    hiringText: l(
-      'Email or LinkedIn works best. My CV is a one-page PDF.',
-      'البريد الإلكتروني أو لينكدإن هما الأفضل. سيرتي الذاتية ملف PDF من صفحة واحدة.',
+    intro: l(
+      'Open to on-site, hybrid and remote QA roles, including relocation to the GCC. I reply in Arabic or English.',
+      'متاح لوظائف ضمان الجودة حضوريًا أو بنظام هجين أو عن بُعد، ومستعد للانتقال إلى دول الخليج. أرد بالعربية أو الإنجليزية.',
     ),
-    servicesTitle: l('Testing for your product', 'اختبار منتجك'),
-    examples: l('Examples of how I test:', 'أمثلة على طريقتي في الاختبار:'),
-    startTitle: l('How to start', 'كيف نبدأ'),
+    listLabel: l('Contact details', 'وسائل التواصل'),
+    mobile: l('Mobile', 'الهاتف المحمول'),
+    profiles: l('Profiles', 'الملفات المهنية'),
+    write: l('Write', 'راسلني'),
+    writeName: l('Write an email to Ibrahim', 'راسلني بالبريد الإلكتروني'),
+    call: l('Call', 'اتصال'),
+    whatsapp: l('WhatsApp', 'واتساب'),
+    copy: l('Copy', 'نسخ'),
+    copyEmail: l('Copy email address', 'نسخ البريد الإلكتروني'),
+    copyMobile: l('Copy mobile number', 'نسخ رقم الهاتف'),
+    copied: l('Copied', 'تم النسخ'),
+    copyFailed: l(
+      'Your browser blocked copying. The text is selected, so press Ctrl+C or ⌘C, or hold it on a phone.',
+      'منع المتصفح النسخ. النص محدد، فاضغط Ctrl+C أو ‎⌘C، أو اضغط عليه مطولًا على الهاتف.',
+    ),
+    cv: l('Curriculum Vitae', 'السيرة الذاتية'),
+    cvNote: l('ATS-friendly · PDF', 'متوافقة مع أنظمة التوظيف (ATS) · PDF'),
+    cvGet: l('Download CV', 'تحميل السيرة الذاتية'),
+    freelance: l('Need freelance testing for your product?', 'تحتاج اختبارًا مستقلًا لمنتجك؟'),
     start: l(
-      'Send me a short message: what the product does, what is about to change, and your deadline. Email or WhatsApp.',
-      'أرسل لي رسالة قصيرة: ماذا يفعل المنتج، وما الذي سيتغير قريبًا، وما موعدك النهائي. عبر البريد الإلكتروني أو واتساب.',
+      'Send me what the product does, what is about to change, and your deadline.',
+      'أرسل لي ماذا يفعل المنتج، وما الذي سيتغير قريبًا، وما موعدك النهائي.',
     ),
     description: l(
       'How to reach Ibrahim Nahya for QA roles or freelance testing: email, LinkedIn, WhatsApp and phone.',
@@ -975,6 +1016,43 @@ export const storyLabels = {
   proposedNote: l('The steps I prepared for the retest.', 'الخطوات التي أعددتها لإعادة الاختبار.'),
 };
 
+/** The payment case as three drawings: should happen, found, after the fix (V3-R-21). Facts from S-01. */
+export const paymentCase = {
+  slug: 'payment-disabled-service',
+  intro: l(
+    'A customer could pay for credits of a service that was switched off, and receive nothing.',
+    'كان العميل يستطيع أن يدفع مقابل رصيد لخدمة موقوفة، ولا يحصل على شيء.',
+  ),
+  panels: [
+    {
+      kind: 'should',
+      title: l('What should happen', 'ما يجب أن يحدث'),
+      body: l('The credits are added even while the service is off, and the service stays off.', 'يُضاف الرصيد حتى والخدمة موقوفة، وتبقى الخدمة موقوفة.'),
+      result: null,
+    },
+    {
+      kind: 'found',
+      title: l('What I found', 'ما وجدته'),
+      body: l(
+        'The payment was confirmed and the balance did not change. A second paid service did the same.',
+        'تأكد الدفع، ولم يتغير الرصيد. وتكرر ذلك في خدمة مدفوعة ثانية.',
+      ),
+      result: l('Credits not added', 'لم يُضف الرصيد'),
+    },
+    {
+      kind: 'fixed',
+      title: l('After the fix', 'بعد الإصلاح'),
+      body: l(
+        'I reported both symptoms as one defect, because they pointed to the same gap.',
+        'أبلغت عن السلوكين كخلل واحد لأن سببهما واحد.',
+      ),
+      result: l('Fixed, and my retest passed', 'أُصلح، ونجحت إعادة اختباري'),
+    },
+  ],
+  retest: l('The retest', 'إعادة الاختبار'),
+  retestIntro: l('The steps I prepared. I retested the fix, and it passed.', 'الخطوات التي أعددتها. أعدت اختبار الإصلاح، ونجح.'),
+};
+
 /* ------------------------------------------------------------------ */
 /* Experience, skills, education                                       */
 /* ------------------------------------------------------------------ */
@@ -1187,6 +1265,8 @@ export const homeHashMap: Record<string, string> = {
   'hero-glance': '#about',
   work: '#case-studies',
   'personal-projects': 'lab#lab-practice',
+  /** "Tools I use" left the home page (V3-R-21); the tools are named with the projects that use them. */
+  tools: 'lab#lab-practice',
 };
 
 /* ------------------------------------------------------------------ */
@@ -1194,201 +1274,159 @@ export const homeHashMap: Record<string, string> = {
 /* from Ibrahim's own material (CONTENT_STRATEGY §2–§7); V3-D-008.     */
 /* ------------------------------------------------------------------ */
 
-export interface InvestigationCheck {
-  expected: L;
-  actual: { text: L; pass: boolean };
-}
-
+/**
+ * Home page (V3-R-21). One drawing per idea, and one drawing rule everywhere: a dashed line is what
+ * should happen, a solid line is what does. Every statement comes from a case study, aiWorkflow or a
+ * public repository.
+ */
 export const home = {
-  /**
-   * Refinement R3: four stages, one question each, walked through one real case (S-01, rule
-   * corrected in D-039). The scenario panel changes with the stage; no example chips.
-   */
+  /** Hero drawing: the payment case (S-01) as three layers of one app. */
+  hero: {
+    label: l('Software under inspection', 'برنامج تحت الفحص'),
+    description: l(
+      'Three layers of one app. The payment passes the interface, reaches the logic, and the credits never arrive in the data. After the fix they do.',
+      'ثلاث طبقات لتطبيق واحد. ينجح الدفع في الواجهة ويصل إلى المنطق، ولا يصل الرصيد إلى البيانات. بعد الإصلاح يصل.',
+    ),
+    screen: { title: l('Buy credits', 'شراء رصيد'), side: l('Credits', 'الرصيد'), pay: l('Pay', 'ادفع') },
+    layers: [l('Interface', 'الواجهة'), l('Logic', 'المنطق'), l('Data', 'البيانات')],
+    unchecked: l('Not checked yet', 'لم يُفحص بعد'),
+    accepted: l('Payment accepted', 'الدفع مقبول'),
+    switchedOff: l('Service switched off', 'الخدمة موقوفة'),
+    missing: l('Credits not added', 'لم يُضف الرصيد'),
+    added: l('Credits added', 'أُضيف الرصيد'),
+    was: l('Was: credits not added', 'كان: لم يُضف الرصيد'),
+    /** The one round control: its name says what a press does. */
+    control: {
+      play: l('Play the animation', 'شغّل الحركة'),
+      pause: l('Pause the animation', 'أوقف الحركة مؤقتًا'),
+      resume: l('Resume the animation', 'تابع الحركة'),
+      replay: l('Replay the animation', 'أعد الحركة'),
+    },
+    say: {
+      ready: l('Follow one payment', 'تتبّع دفعة واحدة'),
+      running: l('Following the payment', 'أتتبّع الدفعة'),
+      paused: l('Paused', 'متوقف مؤقتًا'),
+      found: l('Found the defect', 'وجدت الخلل'),
+      fixed: l('Fixed. My retest passed.', 'أُصلح، ونجحت إعادة اختباري.'),
+    },
+    note: l('Illustration of a real case, not a live system.', 'رسم توضيحي لحالة حقيقية، وليس نظامًا حيًا.'),
+    read: l('Read the case', 'اقرأ الحالة'),
+  },
+  cases: {
+    title: l('Case studies', 'دراسات حالة'),
+    intro: l('Real problems from my work, with the names removed.', 'مشكلات حقيقية من عملي، بلا أسماء.'),
+    all: l('View all case studies', 'كل دراسات الحالة'),
+    /** The payment case is told by the hero, so it is not repeated here. The first one is the large cover. */
+    picks: [
+      {
+        slug: 'print-hang',
+        body: l('Documents were stuck across several customers, and requests arriving together crashed the service.', 'مستندات عالقة لدى عدة عملاء، وطلبات متزامنة تُسقط الخدمة.'),
+        result: l('Longest hang: 30 minutes, now 5', 'أطول تعليق: كان 30 دقيقة، وصار 5'),
+      },
+      {
+        slug: 'concurrent-payments',
+        body: l('One payment should open one order. Together, they opened duplicates.', 'كل دفعة يجب أن تفتح طلبًا واحدًا. معًا، فتحت طلبات مكررة.'),
+        result: l('Fixed, and my retest passed', 'أُصلح، ونجحت إعادة اختباري'),
+      },
+      {
+        slug: 'partial-external-sync',
+        body: l('Our platform and an external one disagreed about the same record.', 'اختلفت منصتنا ونظام خارجي حول السجل نفسه.'),
+        result: l('Fixed, and my retest passed', 'أُصلح، ونجحت إعادة اختباري'),
+      },
+    ],
+  },
+  /** How I test: the bulk-splitting case (S-02) as one drawing that changes with each question. */
   approach: {
     title: l('How I test', 'كيف أختبر'),
-    caseLink: l('Read the full case', 'اقرأ الحالة كاملة'),
-    scenario: l('One real case, stage by stage', 'حالة حقيقية واحدة، مرحلة بمرحلة'),
+    intro: l('Four questions, and one drawing that changes with each answer.', 'أربعة أسئلة، ورسم واحد يتغير مع كل جواب.'),
+    drawing: l(
+      'Pages in two groups with a limit between them. One person’s two pages must stay together.',
+      'صفحات في مجموعتين بينهما حد. يجب أن تبقى صفحتا الشخص الواحد معًا.',
+    ),
+    groups: [l('First group', 'المجموعة الأولى'), l('Second group', 'المجموعة الثانية')],
     stages: [
       {
         id: 'understand',
         title: l('Understand', 'أفهم'),
         q: l('What should happen?', 'ما الذي يجب أن يحدث؟'),
-        k: l('The rule', 'القاعدة'),
-        v: l(
-          'Buying credits adds them to the account, even while the service is switched off. The service stays off until it is turned on.',
-          'شراء الرصيد يضيفه إلى الحساب حتى لو كانت الخدمة موقوفة، وتبقى الخدمة موقوفة حتى تُفعَّل.',
-        ),
+        say: l('One person’s pages stay together, whichever group they land in.', 'صفحات الشخص الواحد تبقى معًا، في أي مجموعة كانت.'),
+        more: l('From a real case: large uploads split into groups.', 'من حالة حقيقية: ملفات كبيرة تُقسَّم إلى مجموعات.'),
       },
       {
         id: 'design',
         title: l('Design', 'أصمّم'),
         q: l('Which scenarios prove it?', 'أي السيناريوهات تثبت ذلك؟'),
-        k: l('Scenarios', 'السيناريوهات'),
-        rows: [
-          [l('Service on, buy credits', 'الخدمة مفعّلة، شراء رصيد'), l('credits added', 'يُضاف الرصيد')],
-          [l('Service off, buy credits', 'الخدمة موقوفة، شراء رصيد'), l('credits added, service stays off', 'يُضاف الرصيد وتبقى الخدمة موقوفة')],
-        ],
+        say: l('Test below the limit, at it, above it, and at about twice the limit.', 'أختبر تحت الحد، وعنده، وفوقه، وعند ضعفه تقريبًا.'),
+        more: l('Splitting goes wrong at the edges, so that is where I look.', 'التقسيم يخطئ عند الحدود، لذلك أبحث هناك.'),
       },
       {
         id: 'investigate',
         title: l('Investigate', 'أحقّق'),
         q: l('What actually happens?', 'ما الذي يحدث فعلًا؟'),
-        k: l('On staging, service off', 'على بيئة الاختبار، والخدمة موقوفة'),
-        rows: [
-          [l('Payment', 'الدفع'), l('accepted', 'مقبول')],
-          [l('Credits', 'الرصيد'), l('not added', 'لم يُضف')],
-        ],
-        bad: 1,
+        say: l('One page moved to the next group. Its second page stayed behind.', 'انتقلت صفحة إلى المجموعة التالية، وبقيت صفحتها الثانية.'),
+        more: l('The developer confirmed a backend cause from my evidence.', 'أكد المطوّر أن السبب في الخادم بناءً على أدلتي.'),
       },
       {
         id: 'verify',
         title: l('Verify', 'أتحقّق'),
         q: l('Is it fixed, and can I prove it?', 'هل أُصلح، وهل أستطيع إثبات ذلك؟'),
-        k: l('Status', 'الحالة'),
-        v: l(
-          'Reported as one defect against the acceptance criteria, then fixed. I retested the fix, and it passed.',
-          'أُبلغ عنه كخلل واحد مقابل معايير القبول، ثم أُصلح. وأعدت اختبار الإصلاح، ونجح.',
-        ),
+        say: l('Fixed. I retested it, and the pages move together.', 'أُصلح. أعدت اختباره، والصفحات تنتقل معًا.'),
+        more: null,
       },
-    ],
-  },
-  /**
-   * Refinement R3: AI and automation on the home page (owner decision 17). AI-assisted QA and test
-   * automation are kept apart. Every line comes from aiWorkflow, a case study or a public repo.
-   */
-  /**
-   * Refinement round 2 (V3-R-12): the tools I use, as compact tiles. Every tile comes from the CV
-   * (experience bullets, skillGroups); the "where" line says honestly where each one is used.
-   */
-  tools: {
-    title: l('Tools I use', 'أدواتي'),
-    lede: l('What I work with every day, and what I use in my own projects.', 'ما أعمل به يوميًا، وما أستخدمه في مشاريعي الخاصة.'),
-    items: [
-      { id: 'jira', mono: 'Ji', name: 'Jira', kind: l('Defect tracking', 'تتبع الأخطاء'), where: l('Daily · bilingual bug reports', 'يوميًا · تقارير أخطاء بلغتين') },
-      { id: 'devtools', mono: 'Dt', name: 'Chrome DevTools', kind: l('Investigation', 'التحقيق'), where: l('Daily · frontend or backend?', 'يوميًا · واجهة أم خادم؟') },
-      { id: 'sheets', mono: 'Gs', name: 'Google Sheets', kind: l('Test cases', 'حالات الاختبار'), where: l('Daily at work', 'يوميًا في العمل') },
-      { id: 'ai', mono: 'AI', name: 'Claude · ChatGPT', kind: l('AI assistants', 'مساعدات ذكاء اصطناعي'), where: l('Daily · drafts I review', 'يوميًا · مسودات أراجعها') },
-      { id: 'playwright', mono: 'Pw', name: 'Playwright', kind: l('Automation', 'الأتمتة'), where: l('Learning · used for a stress test at work', 'أتعلمها · استخدمتها لاختبار ضغط في العمل') },
-      { id: 'selenium', mono: 'Se', name: 'Selenium · Java', kind: l('UI automation', 'أتمتة الواجهات'), where: l('Personal projects · Page Object Model', 'مشاريع شخصية · Page Object Model') },
-      { id: 'postman', mono: 'Pm', name: 'Postman · Newman', kind: l('API testing', 'اختبار API'), where: l('Personal project and training', 'مشروع شخصي وتدريب') },
-      { id: 'sql', mono: 'Sq', name: 'SQL', kind: l('Data checks', 'فحص البيانات'), where: l('Self-study', 'تعلم ذاتي') },
     ],
   },
   ai: {
     title: l('AI and automation', 'الذكاء الاصطناعي والأتمتة'),
-    lede: l('The assistant drafts. I decide. Evidence settles the result.', 'المساعد يصوغ، وأنا أقرّر، والدليل يحسم النتيجة.'),
+    intro: l('The assistant drafts. I decide. Automation repeats.', 'المساعد يصوغ، وأنا أقرّر، والأتمتة تكرّر.'),
     more: l('See my AI workflow', 'طريقتي مع الذكاء الاصطناعي'),
-    aiTab: l('AI-assisted QA', 'اختبار بمساعدة الذكاء الاصطناعي'),
-    autoTab: l('Test automation', 'أتمتة الاختبار'),
-    assistant: l('Assistant', 'المساعد'),
-    me: l('Me', 'أنا'),
-    /** Indexes into aiWorkflow.steps: analysis, draft and review, evidence review, approval before Jira. */
-    steps: [0, 3, 5, 7],
-    autoItems: [
-      {
-        id: 'playwright',
-        title: l('Payments at the same moment', 'دفعات في اللحظة نفسها'),
-        where: l('At work · Playwright, written with an AI assistant', 'في العمل · Playwright، كُتب بمساعدة مساعد ذكاء اصطناعي'),
-        body: l(
-          'A stress test that sends payments at the same time. It exposed a race condition that created duplicate open orders, since fixed.',
-          'اختبار ضغط يرسل دفعات في الوقت نفسه. كشف خلل تسابق كان ينشئ طلبات مفتوحة مكررة، وقد أُصلح.',
-        ),
-        link: 'work/concurrent-payments',
-        linkLabel: l('Read the case', 'اقرأ الحالة'),
-      },
-      {
-        id: 'postman',
-        title: l('Login API checks in CI', 'فحوص واجهة تسجيل الدخول في CI'),
-        where: l('Practice project · Postman, Newman, Jenkins', 'مشروع تدريبي · Postman وNewman وJenkins'),
-        project: 'postman-api',
-      },
-      {
-        id: 'selenium',
-        title: l('UI regression with page objects', 'اختبار انحدار للواجهة بنمط Page Object'),
-        where: l('Practice project · Java, Selenium, TestNG', 'مشروع تدريبي · Java وSelenium وTestNG'),
-        project: 'automationexercise-pom',
-      },
+    /** `by: 'ai'` steps are drafts, so their line is dashed. */
+    steps: [
+      { by: 'me', title: l('Requirement', 'المتطلب'), who: l('I read it first', 'أقرؤه أولًا') },
+      { by: 'ai', title: l('Assisted analysis', 'تحليل بمساعدة'), who: l('assistant', 'المساعد') },
+      { by: 'ai', title: l('Test design', 'تصميم الاختبارات'), who: l('assistant drafts', 'المساعد يصوغ') },
+      { by: 'me', title: l('By hand or automated', 'تنفيذ يدوي أو مؤتمت'), who: l('I choose', 'أنا أختار') },
+      { by: 'end', title: l('Human verification', 'تحقق بشري'), who: l('I confirm', 'أنا أؤكد') },
     ],
-  },
-  /**
-   * QA Investigation (V3-R-17): S-01 as three checks, shown in the hero and on its case page.
-   * The "off" state comes from the case study (rule corrected in D-039). The "on" results were given by
-   * Ibrahim on 2026-12-25 (V3-R-18): payment accepted, credits added, service working.
-   */
-  investigation: {
-    label: l('QA Investigation', 'تحقيق جودة'),
-    title: l('Payment & Credits Validation', 'التحقق من الدفع والرصيد'),
-    hint: l(
-      'Try both states: what should happen, and what I saw.',
-      'جرّب الحالتين: ما الذي يجب أن يحدث، وما الذي رأيته.',
-    ),
-    environment: l('Environment', 'البيئة'),
-    simulated: l('Simulated scenario', 'سيناريو محاكاة'),
-    serviceStatus: l('Service status', 'حالة الخدمة'),
-    off: l('Off', 'موقوفة'),
-    on: l('On', 'مفعّلة'),
-    expected: l('Expected result', 'النتيجة المتوقعة'),
-    actual: l('Actual result', 'النتيجة الفعلية'),
-    passed: l('Passed', 'ناجح'),
-    failed: l('Failed', 'فاشل'),
-    states: {
-      off: [
-        { expected: l('Payment accepted', 'الدفع مقبول'), actual: { text: l('Payment accepted', 'الدفع مقبول'), pass: true } },
-        { expected: l('Credits added', 'أُضيف الرصيد'), actual: { text: l('Credits not added', 'لم يُضف الرصيد'), pass: false } },
-        { expected: l('Existing service state preserved', 'حالة الخدمة لم تتغير'), actual: { text: l('Service remains disabled', 'بقيت الخدمة موقوفة'), pass: true } },
+    review: {
+      title: l('The assistant suggested these tests', 'المساعد اقترح هذه الاختبارات'),
+      rule: l('The rule: each group has a page limit.', 'القاعدة: كل مجموعة لها حد أقصى من الصفحات.'),
+      drafts: [
+        { kind: 'keep', text: l('One page below the limit', 'صفحة واحدة تحت الحد'), verdict: l('Keep', 'أبقيها') },
+        { kind: 'keep', text: l('Exactly at the limit', 'عند الحد تمامًا'), verdict: l('Keep', 'أبقيها') },
+        { kind: 'keep', text: l('One page above the limit', 'صفحة واحدة فوق الحد'), verdict: l('Keep', 'أبقيها') },
+        { kind: 'cut', text: l('Exactly at the limit, again', 'عند الحد تمامًا، مرة أخرى'), verdict: l('Duplicate, removed', 'مكررة، أحذفها') },
+        { kind: 'cut', text: l('Some large file', 'ملف كبير ما'), verdict: l('Too vague, rejected', 'مبهمة، أرفضها') },
+        { kind: 'mine', text: l('About twice the limit', 'حوالي ضعف الحد'), verdict: l('Added from my risk knowledge', 'أضفتها من خبرتي بالمخاطر') },
       ],
-      on: [
-        { expected: l('Payment accepted', 'الدفع مقبول'), actual: { text: l('Payment accepted', 'الدفع مقبول'), pass: true } },
-        { expected: l('Credits added', 'أُضيف الرصيد'), actual: { text: l('Credits added', 'أُضيف الرصيد'), pass: true } },
-        { expected: l('Service can be used', 'الخدمة تعمل'), actual: { text: l('Service works', 'الخدمة تعمل'), pass: true } },
-      ],
-    } as Record<'off' | 'on', InvestigationCheck[]>,
-    summary: l('Test summary', 'ملخص الاختبار'),
-    checks: l('3 checks', '3 فحوص'),
-    passedCount: { off: l('2 passed', 'نجح 2'), on: l('3 passed', 'نجح 3') },
-    failedCount: l('1 failed', 'فشل 1'),
-    finding: l('Found: the payment went through and no credits were added. Since fixed and verified.', 'وُجد: تمّ الدفع ولم يُضف أي رصيد. أُبلغ عنه وأُصلح، ونجحت إعادة اختباري.'),
-    noFinding: l('No defect reported for this state. The finding is in the other one.', 'لم يُبلَّغ عن خلل في هذه الحالة. الخلل في الحالة الأخرى.'),
-    explore: l('Explore the full case study', 'استكشف دراسة الحالة كاملة'),
-    simplified: l('Simplified from the case study.', 'مبسّط من دراسة الحالة.'),
-  },
-  cases: {
-    title: l('Case studies', 'دراسات حالة'),
-    intro: l('Real problems from my current role at a B2B SaaS company. Names and internal figures removed.', 'مشكلات حقيقية من عملي الحالي في شركة برمجيات B2B، بعد حذف الأسماء والأرقام الداخلية.'),
-    /** The payment case leads the page inside the hero, so it is not repeated as a card here. */
-    leadTitle: l('The payment went through. The credits didn’t.', 'تمّ الدفع. ولم يُضف الرصيد.'),
-    fields: {
-      problem: l('Problem', 'المشكلة'),
-      investigation: l('Investigation', 'التحقيق'),
-      finding: l('Finding', 'ما وُجد'),
-      impact: l('Impact', 'الأثر'),
-      status: l('Status', 'الحالة'),
+      start: l('Review them as I would', 'راجعها كما أراجعها'),
+      again: l('Show the drafts again', 'اعرض المسودات مجددًا'),
+      note: l('A prepared example that follows my real rules. Nothing is generated here.', 'مثال معدّ مسبقًا من قواعد عملي. لا شيء يُولَّد هنا.'),
     },
-    /** Units for the two figures of the print case (30 and 5). */
-    minutesBefore: l('minutes', 'دقيقة'),
-    minutesAfter: l('minutes', 'دقائق'),
-    longestHang: l('Longest hang', 'أطول تعليق'),
-    read: l('Read the case', 'اقرأ الحالة'),
-    all: l('View all case studies', 'كل دراسات الحالة'),
+    /** The login collection in the public Postman repository, as Newman recorded it. */
+    run: {
+      title: l('Automation repeats what I trust', 'الأتمتة تعيد ما أثبتُّه'),
+      intro: l('Practice project: API checks with Postman, Newman and Jenkins.', 'مشروع تدريبي: فحوص API بـ Postman وNewman وJenkins.'),
+      requests: [
+        ['POST', '/register', '201'],
+        ['POST', '/Login', '200'],
+        ['GET', '/660/users/{id}', '200'],
+        ['PUT', '/660/users/{id}', '200'],
+        ['DELETE', '/660/users/{id}', '200'],
+        ['GET', '/660/users/{id}', '404'],
+      ],
+      passed: l('passed', 'ناجح'),
+      sum: l('8 assertions, 0 failed', '8 تأكيدات، ولا فشل'),
+      when: l('Recorded Newman run, 23 April 2026', 'تشغيل مسجّل بـ Newman، ‏23 نيسان 2026'),
+    },
   },
   lab: {
     title: l('QA Lab', 'مختبر الجودة'),
-    intro: l('Practice projects I build outside work. The code is open on GitHub.', 'مشاريع تدريبية أبنيها خارج العمل، والكود متاح على GitHub.'),
+    intro: l('Four real tests from my own code. Open one and follow every line it touches.', 'أربعة اختبارات حقيقية من كودي. افتح أي واحد وتتبّع كل سطر يلمسه.'),
     enter: l('Enter the QA Lab', 'ادخل مختبر الجودة'),
-    code: l('View the code', 'اطّلع على الكود'),
-    projectsTitle: l('Practice projects', 'مشاريع تدريبية'),
+    map: l('Four tests lead to two page objects, and both share one base page.', 'أربعة اختبارات تصل إلى كائنَي صفحات، ويشتركان في صفحة أساسية واحدة.'),
   },
-  contact: {
-    title: l('Let’s talk', 'لنتحدث'),
-    intro: l(
-      'Open to on-site, hybrid and remote QA roles, including relocation to the GCC, and to freelance testing. I reply in Arabic or English.',
-      'متاح لوظائف ضمان الجودة حضوريًا أو بنظام هجين أو عن بُعد، ومستعد للانتقال إلى دول الخليج، ولمشاريع اختبار مستقلة. أرد بالعربية أو الإنجليزية.',
-    ),
-    email: l('Email me', 'راسلني'),
-    cv: l('Download CV', 'تحميل السيرة الذاتية'),
-    more: l('All contact details', 'كل وسائل التواصل'),
-    copy: l('Copy email', 'نسخ البريد'),
-    copied: l('Copied', 'تم النسخ'),
-    status: l('Available for QA roles', 'متاح لوظائف ضمان الجودة'),
+  end: {
+    title: l('Have a role, or a product that needs testing?', 'عندك وظيفة، أو منتج يحتاج اختبارًا؟'),
+    action: l('Contact me', 'تواصل معي'),
   },
 };

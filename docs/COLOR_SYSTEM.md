@@ -11,7 +11,7 @@ Other stylesheets use only the tokens; `tests/unit/design-tokens.test.ts` fails 
 - `--status-not-run` in light is 4.34:1 on `--color-surface-secondary`, so use it as text only on the background, a card or its own tint.
 - `--color-border` is decorative. Anything a person can press uses `--color-border-interactive`.
 - **Case statuses** (`components/CaseStatus.tsx`): Reported is the in-progress blue, Fixed a green outline, Verified a filled green, Retested: partly fixed the blocked amber, Retest planned or proposed dashed purple. Verified is ready but unused, because no case records a retest that fully passed.
-- In the QA Investigation, expected ticks are grey. Only actual results use pass and fail colours.
+- **Drawings** (V3-R-21): teal is the payment, page or record being followed. Green appears only when a check passes, red only where something is wrong. Everything else is neutral. A dashed line is what should happen, a solid line is what does. The one exception is the green tick in the QA Lab's "find the defect" screen: it is the defect.
 
 ## Palette
 
@@ -52,20 +52,48 @@ Other stylesheets use only the tokens; `tests/unit/design-tokens.test.ts` fails 
 | `--color-panel-heading` | `#f8fafc` | `#f8fafc` |
 | `--color-panel-text` | `#cbd5e1` | `#cbd5e1` |
 | `--color-panel-accent` | `#2dd4bf` | `#2dd4bf` |
-| `--color-code-background` | `#0f172a` | `#0b1120` |
-| `--color-code-border` | `#0f172a` | `#334155` |
-| `--color-code-text` | `#e2e8f0` | `#e2e8f0` |
-| `--color-code-keyword` | `#c4b5fd` | `#c4b5fd` |
-| `--color-code-string` | `#5eead4` | `#5eead4` |
-| `--color-code-function` | `#93c5fd` | `#93c5fd` |
-| `--color-code-number` | `#fdba74` | `#fdba74` |
-| `--color-code-punctuation` | `#94a3b8` | `#94a3b8` |
+
+### Drawings and case covers (V3-R-21)
+
+| Token | Light | Dark |
+|---|---|---|
+| `--art-ink` | `#0f172a` | same |
+| `--art-paper` | `#ffffff` | same |
+| `--art-paper-text` | `#475569` | same |
+| `--art-line` | `#94a3b8` | same |
+| `--art-paper-soft` | `#e2e8f0` | same |
+| `--art-face` | `#1e293b` | same |
+| `--art-teal` | `#0f766e` | same |
+| `--art-teal-bright` | `#2dd4bf` | same |
+| `--art-mint` | `#ccfbf1` | same |
+| `--art-passed` | `#15803d` | same |
+| `--art-passed-bright` | `#4ade80` | same |
+| `--art-failed` | `#b91c1c` | same |
+| `--art-failed-soft` | `#fef2f2` | same |
+| `--art-failed-bright` | `#f87171` | same |
+| `--art-well` | `#334155` | same |
+| `--art-should` | `#475569` | `#cbd5e1` |
+| `--art-wrong` | `#b91c1c` | `#f87171` |
+| `--art-flow` | `#0f766e` | `#5eead4` |
+| `--art-link` | `#334155` | `#cbd5e1` |
+| `--art-engrave` | `#475569` | `#e2e8f0` |
+| `--art-engrave-inner` | `#ffffff` | `#334155` |
+| `--art-engrave-due` | `#0f766e` | `#5eead4` |
+| `--art-ground` | `rgba(15, 23, 42, 0.26)` | `rgba(0, 0, 0, 0.6)` |
+| `--cover-navy` | `#0f172a` | `#1e293b` |
+| `--cover-navy-heading` | `#f8fafc` | same |
+| `--cover-navy-text` | `#cbd5e1` | same |
+| `--cover-mint` | `#ccfbf1` | `#134e4a` |
+| `--cover-slate` | `#e2e8f0` | `#1e293b` |
+| `--cover-heading` | `#0f172a` | `#f8fafc` |
+| `--cover-text` | `#334155` | `#cbd5e1` |
+| `--cover-passed` | `#15803d` | `#4ade80` |
 
 `--color-success`, `-error`, `-warning`, `-info`, `-muted` and `-retest` (each with `-soft`) point at passed, failed, blocked, in-progress, not-run and retest.
 
 ## Measured contrast
 
-91 pairs in each theme, computed with the WCAG formula. Regenerate: `CONTRAST_TABLE=1 npm test`.
+117 pairs in each theme, computed with the WCAG formula. Regenerate: `CONTRAST_TABLE=1 npm test`.
 
 | Foreground | Background | Needs | Light | Dark |
 |---|---|---|---|---|
@@ -141,12 +169,38 @@ Other stylesheets use only the tokens; `tests/unit/design-tokens.test.ts` fails 
 | `color-panel-text` | `color-panel-raised` | 4.5 | 9.85 | 9.85 |
 | `color-panel-accent` | `color-panel` | 4.5 | 9.59 | 9.53 |
 | `color-panel-accent` | `color-panel-raised` | 4.5 | 7.86 | 7.86 |
-| `color-code-text` | `color-code-background` | 4.5 | 14.48 | 15.27 |
-| `color-code-keyword` | `color-code-background` | 4.5 | 9.67 | 10.20 |
-| `color-code-string` | `color-code-background` | 4.5 | 12.07 | 12.73 |
-| `color-code-function` | `color-code-background` | 4.5 | 9.90 | 10.44 |
-| `color-code-number` | `color-code-background` | 4.5 | 10.59 | 11.17 |
-| `color-code-punctuation` | `color-code-background` | 4.5 | 6.96 | 7.34 |
+| `cover-heading` | `cover-mint` | 4.5 | 15.84 | 9.06 |
+| `cover-heading` | `cover-slate` | 4.5 | 14.48 | 13.98 |
+| `cover-text` | `cover-mint` | 4.5 | 9.19 | 6.38 |
+| `cover-text` | `cover-slate` | 4.5 | 8.40 | 9.85 |
+| `cover-navy-heading` | `cover-navy` | 4.5 | 17.06 | 13.98 |
+| `cover-navy-heading` | `art-ink` | 4.5 | 17.06 | 17.06 |
+| `cover-navy-text` | `cover-navy` | 4.5 | 12.02 | 9.85 |
+| `cover-navy-text` | `art-ink` | 4.5 | 12.02 | 12.02 |
+| `art-passed-bright` | `cover-navy` | 4.5 | 10.25 | 8.40 |
+| `art-passed-bright` | `art-ink` | 4.5 | 10.25 | 10.25 |
+| `art-line` | `cover-navy` | 4.5 | 6.96 | 5.71 |
+| `art-line` | `art-ink` | 4.5 | 6.96 | 6.96 |
+| `color-panel-accent` | `cover-navy` | 4.5 | 9.59 | 7.86 |
+| `color-panel-accent` | `art-ink` | 4.5 | 9.59 | 9.59 |
+| `art-ink` | `art-teal-bright` | 4.5 | 9.59 | 9.59 |
+| `art-ink` | `art-mint` | 4.5 | 15.84 | 15.84 |
+| `art-ink` | `art-paper` | 4.5 | 17.85 | 17.85 |
+| `art-paper-text` | `art-paper` | 4.5 | 7.58 | 7.58 |
+| `art-paper` | `art-passed` | 4.5 | 5.02 | 5.02 |
+| `art-paper` | `art-failed` | 4.5 | 6.47 | 6.47 |
+| `art-should` | `cover-mint` | 3 | 6.72 | 6.38 |
+| `art-should` | `cover-slate` | 3 | 6.15 | 9.85 |
+| `art-wrong` | `cover-mint` | 3 | 5.74 | 3.43 |
+| `art-wrong` | `cover-slate` | 3 | 5.25 | 5.29 |
+| `art-flow` | `cover-mint` | 3 | 4.86 | 6.41 |
+| `art-flow` | `cover-slate` | 3 | 4.44 | 9.89 |
+| `art-link` | `cover-mint` | 3 | 9.19 | 6.38 |
+| `art-link` | `cover-slate` | 3 | 8.40 | 9.85 |
+| `cover-passed` | `cover-mint` | 3 | 4.45 | 5.44 |
+| `cover-passed` | `cover-slate` | 3 | 4.07 | 8.40 |
+| `art-failed-bright` | `cover-navy` | 3 | 6.45 | 5.29 |
+| `art-teal-bright` | `cover-navy` | 3 | 9.59 | 7.86 |
 | `color-border-interactive` | `color-background` | 3 | 4.55 | 3.96 |
 | `color-border-interactive` | `color-surface` | 3 | 4.76 | 3.73 |
 | `color-border-interactive` | `color-surface-secondary` | 3 | 4.34 | 3.07 |

@@ -47,14 +47,42 @@
   --color-panel-heading: #f8fafc;
   --color-panel-text: #cbd5e1;
   --color-panel-accent: #2dd4bf;
-  --color-code-background: #0f172a;
-  --color-code-border: #0f172a;
-  --color-code-text: #e2e8f0;
-  --color-code-keyword: #c4b5fd;
-  --color-code-string: #5eead4;
-  --color-code-function: #93c5fd;
-  --color-code-number: #fdba74;
-  --color-code-punctuation: #94a3b8;
+
+  /* ---- Artwork (V3-R-21): drawings on the home, case, Lab and Case Studies pages ----
+     Teal is the thing being followed. Green appears only when a check passes, red only where something
+     is wrong. Everything else is neutral. A dashed line is what should happen, a solid line what does. */
+  --art-ink: #0f172a;
+  --art-paper: #ffffff;
+  --art-paper-text: #475569;
+  --art-line: #94a3b8;                 /* ruled lines on paper, placeholders */
+  --art-paper-soft: #e2e8f0;
+  --art-face: #1e293b;
+  --art-teal: #0f766e;
+  --art-teal-bright: #2dd4bf;
+  --art-mint: #ccfbf1;
+  --art-passed: #15803d;
+  --art-passed-bright: #4ade80;
+  --art-failed: #b91c1c;
+  --art-failed-soft: #fef2f2;
+  --art-failed-bright: #f87171;
+  --art-well: #334155;
+  --art-should: #475569;               /* dashed lines on a cover */
+  --art-wrong: #b91c1c;                /* a wrong path on a cover */
+  --art-flow: #0f766e;                 /* moving lines on a cover */
+  --art-link: #334155;
+  --art-engrave: #475569;              /* marks on the hero's middle plate */
+  --art-engrave-inner: #ffffff;
+  --art-engrave-due: #0f766e;
+  --art-ground: rgba(15, 23, 42, 0.26);
+  /* Cover backgrounds and the text on them */
+  --cover-navy: #0f172a;
+  --cover-navy-heading: #f8fafc;
+  --cover-navy-text: #cbd5e1;
+  --cover-mint: #ccfbf1;
+  --cover-slate: #e2e8f0;
+  --cover-heading: #0f172a;
+  --cover-text: #334155;
+  --cover-passed: #15803d;
 
   /* ---- General meaning, on top of the statuses ---- */
   --color-success: var(--status-passed);
@@ -173,8 +201,21 @@
     --status-retest-soft: #251b3b;
 
     --color-panel: #111827;
-    --color-code-background: #0b1120;
-    --color-code-border: #334155;
+
+    --art-should: #cbd5e1;
+    --art-wrong: #f87171;
+    --art-flow: #5eead4;
+    --art-link: #cbd5e1;
+    --art-engrave: #e2e8f0;
+    --art-engrave-inner: #334155;
+    --art-engrave-due: #5eead4;
+    --art-ground: rgba(0, 0, 0, 0.6);
+    --cover-navy: #1e293b;
+    --cover-mint: #134e4a;
+    --cover-slate: #1e293b;
+    --cover-heading: #f8fafc;
+    --cover-text: #cbd5e1;
+    --cover-passed: #4ade80;
 
     color-scheme: dark;
   }

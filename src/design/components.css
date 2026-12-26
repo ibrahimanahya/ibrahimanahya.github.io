@@ -13,7 +13,7 @@
 [dir='rtl'] .ico-arrow, [dir='rtl'] .arrow::after { transform: scaleX(-1); }
 .btn:hover .ico-arrow, .arrow:hover::after { transform: translateX(3px); }
 [dir='rtl'] .btn:hover .ico-arrow, [dir='rtl'] .arrow:hover::after { transform: translateX(-3px) scaleX(-1); }
-.btn:hover .ico-download, .hero-how:hover .ico-arrowDown { transform: translateY(2px); }
+.btn:hover .ico-download { transform: translateY(2px); }
 @media (forced-colors: active) { .arrow::after { background: LinkText; forced-color-adjust: none; } }
 
 /* ---- Honesty labels (text first, small square marker, no pills) ---- */
