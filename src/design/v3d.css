@@ -47,7 +47,8 @@
 
 @media print { .to-top { display: none; } }
 @media (forced-colors: active) { .site-header .bar, .to-top { border: 1px solid CanvasText; } }
-@media (max-width: 399px) {
+/* The English bar needs 25rem with full gaps, so phones up to 479px get the tight ones. */
+@media (max-width: 479px) {
   .site-header .bar { gap: var(--space-2); padding-inline-start: 0.75rem; padding-inline-end: 0.375rem; }
   .site-header .wordmark { font-size: 1rem; }
 }
