@@ -14,41 +14,38 @@ const EXPECTED_EXTERNAL = new Set([
   'https://github.com/ibrahimanahya/QA-Bug-Reports',
 ]);
 
-async function caseCount(page: Page) {
-  return page.getByTestId('case-row').count();
-}
 
 // Refinement R2 headline (owner decision 9; PORTFOLIO_V3_REFINEMENT_PLAN §3, option D).
 const HEADLINE_EN = 'I test what software should do, and what it actually does.';
 const HEADLINE_AR = 'أختبر ما يجب أن يفعله البرنامج، وما يفعله فعلًا.';
 
 test.describe('first screen', () => {
-  test('English hero: name, title, headline, introduction, three actions in recruiter order', async ({ page }) => {
+  test('English hero: name, title, headline, introduction, evidence first and then the CV', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(HEADLINE_EN);
-    await expect(page.locator('.hero-mark')).toHaveText('actually does');
+    // Dashed is what should happen, solid is what does.
+    const line = (s: string) => page.locator(`h1 ${s}`).evaluate((e) => getComputedStyle(e).textDecorationStyle);
+    await expect(page.locator('h1 .should')).toHaveText('should do');
+    expect(await line('.should')).toBe('dashed');
+    await expect(page.locator('h1 .does')).toHaveText('actually does');
+    expect(await line('.does')).toBe('solid');
     const hero = page.locator('#about');
-    await expect(hero.locator('.hero-name')).toHaveText('Ibrahim Nahya');
-    await expect(hero.locator('.hero-kicker')).toHaveText('Software QA Engineer · Amman, Jordan');
+    await expect(page.getByTestId('hero-name')).toHaveText('Ibrahim Nahya');
+    await expect(hero.locator('.intro-who')).toContainText('Software QA Engineer, Amman');
     await expect(page.getByTestId('hero-summary')).toContainText('I turn requirements into test scenarios');
-    await expect(page.getByTestId('hero-own')).toHaveText('I aim to find defects and risks early, and to give every release decision clear evidence.');
-    // Owner decisions 9–12: no "slightly", no portrait annotations, no only-QA or remote-only claims, no employer in the hero.
+    // Owner decisions 9–12: no "slightly", no only-QA or remote-only claims, no employer in the hero.
     await expect(hero).not.toContainText('slightly');
     await expect(hero).not.toContainText(/only QA engineer|remote-only|remote only|Fekra/i);
-    await expect(page.getByTestId('hero-notes')).toHaveCount(0);
-    // V3-R-17: evidence first, then the CV (supersedes owner decision 5), then contact.
-    await expect(hero.locator('.hero-actions').getByRole('link')).toHaveText(['View Case Studies', 'Download CV', 'Contact Me']);
-    await expect(hero.getByRole('link', { name: 'View Case Studies' })).toHaveAttribute('href', '/work/');
-    await expect(hero.locator('.hero-actions .btn-primary')).toHaveText('View Case Studies');
+    // V3-R-21: two actions, evidence first; Contact is in the header and ends the page.
+    await expect(hero.locator('.intro-actions').getByRole('link')).toHaveText(['View case studies', 'Download CV']);
+    await expect(hero.getByRole('link', { name: 'View case studies' })).toHaveAttribute('href', '/work/');
+    await expect(hero.locator('.intro-actions .btn-primary')).toHaveText('View case studies');
     await expect(hero.getByRole('link', { name: 'Download CV (PDF)' })).toHaveAttribute('href', '/downloads/Ibrahim-Nahya-QA-Engineer-CV.pdf');
-    await expect(hero.getByRole('link', { name: 'Contact Me' })).toHaveAttribute('href', '/contact/');
-    await expect(hero.getByRole('link', { name: 'See how I test' })).toHaveAttribute('href', '/#approach');
     // V3-R-13: Ibrahim asked to remove his photo.
     await expect(hero.locator('img, picture')).toHaveCount(0);
   });
-
 
   test('Arabic switch: RTL, persisted, IDs stay LTR', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -62,9 +59,8 @@ test.describe('first screen', () => {
     await expect(page.getByTestId('hero-summary')).toContainText('أحوّل المتطلبات إلى سيناريوهات اختبار');
     await expect(page.locator('.site-header .lang-btn')).toHaveText('AR');
     await expect(page.locator('.site-header .lang-btn')).toHaveAttribute('aria-label', 'AR, التبديل إلى الإنجليزية');
-    // Tool names and repo tools stay left-to-right inside Arabic text.
-    await expect(page.locator('.tool-name').first()).toHaveAttribute('dir', 'ltr');
-    await expect(page.locator('.lab-repo-tools').first()).toHaveAttribute('dir', 'ltr');
+    // Requests stay left-to-right inside Arabic text.
+    await expect(page.getByTestId('recorded-run').locator('li').first()).toHaveAttribute('dir', 'ltr');
     // Preference survives a visit to the root URL.
     await page.goto('/');
     await expect(page).toHaveURL(/\/ar\/$/);
@@ -80,7 +76,7 @@ test.describe('first screen', () => {
       await page.goto(lang === 'ar' ? '/ar/' : '/');
       await page.evaluate(() => document.fonts.ready);
       await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
-      await expect(page.locator('#about .hero-actions .btn-primary')).toBeInViewport();
+      await expect(page.locator('#about .intro-actions .btn-primary')).toBeInViewport();
     });
   }
 });
@@ -101,97 +97,94 @@ test.describe('home sections', () => {
   });
 
   for (const lang of ['en', 'ar'] as const) {
-    test(`case studies: action beside the heading, three cases with facts and an honest status (${lang})`, async ({ page }) => {
+    test(`case studies: action beside the heading, three covers that say how each one ended (${lang})`, async ({ page }) => {
       const ar = lang === 'ar';
       const p = ar ? '/ar' : '';
       await page.goto(`${p}/`);
       const section = page.locator('#case-studies');
       await expect(section.getByRole('heading', { level: 2 })).toHaveText(ar ? 'دراسات حالة' : 'Case studies');
       // The section action sits in the heading row, styled as a primary button (owner decision 19).
-      const all = page.getByTestId('all-case-studies');
+      const all = section.locator('.band-head').getByTestId('all-case-studies');
       await expect(all).toHaveAttribute('href', `${p}/work/`);
       await expect(all).toHaveClass(/btn-primary/);
-      await expect(section.locator('.r-head').getByTestId('all-case-studies')).toHaveCount(1);
-      await expect(section.locator('.r-lede')).toContainText(ar ? 'بعد حذف الأسماء' : 'Names and internal figures removed');
+      await expect(section.locator('.band-intro')).toContainText(ar ? 'بلا أسماء' : 'with the names removed');
       const cards = page.getByTestId('case-cards').locator(':scope > li');
       const want = [
-        ['print-hang', ['verified']],
-        ['concurrent-payments', ['verified']],
-        ['partial-external-sync', ['verified']],
-      ] as const;
+        ['print-hang', ar ? 'أطول تعليق: كان 30 دقيقة، وصار 5' : 'Longest hang: 30 minutes, now 5'],
+        ['concurrent-payments', ar ? 'أُصلح، ونجحت إعادة اختباري' : 'Fixed, and my retest passed'],
+        ['partial-external-sync', ar ? 'أُصلح، ونجحت إعادة اختباري' : 'Fixed, and my retest passed'],
+      ];
       await expect(cards).toHaveCount(want.length);
-      for (const [i, [slug, status]] of want.entries()) {
+      for (const [i, [slug, result]] of want.entries()) {
+        await expect(cards.nth(i).getByRole('link')).toHaveCount(1);
         await expect(cards.nth(i).getByRole('link')).toHaveAttribute('href', `${p}/work/${slug}/`);
-        await expect(cards.nth(i).locator('.case-facts > div > dt')).toContainText(ar ? ['المشكلة', 'التحقيق', 'ما وُجد', 'الحالة'] : ['Problem', 'Investigation', 'Finding', 'Status']);
-        expect(await cards.nth(i).locator('[data-status]').evaluateAll((els) => els.map((e) => e.getAttribute('data-status')))).toEqual([...status]);
+        await expect(cards.nth(i).locator('.cover-result')).toHaveText(result);
       }
-      // The documented improvement, and no simulator repeated from the hero.
-      await expect(page.getByTestId('case-outcome-figure').locator('bdi')).toHaveText(['30', '5']);
-      await expect(section.getByTestId('payment-sim')).toHaveCount(0);
-      await expect(page.getByTestId('payment-sim')).toHaveCount(1);
+      // The whole cover opens the case, not only its title.
+      await cards.nth(1).locator('.cover-art').click({ force: true }); // the title link stretches over the picture
+      await expect(page).toHaveURL(new RegExp(`${p}/work/concurrent-payments/$`));
     });
   }
 
-  test('sections run from evidence to practice: cases, how I test, AI, tools, QA Lab, contact', async ({ page }) => {
+  test('sections run from evidence to practice: cases, how I test, AI, QA Lab, contact', async ({ page }) => {
     for (const path of ['/', '/ar/']) {
       await page.goto(path);
-      expect(await page.locator('.r-home section[id]').evaluateAll((els) => els.map((e) => e.id))).toEqual(['about', 'case-studies', 'approach', 'ai', 'tools', 'lab', 'contact']);
+      expect(await page.locator('.home > section[id]').evaluateAll((els) => els.map((e) => e.id))).toEqual(['about', 'case-studies', 'approach', 'ai', 'lab', 'contact']);
     }
   });
 
-  test('AI and automation: its own home section, AI help and automation kept apart', async ({ page }) => {
+  test('AI and automation: the assistant drafts, I decide, and the recorded run is practice work', async ({ page }) => {
     await page.goto('/');
     const ai = page.locator('#ai');
     await expect(ai.getByRole('heading', { level: 2 })).toHaveText('AI and automation');
     await expect(page.getByTestId('ai-more')).toHaveAttribute('href', '/lab/ai-workflow/');
-    const tabs = ai.getByRole('tab');
-    await expect(tabs).toHaveText(['AI-assisted QA', 'Test automation']);
-    const pipe = page.getByTestId('ai-pipe').locator(':scope > li');
-    await expect(pipe).toHaveCount(4);
-    // Every step says what the assistant does and what Ibrahim decides.
-    for (let i = 0; i < 4; i++) {
-      await expect(pipe.nth(i).locator('.pipe-ai')).not.toBeEmpty();
-      await expect(pipe.nth(i).locator('.pipe-me')).not.toBeEmpty();
-    }
-    await tabs.nth(1).click();
-    await expect(page.getByTestId('ai-pipe')).toBeHidden();
-    const picks = ai.locator('.auto-pick');
-    await expect(picks).toHaveCount(3);
-    await expect(ai.locator('.auto-view')).toContainText('A stress test that sends payments at the same time');
-    await expect(ai.locator('.auto-view a')).toHaveAttribute('href', '/work/concurrent-payments/');
-    await picks.nth(1).click();
-    await expect(picks.nth(1)).toHaveAttribute('aria-pressed', 'true');
-    await expect(ai.locator('.auto-view pre')).toContainText('pm.environment.set("token", token);');
-    await expect(ai.locator('.auto-view pre')).toHaveAttribute('dir', 'ltr');
-    await picks.nth(2).click();
-    await expect(ai.locator('.auto-view pre')).toContainText('By LoginButton');
+    // Every step says who does it.
+    const steps = page.getByTestId('ai-steps').locator(':scope > li');
+    await expect(steps).toHaveCount(5);
+    await expect(steps.locator('small')).toHaveText(['I read it first', 'assistant', 'assistant drafts', 'I choose', 'I confirm']);
+    // Before the review there are only drafts, with no verdict.
+    const review = page.getByTestId('draft-review');
+    const drafts = review.locator('li');
+    await expect(drafts).toHaveCount(5);
+    await expect(drafts.locator('em')).toHaveCount(0);
+    await expect(review).toContainText('Nothing is generated here');
+    await review.getByRole('button', { name: 'Review them as I would' }).press('Enter');
+    await expect(drafts).toHaveCount(6);
+    await expect(drafts.locator('em')).toHaveText(['Keep', 'Keep', 'Keep', 'Duplicate, removed', 'Too vague, rejected', 'Added from my risk knowledge']);
+    await expect(drafts.locator('s')).toHaveCount(2);
+    await review.getByRole('button', { name: 'Show the drafts again' }).click();
+    await expect(drafts).toHaveCount(5);
+    const run = page.getByTestId('recorded-run');
+    await expect(run).toContainText('Practice project');
+    await expect(run.locator('li')).toHaveCount(6);
+    await expect(run).toContainText('8 assertions, 0 failed');
   });
 
-  test('how I test: one case changes with each stage, and the line fills up to it', async ({ page }) => {
+  test('how I test: one drawing changes with each question, and the line fills up to it', async ({ page }) => {
     await page.goto('/');
     const tabs = page.getByTestId('approach-tabs').getByRole('tab');
     await expect(tabs).toHaveText([/Understand/, /Design/, /Investigate/, /Verify/]);
-    await expect(page.locator('.flow-card')).toHaveAttribute('data-stage', 'understand');
-    await tabs.nth(2).click();
-    await expect(page.locator('.flow-card')).toHaveAttribute('data-stage', 'investigate');
-    await expect(page.locator('.flow-rows .is-bad dd')).toHaveText('not added');
-    await tabs.nth(3).click();
-    // Fixed and retested (V3-R-20).
-    await expect(page.locator('.flow-card')).toContainText('I retested the fix, and it passed.');
+    const bench = page.getByTestId('bench');
+    const says = ['stay together', 'about twice the limit', 'Its second page stayed behind', 'I retested it'];
+    for (const [i, id] of ['understand', 'design', 'investigate', 'verify'].entries()) {
+      await tabs.nth(i).click();
+      await expect(bench).toHaveAttribute('data-stage', id);
+      await expect(bench).toContainText(says[i]);
+      await expect(page.locator('.question.is-done')).toHaveCount(i + 1);
+    }
     // No "Real example" chips (brief §10.1).
     await expect(page.locator('#approach')).not.toContainText('Real example');
   });
 
-  test('the home page ends with Let’s talk: email, CV, LinkedIn, GitHub and availability', async ({ page }) => {
+  test('the QA Lab preview draws the four tests, and the page ends with one way to reach me', async ({ page }) => {
     await page.goto('/');
+    const map = page.getByTestId('lab-map');
+    for (const name of ['Signup', 'Logout', 'Login', 'DeleteAccount', 'SignupPage', 'LoginPage', 'BasePage']) await expect(map.getByText(name, { exact: true })).toHaveCount(1);
+    await expect(page.getByTestId('enter-lab')).toHaveAttribute('href', '/lab/');
     const contact = page.locator('#contact');
-    await expect(contact.getByRole('heading', { level: 2 })).toHaveText('Let’s talk');
-    await expect(contact).toContainText('Open to on-site, hybrid and remote QA roles');
-    await expect(contact.locator('a[data-contact="email"]')).toHaveAttribute('href', 'mailto:ibrahim.anahya@gmail.com');
-    await expect(contact.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/ibrahim-nahya/');
-    await expect(contact.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/ibrahimanahya');
-    await expect(contact.getByTestId('contact-cv')).toHaveAttribute('download', /.+\.pdf$/);
-    await expect(contact.getByRole('link', { name: 'All contact details' })).toHaveAttribute('href', '/contact/');
+    await expect(contact.getByRole('heading', { level: 2 })).toHaveText('Have a role, or a product that needs testing?');
+    await expect(contact.getByRole('link')).toHaveCount(1);
+    await expect(contact.getByRole('link', { name: 'Contact me' })).toHaveAttribute('href', '/contact/');
     // No footer after it (owner decision 20).
     await expect(page.locator('.site-footer, main ~ footer')).toHaveCount(0);
   });
@@ -266,66 +259,114 @@ test.describe('header', () => {
   });
 });
 
-// V3-R-17: the QA investigation. Off comes from the payment case study (D-039), on from Ibrahim (V3-R-18).
-test.describe('QA investigation', () => {
+// V3-R-21: the payment case as a drawing, with one round control whose ring is the timeline.
+test.describe('hero drawing', () => {
   const COPY = {
     en: {
-      off: { expected: ['Payment accepted', 'Credits added', 'Existing service state preserved'], actual: ['Passed: Payment accepted', 'Failed: Credits not added', 'Passed: Service remains disabled'] },
-      on: { expected: ['Payment accepted', 'Credits added', 'Service can be used'], actual: ['Passed: Payment accepted', 'Passed: Credits added', 'Passed: Service works'] },
-      names: ['Off', 'On'], simulated: 'Simulated scenario', summary: ['3 checks', '2 passed', '1 failed'], onSummary: '3 passed',
+      controls: { play: 'Play the animation', pause: 'Pause the animation', resume: 'Resume the animation', replay: 'Replay the animation' },
+      none: 'Not checked yet', found: ['Payment accepted', 'Service switched off', 'Credits not added'], fixed: ['Payment accepted', 'Service switched off', 'Credits added'],
+      say: 'Fixed. My retest passed.', note: 'Illustration of a real case, not a live system.',
     },
     ar: {
-      off: { expected: ['الدفع مقبول', 'أُضيف الرصيد', 'حالة الخدمة لم تتغير'], actual: ['ناجح: الدفع مقبول', 'فاشل: لم يُضف الرصيد', 'ناجح: بقيت الخدمة موقوفة'] },
-      on: { expected: ['الدفع مقبول', 'أُضيف الرصيد', 'الخدمة تعمل'], actual: ['ناجح: الدفع مقبول', 'ناجح: أُضيف الرصيد', 'ناجح: الخدمة تعمل'] },
-      names: ['موقوفة', 'مفعّلة'], simulated: 'سيناريو محاكاة', summary: ['3 فحوص', 'نجح 2', 'فشل 1'], onSummary: 'نجح 3',
+      controls: { play: 'شغّل الحركة', pause: 'أوقف الحركة مؤقتًا', resume: 'تابع الحركة', replay: 'أعد الحركة' },
+      none: 'لم يُفحص بعد', found: ['الدفع مقبول', 'الخدمة موقوفة', 'لم يُضف الرصيد'], fixed: ['الدفع مقبول', 'الخدمة موقوفة', 'أُضيف الرصيد'],
+      say: 'أُصلح، ونجحت إعادة اختباري.', note: 'رسم توضيحي لحالة حقيقية، وليس نظامًا حيًا.',
     },
   } as const;
+  const ring = (page: Page) => page.locator('[data-m="ring"]').evaluate((e) => Number(e.getAnimations()[0].currentTime));
 
-  for (const lang of ['en', 'ar'] as const) for (const where of ['hero', 'case page'] as const) {
-    test(`expected and actual results per service state, by mouse and keyboard (${lang}, ${where})`, async ({ page }) => {
+  for (const lang of ['en', 'ar'] as const) {
+    test(`plays once, pauses, resumes, finishes and replays from one control (${lang})`, async ({ page }) => {
       const c = COPY[lang];
-      const p = lang === 'ar' ? '/ar' : '';
-      await page.goto(where === 'hero' ? `${p}/` : `${p}/work/payment-disabled-service/`);
-      const inv = page.getByTestId('payment-sim');
-      const expected = inv.locator('.inv-want');
-      const actual = inv.locator('.inv-got');
-      const summary = page.getByTestId('inv-summary');
-      await expect(inv).toContainText(c.simulated);
-      // Off: the documented finding. The summary matches the rows.
-      await expect(inv).toHaveAttribute('data-state', 'off');
-      await expect(expected).toHaveText([...c.off.expected]);
-      await expect(actual).toHaveText([...c.off.actual]);
-      expect(await inv.locator('tbody tr').evaluateAll((r) => r.map((x) => x.getAttribute('data-result')))).toEqual(['pass', 'fail', 'pass']);
-      for (const x of c.summary) await expect(summary).toContainText(x);
-      await expect(inv.locator('.finding')).toContainText(lang === 'ar' ? 'تمّ الدفع ولم يُضف أي رصيد' : 'the payment went through and no credits were added');
-      // On: all three passed (result given by Ibrahim, V3-R-18).
-      await inv.getByRole('radio', { name: c.names[1] }).click();
-      await expect(inv).toHaveAttribute('data-state', 'on');
-      await expect(expected).toHaveText([...c.on.expected]);
-      await expect(actual).toHaveText([...c.on.actual]);
-      await expect(summary).toContainText(c.onSummary);
-      await expect(summary).not.toContainText(c.summary[2]);
-      await expect(inv.locator('.finding')).toHaveCount(0);
-      // Keyboard: arrows move the choice and the focus.
-      await page.keyboard.press('ArrowRight');
-      await expect(inv).toHaveAttribute('data-state', 'off');
-      await expect(inv.getByRole('radio', { name: c.names[0] })).toBeFocused();
-      await expect(inv.getByRole('radio', { name: c.names[0] })).toBeChecked();
-      const link = page.getByTestId('inv-case');
-      if (where === 'hero') await expect(link).toHaveAttribute('href', `${p}/work/payment-disabled-service/`);
-      else await expect(link).toHaveCount(0);
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(lang === 'ar' ? '/ar/' : '/');
+      const control = page.getByTestId('payment-control');
+      const stage = page.getByTestId('payment-stage');
+      const results = stage.locator('.pay-result');
+      await expect(stage).toContainText(c.note);
+      await expect(stage.getByRole('button')).toHaveCount(4); // three layers and one control
+      // It starts by itself when it is on screen, and the name says what a press will do.
+      await expect(control).toHaveAttribute('data-state', 'pause');
+      await expect(control).toHaveAttribute('aria-label', c.controls.pause);
+      await control.focus();
+      await page.keyboard.press('Enter');
+      await expect(control).toHaveAttribute('data-state', 'resume');
+      await expect(control).toHaveAttribute('aria-label', c.controls.resume);
+      const at = await ring(page);
+      await page.waitForTimeout(400);
+      expect(await ring(page), 'paused').toBe(at);
+      await page.keyboard.press('Space');
+      await expect(control).toHaveAttribute('data-state', 'pause');
+      await expect.poll(() => ring(page)).toBeGreaterThan(at);
+      // The defect is found before it is fixed.
+      await expect(stage).toHaveAttribute('data-stage', '2', { timeout: 9000 });
+      await expect(results).toHaveText([...c.found]);
+      await expect(control).toHaveAttribute('data-state', 'replay', { timeout: 9000 });
+      await expect(control).toHaveAttribute('aria-label', c.controls.replay);
+      await expect(results).toHaveText([...c.fixed]);
+      await expect(stage.locator('.pay-say')).toHaveText(c.say);
+      await control.click();
+      await expect(control).toHaveAttribute('data-state', 'pause');
+      await expect(results.last()).toHaveText(c.none);
     });
   }
 
-  test('switching the state does not move the switch or the page on desktop', async ({ page }) => {
-    for (const [width, height] of [[1024, 768], [1280, 720], [1440, 900], [1920, 1080]]) {
+  test('each layer button stops the drawing on that check', async ({ page }) => {
+    await page.goto('/');
+    const stage = page.getByTestId('payment-stage');
+    for (const [i, result] of COPY.en.found.entries()) {
+      const layer = stage.locator('.pay-layer').nth(i);
+      await layer.click();
+      await expect(layer).toHaveAttribute('aria-pressed', 'true');
+      await expect(stage).toHaveAttribute('data-stage', String(i));
+      await expect(layer.locator('.pay-result')).toHaveText(result);
+      await expect(page.getByTestId('payment-control')).toHaveAttribute('data-state', 'resume');
+    }
+  });
+
+  test('scrolling away pauses it, and never undoes a pause made by the visitor', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    const control = page.getByTestId('payment-control');
+    const top = () => page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    const away = () => page.evaluate(() => window.scrollTo({ top: 3000, behavior: 'instant' }));
+    await expect(control).toHaveAttribute('data-state', 'pause');
+    await away();
+    await expect(control).toHaveAttribute('data-state', 'resume');
+    await top();
+    await expect(control).toHaveAttribute('data-state', 'pause');
+    await control.click();
+    await away();
+    await top();
+    await page.waitForTimeout(700);
+    await expect(control).toHaveAttribute('data-state', 'resume');
+  });
+
+  test('with reduced motion it shows the result and does not move until asked', async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    const stage = page.getByTestId('payment-stage');
+    await expect(stage).toHaveAttribute('data-stage', '3');
+    await expect(stage.locator('.pay-result')).toHaveText([...COPY.en.fixed]);
+    await page.waitForTimeout(700);
+    await expect(page.getByTestId('payment-control')).toHaveAttribute('data-state', 'replay');
+    await ctx.close();
+  });
+
+  test('its stages do not move the control or the page, on desktop and phone', async ({ page }) => {
+    for (const path of ['/', '/ar/']) for (const [width, height] of [[390, 844], [1024, 768], [1280, 720], [1440, 900], [1920, 1080]]) {
       await page.setViewportSize({ width, height });
-      await page.goto('/', { waitUntil: 'networkidle' });
+      await page.goto(path, { waitUntil: 'networkidle' });
       await page.evaluate(() => document.fonts.ready);
-      const at = () => page.evaluate(() => [document.querySelector('.inv .switch')!.getBoundingClientRect().top, document.documentElement.scrollHeight].map(Math.round));
-      const before = await at();
-      await page.getByRole('radio', { name: 'On' }).click();
-      expect(await at(), `${width}`).toEqual(before);
+      const at = () => page.evaluate(() => [document.querySelector('.pay-control')!.getBoundingClientRect().top + scrollY, document.documentElement.scrollHeight].map(Math.round));
+      const seen: number[][] = [];
+      for (let i = 0; i < 3; i++) {
+        await page.locator('.pay-layer').nth(i).click();
+        seen.push(await at());
+      }
+      expect(seen[1], `${path} ${width}`).toEqual(seen[0]);
+      expect(seen[2], `${path} ${width}`).toEqual(seen[0]);
     }
   });
 });
@@ -349,8 +390,8 @@ for (const lang of ['en', 'ar'] as const) {
           .map(([s, e]) => { const r = e.getBoundingClientRect(); return { s, l: r.left, r: r.right }; });
         return {
           overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-          bar, inBar, text: box('.r-hero-text'), inv: box('.inv'), name: box('.hero-name'),
-          actions: ['hero-cases', 'hero-cv', 'hero-contact'].map((id) => box(`[data-testid="${id}"]`)),
+          bar, inBar, text: box('.intro-text'), pay: box('.pay'), name: box('.intro-who'), control: box('.pay-control'),
+          actions: ['hero-cases', 'hero-cv'].map((id) => box(`[data-testid="${id}"]`)),
         };
       });
       expect(m.overflow, `${at}: sideways scroll`).toBeLessThanOrEqual(0);
@@ -360,26 +401,26 @@ for (const lang of ['en', 'ar'] as const) {
         expect(a.r, `${at}: ${a.s} leaves the header`).toBeLessThanOrEqual(m.bar.r);
         for (const b of m.inBar.slice(i + 1)) expect(a.r <= b.l + 0.5 || b.r <= a.l + 0.5, `${at}: ${a.s} and ${b.s} overlap`).toBe(true);
       }
-      // One height for all three actions, large enough to touch.
+      // One height for both actions, large enough to touch.
       for (const a of m.actions) expect(a.h, `${at}: action height`).toBeGreaterThanOrEqual(44);
       expect(new Set(m.actions.map((a) => Math.round(a.h))).size, `${at}: action heights`).toBe(1);
       expect(m.actions[0].b, `${at}: main button on the first screen`).toBeLessThanOrEqual(height);
       if (width >= 1024) {
-        // Two columns, 55–60% for the text, actions on the first screen.
-        const share = m.text.w / (m.text.w + m.inv.w);
-        expect(share, `${at}: text column`).toBeGreaterThanOrEqual(0.55);
-        expect(share, `${at}: text column`).toBeLessThanOrEqual(0.6);
-        expect(lang === 'ar' ? m.inv.r <= m.text.l : m.text.r <= m.inv.l, `${at}: columns`).toBe(true);
+        // Two columns that do not touch, with the actions and the whole drawing on the first screen.
+        expect(lang === 'ar' ? m.pay.r <= m.text.l : m.text.r <= m.pay.l, `${at}: columns`).toBe(true);
         for (const a of m.actions) expect(a.b, `${at}: actions on the first screen`).toBeLessThanOrEqual(height);
+        expect(m.pay.b, `${at}: drawing on the first screen`).toBeLessThanOrEqual(height);
       } else {
-        expect(m.inv.t, `${at}: the panel follows the actions`).toBeGreaterThan(m.actions[2].b);
+        expect(m.pay.t, `${at}: the drawing follows the actions`).toBeGreaterThan(m.actions[1].b);
       }
+      expect(Math.round(m.control.w), `${at}: control size`).toBe(64);
+      expect(Math.round(m.control.h), `${at}: control size`).toBe(64);
     }
   });
 
   test(`hero actions work by keyboard and lead where they say (${lang})`, async ({ page }) => {
     const p = lang === 'ar' ? '/ar' : '';
-    for (const [id, url] of [['hero-cases', `${p}/work/`], ['hero-contact', `${p}/contact/`], ['inv-case', `${p}/work/payment-disabled-service/`]]) {
+    for (const [id, url] of [['hero-cases', `${p}/work/`], ['hero-case', `${p}/work/payment-disabled-service/`], ['home-contact', `${p}/contact/`]]) {
       await page.goto(`${p}/`);
       await page.getByTestId(id).focus();
       await page.keyboard.press('Enter');
@@ -389,8 +430,6 @@ for (const lang of ['en', 'ar'] as const) {
     await page.goto(`${p}/`);
     const [dl] = await Promise.all([page.waitForEvent('download'), page.getByTestId('hero-cv').click()]);
     expect(readFileSync((await dl.path())!).subarray(0, 5).toString()).toBe('%PDF-');
-    await page.getByTestId('hero-approach').click();
-    await expect(page.locator('#approach-title')).toBeInViewport();
     // The forward arrow points along the reading direction.
     const flip = await page.locator('[data-testid="hero-cases"] .ico').evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).a);
     expect(flip).toBe(lang === 'ar' ? -1 : 1);
@@ -514,13 +553,13 @@ test.describe('Case Studies page', () => {
       await page.goto(lang === 'ar' ? '/ar/work/' : '/work/');
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(lang === 'ar' ? 'دراسات حالة' : 'Case Studies');
       await expect(page).toHaveTitle(lang === 'ar' ? 'دراسات حالة · ابراهيم نهيا' : 'Case Studies · Ibrahim Nahya');
-      await expect(page.locator('main .page-label-note')).toHaveCount(2); // anonymized, and what the statuses mean
+      await expect(page.locator('main .page-top-note')).toHaveCount(2); // anonymized, and what the statuses mean
       const items = page.getByTestId('work-list').locator(':scope > li');
       await expect(items).toHaveCount(8);
       const slugs = await items.locator('h2 a').evaluateAll((as) => as.map((a) => a.getAttribute('href')!.replace(/^\/ar/, '').split('/').filter(Boolean).pop()));
       expect(slugs).toEqual(CASE_ORDER);
       for (let i = 0; i < 8; i++) {
-        await expect(items.nth(i).locator('.cs-card-out')).not.toBeEmpty();
+        await expect(items.nth(i).locator('.cover-outcome')).not.toBeEmpty();
         await expect(items.nth(i).locator('[data-status]')).not.toHaveCount(0);
       }
       // Every case is Verified; the passed retest is recorded on its own page (V3-R-20, next test).
@@ -535,7 +574,9 @@ test.describe('Case Studies page', () => {
       await page.goto(`${base}/work/${slug}/`);
       await expect(page.locator('[data-status]'), slug).toHaveCount(1);
       await expect(page.locator('[data-status="verified"]'), slug).toBeVisible();
-      await expect(page.getByTestId('completed-verification').locator('li').last(), slug).toContainText(base ? /ونجحت?\.$/ : /I retested the .*passed\.$/);
+      // The payment case records it beside its retest steps (V3-R-21); the others in their verification list.
+      const record = slug === 'payment-disabled-service' ? page.locator('.case-band p').first() : page.getByTestId('completed-verification').locator('li').last();
+      await expect(record, slug).toContainText(base ? /ونجحت?\.$/ : /I retested the .*passed\.$/);
     }
   });
 
@@ -552,7 +593,7 @@ test.describe('Case Studies page', () => {
 // QA Lab landing (Portfolio 3.0, 09D).
 test.describe('QA Lab page', () => {
   for (const lang of ['en', 'ar'] as const) {
-    test(`four labelled practice projects and the AI workflow, no fictional project (${lang})`, async ({ page }) => {
+    test(`practice projects and the AI workflow, no fictional project (${lang})`, async ({ page }) => {
       const p = lang === 'ar' ? '/ar' : '';
       await page.goto(`${p}/lab/`);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(lang === 'ar' ? 'مختبر الجودة' : 'QA Lab');
@@ -562,16 +603,46 @@ test.describe('QA Lab page', () => {
       const projects = page.getByTestId('lab-projects').locator(':scope > li');
       await expect(projects).toHaveCount(4);
       for (let i = 0; i < 4; i++) {
-        await expect(projects.nth(i).locator('.lab-kind')).toHaveText(lang === 'ar' ? 'مشروع تدريبي' : 'Practice project');
         await expect(projects.nth(i).locator('a')).toHaveAttribute('href', /^https:\/\/github\.com\/ibrahimanahya\//);
       }
-      // Code excerpts come from the public repositories and stay left-to-right.
-      await expect(page.locator('.lab-code pre')).toHaveCount(2);
-      for (const pre of await page.locator('.lab-code pre').all()) await expect(pre).toHaveAttribute('dir', 'ltr');
-      await expect(page.getByTestId('lab-ai').locator('tbody tr')).toHaveCount(3);
-      await expect(page.getByTestId('lab-ai').locator('.lab-link')).toHaveAttribute('href', `${p}/lab/ai-workflow/`);
+      await expect(page.locator('main .page-top')).toContainText(lang === 'ar' ? 'مشاريع تدريبية' : 'Practice projects');
+      await expect(page.getByTestId('lab-ai').getByRole('link')).toHaveAttribute('href', `${p}/lab/ai-workflow/`);
+      await expect(page.getByRole('img', { name: /Newman/ })).toBeVisible();
     });
   }
+
+  test('a test is traced to its selectors, and breaking one stops only its action', async ({ page }) => {
+    await page.goto('/ar/lab/');
+    // Code reads left to right in Arabic too, so the arrow keys follow it.
+    const tabs = page.locator('.tracer-tests').getByRole('tab');
+    await expect(tabs).toHaveText(['Signup', 'Logout', 'Login', 'DeleteAccount']);
+    await expect(tabs.nth(2)).toHaveAttribute('aria-selected', 'true');
+    const tracer = page.getByTestId('tracer');
+    await expect(tracer).toHaveAttribute('dir', 'ltr');
+    await expect(tracer.locator('li').last()).toContainText("button[data-qa='login-button']");
+    await page.locator('.tracer-try button').click();
+    await expect(tracer.locator('li.is-broken')).toHaveCount(1);
+    await expect(page.locator('.tracer-try p')).toContainText('LoginPage.java');
+    await tabs.nth(2).focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(tabs.nth(3)).toBeFocused();
+    await expect(tabs.nth(3)).toHaveAttribute('aria-selected', 'true');
+    await expect(tracer.locator('li.is-broken')).toHaveCount(0);
+  });
+
+  test('the defect is found by the icon, not by the message, and then the report opens', async ({ page }) => {
+    await page.goto('/lab/');
+    const defect = page.getByTestId('find-defect');
+    const report = defect.locator('.report-body');
+    await expect(report).toBeHidden();
+    await defect.locator('.toast button').nth(1).click();
+    await expect(defect).toHaveAttribute('data-found', 'false');
+    await expect(report).toBeHidden();
+    await defect.locator('.toast-icon').press('Enter');
+    await expect(defect).toHaveAttribute('data-found', 'true');
+    await expect(report).toBeVisible();
+    await expect(report.getByRole('link')).toHaveAttribute('href', 'https://github.com/ibrahimanahya/QA-Bug-Reports');
+  });
 
   test('AI workflow lives under QA Lab, keeps its nine steps and guardrails, and links back', async ({ page }) => {
     await page.goto('/lab/ai-workflow/');
@@ -621,13 +692,17 @@ test.describe('About and Contact', () => {
   });
 
   for (const lang of ['en', 'ar'] as const) {
-    test(`contact page: email, LinkedIn, GitHub and CV first, phone and WhatsApp after, services (${lang})`, async ({ page }) => {
+    test(`contact page: email, phone and WhatsApp, CV, profiles, and freelance services on request (${lang})`, async ({ page }) => {
       await page.goto(lang === 'ar' ? '/ar/contact/' : '/contact/');
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(lang === 'ar' ? 'التواصل' : 'Contact');
       const ids = await page.locator('#contact [data-contact]').evaluateAll((as) => as.map((a) => a.getAttribute('data-contact')));
-      expect(ids).toEqual(['email', 'linkedin', 'github', 'whatsapp', 'phone']);
+      expect(ids).toEqual(['email', 'phone', 'whatsapp', 'linkedin', 'github']);
       await expect(page.locator('#contact a[download]')).toHaveCount(1);
-      await expect(page.locator('#services .service-list > li')).toHaveCount(4);
+      const services = page.locator('#services li');
+      await expect(services).toHaveCount(4);
+      await expect(services.first()).toBeHidden();
+      await page.locator('#services summary').press('Enter');
+      await expect(services.first()).toBeVisible();
       await expect(page.locator('.site-header a[data-nav="contact"]')).toHaveAttribute('aria-current', 'page');
     });
   }
@@ -644,27 +719,29 @@ test('320 px: no horizontal overflow on key pages in English and Arabic', async 
 });
 
 // Owner decision 20: no footer. Every former footer destination is still one step away.
-test.describe('refinement round 2 (tools, status)', () => {
-  test('home shows the tools grid, the available status and the closing name', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.getByTestId('hero-status')).toContainText('Available');
-    const tiles = page.getByTestId('tool-grid').locator('li');
-    await expect(tiles).toHaveCount(8);
-    await expect(page.getByTestId('tool-grid')).toContainText('Playwright');
-    await expect(page.getByTestId('tool-grid')).toContainText('Self-study');
-    await expect(page.locator('.r-signoff')).toHaveAttribute('aria-hidden', 'true');
-    await expect(page.locator('.r-signoff')).toHaveText('Ibrahim Nahya');
-  });
-
-  test('copy email button copies the address and says so', async ({ page, context, browserName }) => {
+test.describe('refinement round 2 (copy, back to top)', () => {
+  test('copy buttons copy the address and the number, and say so', async ({ page, context, browserName }) => {
     test.skip(browserName !== 'chromium');
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-    await page.goto('/');
-    const btn = page.getByTestId('copy-email');
-    await expect(btn).toHaveAttribute('aria-label', 'Copy email');
-    await btn.click();
-    await expect(btn).toHaveAttribute('aria-label', 'Copied');
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('@gmail.com');
+    await page.goto('/contact/');
+    for (const [id, value] of [['copy-email', 'ibrahim.anahya@gmail.com'], ['copy-mobile', '+962780337075']]) {
+      const btn = page.getByTestId(id);
+      await expect(btn).toHaveText('Copy');
+      await btn.click();
+      await expect(btn).toHaveText('Copied');
+      await expect(page.getByRole('status').filter({ hasText: 'Copied' })).not.toHaveCount(0);
+      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(value);
+      await expect(btn).toHaveText('Copy', { timeout: 4000 });
+    }
+  });
+
+  test('when the browser blocks copying, the text is selected and the page says what to do', async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('blocked')) } }));
+    await page.goto('/contact/');
+    await page.getByTestId('copy-email').click();
+    await expect(page.getByTestId('copy-email')).toHaveText('Copy');
+    await expect(page.locator('.reach-message')).toBeVisible();
+    expect(await page.evaluate(() => getSelection()!.toString())).toBe('ibrahim.anahya@gmail.com');
   });
 
   test('back to top appears after scrolling and returns to the top', async ({ page }) => {
@@ -680,11 +757,8 @@ test.describe('refinement round 2 (tools, status)', () => {
 });
 
 test.describe('fictional project removed (V3-R-13)', () => {
-  test('home QA Lab shows the public practice projects', async ({ page }) => {
+  test('no fictional project on the home page', async ({ page }) => {
     await page.goto('/');
-    const repos = page.getByTestId('lab-repos').locator(':scope > li');
-    await expect(repos).toHaveCount(4);
-    for (const a of await repos.locator('a').all()) await expect(a).toHaveAttribute('href', /^https:\/\/github\.com\/ibrahimanahya\//);
     await expect(page.locator('main')).not.toContainText('DocuTrail');
     await expect(page.locator('#about img, #about picture')).toHaveCount(0);
   });
@@ -718,7 +792,7 @@ test.describe('no footer', () => {
   test('contact page carries what the footer used to, and the honesty notes live with their content', async ({ page }) => {
     await page.goto('/contact/');
     const ids = await page.locator('#contact [data-contact]').evaluateAll((as) => as.map((a) => a.getAttribute('data-contact')));
-    expect(ids.slice(0, 3)).toEqual(['email', 'linkedin', 'github']);
+    expect(ids).toEqual(expect.arrayContaining(['email', 'linkedin', 'github']));
     await expect(page.locator('#contact a[download]')).toHaveAttribute('href', '/downloads/Ibrahim-Nahya-QA-Engineer-CV.pdf');
     await expect(page.locator('main')).toContainText('Open to on-site, hybrid and remote QA roles');
     await page.goto('/work/');
@@ -768,9 +842,26 @@ test.describe('linking', () => {
     });
   }
 
-  // Phase 05C: every migrated case study opens with the three-line summary (COPY_DECK §5).
+  // V3-R-21: the payment case is told by three drawings, then its retest and my part.
+  for (const lang of ['en', 'ar'] as const) {
+    test(`payment case: what should happen, what I found, after the fix (${lang})`, async ({ page }) => {
+      const ar = lang === 'ar';
+      await page.goto(`${ar ? '/ar' : ''}/work/payment-disabled-service/`);
+      const panels = page.getByTestId('payment-panels').locator(':scope > section');
+      await expect(panels.locator('h2')).toHaveText(ar ? ['ما يجب أن يحدث', 'ما وجدته', 'بعد الإصلاح'] : ['What should happen', 'What I found', 'After the fix']);
+      await expect(panels.nth(0).locator('.three-result')).toHaveCount(0);
+      await expect(panels.nth(1).locator('.three-result')).toHaveText(ar ? 'لم يُضف الرصيد' : 'Credits not added');
+      await expect(panels.nth(2).locator('.three-result')).toHaveText(ar ? 'أُصلح، ونجحت إعادة اختباري' : 'Fixed, and my retest passed');
+      await expect(page.getByTestId('retest-steps').locator('li')).toHaveCount(4);
+      await expect(page.locator('.case-part')).toContainText(ar ? 'دوري' : 'My role');
+      await expect(page.locator('main .cs-anon')).toBeVisible();
+      await expect(page.getByTestId('next-case')).toHaveAttribute('href', `${ar ? '/ar' : ''}/work/concurrent-payments/`);
+    });
+  }
+
+  // Phase 05C: every other case study opens with the three-line summary (COPY_DECK §5).
   test('every case study shows the problem, my part and outcome summary in both languages', async ({ page }) => {
-    const slugs = CASE_ORDER;
+    const slugs = CASE_ORDER.filter((s) => s !== 'payment-disabled-service');
     for (const lang of ['en', 'ar'] as const) {
       for (const slug of slugs) {
         await page.goto(`${lang === 'ar' ? '/ar' : ''}/work/${slug}/`);
@@ -814,7 +905,7 @@ test.describe('downloads', () => {
     await expect(page.locator('#contact a[download]')).toHaveAttribute('href', '/downloads/Ibrahim-Nahya-QA-Engineer-CV.pdf');
     await page.goto('/contact/');
     const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('#contact a[download]').click()]);
-    expect(dl.suggestedFilename()).toBe('Ibrahim-Nahya-QA-Engineer-CV.pdf');
+    expect(dl.suggestedFilename()).toBe('Ibrahim_Nahya_CV.pdf');
     expect(readFileSync((await dl.path())!).subarray(0, 5).toString()).toBe('%PDF-');
   });
 });
@@ -883,6 +974,7 @@ test.describe('phase 09', () => {
       ['/#hero-glance', /localhost:4173\/#about$/, '#about'],
       ['/#work', /localhost:4173\/#case-studies$/, '#case-studies'],
       ['/#personal-projects', /\/lab\/#lab-practice$/, '#lab-practice'],
+      ['/#tools', /\/lab\/#lab-practice$/, '#lab-practice'],
     ] as const) {
       await page.goto(from);
       await expect(page, from).toHaveURL(to);
@@ -921,7 +1013,7 @@ test('printing from dark mode uses light colors, no running animations, and no b
   const p = await page.evaluate(() => ({
     heading: getComputedStyle(document.querySelector('#ai-title')!).color,
     animated: Array.from(document.querySelectorAll('main *')).filter((el) => getComputedStyle(el).animationName !== 'none').length,
-    bands: Array.from(document.querySelectorAll('.r-home .r-section')).map((el) => getComputedStyle(el).boxShadow),
+    bands: Array.from(document.querySelectorAll('.home > .band')).map((el) => getComputedStyle(el).boxShadow),
   }));
   expect(p.heading).toBe('rgb(15, 23, 42)');
   expect(p.animated).toBe(0);
@@ -934,7 +1026,6 @@ test('the stress test is described without a payment count, in both languages', 
   for (const base of ['', '/ar']) {
     for (const path of ['/', '/work/', '/work/concurrent-payments/']) {
       await page.goto(base + path);
-      if (path === '/') await page.locator('.ai-tab').nth(1).click();
       const seen = await page.evaluate(() => [document.title, document.querySelector('meta[name="description"]')?.getAttribute('content'), document.querySelector('main')!.innerText].join('\n'));
       expect(seen, base + path).not.toMatch(count);
       expect(seen, base + path).toMatch(base ? /دفعات/ : /payments/i);

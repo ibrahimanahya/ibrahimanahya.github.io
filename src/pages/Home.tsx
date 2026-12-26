@@ -1,489 +1,273 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { Link, useRouter } from '../lib/router';
 import { useLang } from '../lib/i18n';
-import { CaseDiagram } from '../components/CaseDiagram';
-import { CaseStatus } from '../components/CaseStatus';
-import { Code } from '../components/Code';
+import { useSeen } from '../lib/seen';
+import { useTabs } from '../lib/tabs';
+import { CaseCover } from '../components/CaseCover';
 import { Icon } from '../components/Icon';
-import { Investigation } from '../components/Investigation';
-import {
-  aiWorkflow,
-  assets,
-  caseStudyPath,
-  contact,
-  futureProjects,
-  home,
-  homeHashMap,
-  site,
-  stories,
-  ui,
-  visibility,
-  type WorkDiagram,
-} from '../data/portfolio';
+import { PaymentStage } from '../components/PaymentStage';
+import { SectionHead } from '../components/SectionHead';
+import { assets, home, homeHashMap, site, stories, tracedTests, ui, visibility } from '../data/portfolio';
 
 /* ------------------------------------------------------------------ */
-/* Home, Refinement R2–R5 (docs/portfolio-v3/refinement).               */
-/* Meet Ibrahim and one investigation → Case studies → How I test →     */
-/* AI and automation → Tools → QA Lab → Let's talk (V3-R-17). Each section has one job and, where it leads    */
-/* somewhere bigger, one action beside its heading. No footer.          */
+/* Home (V3-R-21): the payment case as a drawing → case covers → how I   */
+/* test → AI and automation → QA Lab → contact. Each section has one     */
+/* drawing and at most one action beside its heading. No footer.         */
 /* ------------------------------------------------------------------ */
 
 function Hero() {
   const { t, href } = useLang();
   const h = ui.hero.headline;
   return (
-    <section id="about" className="r-hero" aria-labelledby="hero-title">
-      <div className="container r-hero-grid">
-        <div className="r-hero-text">
-          <div className="hero-id">
-            <p className="hero-name">{t(site.name)}</p>
-            <p className="hero-kicker">{t(ui.hero.role)}</p>
-          </div>
-          <h1 id="hero-title" className="hero-title">
-            {t(h.before)}
-            <mark className="hero-mark">{t(h.mark)}</mark>
-            {t(h.after)}
-          </h1>
-          <p className="hero-intro" data-testid="hero-summary">
-            {t(ui.hero.intro)}
-          </p>
-          <p className="hero-own" data-testid="hero-own">
-            {t(ui.hero.ownLine)}
-          </p>
-          <div className="hero-actions">
-            <Link to={href('work')} className="btn btn-primary" data-testid="hero-cases">
-              {t(ui.hero.viewCases)}
-              <Icon name="arrow" />
-            </Link>
-            {visibility.cvDownload && (
-              <a href={assets.cv.path} download={assets.cv.fileName} className="btn btn-secondary" aria-label={t(ui.hero.downloadCv)} data-testid="hero-cv">
-                <Icon name="download" />
-                {t(ui.hero.getCv)}
-              </a>
-            )}
-            <Link to={href('contact')} className="hero-link" data-testid="hero-contact">
-              {t(ui.hero.contactMe)}
-            </Link>
-          </div>
-          <div className="hero-foot">
-            <p className="status-line" data-testid="hero-status">
-              <span className="status-dot" aria-hidden="true" />
-              {t(ui.hero.status)}
-            </p>
-            <Link to={href('#approach')} className="hero-link hero-how" data-testid="hero-approach">
-              {t(ui.hero.investigate)}
-              <Icon name="arrowDown" />
-            </Link>
-          </div>
-        </div>
-        <Investigation inHero />
-      </div>
-    </section>
-  );
-}
-
-/** Section heading with its one action beside it (owner decision 19). */
-function SectionHead({ id, title, lede, action }: { id: string; title: string; lede?: string; action?: { to: string; label: string; testId?: string } }) {
-  return (
-    <div className="r-head">
-      <div className="r-head-text">
-        <h2 id={id}>{title}</h2>
-        {lede && <p className="r-lede">{lede}</p>}
-      </div>
-      {action && (
-        <Link to={action.to} className="btn btn-primary r-head-action" data-testid={action.testId}>
-          {action.label}
-          <Icon name="arrow" />
-        </Link>
-      )}
-    </div>
-  );
-}
-
-/** Tabs helper: arrow keys follow the reading direction (WAI-ARIA tabs pattern). */
-function useTabs(count: number) {
-  const [active, setActive] = useState(0);
-  const refs = useRef<(HTMLButtonElement | null)[]>([]);
-  const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
-    const rtl = document.documentElement.dir === 'rtl';
-    const step = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1, ArrowDown: 1, ArrowUp: -1 }[e.key];
-    let to: number | null = null;
-    if (step) to = (i + step + count) % count;
-    if (e.key === 'Home') to = 0;
-    if (e.key === 'End') to = count - 1;
-    if (to === null) return;
-    e.preventDefault();
-    setActive(to);
-    refs.current[to]?.focus();
-  };
-  return { active, setActive, refs, onKey };
-}
-
-/**
- * How I test: four stages on one connected line, and one real case (S-01) that changes with the
- * stage. The line fills up to the chosen stage: the trace now follows the investigation, not the scroll.
- */
-function Approach() {
-  const { t, href } = useLang();
-  const a = home.approach;
-  const { active, setActive, refs, onKey } = useTabs(a.stages.length);
-  const base = useId();
-  const st = a.stages[active];
-  return (
-    <section id="approach" className="r-section r-approach" aria-labelledby="approach-title">
-      <SectionHead id="approach-title" title={t(a.title)} />
-      <div className="flow" role="tablist" aria-labelledby="approach-title" data-testid="approach-tabs" style={{ ['--step' as string]: active }}>
-        <span className="flow-line" aria-hidden="true" />
-        {a.stages.map((s, i) => (
-          <button
-            key={s.id}
-            ref={(el) => {
-              refs.current[i] = el;
-            }}
-            type="button"
-            role="tab"
-            id={`${base}-tab-${i}`}
-            aria-selected={i === active}
-            aria-controls={`${base}-panel`}
-            tabIndex={i === active ? 0 : -1}
-            className={`flow-stage${i <= active ? ' is-done' : ''}`}
-            onClick={() => setActive(i)}
-            onKeyDown={(e) => onKey(e, i)}
-          >
-            <span className="flow-dot" aria-hidden="true" />
-            <span className="flow-title">{t(s.title)}</span>
-            <span className="flow-q">{t(s.q)}</span>
-          </button>
-        ))}
-      </div>
-      <div className="flow-panel" role="tabpanel" id={`${base}-panel`} aria-labelledby={`${base}-tab-${active}`}>
-        <p className="flow-case">
-          <span>{t(a.scenario)}</span>
-          <Link to={href(caseStudyPath('payment-disabled-service'))} className="text-link">
-            {t(home.cases.leadTitle)}
-          </Link>
+    <section id="about" className="intro" aria-labelledby="hero-title">
+      <div className="intro-text">
+        <p className="intro-who">
+          <strong data-testid="hero-name">{t(site.name)}</strong>
+          <span>{t(ui.hero.role)}</span>
         </p>
-        <div className="flow-card" key={st.id} data-stage={st.id}>
-          <p className="flow-k">{t(st.k)}</p>
-          {'v' in st && st.v && <p className="flow-v">{t(st.v)}</p>}
-          {'rows' in st && st.rows && (
-            <dl className="flow-rows">
-              {st.rows.map(([k, v], i) => (
-                <div key={i} className={'bad' in st && st.bad === i ? 'is-bad' : undefined}>
-                  <dt>{t(k)}</dt>
-                  <dd>{t(v)}</dd>
-                </div>
-              ))}
-            </dl>
+        <h1 id="hero-title" className="intro-title">
+          {t(h.before)}
+          <span className="should">{t(h.should)}</span>
+          {t(h.between)}
+          <span className="does">{t(h.does)}</span>
+          {t(h.after)}
+        </h1>
+        <p className="intro-lead" data-testid="hero-summary">
+          {t(ui.hero.intro)}
+        </p>
+        <div className="intro-actions">
+          <Link to={href('work')} className="btn btn-primary" data-testid="hero-cases">
+            {t(ui.hero.viewCases)}
+            <Icon name="arrow" />
+          </Link>
+          {visibility.cvDownload && (
+            <a href={assets.cv.path} download={assets.cv.fileName} type="application/pdf" className="btn btn-secondary" aria-label={t(ui.hero.downloadCv)} data-testid="hero-cv">
+              <Icon name="download" />
+              {t(ui.hero.getCv)}
+            </a>
           )}
         </div>
       </div>
+      <PaymentStage />
     </section>
-  );
-}
-
-/** AI-assisted QA and test automation, kept apart (owner decision 17, brief §11.2). */
-function AiAutomation() {
-  const { t, href } = useLang();
-  const A = home.ai;
-  const tabs = useTabs(2);
-  const base = useId();
-  const [item, setItem] = useState(0);
-  const it = A.autoItems[item];
-  const proj = 'project' in it ? futureProjects.find((p) => p.id === it.project) : undefined;
-  return (
-    <section id="ai" className="r-section r-ai" aria-labelledby="ai-title">
-      <SectionHead id="ai-title" title={t(A.title)} lede={t(A.lede)} action={{ to: href('lab/ai-workflow'), label: t(A.more), testId: 'ai-more' }} />
-      <div className="ai-tabs" role="tablist" aria-labelledby="ai-title">
-        {[A.aiTab, A.autoTab].map((label, i) => (
-          <button
-            key={i}
-            ref={(el) => {
-              tabs.refs.current[i] = el;
-            }}
-            type="button"
-            role="tab"
-            id={`${base}-t${i}`}
-            aria-selected={tabs.active === i}
-            aria-controls={`${base}-p${i}`}
-            tabIndex={tabs.active === i ? 0 : -1}
-            className="ai-tab"
-            onClick={() => tabs.setActive(i)}
-            onKeyDown={(e) => tabs.onKey(e, i)}
-          >
-            {t(label)}
-          </button>
-        ))}
-      </div>
-      <div className="ai-board">
-        <div role="tabpanel" id={`${base}-p0`} aria-labelledby={`${base}-t0`} hidden={tabs.active !== 0} className="ai-pipe">
-          <ol className="pipe" data-testid="ai-pipe">
-            {A.steps.map((n) => {
-              const s = aiWorkflow.steps[n];
-              return (
-                <li key={n} className="pipe-step">
-                  <p className="pipe-title">{t(s.title)}</p>
-                  <p className="pipe-ai">
-                    <span className="pipe-who">{t(A.assistant)}</span> {t(s.ai)}
-                  </p>
-                  <p className="pipe-me">
-                    <span className="pipe-who">{t(A.me)}</span> {t(s.me)}
-                  </p>
-                </li>
-              );
-            })}
-          </ol>
-        </div>
-        <div role="tabpanel" id={`${base}-p1`} aria-labelledby={`${base}-t1`} hidden={tabs.active !== 1} className="ai-auto">
-          <ul className="auto-list" role="list">
-            {A.autoItems.map((x, i) => (
-              <li key={x.id}>
-                <button type="button" className="auto-pick" aria-pressed={i === item} onClick={() => setItem(i)}>
-                  <span className="auto-title">{t(x.title)}</span>
-                  <span className="auto-where">{t(x.where)}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-          <div className="auto-view" aria-live="polite" key={it.id}>
-            {'body' in it && it.body ? (
-              <>
-                <div className="auto-race" aria-hidden="true">
-                  {Array.from({ length: 12 }, (_, i) => (
-                    <span key={i} style={{ ['--i' as string]: i }} />
-                  ))}
-                </div>
-                <p>{t(it.body)}</p>
-                <Link to={href(it.link!)} className="arrow">
-                  {t(it.linkLabel!)}
-                </Link>
-              </>
-            ) : proj?.excerpt ? (
-              <figure className="lab-code">
-                <figcaption>
-                  <code dir="ltr">{proj.excerpt.file}</code>
-                </figcaption>
-                <pre dir="ltr" tabIndex={0} aria-label={`${proj.excerpt.lang}: ${proj.excerpt.file}`}>
-                  <Code source={proj.excerpt.code} />
-                </pre>
-                <p className="lab-code-note">{t(proj.excerpt.note)}</p>
-                <a href={proj.href!} target="_blank" rel="noopener noreferrer" className="arrow">
-                  GitHub <span className="sr-only">({t(proj.title)})</span>
-                </a>
-              </figure>
-            ) : null}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const story = (slug: string) => stories.find((s) => s.slug === slug)!;
-
-/**
- * Selected case studies (V3-R-17). Every row is an existing line of the case study; a case only shows
- * the rows it has material for. The payment case is not here because the hero already shows it.
- */
-function selectedCases() {
-  const hang = story('print-hang');
-  const race = story('concurrent-payments');
-  const sync = story('partial-external-sync');
-  return [
-    { s: hang, investigation: hang.role, finding: hang.observed[1], impact: hang.risk },
-    { s: race, investigation: race.summary!.role, finding: null, impact: race.risk },
-    { s: sync, investigation: sync.summary!.role, finding: null, impact: null },
-  ];
-}
-
-/** A measured result, before and after, from the story's own figures. */
-function Outcome({ diagram }: { diagram: Extract<WorkDiagram, { kind: 'bars' }> }) {
-  const { t } = useLang();
-  const c = home.cases;
-  return (
-    <figure className="outcome" data-testid="case-outcome-figure">
-      <figcaption>{t(c.longestHang)}</figcaption>
-      <dl>
-        <div>
-          <dt>{t(diagram.beforeLabel)}</dt>
-          <dd>
-            <bdi>{diagram.before}</bdi> <span>{t(c.minutesBefore)}</span>
-          </dd>
-        </div>
-        <Icon name="arrow" />
-        <div className="is-after">
-          <dt>{t(diagram.afterLabel)}</dt>
-          <dd>
-            <bdi>{diagram.after}</bdi> <span>{t(c.minutesAfter)}</span>
-          </dd>
-        </div>
-      </dl>
-    </figure>
   );
 }
 
 function CaseStudies() {
   const { t, href } = useLang();
   const c = home.cases;
-  const cases = selectedCases();
+  const [ref, seen] = useSeen<HTMLUListElement>(0.2);
   return (
-    <section id="case-studies" className="r-section r-cases" aria-labelledby="cases-title">
+    <section id="case-studies" className="band" aria-labelledby="cases-title">
       <span id="work" className="anchor-alias" aria-hidden="true" />
-      <SectionHead id="cases-title" title={t(c.title)} lede={t(c.intro)} action={{ to: href('work'), label: t(c.all), testId: 'all-case-studies' }} />
-      <ul className="case-picks" role="list" data-testid="case-cards">
-        {cases.map(({ s, investigation, finding, impact }, i) => (
-          <li key={s.slug} className={`case-tile${i === 0 ? ' is-lead' : ''}`}>
-            <div className="case-tile-top">
-              <p className="meta">{t(s.area)}</p>
-              <h3>
-                <Link to={href(caseStudyPath(s.slug))} className="stretched">
-                  {t(s.title)}
-                </Link>
-              </h3>
-              {s.diagram?.kind === 'bars' && <Outcome diagram={s.diagram} />}
-            </div>
-            <dl className="case-facts">
-              <div>
-                <dt>{t(c.fields.problem)}</dt>
-                <dd>{t(s.summary!.problem)}</dd>
-              </div>
-              <div>
-                <dt>{t(c.fields.investigation)}</dt>
-                <dd>{t(investigation)}</dd>
-              </div>
-              <div>
-                <dt>{t(c.fields.finding)}</dt>
-                <dd>{finding ? t(finding) : <CaseDiagram diagram={s.diagram!} compact />}</dd>
-              </div>
-              {impact && (
-                <div>
-                  <dt>{t(c.fields.impact)}</dt>
-                  <dd>{t(impact)}</dd>
-                </div>
-              )}
-              <div className="case-facts-status">
-                <dt>{t(c.fields.status)}</dt>
-                <dd>
-                  <CaseStatus status={s.status} />
-                  <p>{t(s.outcome?.[0] ?? s.summary!.outcome)}</p>
-                </dd>
-              </div>
-            </dl>
-            <span className="case-go" aria-hidden="true">
-              {t(c.read)}
-              <Icon name="arrow" />
-            </span>
-          </li>
-        ))}
-      </ul>
+      <div className="container">
+        <SectionHead id="cases-title" title={t(c.title)} intro={t(c.intro)} action={{ to: href('work'), label: t(c.all), testId: 'all-case-studies' }} />
+        <ul className={`covers has-large${seen ? ' is-seen' : ''}`} role="list" ref={ref} data-testid="case-cards">
+          {c.picks.map((pick, i) => (
+            <li key={pick.slug}>
+              <CaseCover story={stories.find((s) => s.slug === pick.slug)!} heading="h3" large={i === 0}>
+                <p>{t(pick.body)}</p>
+                <p className="cover-result">
+                  <Icon name="check" />
+                  {t(pick.result)}
+                </p>
+              </CaseCover>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
 
-/** QA Lab preview: the public practice projects, each linking to its code (V3-R-13). */
+const PAGE_WIDTH = 86;
+
+/** A page in the drawing; `role` marks the two pages that belong to one person. */
+function BenchPage({ x, role = '' }: { x: number; role?: string }) {
+  return (
+    <g className={`bench-page ${role}`}>
+      <rect x={x} y="120" width={PAGE_WIDTH} height="116" rx="9" />
+      <path d={`M${x + 18} 150h50M${x + 18} 172h34`} />
+    </g>
+  );
+}
+
+/** How I test: four questions as tabs, and one drawing of the bulk-splitting case that answers each. */
+function Approach() {
+  const { t } = useLang();
+  const a = home.approach;
+  const id = useId();
+  const { active, tab } = useTabs(a.stages.length);
+  const stage = a.stages[active];
+  return (
+    <section id="approach" className="band is-tinted" aria-labelledby="approach-title">
+      <div className="container">
+        <SectionHead id="approach-title" title={t(a.title)} intro={t(a.intro)} />
+        <div className="questions" role="tablist" aria-labelledby="approach-title" data-testid="approach-tabs">
+          {a.stages.map((s, i) => (
+            <button key={s.id} {...tab(i, id)} className={`question${i <= active ? ' is-done' : ''}`}>
+              <strong>{t(s.title)}</strong>
+              <span>{t(s.q)}</span>
+            </button>
+          ))}
+        </div>
+        <div className="bench" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${active}`} data-stage={stage.id} data-testid="bench">
+          <svg viewBox="0 0 1160 330" role="img" aria-labelledby={`${id}-drawing`}>
+            <title id={`${id}-drawing`}>{t(a.drawing)}</title>
+            <path className="bench-limit" d="M580 40V300" />
+            {a.groups.map((g, i) => (
+              <text key={i} className="bench-group" x={i ? 870 : 290} y="318" textAnchor="middle">
+                {t(g)}
+              </text>
+            ))}
+            {[40, 146, 252, 918, 1024].map((x) => (
+              <BenchPage key={x} x={x} />
+            ))}
+            <path className="bench-tie is-together" d="M401 108C401 62 507 62 507 108" />
+            <path className="bench-tie is-apart" d="M401 108C401 20 855 20 855 108" />
+            <BenchPage x={358} role="is-second" />
+            <BenchPage x={464} role="is-first" />
+            {[401, 507, 655, 1067].map((x, i) => (
+              <circle key={x} className="bench-probe" style={{ ['--k' as string]: i }} cx={x} cy="272" r="11" />
+            ))}
+          </svg>
+          <p className="bench-say" aria-live="polite">
+            {t(stage.say)}
+            {stage.more && <small>{t(stage.more)}</small>}
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** The assistant's drafts, reviewed on request: kept, removed, or added by me. */
+function DraftReview() {
+  const { t } = useLang();
+  const r = home.ai.review;
+  const [done, setDone] = useState(false);
+  return (
+    <div className={`drafts${done ? ' is-reviewed' : ''}`} data-testid="draft-review">
+      <h3>{t(r.title)}</h3>
+      <p>{t(r.rule)}</p>
+      <ul role="list" aria-live="polite">
+        {r.drafts
+          .filter((d) => done || d.kind !== 'mine')
+          .map((d, i) => (
+            <li key={i} className={`draft is-${d.kind}`}>
+              {done && d.kind === 'cut' ? <s>{t(d.text)}</s> : <span>{t(d.text)}</span>}
+              {done && (
+                <em>
+                  {d.kind !== 'mine' && <Icon name={d.kind === 'keep' ? 'check' : 'cross'} />}
+                  {t(d.verdict)}
+                </em>
+              )}
+            </li>
+          ))}
+      </ul>
+      <div className="drafts-end">
+        <button type="button" className="btn btn-ink" onClick={() => setDone(!done)}>
+          {t(done ? r.again : r.start)}
+        </button>
+        <p>{t(r.note)}</p>
+      </div>
+    </div>
+  );
+}
+
+function RecordedRun() {
+  const { t } = useLang();
+  const r = home.ai.run;
+  const [ref, seen] = useSeen<HTMLDivElement>();
+  return (
+    <div className={`run${seen ? ' is-seen' : ''}`} ref={ref} data-testid="recorded-run">
+      <h3>{t(r.title)}</h3>
+      <p>{t(r.intro)}</p>
+      <ol role="list">
+        {r.requests.map(([method, path, status], i) => (
+          <li key={i} dir="ltr" style={{ ['--k' as string]: i }}>
+            <b>{method}</b>
+            <span>{path}</span>
+            <i>
+              {status} <Icon name="check" />
+              <span className="sr-only">{t(r.passed)}</span>
+            </i>
+          </li>
+        ))}
+      </ol>
+      <p className="run-sum">
+        {t(r.sum)}
+        <small>{t(r.when)}</small>
+      </p>
+    </div>
+  );
+}
+
+/** Who does what, then one review done by hand and one run done by a machine. */
+function AiAutomation() {
+  const { t, href } = useLang();
+  const A = home.ai;
+  return (
+    <section id="ai" className="band" aria-labelledby="ai-title">
+      <div className="container">
+        <SectionHead id="ai-title" title={t(A.title)} intro={t(A.intro)} action={{ to: href('lab/ai-workflow'), label: t(A.more), testId: 'ai-more' }} />
+        <ol className="rail" role="list" data-testid="ai-steps">
+          {A.steps.map((s, i) => (
+            <li key={i} className={`is-${s.by}`}>
+              {t(s.title)}
+              <small>{t(s.who)}</small>
+            </li>
+          ))}
+        </ol>
+        <div className="ai-pair">
+          <DraftReview />
+          <RecordedRun />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function LabPreview() {
   const { t, href } = useLang();
   const L = home.lab;
-  const projects = futureProjects.filter((p) => p.visible && p.href);
+  const [ref, seen] = useSeen<SVGSVGElement>();
+  const box = (kind: string, label: string, x: number, y: number, width: number) => (
+    <g key={label} className={`map-box is-${kind}`}>
+      <rect x={x} y={y} width={width} height="56" rx="10" />
+      <text x={x + width / 2} y={y + 35} textAnchor="middle">
+        {label}
+      </text>
+    </g>
+  );
   return (
-    <section id="lab" className="r-section r-lab" aria-labelledby="lab-title">
-      <SectionHead id="lab-title" title={t(L.title)} lede={t(L.intro)} action={{ to: href('lab'), label: t(L.enter), testId: 'enter-lab' }} />
-      <ul className="lab-board lab-repos" data-testid="lab-repos">
-        {projects.map((p) => (
-          <li key={p.id} className="lab-repo">
-            <h3>{t(p.title)}</h3>
-            <p className="lab-repo-tools" dir="ltr">
-              {p.tools.join(' · ')}
-            </p>
-            <a href={p.href!} target="_blank" rel="noopener noreferrer" className="arrow">
-              {t(L.code)} <span className="sr-only">({t(p.title)}, GitHub)</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+    <section id="lab" className="band is-navy" aria-labelledby="lab-title">
+      <div className="container">
+        <SectionHead id="lab-title" title={t(L.title)} intro={t(L.intro)} action={{ to: href('lab'), label: t(L.enter), testId: 'enter-lab' }} />
+        <svg className={`map${seen ? ' is-seen' : ''}`} ref={ref} viewBox="0 0 1000 390" role="img" aria-label={t(L.map)} data-testid="lab-map">
+          {[105, 285, 285, 285].map((to, i) => (
+            <path key={i} className="map-line" pathLength={1} style={{ ['--k' as string]: i }} d={`M250 ${60 + i * 90}C360 ${60 + i * 90} 380 ${to} 470 ${to}`} />
+          ))}
+          <path className="map-line is-base" d="M690 105C750 105 750 195 800 195M690 285C750 285 750 195 800 195" />
+          {tracedTests.map((x, i) => box('test', x.name, 20, 32 + i * 90, 230))}
+          {box('page', 'SignupPage', 470, 77, 220)}
+          {box('page', 'LoginPage', 470, 257, 220)}
+          {box('base', 'BasePage', 800, 167, 180)}
+        </svg>
+      </div>
     </section>
   );
 }
 
-function Tools() {
-  const { t } = useLang();
-  const T = home.tools;
-  return (
-    <section id="tools" className="r-section r-tools" aria-labelledby="tools-title">
-      <SectionHead id="tools-title" title={t(T.title)} lede={t(T.lede)} />
-      <ul className="tool-grid" data-testid="tool-grid">
-        {T.items.map((x) => (
-          <li key={x.id} className="tool-tile">
-            <span className="tool-mono" aria-hidden="true">{x.mono}</span>
-            <span className="tool-text">
-              <span className="tool-kind">{t(x.kind)}</span>
-              <bdi className="tool-name" dir="ltr">{x.name}</bdi>
-              <span className="tool-where">{t(x.where)}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-function CopyEmail({ value }: { value: string }) {
-  const { t } = useLang();
-  const [done, setDone] = useState(false);
-  useEffect(() => {
-    if (!done) return;
-    const id = window.setTimeout(() => setDone(false), 1800);
-    return () => window.clearTimeout(id);
-  }, [done]);
-  return (
-    <button
-      type="button"
-      className="copy-btn"
-      data-testid="copy-email"
-      aria-label={t(done ? home.contact.copied : home.contact.copy)}
-      title={t(home.contact.copy)}
-      onClick={() => {
-        navigator.clipboard?.writeText(value).then(() => setDone(true), () => {});
-      }}
-    >
-      <span aria-hidden="true" className={done ? 'copy-ico is-done' : 'copy-ico'} />
-      <span className="sr-only" aria-live="polite">{done ? t(home.contact.copied) : ''}</span>
-    </button>
-  );
-}
-
-function ContactBlock() {
+function End() {
   const { t, href } = useLang();
-  const c = home.contact;
-  const email = contact.links.find((x) => x.id === 'email')!;
-  const others = ['linkedin', 'github'].map((id) => contact.links.find((x) => x.id === id)).filter(Boolean) as typeof contact.links;
   return (
-    <section id="contact" className="r-section r-contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">{t(c.title)}</h2>
-      <p className="r-lede">{t(c.intro)}</p>
-      <p className="contact-direct">
-        <a href={email.href} data-contact="email">
-          <bdi dir="ltr">{email.value}</bdi>
-        </a>
-        <CopyEmail value={email.value} />
-      </p>
-      <p className="status-line">
-        <span className="status-dot" aria-hidden="true" />
-        {t(c.status)}
-      </p>
-      <div className="hero-actions">
-        {visibility.cvDownload && (
-          <a href={assets.cv.path} download={assets.cv.fileName} className="btn btn-primary" data-testid="contact-cv">
-            {t(c.cv)}
-          </a>
-        )}
-        {others.map((o) => (
-          <a key={o.id} href={o.href} className="btn btn-secondary" target="_blank" rel="noopener noreferrer" data-contact={o.id}>
-            {t(o.label)}
-          </a>
-        ))}
-        <Link to={href('contact')} className="arrow">
-          {t(c.more)}
+    <section id="contact" className="band" aria-labelledby="contact-title">
+      <div className="container band-end">
+        <h2 id="contact-title">{t(home.end.title)}</h2>
+        <Link to={href('contact')} className="btn btn-primary" data-testid="home-contact">
+          {t(home.end.action)}
+          <Icon name="arrow" />
         </Link>
       </div>
     </section>
@@ -502,30 +286,16 @@ function useMovedSections() {
   }, [target, navigate]);
 }
 
-/** Closing signature: the name, large, as the last thing on the page (decorative; the name is in the header). */
-function SignOff() {
-  const { t } = useLang();
-  return (
-    <div className="r-signoff" aria-hidden="true">
-      <span>{t(site.name)}</span>
-    </div>
-  );
-}
-
 export function Home() {
   useMovedSections();
   return (
-    <div className="r-home">
+    <div className="v4 home">
       <Hero />
-      <div className="container">
-        <CaseStudies />
-        <Approach />
-        <AiAutomation />
-        <Tools />
-        <LabPreview />
-        <ContactBlock />
-      </div>
-      <SignOff />
+      <CaseStudies />
+      <Approach />
+      <AiAutomation />
+      <LabPreview />
+      <End />
     </div>
   );
 }

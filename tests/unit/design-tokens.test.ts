@@ -56,9 +56,17 @@ const PAIRS: [string[], string[], number][] = [
   [STATUSES.map((s) => `--status-${s}`), ['--color-background', '--color-surface'], 4.5],
   [STATUSES.filter((s) => s !== 'not-run').map((s) => `--status-${s}`), PAGE, 4.5],
   ...STATUSES.map((s): [string[], string[], number] => [['--color-heading', '--color-text', `--status-${s}`], [`--status-${s}-soft`], 4.5]),
-  // Navy panel and code
+  // Navy panel
   [['--color-panel-heading', '--color-panel-text', '--color-panel-accent'], ['--color-panel', '--color-panel-raised'], 4.5],
-  [['text', 'keyword', 'string', 'function', 'number', 'punctuation'].map((n) => `--color-code-${n}`), ['--color-code-background'], 4.5],
+  // Case covers, the recorded run and the navy band (V3-R-21)
+  [['--cover-heading', '--cover-text'], ['--cover-mint', '--cover-slate'], 4.5],
+  [['--cover-navy-heading', '--cover-navy-text', '--art-passed-bright', '--art-line', '--color-panel-accent'], ['--cover-navy', '--art-ink'], 4.5],
+  [['--art-ink'], ['--art-teal-bright', '--art-mint', '--art-paper'], 4.5],
+  [['--art-paper-text'], ['--art-paper'], 4.5],
+  [['--art-paper'], ['--art-passed', '--art-failed'], 4.5],
+  // Lines and ticks that carry meaning in the drawings
+  [['--art-should', '--art-wrong', '--art-flow', '--art-link', '--cover-passed'], ['--cover-mint', '--cover-slate'], 3],
+  [['--art-failed-bright', '--art-teal-bright'], ['--cover-navy'], 3],
   // Control outlines, focus rings, dots
   [['--color-border-interactive', '--color-focus', '--color-available'], PAGE, 3],
   [['--color-signature'], ['--color-background'], 3], // large decorative text
@@ -109,7 +117,7 @@ describe('design tokens', () => {
   // and the new chrome (header, hero) comes last so its class rules win.
   it('the app imports tokens, then the old stylesheet, then the new layers (chrome, components, home, pages)', () => {
     const main = readFileSync(join(__dirname, '../../src/main.tsx'), 'utf8');
-    const order = ["'./design/tokens.css'", "'./styles.css'", "'./design/chrome.css'", "'./design/components.css'", "'./design/home.css'", "'./design/pages.css'", "'./design/v3.css'"].map((f) => main.indexOf(f));
+    const order = ["'./design/tokens.css'", "'./styles.css'", "'./design/chrome.css'", "'./design/components.css'", "'./design/home.css'", "'./design/pages.css'", "'./design/v3.css'", "'./design/v4.css'"].map((f) => main.indexOf(f));
     expect(order.every((i) => i >= 0), order.join(',')).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });

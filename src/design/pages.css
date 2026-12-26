@@ -11,8 +11,6 @@
 }
 .page-intro { margin: 0 0 var(--space-3); max-width: 62ch; font-size: var(--step-1); color: var(--color-text-secondary); line-height: 1.55; }
 .page-label { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-4); }
-.page-label-note { font-size: var(--step--1); color: var(--color-text-secondary); }
-.page-body { padding-block: 0 var(--space-section); }
 
 /* Work list */
 .work-list { list-style: none; margin: 0; padding: 0; border-top: var(--rule-strong); }
@@ -77,15 +75,12 @@
 .lab-counts { font-variant-numeric: tabular-nums; }
 .lab-counts strong { font-size: var(--step-1); font-weight: var(--weight-semibold); }
 .lab-limits { font-size: var(--step--1); color: var(--color-text-secondary); }
-.lab-link { display: inline-flex; align-items: center; min-height: var(--target-min); font-weight: var(--weight-semibold); }
 .lab-projects { list-style: none; margin: var(--space-4) 0 0; padding: 0; }
 .lab-projects li { padding-block: var(--space-4); border-top: var(--rule); }
 .lab-projects li:last-child { padding-bottom: 0; }
 .lab-projects h3 { margin: 0 0 var(--space-2); font-size: var(--step-1); line-height: var(--leading-heading); font-weight: var(--weight-semibold); }
 .lab-projects p { margin: 0 0 var(--space-2); max-width: 62ch; }
 .lab-where { font-size: var(--step--1); font-weight: var(--weight-regular); color: var(--color-text-secondary); white-space: nowrap; }
-.lab-tools { font-size: var(--step--1); color: var(--color-text-secondary); text-align: start; }
-[dir='rtl'] .lab-tools { text-align: end; }
 
 @media (min-width: 900px) {
   .page-block { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 4rem); }
@@ -339,17 +334,9 @@
 .contact-label { font-size: var(--step--1); font-weight: var(--weight-semibold); color: var(--color-text-secondary); }
 .contact-rows a { display: inline-flex; align-items: center; min-height: var(--target-min); font-weight: var(--weight-semibold); overflow-wrap: anywhere; }
 [dir='rtl'] .contact-rows a { justify-self: start; }
-.service-list { list-style: none; margin: var(--space-4) 0; padding: 0; display: grid; gap: var(--space-4); }
-.service-list li { padding-top: var(--space-3); border-top: var(--rule); }
-.service-list h3 { margin: 0 0 var(--space-1); font-size: var(--step-0); font-weight: var(--weight-semibold); }
-.service-list p { margin: 0; max-width: 56ch; }
-@media (min-width: 700px) {
-  .service-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 4vw, 4rem); }
-}
 .contact-examples { font-size: var(--step--1); color: var(--color-text-secondary); }
 .contact-examples a { font-weight: var(--weight-semibold); }
 .contact-start-title { margin: var(--space-6) 0 var(--space-2); font-size: var(--step-1); font-weight: var(--weight-semibold); }
-.contact-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
 .not-found { padding-bottom: var(--space-section); }
 .execution-fields p { color: var(--color-text-secondary); }
 /* Phase 08: ID links meet the 24px target size (WCAG 2.5.8) without looking like chips. */

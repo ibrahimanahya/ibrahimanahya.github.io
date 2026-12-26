@@ -148,10 +148,6 @@
   display: block; width: 3.5rem; height: auto; aspect-ratio: 1; object-fit: cover;
   border-radius: var(--radius-2); background: var(--color-surface-secondary);
 }
-.hero-kicker {
-  grid-area: kicker; align-self: center;
-  margin: 0; font-size: var(--step-0); line-height: 1.35; color: var(--color-text-secondary);
-}
 .hero-name { color: var(--color-heading); font-weight: var(--weight-semibold); }
 .hero-title {
   grid-area: title;
@@ -162,7 +158,6 @@
   font-weight: var(--weight-semibold);
   max-width: 18em;
 }
-.hero-intro { grid-area: intro; margin: 0 0 var(--space-4); max-width: 62ch; }
 .hero-proof {
   grid-area: proof;
   list-style: none; margin: 0 0 var(--space-5); padding: 0;
@@ -170,14 +165,11 @@
   font-size: 0.9375rem; color: var(--color-text-secondary);
 }
 .hero-proof strong { color: var(--color-heading); font-weight: var(--weight-semibold); }
-.hero-actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .hero-availability { grid-area: avail; margin: var(--space-4) 0 0; font-size: 0.9375rem; color: var(--color-text-secondary); max-width: 62ch; }
 
 @media (max-width: 599px) {
   .hero-sep { display: none; }
   .hero-name, .hero-role { display: block; }
-  .hero-actions { flex-direction: column; }
-  .hero-actions .btn { width: 100%; }
 }
 
 @media (min-width: 900px) {
@@ -189,7 +181,6 @@
   }
   .hero-main, .hero-side { display: block; }
   .hero-title { margin-top: var(--space-4); }
-  .hero-intro { font-size: var(--step-1); }
   .hero-portrait img { width: 100%; max-width: 200px; }
   /* The credibility line becomes a short list under the portrait. */
   .hero-proof { flex-direction: column; gap: 0; margin: var(--space-5) 0 0; border-top: var(--rule-strong); }
