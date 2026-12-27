@@ -28,7 +28,7 @@ The question asked of every section: what does the visitor need to understand at
 4. The bulk-splitting example was used twice on Home and again on its case page. Its rules now live on the case page.
 5. On the tenant cover the email text ran over the edge of its card.
 6. In Arabic, cover drawings with an order still read from left to right. They are now mirrored, with their words and ticks kept readable.
-7. In the concurrent-payments case only the duplicate orders have a recorded fix and retest. The payment-link status error has none, so the page says exactly that. See M.
+7. In the concurrent-payments case only the duplicate orders had a recorded fix and retest. Ibrahim confirmed on 2026-12-27 that the payment-link status error was fixed and passed his retest too, and the page now says so.
 
 ## C. Content hierarchy
 
@@ -106,6 +106,6 @@ Hero and its control, wordmark, navigation, language and theme switches, CV down
 
 ## M. For Ibrahim to decide
 
-1. Was the payment-link status error (concurrent payments) also fixed and retested? The page only claims the duplicate orders.
-2. In the names case, did the middle name land in the last-name field? The page uses a made-up name that shows it there.
-3. Are the eight new titles right?
+1. Are the eight new titles right?
+
+Answered by Ibrahim on 2026-12-27: the payment-link status error was also fixed and passed his retest, and in the names case the middle name did land in the last-name field.

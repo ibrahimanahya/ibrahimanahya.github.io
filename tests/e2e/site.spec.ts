@@ -564,7 +564,7 @@ test.describe('Case Studies page', () => {
       await expect(page.locator('[data-status]'), slug).toHaveCount(1);
       await expect(page.locator('[data-status="verified"]'), slug).toBeVisible();
       const steps = page.getByTestId('case-trail').locator('li');
-      await expect(steps.last(), slug).toContainText(base ? /أنا.*(نجح|نجحت)/ : /^Me.*retest.*passed$/i);
+      await expect(steps.last(), slug).toContainText(base ? /أنا.*نجح/ : /^Me.*retest.*passed$/i);
       // The fix before it belongs to the developers.
       await expect(steps.nth(-2), slug).toHaveClass(/is-team/);
     }

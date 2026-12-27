@@ -971,13 +971,13 @@ export const stories: Story[] = [
     area: l('Payments · Concurrency testing', 'المدفوعات · اختبار التزامن'),
     summary: {
       problem: l('One payment should open one order. When payments arrived together, some orders were opened twice.', 'كل دفعة يجب أن تفتح طلبًا واحدًا. عندما وصلت الدفعات معًا، تكررت بعض الطلبات.'),
-      outcome: l('The duplicate open orders were fixed. I retested that fix, and it passed.', 'أُصلحت مشكلة الطلبات المفتوحة المكررة. أعدت اختبار هذا الإصلاح، ونجح.'),
+      outcome: l('The duplicate orders and the payment-link status were both fixed. I retested both fixes, and they passed.', 'أُصلحت الطلبات المكررة وحالة رابط الدفع. أعدت اختبار الإصلاحين، ونجحا.'),
     },
     result: l('Fixed, and my retest passed', 'أُصلح، ونجحت إعادة اختباري'),
     trail: [
       { by: 'me', text: l('Tested payments end to end, then all at once', 'اختبرت الدفع من البداية للنهاية، ثم دفعات معًا') },
       fixedByTeam,
-      { by: 'me', text: l('Retested the duplicate-order fix, and it passed', 'أعدت اختبار إصلاح الطلبات المكررة، ونجح') },
+      { by: 'me', text: l('Retested both fixes, and they passed', 'أعدت اختبار الإصلاحين، ونجحا') },
     ],
     risk: l(
       'Money paths under load: duplicate orders and a wrong payment status are both things a customer sees.',
@@ -995,7 +995,7 @@ export const stories: Story[] = [
       l('A race condition created duplicate open orders.', 'خلل تسابق أنشأ طلبات مفتوحة مكررة.'),
       l('A payment-link status error was shown to customers.', 'خطأ في حالة رابط الدفع ظهر للعملاء.'),
     ],
-    completedVerification: [l('I retested the duplicate-order fix, and it passed.', 'أعدت اختبار إصلاح الطلبات المكررة، ونجح.')],
+    completedVerification: [l('I retested the fixes for the duplicate orders and the payment-link status, and they passed.', 'أعدت اختبار إصلاح الطلبات المكررة وإصلاح حالة رابط الدفع، ونجحا.')],
     proposedRetest: [],
   },
   {
