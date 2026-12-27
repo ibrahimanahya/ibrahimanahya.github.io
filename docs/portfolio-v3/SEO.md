@@ -17,7 +17,7 @@ Lighthouse gave the live site 100 for SEO, but every page file had an empty `<bo
 
 ## What the code cannot do
 
-- Google Search Console and Bing Webmaster Tools need Ibrahim's own accounts.
+- Google Search Console and Bing Webmaster Tools need Ibrahim's own accounts. Ibrahim's Search Console tag is in `index.html`; keep it there, because Google checks it again from time to time.
 - Files are cached for 10 minutes only. GitHub Pages sets this.
 - Links from other profiles (LinkedIn, GitHub) to the site.
 - No change here guarantees a ranking or a mention by an assistant.
