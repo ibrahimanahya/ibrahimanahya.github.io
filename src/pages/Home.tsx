@@ -6,7 +6,7 @@ import { CaseCover } from '../components/CaseCover';
 import { Icon } from '../components/Icon';
 import { PaymentStage } from '../components/PaymentStage';
 import { SectionHead } from '../components/SectionHead';
-import newman from '../assets/lab/newman.jpg';
+import newman from '../assets/lab/newman.webp';
 import { assets, home, homeHashMap, pages, site, stories, tracedTests, ui, visibility, type L } from '../data/portfolio';
 
 /* ------------------------------------------------------------------ */

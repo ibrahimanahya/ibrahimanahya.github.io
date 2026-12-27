@@ -3,7 +3,8 @@
  *  - writes an index.html copy for every known route (EN and /ar/) so deep links
  *    return 200 with the right <title>, description, canonical, lang and dir;
  *  - writes 404.html (SPA fallback for unknown paths);
- *  - writes sitemap.xml.
+ *  - writes the text of each page into its file, so it can be read without JavaScript;
+ *  - writes the structured data of each page, llms.txt and sitemap.xml.
  * Route IDs come from the same CSV files and portfolio.ts the app uses.
  */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
@@ -11,6 +12,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { stories, site } from '../src/data/portfolio.ts';
 import { pageMeta, canonicalFor } from '../src/lib/meta.ts';
+import { schemaFor, llmsTxt } from '../src/lib/schema.ts';
+// Written by `vite build --ssr` just before this script runs.
+import { render as renderPage } from '../.ssr/entry-server.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -65,6 +69,13 @@ function render(lang, path) {
     .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${esc(m.description)}"`)
     .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${m.canonical}"`);
   html = html.replace('<script type="module"', `${preloadTags(lang)}\n    <script type="module"`);
+  const type = path === '' ? 'profile' : path.startsWith('work/') ? 'article' : 'website';
+  // Functions, not strings: page text may hold a "$", which has a meaning in a replacement string.
+  html = html
+    .replace('property="og:type" content="profile"', `property="og:type" content="${type}"`)
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">${JSON.stringify(schemaFor(lang, path)).replace(/</g, '\\u003c')}</script>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${renderPage((lang === 'ar' ? '/ar/' : '/') + (path ? `${path}/` : ''))}</div>`);
+  if (!html.includes('<h1')) throw new Error(`postbuild: no page text for ${lang} /${path}`);
   if (lang === 'ar') html = html.replace('content="en_US"', 'content="ar_JO"').replace('content="ar_JO" />\n    <meta name="twitter', 'content="en_US" />\n    <meta name="twitter');
   return html;
 }
@@ -134,11 +145,15 @@ writeFileSync(join(dist, '404.html'), template.replace(/<title>[^<]*<\/title>/, 
 
 const urls = routes
   .filter((p) => !p.includes('/cases/') && !p.includes('/requirements/') && !p.includes('/reports/'))
-  .flatMap((p) => ['en', 'ar'].map((l) => canonicalFor(l, p)));
+  .flatMap((p) => {
+    const links = ['en', 'ar'].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${canonicalFor(l, p)}"/>`).join('');
+    return ['en', 'ar'].map((l) => ({ url: canonicalFor(l, p), links }));
+  });
 writeFileSync(
   join(dist, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-    .map((u) => `  <url><loc>${u}</loc></url>`)
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls
+    .map(({ url, links }) => `  <url><loc>${url}</loc>${links}</url>`)
     .join('\n')}\n</urlset>\n`,
 );
+writeFileSync(join(dist, 'llms.txt'), llmsTxt());
 console.log(`postbuild: ${count} route pages, ${redirectCount} redirect pages, 404.html, sitemap.xml (${urls.length} URLs) for ${site.url}`);

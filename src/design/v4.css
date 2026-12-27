@@ -71,6 +71,11 @@
 .pay-tick { fill: none; stroke: var(--art-paper); stroke-width: 8.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
 .pay-wire { stroke-width: 3.5; stroke-linecap: round; }
 .pay-wire-should { stroke: var(--color-border-interactive); stroke-width: 2.6; stroke-dasharray: 1 8; }
+/* The first frame, before the script takes over: the plates are closed. In the dark theme the drawing waits, because the file holds the light one. */
+.pay-iso [data-m='ui'] { transform: translateY(56px); }
+.pay-iso [data-m='data'] { transform: translateY(-56px); }
+.pay-iso [data-m='wires'] { opacity: 0; }
+[data-theme='dark'] #root:not([data-live]) .pay-iso { visibility: hidden; }
 .pay-wire-should[data-m] { stroke: var(--art-line); }
 .pay-wire-does { stroke: var(--color-accent); stroke-dasharray: 1 1; stroke-dashoffset: 1; }
 .pay-wire-does.is-bright { stroke: var(--art-teal-bright); }

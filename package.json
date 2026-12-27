@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node --experimental-strip-types --no-warnings scripts/postbuild.mjs",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir .ssr --logLevel warn && node --experimental-strip-types --no-warnings scripts/postbuild.mjs",
     "preview": "vite preview --port 4173 --strictPort",
     "typecheck": "tsc -b",
     "test": "vitest run",

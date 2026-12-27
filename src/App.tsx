@@ -34,6 +34,9 @@ function resolve(segments: string[], lang: 'en' | 'ar') {
 export function App() {
   const { route } = useRouter();
 
+  // Until the app runs, a page written at build time shows the light drawing (see .pay-iso in v4.css).
+  useEffect(() => document.getElementById('root')?.setAttribute('data-live', ''), []);
+
   useEffect(() => {
     const root = document.documentElement;
     root.lang = route.lang;
