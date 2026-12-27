@@ -59,8 +59,6 @@ test.describe('first screen', () => {
     await expect(page.getByTestId('hero-summary')).toContainText('أحوّل المتطلبات إلى سيناريوهات اختبار');
     await expect(page.locator('.site-header .lang-btn')).toHaveText('AR');
     await expect(page.locator('.site-header .lang-btn')).toHaveAttribute('aria-label', 'AR, التبديل إلى الإنجليزية');
-    // Requests stay left-to-right inside Arabic text.
-    await expect(page.getByTestId('recorded-run').locator('li').first()).toHaveAttribute('dir', 'ltr');
     // Preference survives a visit to the root URL.
     await page.goto('/');
     await expect(page).toHaveURL(/\/ar\/$/);
@@ -82,18 +80,19 @@ test.describe('first screen', () => {
 });
 
 test.describe('home sections', () => {
-  test('approach: four stages as keyboard tabs', async ({ page }) => {
-    await page.goto('/');
-    const tabs = page.getByTestId('approach-tabs').getByRole('tab');
-    await expect(tabs).toHaveCount(4);
-    await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true');
-    await tabs.nth(0).focus();
-    await page.keyboard.press('ArrowRight');
-    await expect(tabs.nth(1)).toBeFocused();
-    await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
-    await page.keyboard.press('End');
-    await expect(tabs.nth(3)).toHaveAttribute('aria-selected', 'true');
-    await expect(page.locator('#approach [role="tabpanel"]')).toBeVisible();
+  // V3-R-22: nothing to press. All four stages are readable at once, in order, on every screen.
+  test('how I test: four stages, all visible without interaction', async ({ page }) => {
+    for (const [path, names] of [['/', ['Understand', 'Design', 'Investigate', 'Verify']], ['/ar/', ['أفهم', 'أصمّم', 'أحقّق', 'أتحقّق']]] as const) for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      const stages = page.getByTestId('approach').locator(':scope > li');
+      await expect(stages.locator('h3')).toHaveText([...names]);
+      for (let i = 0; i < 4; i++) {
+        await expect(stages.nth(i).locator('p').first()).toBeVisible();
+        await expect(stages.nth(i).locator('.stage-why')).toBeVisible();
+      }
+      await expect(page.locator('#approach').locator('button, [role="tab"], details')).toHaveCount(0);
+    }
   });
 
   for (const lang of ['en', 'ar'] as const) {
@@ -112,7 +111,7 @@ test.describe('home sections', () => {
       const want = [
         ['print-hang', ar ? 'أطول تعليق: كان 30 دقيقة، وصار 5' : 'Longest hang: 30 minutes, now 5'],
         ['concurrent-payments', ar ? 'أُصلح، ونجحت إعادة اختباري' : 'Fixed, and my retest passed'],
-        ['partial-external-sync', ar ? 'أُصلح، ونجحت إعادة اختباري' : 'Fixed, and my retest passed'],
+        ['partial-external-sync', ar ? 'اكتمل الإصلاح بعد أن كشفت إعادة اختباري الأولى نقصًا' : 'Fixed fully after my first retest caught a gap'],
       ];
       await expect(cards).toHaveCount(want.length);
       for (const [i, [slug, result]] of want.entries()) {
@@ -138,48 +137,37 @@ test.describe('home sections', () => {
     const ai = page.locator('#ai');
     await expect(ai.getByRole('heading', { level: 2 })).toHaveText('AI and automation');
     await expect(page.getByTestId('ai-more')).toHaveAttribute('href', '/lab/ai-workflow/');
-    // Every step says who does it.
-    const steps = page.getByTestId('ai-steps').locator(':scope > li');
-    await expect(steps).toHaveCount(5);
-    await expect(steps.locator('small')).toHaveText(['I read it first', 'assistant', 'assistant drafts', 'I choose', 'I confirm']);
-    // Before the review there are only drafts, with no verdict.
+    // The review is readable without a press: what I kept, removed and added.
     const review = page.getByTestId('draft-review');
     const drafts = review.locator('li');
-    await expect(drafts).toHaveCount(5);
-    await expect(drafts.locator('em')).toHaveCount(0);
-    await expect(review).toContainText('Nothing is generated here');
-    await review.getByRole('button', { name: 'Review them as I would' }).press('Enter');
     await expect(drafts).toHaveCount(6);
     await expect(drafts.locator('em')).toHaveText(['Keep', 'Keep', 'Keep', 'Duplicate, removed', 'Too vague, rejected', 'Added from my risk knowledge']);
     await expect(drafts.locator('s')).toHaveCount(2);
-    await review.getByRole('button', { name: 'Show the drafts again' }).click();
+    await expect(review).toContainText('Nothing is generated here');
+    // The button shows the drafts as they came: no verdicts, and without mine.
+    await review.getByRole('button', { name: 'See the draft before my review' }).press('Enter');
     await expect(drafts).toHaveCount(5);
+    await expect(drafts.locator('em, s')).toHaveCount(0);
+    await review.getByRole('button').click();
+    await expect(drafts).toHaveCount(6);
     const run = page.getByTestId('recorded-run');
     await expect(run).toContainText('Practice project');
     await expect(run.locator('li')).toHaveCount(6);
-    await expect(run).toContainText('8 assertions, 0 failed');
+    await expect(run).toContainText('8 checks, 0 failed');
   });
 
-  test('how I test: one drawing changes with each question, and the line fills up to it', async ({ page }) => {
+  test('the QA Lab preview leads to three experiences, and the page ends with one way to reach me', async ({ page }) => {
     await page.goto('/');
-    const tabs = page.getByTestId('approach-tabs').getByRole('tab');
-    await expect(tabs).toHaveText([/Understand/, /Design/, /Investigate/, /Verify/]);
-    const bench = page.getByTestId('bench');
-    const says = ['stay together', 'about twice the limit', 'Its second page stayed behind', 'I retested it'];
-    for (const [i, id] of ['understand', 'design', 'investigate', 'verify'].entries()) {
-      await tabs.nth(i).click();
-      await expect(bench).toHaveAttribute('data-stage', id);
-      await expect(bench).toContainText(says[i]);
-      await expect(page.locator('.question.is-done')).toHaveCount(i + 1);
+    const tries = page.getByTestId('lab-preview').getByRole('link');
+    await expect(tries).toHaveText(['Find the defect', 'Follow a browser test', 'Read a real test report']);
+    // The technical map is on the Lab page, not here.
+    await expect(page.getByTestId('lab-map')).toHaveCount(0);
+    for (const [i, id] of ['lab-defect', 'lab-trace', 'lab-run'].entries()) {
+      await tries.nth(i).press('Enter');
+      await expect(page).toHaveURL(new RegExp(`/lab/#${id}$`));
+      await expect(page.locator(`#${id}`)).toBeInViewport();
+      await page.goBack();
     }
-    // No "Real example" chips (brief §10.1).
-    await expect(page.locator('#approach')).not.toContainText('Real example');
-  });
-
-  test('the QA Lab preview draws the four tests, and the page ends with one way to reach me', async ({ page }) => {
-    await page.goto('/');
-    const map = page.getByTestId('lab-map');
-    for (const name of ['Signup', 'Logout', 'Login', 'DeleteAccount', 'SignupPage', 'LoginPage', 'BasePage']) await expect(map.getByText(name, { exact: true })).toHaveCount(1);
     await expect(page.getByTestId('enter-lab')).toHaveAttribute('href', '/lab/');
     const contact = page.locator('#contact');
     await expect(contact.getByRole('heading', { level: 2 })).toHaveText('Have a role, or a product that needs testing?');
@@ -553,18 +541,19 @@ test.describe('Case Studies page', () => {
       await page.goto(lang === 'ar' ? '/ar/work/' : '/work/');
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(lang === 'ar' ? 'دراسات حالة' : 'Case Studies');
       await expect(page).toHaveTitle(lang === 'ar' ? 'دراسات حالة · ابراهيم نهيا' : 'Case Studies · Ibrahim Nahya');
-      await expect(page.locator('main .page-top-note')).toHaveCount(2); // anonymized, and what the statuses mean
+      // That all eight are fixed and retested is said once, above them.
+      await expect(page.locator('main .page-top-intro')).toContainText(lang === 'ar' ? 'ونجح كل إصلاح في إعادة اختباري' : 'every fix passed my retest');
+      await expect(page.locator('main .page-top-note')).toHaveCount(1);
       const items = page.getByTestId('work-list').locator(':scope > li');
       await expect(items).toHaveCount(8);
       const slugs = await items.locator('h2 a').evaluateAll((as) => as.map((a) => a.getAttribute('href')!.replace(/^\/ar/, '').split('/').filter(Boolean).pop()));
       expect(slugs).toEqual(CASE_ORDER);
       for (let i = 0; i < 8; i++) {
-        await expect(items.nth(i).locator('.cover-outcome')).not.toBeEmpty();
-        await expect(items.nth(i).locator('[data-status]')).not.toHaveCount(0);
+        await expect(items.nth(i).locator('.cover-text p').first()).not.toBeEmpty();
+        await expect(items.nth(i).locator('.cover-result')).not.toBeEmpty();
       }
-      // Every case is Verified; the passed retest is recorded on its own page (V3-R-20, next test).
-      await expect(items.locator('[data-status="verified"]')).toHaveCount(8);
-      await expect(items.locator('[data-status]')).toHaveCount(8);
+      // No status badge on each cover: eight equal badges say nothing.
+      await expect(items.locator('[data-status]')).toHaveCount(0);
       await expect(page.locator('.site-header a[data-nav="work"]')).toHaveAttribute('aria-current', 'page');
     });
   }
@@ -574,9 +563,10 @@ test.describe('Case Studies page', () => {
       await page.goto(`${base}/work/${slug}/`);
       await expect(page.locator('[data-status]'), slug).toHaveCount(1);
       await expect(page.locator('[data-status="verified"]'), slug).toBeVisible();
-      // The payment case records it beside its retest steps (V3-R-21); the others in their verification list.
-      const record = slug === 'payment-disabled-service' ? page.locator('.case-band p').first() : page.getByTestId('completed-verification').locator('li').last();
-      await expect(record, slug).toContainText(base ? /ونجحت?\.$/ : /I retested the .*passed\.$/);
+      const steps = page.getByTestId('case-trail').locator('li');
+      await expect(steps.last(), slug).toContainText(base ? /أنا.*(نجح|نجحت)/ : /^Me.*retest.*passed$/i);
+      // The fix before it belongs to the developers.
+      await expect(steps.nth(-2), slug).toHaveClass(/is-team/);
     }
   });
 
@@ -605,20 +595,36 @@ test.describe('QA Lab page', () => {
       for (let i = 0; i < 4; i++) {
         await expect(projects.nth(i).locator('a')).toHaveAttribute('href', /^https:\/\/github\.com\/ibrahimanahya\//);
       }
-      await expect(page.locator('main .page-top')).toContainText(lang === 'ar' ? 'مشاريع تدريبية' : 'Practice projects');
+      await expect(page.locator('main .page-top')).toContainText(lang === 'ar' ? 'كل ما هنا تدريب شخصي' : 'personal practice, not employer work');
+      // From the easiest to the most technical.
+      expect(await page.locator('main h2').evaluateAll((els) => els.map((e) => e.id))).toEqual(['lab-defect', 'lab-trace', 'lab-run', 'lab-build', 'lab-practice']);
       await expect(page.getByTestId('lab-ai').getByRole('link')).toHaveAttribute('href', `${p}/lab/ai-workflow/`);
       await expect(page.getByRole('img', { name: /Newman/ })).toBeVisible();
+      await expect(page.getByTestId('api-steps').locator('li')).toHaveCount(6);
+      const map = page.getByTestId('lab-map');
+      for (const name of ['Signup', 'Logout', 'Login', 'DeleteAccount', 'SignupPage', 'LoginPage', 'BasePage']) await expect(map.getByText(name, { exact: true })).toHaveCount(1);
     });
   }
 
-  test('a test is traced to its selectors, and breaking one stops only its action', async ({ page }) => {
-    await page.goto('/ar/lab/');
-    // Code reads left to right in Arabic too, so the arrow keys follow it.
+  test('the Newman report opens at its full size', async ({ page, request }) => {
+    await page.goto('/lab/');
+    const url = await page.getByRole('link', { name: 'Open the report at full size' }).last().getAttribute('href');
+    const res = await request.get(url!);
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toMatch(/^image\//);
+  });
+
+  test('a browser test says what it does first, then traces to its code, and breaking a selector stops one action', async ({ page }) => {
+    await page.goto('/lab/');
     const tabs = page.locator('.tracer-tests').getByRole('tab');
-    await expect(tabs).toHaveText(['Signup', 'Logout', 'Login', 'DeleteAccount']);
+    await expect(tabs).toHaveText(['Create an account', 'Sign out', 'Sign in', 'Delete the account']);
     await expect(tabs.nth(2)).toHaveAttribute('aria-selected', 'true');
+    const steps = page.getByTestId('test-steps').locator('li');
+    await expect(steps).toHaveText(['Type the email', 'Type the password', 'Press Login', /The Logout link appears/]);
     const tracer = page.getByTestId('tracer');
-    await expect(tracer).toHaveAttribute('dir', 'ltr');
+    await expect(tracer).toBeHidden();
+    await page.getByTestId('tracer-code').locator('summary').press('Enter');
+    await expect(tracer).toBeVisible();
     await expect(tracer.locator('li').last()).toContainText("button[data-qa='login-button']");
     await page.locator('.tracer-try button').click();
     await expect(tracer.locator('li.is-broken')).toHaveCount(1);
@@ -628,6 +634,10 @@ test.describe('QA Lab page', () => {
     await expect(tabs.nth(3)).toBeFocused();
     await expect(tabs.nth(3)).toHaveAttribute('aria-selected', 'true');
     await expect(tracer.locator('li.is-broken')).toHaveCount(0);
+    await expect(tracer).toBeVisible();
+    // Code stays left to right in Arabic.
+    await page.goto('/ar/lab/');
+    await expect(page.getByTestId('tracer')).toHaveAttribute('dir', 'ltr');
   });
 
   test('the defect is found by the icon, not by the message, and then the report opens', async ({ page }) => {
@@ -644,9 +654,16 @@ test.describe('QA Lab page', () => {
     await expect(report.getByRole('link')).toHaveAttribute('href', 'https://github.com/ibrahimanahya/QA-Bug-Reports');
   });
 
-  test('AI workflow lives under QA Lab, keeps its nine steps and guardrails, and links back', async ({ page }) => {
+  test('AI workflow opens with one worked example, keeps its nine steps and guardrails, and links back', async ({ page }) => {
     await page.goto('/lab/ai-workflow/');
-    await expect(page.getByTestId('ai-workflow').locator('.aiw-steps > li')).toHaveCount(9);
+    const example = page.getByTestId('ai-example');
+    await expect(example.locator('.review-mine b')).toHaveText(['Keep', 'Correct it', 'Remove it', 'Add it', 'Add it']);
+    await expect(page.locator('.aiw-example')).toContainText('nothing is generated here');
+    const steps = page.getByTestId('ai-steps');
+    await expect(steps.locator('tbody tr').first()).toBeHidden();
+    await steps.locator('summary').click();
+    await expect(steps.locator('tbody tr')).toHaveCount(9);
+    await expect(steps.locator('tbody tr').first()).toBeVisible();
     await expect(page.locator('.aiw-guardrails li')).toHaveCount(4);
     await expect(page.locator('main').locator('.card')).toHaveCount(0);
     await page.getByRole('navigation', { name: 'You are here' }).getByRole('link', { name: 'QA Lab' }).click();
@@ -820,57 +837,52 @@ test.describe('linking', () => {
     await expect(page.getByTestId('not-found')).toBeVisible();
   });
 
-  test('case study separates completed verification from the retest plan', async ({ page }) => {
-    await page.goto('/work/partial-external-sync/');
-    await expect(page.getByTestId('completed-verification')).toBeVisible();
-    await expect(page.getByTestId('proposed-retest')).toContainText('The steps I prepared for the retest.');
+  // V3-R-22: one order of parts for all eight, with a picture that fits each problem.
+  for (const lang of ['en', 'ar'] as const) {
+    test(`every case study: problem, its picture, investigation, outcome and who did what, next case (${lang})`, async ({ page }) => {
+      const p = lang === 'ar' ? '/ar' : '';
+      for (const [i, slug] of CASE_ORDER.entries()) {
+        await page.goto(`${p}/work/${slug}/`);
+        const crumbs = page.getByRole('navigation', { name: lang === 'ar' ? 'أنت هنا' : 'You are here' });
+        await expect(crumbs.getByRole('link')).toHaveAttribute('href', `${p}/work/`);
+        await expect(crumbs.locator('[aria-current="page"]')).toHaveText((await page.getByRole('heading', { level: 1 }).textContent())!);
+        await expect(page.locator('.case-intro'), slug).not.toBeEmpty();
+        await expect(page.getByTestId('case-figure'), slug).toBeVisible();
+        await expect(page.locator('main h2'), slug).toHaveText(lang === 'ar' ? ['المشكلة', 'تحقيقي', 'النتيجة', 'دراسة الحالة التالية'] : ['The problem', 'My investigation', 'The outcome', 'Next case study']);
+        await expect(page.getByTestId('case-investigation').locator('ul')).toHaveCount(2);
+        // The email address is in Contact, not repeated on every case.
+        await expect(page.locator('main a[href^="mailto:"]')).toHaveCount(0);
+        await expect(page.locator('.case-next .cover-link')).toHaveAttribute('href', `${p}/work/${CASE_ORDER[(i + 1) % 8]}/`);
+      }
+    });
+  }
+
+  test('payment case: the picture says in words what should happen, what happened, and after the fix', async ({ page }) => {
+    await page.goto('/work/payment-disabled-service/');
+    const panels = page.getByTestId('case-figure').locator('.fig-panel');
+    await expect(panels.locator('h3')).toHaveText(['What should happen', 'What happened', 'After the fix']);
+    await expect(panels.locator('dl > div:nth-child(2) dd')).toHaveText(['Added', 'Not added', 'Added']);
   });
 
-  // Phase 05B: case study template and the move from /stories/<slug>/ to /work/<slug>/ (IA §8).
-  for (const lang of ['en', 'ar'] as const) {
-    test(`case study template: you-are-here, label, sections, next case, contact line (${lang})`, async ({ page }) => {
-      const p = lang === 'ar' ? '/ar' : '';
-      await page.goto(`${p}/work/bulk-splitting-ownership/`);
-      const crumbs = page.getByRole('navigation', { name: lang === 'ar' ? 'أنت هنا' : 'You are here' });
-      await expect(crumbs.getByRole('link')).toHaveAttribute('href', `${p}/work/`);
-      await expect(crumbs.locator('[aria-current="page"]')).toHaveText(await page.getByRole('heading', { level: 1 }).innerText());
-      await expect(page.locator('main .cs-anon')).toBeVisible();
-      await expect(page.locator('.cs-explore [data-testid$="-diagram"]').first()).toBeVisible();
-      await expect(page.getByTestId('proposed-retest').locator('.label-proposed')).toBeVisible();
-      await expect(page.getByTestId('next-case')).toHaveAttribute('href', `${p}/work/partial-external-sync/`);
-      await expect(page.locator('.cs-contact a')).toHaveAttribute('href', 'mailto:ibrahim.anahya@gmail.com');
-    });
-  }
+  test('test design and retest steps open on request, and the steps are named as a plan', async ({ page }) => {
+    await page.goto('/work/partial-external-sync/');
+    const steps = page.getByTestId('retest-steps');
+    await expect(steps).toBeHidden();
+    await page.getByTestId('case-detail').locator('summary').press('Enter');
+    await expect(steps).toBeVisible();
+    await expect(steps).toContainText('The steps I prepared for the retest.');
+    // A case with no recorded test design has no empty panel.
+    await page.goto('/work/print-hang/');
+    await expect(page.getByTestId('case-detail')).toHaveCount(0);
+  });
 
-  // V3-R-21: the payment case is told by three drawings, then its retest and my part.
-  for (const lang of ['en', 'ar'] as const) {
-    test(`payment case: what should happen, what I found, after the fix (${lang})`, async ({ page }) => {
-      const ar = lang === 'ar';
-      await page.goto(`${ar ? '/ar' : ''}/work/payment-disabled-service/`);
-      const panels = page.getByTestId('payment-panels').locator(':scope > section');
-      await expect(panels.locator('h2')).toHaveText(ar ? ['ما يجب أن يحدث', 'ما وجدته', 'بعد الإصلاح'] : ['What should happen', 'What I found', 'After the fix']);
-      await expect(panels.nth(0).locator('.three-result')).toHaveCount(0);
-      await expect(panels.nth(1).locator('.three-result')).toHaveText(ar ? 'لم يُضف الرصيد' : 'Credits not added');
-      await expect(panels.nth(2).locator('.three-result')).toHaveText(ar ? 'أُصلح، ونجحت إعادة اختباري' : 'Fixed, and my retest passed');
-      await expect(page.getByTestId('retest-steps').locator('li')).toHaveCount(4);
-      await expect(page.locator('.case-part')).toContainText(ar ? 'دوري' : 'My role');
-      await expect(page.locator('main .cs-anon')).toBeVisible();
-      await expect(page.getByTestId('next-case')).toHaveAttribute('href', `${ar ? '/ar' : ''}/work/concurrent-payments/`);
-    });
-  }
-
-  // Phase 05C: every other case study opens with the three-line summary (COPY_DECK §5).
-  test('every case study shows the problem, my part and outcome summary in both languages', async ({ page }) => {
-    const slugs = CASE_ORDER.filter((s) => s !== 'payment-disabled-service');
-    for (const lang of ['en', 'ar'] as const) {
-      for (const slug of slugs) {
-        await page.goto(`${lang === 'ar' ? '/ar' : ''}/work/${slug}/`);
-        const summary = page.getByTestId('case-summary');
-        await expect(summary.locator('dt')).toHaveText(lang === 'ar' ? ['المشكلة', 'دوري', 'النتيجة'] : ['Problem', 'My part', 'Outcome']);
-        const dd = summary.locator('dd');
-        await expect(dd).toHaveCount(3);
-        for (let i = 0; i < 3; i++) await expect(dd.nth(i)).not.toBeEmpty();
-      }
+  test('case tables keep each value beside its column name on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const path of ['/work/partial-external-sync/', '/ar/work/tenant-validation/']) {
+      await page.goto(path);
+      const cell = page.locator('.fields tbody td').first();
+      await expect(cell).toHaveCSS('display', 'grid');
+      expect(await cell.evaluate((e) => getComputedStyle(e, '::before').content)).toContain((await page.locator('.fields thead th').nth(1).textContent())!);
     }
   });
 

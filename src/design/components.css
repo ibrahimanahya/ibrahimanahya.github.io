@@ -30,9 +30,6 @@
 .label-notrun::before { background: transparent; border: 1.5px solid currentColor; }
 .label-illustrative { color: var(--color-info); padding-inline: 0; }
 .label-practice { color: var(--color-text-secondary); padding-inline: 0; }
-.label-proposed { color: var(--color-retest); padding-inline: 0; }
-.label-proposed::before { background: transparent; border: 1.5px dashed currentColor; }
-
 
 /* ---- Page title for the holding pages (Phase 04C: /about/, /contact/) ---- */
 .page-title { padding-block: var(--space-7) var(--space-5); }

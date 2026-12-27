@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from '../lib/router';
 import { useLang } from '../lib/i18n';
 import { useTheme } from '../lib/theme';
-import { caseStudyPath, home, paymentCase } from '../data/portfolio';
+import { caseStudyPath, home } from '../data/portfolio';
 import { Icon } from './Icon';
 
 /** The rendered parts. Each theme has its own lighting, and only the lighting on screen is downloaded. */
@@ -349,7 +349,7 @@ export function PaymentStage() {
         </p>
         <p className="pay-foot">
           <span>{t(H.note)}</span>
-          <Link to={href(caseStudyPath(paymentCase.slug))} data-testid="hero-case">
+          <Link to={href(caseStudyPath('payment-disabled-service'))} data-testid="hero-case">
             {t(H.read)}
           </Link>
         </p>

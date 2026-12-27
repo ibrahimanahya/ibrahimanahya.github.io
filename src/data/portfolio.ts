@@ -93,6 +93,10 @@ export interface Project {
  */
 export interface TracedTest {
   name: string;
+  /** What the test does, for a reader who does not know the code (V3-R-22). One step per call. */
+  title: L;
+  steps: { act: 'type' | 'press' | 'choose'; text: L }[];
+  result: L;
   file: string;
   calls: [string, string, string][];
   /** Code or a plain description of what the test expects. */
@@ -102,6 +106,15 @@ export interface TracedTest {
 export const tracedTests: TracedTest[] = [
   {
     name: 'Signup',
+    title: l('Create an account', 'إنشاء حساب'),
+    steps: [
+      { act: 'type', text: l('Type a name', 'اكتب الاسم') },
+      { act: 'type', text: l('Type an email', 'اكتب البريد') },
+      { act: 'press', text: l('Press Signup', 'اضغط Signup') },
+      { act: 'choose', text: l('Choose a birth day', 'اختر يوم الميلاد') },
+      { act: 'press', text: l('Press Create Account', 'اضغط Create Account') },
+    ],
+    result: l('The page says “ACCOUNT CREATED!”', 'تعرض الصفحة «ACCOUNT CREATED!»'),
     file: 'SignupPage.java',
     calls: [
       ['signupPage.enterName(TheName)', "input[data-qa='signup-name']", 'type'],
@@ -115,12 +128,24 @@ export const tracedTests: TracedTest[] = [
   },
   {
     name: 'Logout',
+    title: l('Sign out', 'تسجيل الخروج'),
+    steps: [
+      { act: 'press', text: l('Press Logout', 'اضغط Logout') },
+    ],
+    result: l('The site goes back to the login page', 'يعود الموقع إلى صفحة الدخول'),
     file: 'LoginPage.java',
     calls: [['loginPage.clickLogoutButton()', 'linkText = Logout', 'click']],
     expects: l('the address contains LoginPageUrl', 'العنوان يحتوي LoginPageUrl'),
   },
   {
     name: 'Login',
+    title: l('Sign in', 'تسجيل الدخول'),
+    steps: [
+      { act: 'type', text: l('Type the email', 'اكتب البريد') },
+      { act: 'type', text: l('Type the password', 'اكتب كلمة المرور') },
+      { act: 'press', text: l('Press Login', 'اضغط Login') },
+    ],
+    result: l('The Logout link appears, so the user is in', 'يظهر رابط Logout، أي أن المستخدم دخل'),
     file: 'LoginPage.java',
     calls: [
       ['loginPage.enterLEmailAddress(Email)', "input[data-qa='login-email']", 'type'],
@@ -131,6 +156,12 @@ export const tracedTests: TracedTest[] = [
   },
   {
     name: 'DeleteAccount',
+    title: l('Delete the account', 'حذف الحساب'),
+    steps: [
+      { act: 'press', text: l('Press Delete Account', 'اضغط Delete Account') },
+      { act: 'press', text: l('Press Continue', 'اضغط Continue') },
+    ],
+    result: l('The page says “ACCOUNT DELETED!”', 'تعرض الصفحة «ACCOUNT DELETED!»'),
     file: 'LoginPage.java',
     calls: [
       ['loginPage.clickDeleteAccountButton()', 'linkText = Delete Account', 'click'],
@@ -422,13 +453,8 @@ export function caseStudyPath(slug: string) {
 /** Case study page strings (Phase 05B template). New wording by Claude except the labels already in `storyLabels`. */
 export const caseStudy = {
   youAreHere: l('You are here', 'أنت هنا'),
-  summary: l('In short', 'باختصار'),
-  problem: l('Problem', 'المشكلة'),
-  role: l('My part', 'دوري'),
-  outcome: l('Outcome', 'النتيجة'),
   next: l('Next case study', 'دراسة الحالة التالية'),
   all: l('All case studies', 'كل دراسات الحالة'),
-  contact: l('Hiring for a QA role? Email me:', 'تبحث عن مهندس ضمان جودة؟ راسلني:'),
   moved: l('This page moved to', 'نُقلت هذه الصفحة إلى'),
 };
 
@@ -438,8 +464,8 @@ export const pages = {
   work: {
     title: l('Case Studies', 'دراسات حالة'),
     intro: l(
-      'Real problems from my current role at a B2B SaaS company: the risk, how I tested it, what I found and how it ended.',
-      'مشكلات حقيقية من عملي الحالي في شركة برمجيات B2B: الخطر، وكيف اختبرته، وما وجدته، وكيف انتهى.',
+      'Eight real problems from my work at a B2B SaaS company. Every one was fixed, and every fix passed my retest.',
+      'ثماني مشكلات حقيقية من عملي في شركة برمجيات B2B. أُصلحت كلها، ونجح كل إصلاح في إعادة اختباري.',
     ),
     anonNote: l(
       'Anonymized: no employer, product or customer names, and no internal figures.',
@@ -450,23 +476,54 @@ export const pages = {
       'ثماني دراسات حالة مُجهَّلة من عملي كمهندس ضمان جودة: المدفوعات، ومشكلة في الإنتاج، والتكامل، والمعالجة المجمّعة، وبيانات المستأجرين، والتوطين.',
     ),
     listLabel: l('Case studies', 'دراسات الحالة'),
-    statusNote: l(
-      '“Verified” means the defect was fixed and my retest passed.',
-      '«تم التحقق منه» تعني أن الخلل أُصلح ونجحت إعادة اختباري له.',
-    ),
   },
-  /** QA Lab (V3-R-21): a test traced to its last line, a defect to find, a recorded run, then the public repositories. */
+  /** QA Lab (V3-R-22): try it, then the browser test, the API test, how it is built, and the code. */
   lab: {
     title: l('QA Lab', 'مختبر الجودة'),
-    intro: l('Practice projects outside work, from my public repositories.', 'مشاريع تدريبية خارج العمل، من مستودعاتي العامة.'),
+    intro: l(
+      'Find a defect yourself, then see how I test a website and an API. Everything here is personal practice, not employer work.',
+      'اكتشف خللًا بنفسك، ثم شاهد كيف أختبر موقعًا وواجهة API. كل ما هنا تدريب شخصي، وليس عملًا لجهة توظيف.',
+    ),
+    defect: {
+      title: l('Can you find the defect?', 'هل تستطيع اكتشاف الخلل؟'),
+      intro: l(
+        'A chat app showed this when something failed. One part of it would mislead the user. Tap that part.',
+        'عرض تطبيق دردشة هذا عندما فشل شيء ما. جزء واحد منه يضلّل المستخدم. اضغط عليه.',
+      ),
+      icon: l('The green tick', 'علامة الصح الخضراء'),
+      message: l('Something went wrong', 'حدث خطأ'),
+      ask: l('What would confuse you here?', 'ما الذي قد يربكك هنا؟'),
+      wrong: l('Not that part. The words are right, so look at what sits next to them.', 'ليس هذا الجزء. الكلمات صحيحة، فانظر إلى ما بجانبها.'),
+      right: l('You found it. A failure that looks like a success.', 'وجدته. فشل يبدو كأنه نجاح.'),
+      shown: l('It is the green tick. A failure that looks like a success.', 'إنها علامة الصح الخضراء. فشل يبدو كأنه نجاح.'),
+      reveal: l('Show me the answer', 'أرني الجواب'),
+      again: l('Try again', 'حاول مجددًا'),
+      reported: l('How I reported it', 'كيف أبلغت عنه'),
+      expected: l('Expected', 'المتوقع'),
+      expectedText: l('An error message with an error icon', 'رسالة خطأ مع أيقونة خطأ'),
+      actual: l('Actual', 'الفعلي'),
+      actualText: l('An error message with a success icon', 'رسالة خطأ مع أيقونة نجاح'),
+      report: l(
+        'Report CH-05. Severity low, priority medium. Android 14, in Arabic and English.',
+        'التقرير CH-05. الخطورة منخفضة، الأولوية متوسطة. أندرويد 14، بالعربية والإنجليزية.',
+      ),
+      open: l('Open all five reports', 'افتح التقارير الخمسة'),
+      note: l('Screen redrawn from my report, not a capture of the app.', 'شاشة معاد رسمها من تقريري، وليست لقطة من التطبيق.'),
+    },
     trace: {
-      title: l('Follow a test down to the line it uses', 'تتبّع اختبارًا حتى آخر سطر'),
-      intro: l('Java, Selenium and TestNG. Pick a test.', 'Java وSelenium وTestNG. اختر اختبارًا.'),
+      title: l('A script that uses a website like a person', 'برنامج يستخدم الموقع مثل إنسان'),
+      intro: l(
+        'I wrote four tests for a public practice shop. Each one opens the site, does what a customer would do, and checks the result.',
+        'كتبت أربعة اختبارات لمتجر تدريبي عام. كل اختبار يفتح الموقع، ويفعل ما يفعله العميل، ثم يتحقق من النتيجة.',
+      ),
       tests: l('Tests', 'الاختبارات'),
+      checks: l('Then it checks', 'ثم يتحقق'),
+      codeTitle: l('See the code behind these steps', 'شاهد الكود خلف هذه الخطوات'),
+      codeIntro: l('Java, Selenium and TestNG. Each row is one step.', 'Java وSelenium وTestNG. كل سطر خطوة واحدة.'),
       heads: [
-        l('The test says', 'الاختبار يقول'),
-        l('The page object knows where', 'كائن الصفحة يعرف المكان'),
-        l('The base page waits, then acts', 'الصفحة الأساسية تنتظر ثم تنفّذ'),
+        l('The test says what to do', 'الاختبار يقول ماذا يفعل'),
+        l('This file knows where', 'هذا الملف يعرف المكان'),
+        l('Wait, then act', 'انتظر ثم نفّذ'),
       ],
       expects: l('Expects', 'يتوقع'),
       whatIf: l('What if the site changes this element?', 'ماذا لو غيّر الموقع هذا العنصر؟'),
@@ -475,38 +532,48 @@ export const pages = {
       broken: l('One line to fix, in {file}. The test itself does not change.', 'سطر واحد للإصلاح في {file}. الاختبار نفسه لا يتغير.'),
       code: l('Code on GitHub', 'الكود على GitHub'),
     },
-    defect: {
-      title: l('Can you see the defect in this message?', 'هل ترى الخلل في هذه الرسالة؟'),
-      intro: l('Tap the part that is wrong.', 'اضغط على الجزء الخطأ.'),
-      icon: l('The green success icon', 'أيقونة النجاح الخضراء'),
-      message: l('Something went wrong', 'حدث خطأ'),
-      ask: l('One small thing here would mislead a user.', 'هناك شيء صغير هنا يضلّل المستخدم.'),
-      wrong: l('The words are right. Look at what sits next to them.', 'الكلمات صحيحة. انظر إلى ما بجانبها.'),
-      right: l('Yes. A failure that looks like a success.', 'نعم. فشل يبدو كأنه نجاح.'),
-      expected: l('Expected', 'المتوقع'),
-      expectedText: l('An error message with an error icon that matches it', 'رسالة خطأ مع أيقونة خطأ تطابقها'),
-      actual: l('Actual', 'الفعلي'),
-      actualText: l('An error message with a success icon', 'رسالة خطأ مع أيقونة نجاح'),
-      report: l(
-        'Report CH-05. Severity low, priority medium. Android 14, in Arabic and English.',
-        'التقرير CH-05. الخطورة منخفضة، الأولوية متوسطة. أندرويد 14، بالعربية والإنجليزية.',
-      ),
-      open: l('Open all five reports', 'افتح التقارير الخمسة'),
-      note: l('Screen redrawn from the report, not a capture of the app.', 'شاشة معاد رسمها من التقرير، وليست لقطة من التطبيق.'),
-    },
     run: {
-      title: l('A real run report', 'تقرير تشغيل حقيقي'),
+      title: l('Is a deleted account really gone?', 'هل حُذف الحساب فعلًا؟'),
       intro: l(
-        'The login collection: six requests, eight assertions, no failures. Newman, 23 April 2026.',
-        'مجموعة تسجيل الدخول: ستة طلبات وثمانية تأكيدات ولا فشل، بأداة Newman في 23 نيسان 2026.',
+        'Six API requests follow one account from creation to deletion. The last one looks for it again and must not find it.',
+        'ستة طلبات API تتبع حسابًا واحدًا من إنشائه حتى حذفه. والأخير يبحث عنه مجددًا، ويجب ألا يجده.',
+      ),
+      /** Request and status of each step, from Login-collection.json. */
+      steps: [
+        { text: l('Create an account', 'أنشئ حسابًا'), request: 'POST /register', status: '201' },
+        { text: l('Sign in', 'سجّل الدخول'), request: 'POST /Login', status: '200' },
+        { text: l('Read the account', 'اقرأ الحساب'), request: 'GET /660/users/{id}', status: '200' },
+        { text: l('Change it', 'عدّله'), request: 'PUT /660/users/{id}', status: '200' },
+        { text: l('Delete it', 'احذفه'), request: 'DELETE /660/users/{id}', status: '200' },
+        { text: l('Look for it again: not found, as it should be', 'ابحث عنه مجددًا: غير موجود، كما يجب'), request: 'GET /660/users/{id}', status: '404' },
+      ],
+      reportTitle: l('The report from that run', 'تقرير ذلك التشغيل'),
+      report: l(
+        'Postman collection, run with Newman on 23 April 2026: six requests, eight checks, none failed.',
+        'مجموعة Postman، شُغّلت بـ Newman في 23 نيسان 2026: ستة طلبات، وثمانية فحوص، ولا فشل.',
       ),
       alt: l(
         'Newman run dashboard, 23 April 2026: 6 requests, 8 assertions, 0 failed tests, 0 skipped tests',
         'لوحة تشغيل Newman، ‏23 نيسان 2026: ‏6 طلبات، 8 تأكيدات، لا اختبارات فاشلة ولا متخطاة',
       ),
+      full: l('Open the report at full size', 'افتح التقرير بالحجم الكامل'),
       open: l('Collection on GitHub', 'المجموعة على GitHub'),
     },
-    projects: l('Practice projects', 'مشاريع تدريبية'),
+    build: {
+      title: l('How the browser tests are built', 'كيف بُنيت اختبارات المتصفح'),
+      intro: l(
+        'The four tests share the same building blocks. When the site changes, I fix one file instead of every test.',
+        'تشترك الاختبارات الأربعة في الأجزاء نفسها. عندما يتغير الموقع، أصلح ملفًا واحدًا بدل كل الاختبارات.',
+      ),
+      parts: [
+        { name: l('Tests', 'الاختبارات'), text: l('say what to do and what to expect', 'تقول ماذا نفعل وماذا نتوقع') },
+        { name: l('Page files', 'ملفات الصفحات'), text: l('know where each button and field is', 'تعرف مكان كل زر وحقل') },
+        { name: l('Base file', 'الملف الأساسي'), text: l('waits for the page, then clicks or types', 'ينتظر الصفحة، ثم يضغط أو يكتب') },
+      ],
+      map: l('Four tests lead to two page files, and both share one base file.', 'أربعة اختبارات تصل إلى ملفَّي صفحات، ويشتركان في ملف أساسي واحد.'),
+    },
+    projects: l('The code', 'الكود'),
+    projectsIntro: l('Four personal practice projects, public on GitHub.', 'أربعة مشاريع تدريب شخصية، منشورة على GitHub.'),
     viewRepo: l('View the code', 'اطّلع على الكود'),
     onGithub: l('on GitHub', 'على GitHub'),
     description: l(
@@ -595,44 +662,51 @@ export interface Story {
   completedVerification: L[];
   /** Steps prepared for the retest. The result is in completedVerification. */
   proposedRetest: L[];
-  /** Confirmed result after a fix, as stated in the CV (Portfolio 3.0 stories only). */
-  outcome?: L[];
   attribution?: L;
   /** Where the work stands, from this story's own text. "Verified" needs an entry in completedVerification that passed. */
   status: CaseStatus[];
-  /** Three-line summary at the top of the case study (COPY_DECK §5, Phase 05C). */
-  summary?: { problem: L; role: L; outcome: L };
-  /** Home teaser (Phase 02 copy, COPY_DECK §3). Featured stories only. */
-  teaser?: L;
-  /** Small home diagram built only from this story's own text: no new facts, no numbers. */
+  /** One sentence each. The problem is the same on the cover and at the top of the case page. */
+  summary: { problem: L; outcome: L };
+  /** How it ended, short enough for a cover. */
+  result: L;
+  /** Who did what, in order (V3-R-22). Finding, fixing and retesting are never merged. */
+  trail: TrailStep[];
+  /** Test design drawing for the detail part of the page: no new facts, no numbers. */
   diagram?: WorkDiagram;
 }
 
-/** Home "Selected work" diagrams (Phase 04B). Plain HTML, readable by screen readers, mirrored in Arabic. */
+export interface TrailStep {
+  by: 'me' | 'team';
+  text: L;
+}
+
+/** Test design diagrams (Phase 04B). Plain HTML, readable by screen readers, mirrored in Arabic. */
 export type WorkDiagram =
   | { kind: 'decision'; title: L; head: [L, L]; rows: [L, L][]; failedRow: number; failNote: L }
   | { kind: 'boundary'; title: L; points: L[]; limitIndex: number }
-  | { kind: 'states'; title: L; states: L[]; failedInto: number; failNote: L }
-  | { kind: 'race'; title: L; expected: L; observed: L }
-  | { kind: 'bars'; title: L; before: number; after: number; beforeLabel: L; afterLabel: L };
+  | { kind: 'states'; title: L; states: L[]; failedInto: number; failNote: L };
+
+const fixedByTeam: TrailStep = { by: 'team', text: l('Fixed by the development team', 'أصلحه فريق التطوير') };
+const retestPassed: TrailStep = { by: 'me', text: l('Retested it, and it passed', 'أعدت اختباره، ونجح') };
 
 export const stories: Story[] = [
   {
     slug: 'payment-disabled-service',
     status: ['verified'],
     featured: true,
-    title: l('The payment went through. The credits didn’t.', 'تمّ الدفع. ولم يُضف الرصيد.'),
+    title: l('Credits not added after a successful payment', 'رصيد لا يُضاف بعد دفع ناجح'),
     area: l('Billing and credits · Decision table testing', 'الفوترة والرصيد · اختبار جداول القرار'),
-    // Three-line summary (COPY_DECK §5, Phase 05C): only what the sections below already say.
     summary: {
-      problem: l('A tenant could pay for credits of a disabled service and receive nothing.', 'قد يدفع المستأجر ثمن رصيد لخدمة موقوفة دون أن يحصل على شيء.'),
-      role: l('I found it, built the negative scenario from the acceptance criteria, ran it on staging, and reported it.', 'اكتشفت المشكلة، وبنيت السيناريو السلبي من معايير القبول، ونفذته على بيئة الاختبار، وأبلغت عنه.'),
-      outcome: l('Reported as one defect and fixed. My retest passed.', 'أُبلغ عنه كخلل واحد وأُصلح. ونجحت إعادة اختباري.'),
+      problem: l('A customer could pay for credits of a service that was switched off, and receive nothing.', 'كان العميل يستطيع أن يدفع مقابل رصيد لخدمة موقوفة، ولا يحصل على شيء.'),
+      outcome: l('The defect was fixed. I retested the fix, and it passed.', 'أُصلح الخلل. أعدت اختبار الإصلاح، ونجح.'),
     },
-    teaser: l(
-      'A tenant could pay for credits of a switched-off service and receive nothing. I found it, reported it, and retested the fix.',
-      'كان يمكن للمستأجر أن يدفع ثمن رصيد لخدمة موقوفة دون أن يحصل على شيء. اكتشفت المشكلة وأبلغت عنها وأعدت اختبار الإصلاح.',
-    ),
+    result: l('Fixed, and my retest passed', 'أُصلح، ونجحت إعادة اختباري'),
+    trail: [
+      { by: 'me', text: l('Found it on staging, with a negative scenario', 'اكتشفته على بيئة الاختبار، بسيناريو سلبي') },
+      { by: 'me', text: l('Reported both symptoms as one defect', 'أبلغت عن العَرَضين كخلل واحد') },
+      fixedByTeam,
+      retestPassed,
+    ],
     diagram: {
       kind: 'decision',
       title: l('Decision table: service state × purchase', 'جدول قرار: حالة الخدمة × الشراء'),
@@ -645,10 +719,7 @@ export const stories: Story[] = [
       failedRow: 0,
       failNote: l('Found: the payment went through and no credits were added.', 'وجدت: تمّ الدفع ولم يُضف أي رصيد.'),
     },
-    risk: l(
-      'A tenant could pay for credits of a service that was switched off for them and receive nothing.',
-      'قد يدفع المستأجر ثمن رصيد لخدمة موقوفة عنه ولا يحصل على شيء.',
-    ),
+    risk: l('I treat money paths as the highest risk: money must never move without delivery.', 'أعامل مسارات المال كأعلى خطر: لا يجوز أن يتحرك المال دون تسليم الخدمة.'),
     role: l(
       'I found this issue. I built the negative scenario from the acceptance criteria, ran it on staging, reported it and prepared the retest plan.',
       'أنا من اكتشف هذه المشكلة. بنيت السيناريو السلبي من معايير القبول، ونفذته على بيئة الاختبار، وأبلغت عنه، وجهزت خطة إعادة الاختبار.',
@@ -669,7 +740,7 @@ export const stories: Story[] = [
     ],
     approach: [
       l('Decision table: service state × purchase path.', 'جدول قرار: حالة الخدمة × مسار الشراء.'),
-      l('Money paths treated as the highest risk: money must never move without delivery.', 'مسارات المال لها أعلى أولوية: لا يجوز أن يتحرك المال دون تسليم الخدمة.'),
+      l('The purchase tried with the service on, with it off, and turned on again afterwards.', 'تجربة الشراء والخدمة مفعّلة، ثم موقوفة، ثم بعد إعادة تفعيلها.'),
     ],
     completedVerification: [l('I retested the fix, and it passed.', 'أعدت اختبار الإصلاح، ونجح.')],
     proposedRetest: [
@@ -683,18 +754,19 @@ export const stories: Story[] = [
     slug: 'bulk-splitting-ownership',
     status: ['verified'],
     featured: true,
-    title: l('A page in the wrong person’s group', 'صفحة في مجموعة الشخص الخطأ'),
+    title: l('One person’s pages split across two groups', 'صفحات شخص واحد انقسمت بين مجموعتين'),
     area: l('Bulk processing · Boundary and state testing', 'المعالجة المجمّعة · اختبار الحدود والحالات'),
-    // Three-line summary (COPY_DECK §5, Phase 05C): only what the sections below already say.
     summary: {
-      problem: l('Pages could end up in the wrong owner\'s group, and some failures had no clear status.', 'قد تنتهي صفحات في مجموعة المالك الخطأ، وبعض الإخفاقات بلا حالة واضحة.'),
-      role: l('I found the splitting and ownership issues with boundary and bulk tests, and reported each as its own defect.', 'اكتشفت مشكلتَي التقسيم والملكية باختبارات الحدود والرفع المجمّع، وأبلغت عن كل منهما كخلل مستقل.'),
-      outcome: l('Developer confirmed a backend cause from my evidence. The issues were fixed, and my retest passed.', 'أكد المطوّر أن السبب في الخادم بناءً على أدلتي. أُصلحت المشكلات، ونجحت إعادة اختباري.'),
+      problem: l('In large uploads, a person’s record could move to the next group while one of its pages stayed behind.', 'في الرفع المجمّع الكبير، قد ينتقل سجل الشخص إلى المجموعة التالية وتبقى إحدى صفحاته في الأولى.'),
+      outcome: l('The issues were fixed. I retested the fixes, and they passed.', 'أُصلحت المشكلات. أعدت اختبار الإصلاحات، ونجحت.'),
     },
-    teaser: l(
-      'In large uploads, a page could stay attached to the wrong person’s group. Boundary tests at the group limit exposed it.',
-      'في الرفع المجمّع الكبير، قد تبقى صفحة مرتبطة بمجموعة الشخص الخطأ. كشفتها اختبارات القيم الحدية عند حد المجموعة.',
-    ),
+    result: l('Fixed, and my retest passed', 'أُصلح، ونجحت إعادة اختباري'),
+    trail: [
+      { by: 'me', text: l('Found it with tests around the group limit', 'اكتشفته باختبارات حول حد المجموعة') },
+      { by: 'me', text: l('Reported each problem as its own defect', 'أبلغت عن كل مشكلة كخلل مستقل') },
+      { by: 'team', text: l('Confirmed a backend cause from my evidence, and fixed it', 'أكد فريق التطوير السبب في الخادم من أدلتي، وأصلحه') },
+      retestPassed,
+    ],
     diagram: {
       kind: 'boundary',
       title: l('Boundary values around the group limit', 'قيم حدّية حول حد المجموعة'),
@@ -706,10 +778,7 @@ export const stories: Story[] = [
       ],
       limitIndex: 1,
     },
-    risk: l(
-      'In large uploads, a document page could end up attached to the wrong person, or files could fail without a clear status.',
-      'في الرفع المجمّع الكبير، قد تُربط صفحة مستند بالشخص الخطأ، أو تفشل ملفات دون حالة واضحة.',
-    ),
+    risk: l('A document page could be linked to the wrong person, or a file could fail with no clear status.', 'قد تُربط صفحة مستند بالشخص الخطأ، أو يفشل ملف دون حالة واضحة.'),
     role: l(
       'I found the splitting and page ownership issues. I designed boundary and bulk scenarios, ran them on staging and reported each problem as its own defect.',
       'أنا من اكتشف مشكلتَي التقسيم وملكية الصفحات. صممت سيناريوهات الحدود والرفع المجمّع، ونفذتها على بيئة الاختبار، وأبلغت عن كل مشكلة كخلل مستقل.',
@@ -748,18 +817,20 @@ export const stories: Story[] = [
     slug: 'partial-external-sync',
     status: ['verified'],
     featured: true,
-    title: l('Two systems, two versions of one record', 'نظامان، ونسختان من السجل نفسه'),
+    title: l('Sync updated the status but not the invoice', 'المزامنة حدّثت الحالة دون الفاتورة'),
     area: l('External integration · State transition testing', 'التكامل الخارجي · اختبار انتقال الحالات'),
-    // Three-line summary (COPY_DECK §5, Phase 05C): only what the sections below already say.
     summary: {
-      problem: l('The platform and an external system could disagree about a record.', 'قد تختلف المنصة ونظام خارجي حول السجل نفسه.'),
-      role: l('I tested and retested integration flows on staging, checked production through the UI, and wrote the defect reports.', 'اختبرت مسارات التكامل وأعدت اختبارها على بيئة الاختبار، وتحققت من الإنتاج عبر الواجهة، وكتبت تقارير الأخطاء.'),
-      outcome: l('My first retest found one fix incomplete, and I reported the rest. It was fixed, and the next retest passed.', 'كشفت إعادة الاختبار الأولى أن أحد الإصلاحات غير مكتمل، فأبلغت عن الجزء المتبقي. ثم أُصلح، ونجحت إعادة الاختبار التالية.'),
+      problem: l('After a manual sync with an external system, a record showed the new status but not its invoice data.', 'بعد مزامنة يدوية مع نظام خارجي، ظهرت حالة السجل الجديدة دون بيانات فاتورته.'),
+      outcome: l('My first retest showed that one fix was incomplete, so I reported the rest. It was fixed, and the next retest passed.', 'كشفت إعادة الاختبار الأولى أن أحد الإصلاحات غير مكتمل، فأبلغت عن الجزء المتبقي. ثم أُصلح، ونجحت إعادة الاختبار التالية.'),
     },
-    teaser: l(
-      'The platform and an external system disagreed about the same record. I modelled each record as a state machine and retested the fixes.',
-      'اختلفت المنصة ونظام خارجي حول السجل نفسه. نمذجت كل سجل كآلة حالات، وأعدت اختبار الإصلاحات.',
-    ),
+    result: l('Fixed fully after my first retest caught a gap', 'اكتمل الإصلاح بعد أن كشفت إعادة اختباري الأولى نقصًا'),
+    trail: [
+      { by: 'me', text: l('Tested on staging, checked production, and reported', 'اختبرت على بيئة الاختبار، وتحققت من الإنتاج، وأبلغت') },
+      { by: 'team', text: l('Fixed by the development team', 'أصلحه فريق التطوير') },
+      { by: 'me', text: l('First retest: one step still failed', 'إعادة الاختبار الأولى: خطوة واحدة ما زالت تفشل') },
+      { by: 'team', text: l('The rest was fixed', 'أُصلح الجزء المتبقي') },
+      { by: 'me', text: l('Next retest passed', 'نجحت إعادة الاختبار التالية') },
+    ],
     diagram: {
       kind: 'states',
       title: l('States of one record, on both sides', 'حالات السجل الواحد على الطرفين'),
@@ -776,10 +847,7 @@ export const stories: Story[] = [
         'إعادة الإرسال بعد الحذف في النظام الخارجي فشلت في المحاولة الأولى ونجحت في الثانية.',
       ),
     },
-    risk: l(
-      'The platform and an external registration system could disagree about a record, so customers retry actions or wait for missing invoice data.',
-      'قد تختلف المنصة ونظام تسجيل خارجي حول السجل نفسه، فيعيد العملاء المحاولة أو ينتظرون بيانات فاتورة ناقصة.',
-    ),
+    risk: l('When two systems disagree about a record, customers retry actions or wait for missing invoice data.', 'عندما يختلف نظامان حول سجل، يعيد العملاء المحاولة أو ينتظرون بيانات فاتورة ناقصة.'),
     role: l(
       'I tested and retested integration flows on staging, checked behavior in production through the UI, and wrote the defect reports with the expected behavior.',
       'اختبرت مسارات التكامل وأعدت اختبارها على بيئة الاختبار، وتحققت من السلوك في بيئة الإنتاج عبر الواجهة، وكتبت تقارير الأخطاء مع السلوك المتوقع.',
@@ -819,14 +887,19 @@ export const stories: Story[] = [
     slug: 'tenant-validation',
     status: ['verified'],
     featured: false,
-    title: l('Another tenant’s email, accepted', 'بريد مستأجر آخر، مقبول'),
+    title: l('The same email accepted in two customer accounts', 'البريد نفسه مقبول في حسابَي عميلين'),
     area: l('Tenant administration · Equivalence partitioning', 'إدارة المستأجرين · تقسيم فئات التكافؤ'),
-    // Three-line summary (COPY_DECK §5, Phase 05C): only what the sections below already say.
     summary: {
-      problem: l('Duplicate identifiers across tenants and silently changed values.', 'معرّفات مكررة بين المستأجرين وقيم تتغير بصمت.'),
-      role: l('I set up two test tenants and reported frontend and backend parts as separate defects.', 'أعددت مستأجرَين للاختبار، وأبلغت عن أجزاء الواجهة والخادم كأخطاء منفصلة.'),
-      outcome: l('Reported and fixed. My retest passed.', 'أُبلغ عنها وأُصلحت. ونجحت إعادة اختباري.'),
+      problem: l('A user in one customer account (a tenant) could be given an email that already belonged to a user in another.', 'كان يمكن إعطاء مستخدم في حساب عميل (مستأجر) بريدًا يخص مستخدمًا في حساب عميل آخر.'),
+      outcome: l('The defects were fixed. I retested the fixes, and they passed.', 'أُصلحت الأخطاء. أعدت اختبار الإصلاحات، ونجحت.'),
     },
+    result: l('Fixed, and my retest passed', 'أُصلح، ونجحت إعادة اختباري'),
+    trail: [
+      { by: 'me', text: l('Found it by testing with two tenants', 'اكتشفته بالاختبار بمستأجرَين') },
+      { by: 'me', text: l('Reported frontend and backend parts separately', 'أبلغت عن أجزاء الواجهة والخادم كلٍّ على حدة') },
+      fixedByTeam,
+      retestPassed,
+    ],
     risk: l(
       'Duplicate identifiers across tenants and silently changed values make login and support unpredictable.',
       'تكرار المعرّفات بين المستأجرين وتغيير القيم بصمت يجعلان تسجيل الدخول والدعم غير متوقَّعين.',
@@ -853,14 +926,19 @@ export const stories: Story[] = [
     slug: 'localization-name-parsing',
     status: ['verified'],
     featured: false,
-    title: l('Middle names in the wrong field', 'الاسم الأوسط في الحقل الخطأ'),
+    title: l('Middle names saved in the wrong field', 'الاسم الأوسط محفوظ في الحقل الخطأ'),
     area: l('Localization · Data quality', 'التوطين · جودة البيانات'),
-    // Three-line summary (COPY_DECK §5, Phase 05C): only what the sections below already say.
     summary: {
-      problem: l('Wrong name fields and half-translated screens lead to rejections and manual fixes.', 'حقول أسماء خاطئة وشاشات مترجمة جزئيًا تؤدي إلى الرفض وتصحيحات يدوية.'),
-      role: l('I found the name parsing issues and checked every screen and report in both languages.', 'اكتشفت مشكلات تقسيم الأسماء، وفحصت كل شاشة وتقرير باللغتين.'),
-      outcome: l('Reported and fixed. My retest passed.', 'أُبلغ عنها وأُصلحت. ونجحت إعادة اختباري.'),
+      problem: l('For some naming styles, middle names read from a document landed in the wrong field.', 'في بعض أنماط التسمية، وُضعت الأسماء الوسطى المقروءة من المستند في الحقل الخطأ.'),
+      outcome: l('The issues were fixed. I retested the fixes, and they passed.', 'أُصلحت المشكلات. أعدت اختبار الإصلاحات، ونجحت.'),
     },
+    result: l('Fixed, and my retest passed', 'أُصلح، ونجحت إعادة اختباري'),
+    trail: [
+      { by: 'me', text: l('Found it with test names grouped by naming rule', 'اكتشفته بأسماء اختبار مقسّمة حسب نمط التسمية') },
+      { by: 'me', text: l('Reported the issues', 'أبلغت عن المشكلات') },
+      fixedByTeam,
+      retestPassed,
+    ],
     risk: l(
       'Wrong name fields or wrong-language documents lead to rejections by external platforms and manual corrections.',
       'حقول الأسماء الخاطئة أو المستندات بلغة غير صحيحة تؤدي إلى رفض من منصات خارجية وتصحيحات يدوية.',
@@ -889,13 +967,18 @@ export const stories: Story[] = [
     slug: 'concurrent-payments',
     status: ['verified'],
     featured: false,
-    title: l('Payments at the same moment', 'دفعات في اللحظة نفسها'),
+    title: l('Payments at the same moment opened duplicate orders', 'دفعات في اللحظة نفسها فتحت طلبات مكررة'),
     area: l('Payments · Concurrency testing', 'المدفوعات · اختبار التزامن'),
     summary: {
-      problem: l('When many customers pay at once, a payment system can create orders it should not, or show the wrong status.', 'عندما يدفع عملاء كثيرون في الوقت نفسه، قد ينشئ نظام الدفع طلبات لا يجب أن توجد، أو يعرض حالة خاطئة.'),
-      role: l('I tested payments end to end and ran a stress test of payments sent at the same time.', 'اختبرت المدفوعات من البداية للنهاية، وشغّلت اختبار ضغط لدفعات تُرسل في الوقت نفسه.'),
-      outcome: l('The race condition that created duplicate open orders was fixed. A payment-link status error shown to customers was also found.', 'أُصلح خلل التسابق الذي كان ينشئ طلبات مفتوحة مكررة، وظهر أيضًا خطأ في حالة رابط الدفع يراه العملاء.'),
+      problem: l('One payment should open one order. When payments arrived together, some orders were opened twice.', 'كل دفعة يجب أن تفتح طلبًا واحدًا. عندما وصلت الدفعات معًا، تكررت بعض الطلبات.'),
+      outcome: l('The duplicate open orders were fixed. I retested that fix, and it passed.', 'أُصلحت مشكلة الطلبات المفتوحة المكررة. أعدت اختبار هذا الإصلاح، ونجح.'),
     },
+    result: l('Fixed, and my retest passed', 'أُصلح، ونجحت إعادة اختباري'),
+    trail: [
+      { by: 'me', text: l('Tested payments end to end, then all at once', 'اختبرت الدفع من البداية للنهاية، ثم دفعات معًا') },
+      fixedByTeam,
+      { by: 'me', text: l('Retested the duplicate-order fix, and it passed', 'أعدت اختبار إصلاح الطلبات المكررة، ونجح') },
+    ],
     risk: l(
       'Money paths under load: duplicate orders and a wrong payment status are both things a customer sees.',
       'مسارات المال تحت الضغط: الطلبات المكررة وحالة الدفع الخاطئة كلاهما يراه العميل.',
@@ -913,26 +996,24 @@ export const stories: Story[] = [
       l('A payment-link status error was shown to customers.', 'خطأ في حالة رابط الدفع ظهر للعملاء.'),
     ],
     completedVerification: [l('I retested the duplicate-order fix, and it passed.', 'أعدت اختبار إصلاح الطلبات المكررة، ونجح.')],
-    outcome: [l('The duplicate open orders were fixed.', 'أُصلحت مشكلة الطلبات المفتوحة المكررة.')],
     proposedRetest: [],
-    diagram: {
-      kind: 'race',
-      title: l('Same moment, one order expected', 'في اللحظة نفسها، والمتوقع طلب واحد'),
-      expected: l('One order per payment', 'طلب واحد لكل دفعة'),
-      observed: l('Duplicate open orders', 'طلبات مفتوحة مكررة'),
-    },
   },
   {
     slug: 'print-hang',
     status: ['verified'],
     featured: false,
-    title: l('Print requests that hung for half an hour', 'طلبات طباعة تعلّقت نصف ساعة'),
+    title: l('Print requests stuck for up to 30 minutes', 'طلبات طباعة عالقة حتى 30 دقيقة'),
     area: l('Production issue · Investigation', 'مشكلة في الإنتاج · تحقيق'),
     summary: {
       problem: l('More than 100 document-print requests across several customers hung, some for up to 30 minutes.', 'أكثر من 100 طلب طباعة مستندات لدى عدة عملاء تعلّقت، بعضها حتى 30 دقيقة.'),
-      role: l('I investigated the production issue.', 'حقّقت في المشكلة على بيئة الإنتاج.'),
-      outcome: l('The fix that followed cut the longest hang from 30 to 5 minutes and stopped crashes under concurrent requests.', 'الإصلاح الذي تلا ذلك خفّض أطول تعليق من 30 دقيقة إلى 5، وأوقف الانهيار عند الطلبات المتزامنة.'),
+      outcome: l('The fix cut the longest hang from 30 minutes to 5, and requests arriving together no longer crash the service.', 'خفّض الإصلاح أطول تعليق من 30 دقيقة إلى 5، ولم تعد الطلبات المتزامنة تُسقط الخدمة.'),
     },
+    result: l('Longest hang: 30 minutes, now 5', 'أطول تعليق: كان 30 دقيقة، وصار 5'),
+    trail: [
+      { by: 'me', text: l('Investigated it in production', 'حقّقت فيه على بيئة الإنتاج') },
+      fixedByTeam,
+      { by: 'me', text: l('Retested the print fix, and it passed', 'أعدت اختبار إصلاح الطباعة، ونجح') },
+    ],
     risk: l(
       'Customers waiting up to half an hour for a document, and a service that crashed when requests arrived together.',
       'عملاء ينتظرون حتى نصف ساعة لمستند، وخدمة تنهار عندما تصل الطلبات معًا.',
@@ -944,29 +1025,30 @@ export const stories: Story[] = [
       l('The longest hang was 30 minutes, and concurrent requests could crash the service.', 'أطول تعليق كان 30 دقيقة، وكانت الطلبات المتزامنة قد تُسقط الخدمة.'),
     ],
     completedVerification: [l('I retested the print fix, and it passed.', 'أعدت اختبار إصلاح الطباعة، ونجح.')],
-    outcome: [l('After the fix, the longest hang is 5 minutes and concurrent requests no longer crash the service.', 'بعد الإصلاح صار أطول تعليق 5 دقائق، ولم تعد الطلبات المتزامنة تُسقط الخدمة.')],
     proposedRetest: [],
-    diagram: { kind: 'bars', title: l('Longest hang, in minutes', 'أطول تعليق، بالدقائق'), before: 30, after: 5, beforeLabel: l('Before', 'قبل'), afterLabel: l('After the fix', 'بعد الإصلاح') },
   },
   {
     slug: 'government-integration',
     status: ['verified'],
     featured: false,
-    title: l('Two systems that had to agree', 'نظامان يجب أن يتفقا'),
+    title: l('Matching our records with a government platform', 'مطابقة سجلاتنا مع منصة حكومية'),
     area: l('External integration · Integration testing', 'تكامل خارجي · اختبار التكامل'),
     summary: {
-      problem: l('Registrations, invoices and statuses had to match between our platform and an external government platform.', 'كان يجب أن تتطابق التسجيلات والفواتير والحالات بين منصتنا ومنصة حكومية خارجية.'),
-      role: l('I owned the integration testing, end to end.', 'توليت اختبار التكامل من البداية للنهاية.'),
-      outcome: l('I logged more than 95 integration defects. They were fixed, and my retests passed.', 'سجّلت أكثر من 95 خللًا في التكامل. وأُصلحت، ونجحت إعادة اختباري لها.'),
+      problem: l('Registrations, invoices and statuses had to be the same on our platform and on an external government platform.', 'كان يجب أن تتطابق التسجيلات والفواتير والحالات بين منصتنا ومنصة حكومية خارجية.'),
+      outcome: l('The defects I logged were fixed. I retested the fixes, and they passed.', 'أُصلحت الأخطاء التي سجّلتها. أعدت اختبار الإصلاحات، ونجحت.'),
     },
+    result: l('More than 95 defects logged, fixed and retested', 'أكثر من 95 خللًا سُجّلت وأُصلحت وأُعيد اختبارها'),
+    trail: [
+      { by: 'me', text: l('Tested the integration end to end', 'اختبرت التكامل من البداية للنهاية') },
+      { by: 'me', text: l('Logged more than 95 defects', 'سجّلت أكثر من 95 خللًا') },
+      fixedByTeam,
+      retestPassed,
+    ],
     risk: l(
       'When two systems disagree about a registration or an invoice, the customer is the one who has to sort it out.',
       'عندما يختلف نظامان على تسجيل أو فاتورة، يكون العميل هو من يتحمّل تصحيح الأمر.',
     ),
-    role: l(
-      'I was the only QA engineer on the integration with an external government platform, and I owned its integration testing.',
-      'كنت مهندس الجودة الوحيد في التكامل مع منصة حكومية خارجية، وتوليت اختبار التكامل فيه.',
-    ),
+    role: l('I owned the integration testing, end to end, and logged every defect I found.', 'توليت اختبار التكامل من البداية للنهاية، وسجّلت كل خلل وجدته.'),
     approach: [
       l('Individual and group registration.', 'التسجيل الفردي والجماعي.'),
       l('Invoice and status synchronization.', 'مزامنة الفواتير والحالات.'),
@@ -1001,56 +1083,113 @@ export const caseStatusLabels: Record<CaseStatus, L> = {
 };
 
 export const storyLabels = {
-  risk: l('Risk', 'الخطر'),
-  role: l('My role', 'دوري'),
-  observed: l('What I observed', 'ما لاحظته'),
-  approach: l('How I tested it', 'كيف اختبرته'),
-  completed: l('Completed verification', 'تحقق تم تنفيذه'),
-  /** Portfolio 3.0 case page. */
-  risk3: l('Why it mattered', 'لماذا كان مهمًا'),
-  explore: l('Explore it', 'جرّبها بنفسك'),
+  problem: l('The problem', 'المشكلة'),
+  role: l('My investigation', 'تحقيقي'),
+  approach: l('What I tested', 'ما اختبرته'),
   found: l('What I found', 'ما وجدته'),
-  outcome: l('Confirmed result', 'نتيجة مؤكدة'),
-  detail: l('Test detail: my part and how I tested it', 'تفاصيل الاختبار: دوري وكيف اختبرت'),
-  proposed: l('Retest plan', 'خطة إعادة الاختبار'),
+  outcome: l('The outcome', 'النتيجة'),
+  me: l('Me', 'أنا'),
+  team: l('Developers', 'المطوّرون'),
+  detail: l('Test design and retest steps', 'تصميم الاختبار وخطوات إعادته'),
+  proposed: l('Retest steps', 'خطوات إعادة الاختبار'),
   proposedNote: l('The steps I prepared for the retest.', 'الخطوات التي أعددتها لإعادة الاختبار.'),
+  should: l('What should happen', 'ما يجب أن يحدث'),
+  did: l('What happened', 'ما حدث'),
+  fixed: l('After the fix', 'بعد الإصلاح'),
 };
 
-/** The payment case as three drawings: should happen, found, after the fix (V3-R-21). Facts from S-01. */
-export const paymentCase = {
-  slug: 'payment-disabled-service',
-  intro: l(
-    'A customer could pay for credits of a service that was switched off, and receive nothing.',
-    'كان العميل يستطيع أن يدفع مقابل رصيد لخدمة موقوفة، ولا يحصل على شيء.',
-  ),
-  panels: [
-    {
-      kind: 'should',
-      title: l('What should happen', 'ما يجب أن يحدث'),
-      body: l('The credits are added even while the service is off, and the service stays off.', 'يُضاف الرصيد حتى والخدمة موقوفة، وتبقى الخدمة موقوفة.'),
-      result: null,
-    },
-    {
-      kind: 'found',
-      title: l('What I found', 'ما وجدته'),
-      body: l(
-        'The payment was confirmed and the balance did not change. A second paid service did the same.',
-        'تأكد الدفع، ولم يتغير الرصيد. وتكرر ذلك في خدمة مدفوعة ثانية.',
-      ),
-      result: l('Credits not added', 'لم يُضف الرصيد'),
-    },
-    {
-      kind: 'fixed',
-      title: l('After the fix', 'بعد الإصلاح'),
-      body: l(
-        'I reported both symptoms as one defect, because they pointed to the same gap.',
-        'أبلغت عن السلوكين كخلل واحد لأن سببهما واحد.',
-      ),
-      result: l('Fixed, and my retest passed', 'أُصلح، ونجحت إعادة اختباري'),
-    },
-  ],
-  retest: l('The retest', 'إعادة الاختبار'),
-  retestIntro: l('The steps I prepared. I retested the fix, and it passed.', 'الخطوات التي أعددتها. أعدت اختبار الإصلاح، ونجح.'),
+/**
+ * The problem picture of each case (V3-R-22). Each case gets the form that explains it fastest, and
+ * every value restates that case's own text. Reconstructions say so in their note.
+ */
+export const caseFigures = {
+  /** Three states of the same purchase. */
+  payment: {
+    rows: [
+      { label: l('Payment', 'الدفع'), values: [l('Accepted', 'مقبول'), l('Accepted', 'مقبول'), l('Accepted', 'مقبول')] },
+      { label: l('Credits', 'الرصيد'), values: [l('Added', 'أُضيف'), l('Not added', 'لم يُضف'), l('Added', 'أُضيف')] },
+      { label: l('Service', 'الخدمة'), values: [l('Stays off', 'تبقى موقوفة'), l('Off', 'موقوفة'), l('Stays off', 'تبقى موقوفة')] },
+    ],
+    note: l('The coins are symbols, not real amounts.', 'القطع رموز، وليست مبالغ حقيقية.'),
+  },
+  /** Two payments that overlap in time, and the orders each one opens. */
+  payments: {
+    moment: l('Same moment', 'اللحظة نفسها'),
+    payment: [l('Payment A', 'الدفعة أ'), l('Payment B', 'الدفعة ب')],
+    order: [l('Order A', 'الطلب أ'), l('Order B', 'الطلب ب')],
+    duplicate: l('Duplicate order', 'طلب مكرر'),
+    should: l('Each payment opens one order', 'كل دفعة تفتح طلبًا واحدًا'),
+    did: l('A second order opened for the same payment', 'فُتح طلب ثانٍ للدفعة نفسها'),
+    note: l('A drawing of the pattern. It is not a system log.', 'رسم للنمط، وليس سجلًا من النظام.'),
+  },
+  /** CV figures (V3-D-010): the longest hang before and after. */
+  print: {
+    title: l('Longest hang of a print request', 'أطول تعليق لطلب طباعة'),
+    bars: [
+      { label: l('Before', 'قبل'), minutes: 30 },
+      { label: l('After the fix', 'بعد الإصلاح'), minutes: 5 },
+    ],
+    unit: l('minutes', 'دقيقة'),
+    unitFew: l('minutes', 'دقائق'),
+    unitShort: l('min', 'د'),
+    note: l('This is the longest case, not the average print time.', 'هذه أطول حالة، وليست متوسط وقت الطباعة.'),
+    togetherTitle: l('When requests arrived together', 'عند وصول الطلبات معًا'),
+    together: [l('The service could crash', 'قد تنهار الخدمة'), l('It no longer crashes', 'لم تعد تنهار')],
+  },
+  /** What had to be equal on both sides. */
+  government: {
+    sides: [l('Our platform', 'منصتنا'), l('Government platform', 'المنصة الحكومية')],
+    same: l('must match', 'يجب أن يتطابق'),
+    rows: [
+      { icon: 'person', label: l('Registration', 'التسجيل'), note: l('individual and group', 'فردي وجماعي') },
+      { icon: 'invoice', label: l('Invoice', 'الفاتورة'), note: l('synced between the two', 'تُزامن بين الاثنتين') },
+      { icon: 'status', label: l('Status', 'الحالة'), note: l('synced between the two', 'تُزامن بين الاثنتين') },
+    ],
+    count: '95+',
+    finding: l('integration defects I logged while testing that the two sides agree', 'خللًا في التكامل سجّلتها وأنا أختبر اتفاق الطرفين'),
+  },
+  /** The rule, and the way it broke. */
+  splitting: {
+    rule: l('The rule: all pages of one person stay in the same group.', 'القاعدة: كل صفحات الشخص الواحد تبقى في المجموعة نفسها.'),
+    groups: [l('First group', 'المجموعة الأولى'), l('Second group', 'المجموعة الثانية')],
+    pages: [l('Main page', 'الصفحة الرئيسية'), l('Extra page', 'الصفحة الإضافية')],
+    other: l('another person', 'شخص آخر'),
+    should: l('Both pages move together', 'تنتقل الصفحتان معًا'),
+    did: l('The extra page stayed behind', 'بقيت الصفحة الإضافية في الأولى'),
+  },
+  /** One record, field by field. */
+  sync: {
+    heads: [l('Expected after a manual sync', 'المتوقع بعد مزامنة يدوية'), l('What a manual sync did', 'ما فعلته المزامنة اليدوية'), l('After the later automatic sync', 'بعد المزامنة التلقائية اللاحقة')],
+    record: l('In the record', 'في السجل'),
+    rows: [
+      { label: l('Status', 'الحالة'), values: [l('Updated', 'محدّثة'), l('Updated', 'محدّثة'), l('Updated', 'محدّثة')], bad: false },
+      { label: l('Invoice data', 'بيانات الفاتورة'), values: [l('Updated', 'محدّثة'), l('Missing', 'ناقصة'), l('Updated', 'محدّثة')], bad: true },
+      { label: l('Invoice action', 'إجراء الفاتورة'), values: [l('Available', 'متاح'), l('Not shown', 'لا يظهر'), l('Available', 'متاح')], bad: true },
+    ],
+  },
+  /** Three values entered, what should happen to each, and what did. */
+  tenant: {
+    accounts: [l('Customer account A', 'حساب العميل أ'), l('Customer account B', 'حساب العميل ب')],
+    user: [l('Existing user', 'مستخدم موجود'), l('User being edited', 'مستخدم يُعدَّل')],
+    email: 'user@example.com',
+    note: l('Example address. No real account is shown.', 'عنوان للتوضيح. لا يظهر أي حساب حقيقي.'),
+    heads: [l('I entered', 'أدخلت'), l('Expected', 'المتوقع'), l('What happened', 'ما حدث')],
+    rows: [
+      [l('An email that belongs to another account', 'بريدًا يخص حسابًا آخر'), l('Rejected', 'يُرفض'), l('Accepted', 'قُبل')],
+      [l('Identity values in non-Latin letters', 'قيم هوية بأحرف غير لاتينية'), l('Rejected', 'تُرفض'), l('Accepted, and one email was changed silently', 'قُبلت، وتغيّر بريد واحد بصمت')],
+      [l('0 as a limit, to block a feature', '0 كحد أقصى، لإيقاف ميزة'), l('Accepted', 'يُقبل'), l('Rejected', 'رُفض')],
+    ],
+  },
+  /** One name, three fields. */
+  names: {
+    source: l('Name on the document', 'الاسم في المستند'),
+    name: l('Omar bin Khalid Saleh', 'عمر بن خالد صالح'),
+    fields: [l('First', 'الأول'), l('Middle', 'الأوسط'), l('Last', 'العائلة')],
+    should: [l('Omar', 'عمر'), l('bin Khalid', 'بن خالد'), l('Saleh', 'صالح')],
+    did: [l('Omar', 'عمر'), null, l('bin Khalid Saleh', 'بن خالد صالح')],
+    empty: l('empty', 'فارغ'),
+    note: l('A made-up name that shows the pattern. It is not a customer record.', 'اسم غير حقيقي يوضّح النمط، وليس سجل عميل.'),
+  },
 };
 
 /* ------------------------------------------------------------------ */
@@ -1228,6 +1367,71 @@ export const services = [
 /* ------------------------------------------------------------------ */
 
 export const aiWorkflow = {
+  /**
+   * One worked example (V3-R-22). The requirement and the reviewed scenarios are the payment case's own
+   * (stories[payment-disabled-service]); the draft was written for this page, and the page says so.
+   */
+  example: {
+    title: l('One example, from requirement to reviewed tests', 'مثال واحد، من المتطلب إلى اختبارات مُراجَعة'),
+    requirementLabel: l('The requirement', 'المتطلب'),
+    requirement: l(
+      'A customer can buy credits while a service is switched off. The credits are added, and the service stays off until it is turned on.',
+      'يستطيع العميل شراء رصيد والخدمة موقوفة. يُضاف الرصيد، وتبقى الخدمة موقوفة حتى تُفعَّل.',
+    ),
+    heads: [l('The assistant drafted', 'المساعد صاغ'), l('My decision', 'قراري'), l('The reviewed test', 'الاختبار بعد المراجعة')],
+    rows: [
+      {
+        kind: 'keep',
+        draft: l('Service on: buy credits. The credits are added.', 'الخدمة مفعّلة: اشترِ رصيدًا. يُضاف الرصيد.'),
+        verdict: l('Keep', 'أبقيه'),
+        why: l('It matches the requirement.', 'يطابق المتطلب.'),
+        final: l('Service on: purchase succeeds and credits are added.', 'الخدمة مفعّلة: ينجح الشراء ويُضاف الرصيد.'),
+      },
+      {
+        kind: 'fix',
+        draft: l('Service off: buy credits. The payment is refused.', 'الخدمة موقوفة: اشترِ رصيدًا. يُرفض الدفع.'),
+        verdict: l('Correct it', 'أصحّحه'),
+        why: l('The expected result is a guess. The requirement says the opposite.', 'النتيجة المتوقعة تخمين. المتطلب يقول العكس.'),
+        final: l('Service off: purchase succeeds, credits are added, and the service stays off.', 'الخدمة موقوفة: ينجح الشراء ويُضاف الرصيد، وتبقى الخدمة موقوفة.'),
+      },
+      {
+        kind: 'cut',
+        draft: l('Check that billing works correctly.', 'تأكد أن الفوترة تعمل بشكل صحيح.'),
+        verdict: l('Remove it', 'أحذفه'),
+        why: l('Too vague to pass or fail.', 'مبهم، فلا ينجح ولا يفشل.'),
+        final: null,
+      },
+      {
+        kind: 'add',
+        draft: null,
+        verdict: l('Add it', 'أضيفه'),
+        why: l('The draft stopped at the purchase. The customer does not.', 'توقفت المسودة عند الشراء، والعميل لا يتوقف عنده.'),
+        final: l('Service turned on after the purchase: it works with the credits already added.', 'تفعيل الخدمة بعد الشراء: تعمل بالرصيد المضاف سابقًا.'),
+      },
+      {
+        kind: 'add',
+        draft: null,
+        verdict: l('Add it', 'أضيفه'),
+        why: l('One service passing says nothing about the others.', 'نجاح خدمة واحدة لا يقول شيئًا عن غيرها.'),
+        final: l('Repeat for every paid service.', 'التكرار لكل خدمة مدفوعة.'),
+      },
+    ],
+    nothing: l('Nothing drafted', 'لا مسودة'),
+    removed: l('No test', 'لا اختبار'),
+    note: l(
+      'The requirement and the reviewed tests come from a real case. The draft was prepared for this page; nothing is generated here.',
+      'المتطلب والاختبارات المُراجَعة من حالة حقيقية. أما المسودة فأُعدّت لهذه الصفحة، ولا شيء يُولَّد هنا.',
+    ),
+    read: l('Read the real case', 'اقرأ الحالة الحقيقية'),
+  },
+  whoTitle: l('Who is responsible for what', 'من المسؤول عن ماذا'),
+  who: [
+    { id: 'ai', name: l('The assistant', 'المساعد'), text: l('Drafts text: questions, test ideas, bug reports. It never runs a test or decides a result.', 'يصوغ النصوص: أسئلة، وأفكار اختبارات، وتقارير أخطاء. لا يشغّل اختبارًا ولا يقرر نتيجة.') },
+    { id: 'me', name: l('Me', 'أنا'), text: l('I run the tests, collect the evidence, confirm every result and approve every word that is sent.', 'أنفّذ الاختبارات، وأجمع الأدلة، وأؤكد كل نتيجة، وأوافق على كل كلمة تُرسل.') },
+    { id: 'auto', name: l('Automation', 'الأتمتة'), text: l('Separate from AI. Scripts in my practice projects repeat fixed checks and report pass or fail.', 'منفصلة عن الذكاء الاصطناعي. برامج في مشاريعي التدريبية تعيد فحوصًا ثابتة وتعطي نجاحًا أو فشلًا.') },
+  ],
+  stepsTitle: l('The full workflow, step by step', 'سير العمل الكامل، خطوة بخطوة'),
+  stepLabel: l('Step', 'الخطوة'),
   title: l('AI-assisted QA, with a human in charge', 'اختبار بمساعدة الذكاء الاصطناعي، والقرار للإنسان'),
   intro: l(
     'Claude and ChatGPT help me draft documentation. They do not run tests, decide results or post anything. Every final decision is mine.',
@@ -1317,61 +1521,36 @@ export const home = {
     intro: l('Real problems from my work, with the names removed.', 'مشكلات حقيقية من عملي، بلا أسماء.'),
     all: l('View all case studies', 'كل دراسات الحالة'),
     /** The payment case is told by the hero, so it is not repeated here. The first one is the large cover. */
-    picks: [
-      {
-        slug: 'print-hang',
-        body: l('Documents were stuck across several customers, and requests arriving together crashed the service.', 'مستندات عالقة لدى عدة عملاء، وطلبات متزامنة تُسقط الخدمة.'),
-        result: l('Longest hang: 30 minutes, now 5', 'أطول تعليق: كان 30 دقيقة، وصار 5'),
-      },
-      {
-        slug: 'concurrent-payments',
-        body: l('One payment should open one order. Together, they opened duplicates.', 'كل دفعة يجب أن تفتح طلبًا واحدًا. معًا، فتحت طلبات مكررة.'),
-        result: l('Fixed, and my retest passed', 'أُصلح، ونجحت إعادة اختباري'),
-      },
-      {
-        slug: 'partial-external-sync',
-        body: l('Our platform and an external one disagreed about the same record.', 'اختلفت منصتنا ونظام خارجي حول السجل نفسه.'),
-        result: l('Fixed, and my retest passed', 'أُصلح، ونجحت إعادة اختباري'),
-      },
-    ],
+    picks: ['print-hang', 'concurrent-payments', 'partial-external-sync'],
   },
-  /** How I test: the bulk-splitting case (S-02) as one drawing that changes with each question. */
+  /** How I test (V3-R-22): four stages, one checklist that fills in from left to right. Nothing to click. */
   approach: {
     title: l('How I test', 'كيف أختبر'),
-    intro: l('Four questions, and one drawing that changes with each answer.', 'أربعة أسئلة، ورسم واحد يتغير مع كل جواب.'),
-    drawing: l(
-      'Pages in two groups with a limit between them. One person’s two pages must stay together.',
-      'صفحات في مجموعتين بينهما حد. يجب أن تبقى صفحتا الشخص الواحد معًا.',
-    ),
-    groups: [l('First group', 'المجموعة الأولى'), l('Second group', 'المجموعة الثانية')],
+    intro: l('The same four steps for every feature, from the requirement to the retest.', 'الخطوات الأربع نفسها لكل ميزة، من المتطلب إلى إعادة الاختبار.'),
     stages: [
       {
         id: 'understand',
         title: l('Understand', 'أفهم'),
-        q: l('What should happen?', 'ما الذي يجب أن يحدث؟'),
-        say: l('One person’s pages stay together, whichever group they land in.', 'صفحات الشخص الواحد تبقى معًا، في أي مجموعة كانت.'),
-        more: l('From a real case: large uploads split into groups.', 'من حالة حقيقية: ملفات كبيرة تُقسَّم إلى مجموعات.'),
+        does: l('I read the requirement, look for what could hurt a customer, and ask about anything unclear.', 'أقرأ المتطلب، وأبحث عما قد يضر العميل، وأسأل عن كل ما هو غير واضح.'),
+        why: l('A wrong guess here becomes a wrong test later.', 'التخمين الخاطئ هنا يصبح اختبارًا خاطئًا لاحقًا.'),
       },
       {
         id: 'design',
         title: l('Design', 'أصمّم'),
-        q: l('Which scenarios prove it?', 'أي السيناريوهات تثبت ذلك؟'),
-        say: l('Test below the limit, at it, above it, and at about twice the limit.', 'أختبر تحت الحد، وعنده، وفوقه، وعند ضعفه تقريبًا.'),
-        more: l('Splitting goes wrong at the edges, so that is where I look.', 'التقسيم يخطئ عند الحدود، لذلك أبحث هناك.'),
+        does: l('I write the scenarios most likely to break: limits, wrong states, and actions in an unusual order.', 'أكتب السيناريوهات الأقرب للكسر: الحدود، والحالات الخاطئة، والخطوات بترتيب غير معتاد.'),
+        why: l('Problems hide at the edges, not on the normal path.', 'المشكلات تختبئ عند الحدود، لا في المسار المعتاد.'),
       },
       {
         id: 'investigate',
         title: l('Investigate', 'أحقّق'),
-        q: l('What actually happens?', 'ما الذي يحدث فعلًا؟'),
-        say: l('One page moved to the next group. Its second page stayed behind.', 'انتقلت صفحة إلى المجموعة التالية، وبقيت صفحتها الثانية.'),
-        more: l('The developer confirmed a backend cause from my evidence.', 'أكد المطوّر أن السبب في الخادم بناءً على أدلتي.'),
+        does: l('I run them, and when one fails I collect the evidence and narrow it down.', 'أنفّذها، وعندما يفشل أحدها أجمع الأدلة وأضيّق السبب.'),
+        why: l('A developer can act on a problem they can repeat.', 'يستطيع المطوّر معالجة مشكلة يمكنه تكرارها.'),
       },
       {
         id: 'verify',
         title: l('Verify', 'أتحقّق'),
-        q: l('Is it fixed, and can I prove it?', 'هل أُصلح، وهل أستطيع إثبات ذلك؟'),
-        say: l('Fixed. I retested it, and the pages move together.', 'أُصلح. أعدت اختباره، والصفحات تنتقل معًا.'),
-        more: null,
+        does: l('After the fix, I test again with the same data and check what is around it.', 'بعد الإصلاح، أعيد الاختبار بالبيانات نفسها وأفحص ما حوله.'),
+        why: l('Fixed is not the same as verified.', '«أُصلح» لا تعني «تم التحقق منه».'),
       },
     ],
   },
@@ -1379,16 +1558,8 @@ export const home = {
     title: l('AI and automation', 'الذكاء الاصطناعي والأتمتة'),
     intro: l('The assistant drafts. I decide. Automation repeats.', 'المساعد يصوغ، وأنا أقرّر، والأتمتة تكرّر.'),
     more: l('See my AI workflow', 'طريقتي مع الذكاء الاصطناعي'),
-    /** `by: 'ai'` steps are drafts, so their line is dashed. */
-    steps: [
-      { by: 'me', title: l('Requirement', 'المتطلب'), who: l('I read it first', 'أقرؤه أولًا') },
-      { by: 'ai', title: l('Assisted analysis', 'تحليل بمساعدة'), who: l('assistant', 'المساعد') },
-      { by: 'ai', title: l('Test design', 'تصميم الاختبارات'), who: l('assistant drafts', 'المساعد يصوغ') },
-      { by: 'me', title: l('By hand or automated', 'تنفيذ يدوي أو مؤتمت'), who: l('I choose', 'أنا أختار') },
-      { by: 'end', title: l('Human verification', 'تحقق بشري'), who: l('I confirm', 'أنا أؤكد') },
-    ],
     review: {
-      title: l('The assistant suggested these tests', 'المساعد اقترح هذه الاختبارات'),
+      title: l('AI drafts the tests. I review each one.', 'الذكاء الاصطناعي يصوغ الاختبارات، وأنا أراجع كل واحد'),
       rule: l('The rule: each group has a page limit.', 'القاعدة: كل مجموعة لها حد أقصى من الصفحات.'),
       drafts: [
         { kind: 'keep', text: l('One page below the limit', 'صفحة واحدة تحت الحد'), verdict: l('Keep', 'أبقيها') },
@@ -1398,32 +1569,44 @@ export const home = {
         { kind: 'cut', text: l('Some large file', 'ملف كبير ما'), verdict: l('Too vague, rejected', 'مبهمة، أرفضها') },
         { kind: 'mine', text: l('About twice the limit', 'حوالي ضعف الحد'), verdict: l('Added from my risk knowledge', 'أضفتها من خبرتي بالمخاطر') },
       ],
-      start: l('Review them as I would', 'راجعها كما أراجعها'),
-      again: l('Show the drafts again', 'اعرض المسودات مجددًا'),
+      before: l('See the draft before my review', 'اعرض المسودة قبل مراجعتي'),
+      after: l('Show my review again', 'اعرض مراجعتي مجددًا'),
       note: l('A prepared example that follows my real rules. Nothing is generated here.', 'مثال معدّ مسبقًا من قواعد عملي. لا شيء يُولَّد هنا.'),
     },
-    /** The login collection in the public Postman repository, as Newman recorded it. */
+    /** The login collection in the public Postman repository, in plain words. Requests and codes are in the QA Lab. */
     run: {
-      title: l('Automation repeats what I trust', 'الأتمتة تعيد ما أثبتُّه'),
-      intro: l('Practice project: API checks with Postman, Newman and Jenkins.', 'مشروع تدريبي: فحوص API بـ Postman وNewman وJenkins.'),
-      requests: [
-        ['POST', '/register', '201'],
-        ['POST', '/Login', '200'],
-        ['GET', '/660/users/{id}', '200'],
-        ['PUT', '/660/users/{id}', '200'],
-        ['DELETE', '/660/users/{id}', '200'],
-        ['GET', '/660/users/{id}', '404'],
+      title: l('Automation repeats the routine checks', 'الأتمتة تعيد الفحوص المتكررة'),
+      intro: l('Practice project: one account, followed from creation to deletion.', 'مشروع تدريبي: حساب واحد، من إنشائه حتى حذفه.'),
+      steps: [
+        l('Create an account', 'أنشئ حسابًا'),
+        l('Sign in', 'سجّل الدخول'),
+        l('Read the account', 'اقرأ الحساب'),
+        l('Change it', 'عدّله'),
+        l('Delete it', 'احذفه'),
+        l('Confirm it is gone', 'تأكد أنه حُذف'),
       ],
       passed: l('passed', 'ناجح'),
-      sum: l('8 assertions, 0 failed', '8 تأكيدات، ولا فشل'),
+      sum: l('8 checks, 0 failed', '8 فحوص، ولا فشل'),
       when: l('Recorded Newman run, 23 April 2026', 'تشغيل مسجّل بـ Newman، ‏23 نيسان 2026'),
     },
   },
+  /** QA Lab (V3-R-22): the three things a visitor can do there, each one a link to its place. */
   lab: {
     title: l('QA Lab', 'مختبر الجودة'),
-    intro: l('Four real tests from my own code. Open one and follow every line it touches.', 'أربعة اختبارات حقيقية من كودي. افتح أي واحد وتتبّع كل سطر يلمسه.'),
+    intro: l('Try testing yourself, and see my practice projects at work.', 'جرّب الاختبار بنفسك، وشاهد مشاريعي التدريبية وهي تعمل.'),
     enter: l('Enter the QA Lab', 'ادخل مختبر الجودة'),
-    map: l('Four tests lead to two page objects, and both share one base page.', 'أربعة اختبارات تصل إلى كائنَي صفحات، ويشتركان في صفحة أساسية واحدة.'),
+    defect: {
+      title: l('Find the defect', 'اكتشف الخلل'),
+      text: l('Something failed, and the app showed this. What is wrong with it?', 'فشل شيء ما، فعرض التطبيق هذا. ما الخطأ فيه؟'),
+    },
+    browser: {
+      title: l('Follow a browser test', 'تتبّع اختبار متصفح'),
+      text: l('A script signs in to a shop the way a customer would, then checks that it worked.', 'برنامج يسجّل الدخول إلى متجر كما يفعل العميل، ثم يتحقق أنه نجح.'),
+    },
+    report: {
+      title: l('Read a real test report', 'اقرأ تقرير اختبار حقيقيًا'),
+      text: l('Six API requests, eight checks, and the report they produced.', 'ستة طلبات API، وثمانية فحوص، والتقرير الذي نتج عنها.'),
+    },
   },
   end: {
     title: l('Have a role, or a product that needs testing?', 'عندك وظيفة، أو منتج يحتاج اختبارًا؟'),

@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { useLang } from '../lib/i18n';
+import { caseFigures as F } from '../data/portfolio';
 
 /**
  * Cover drawings of the eight case studies (V3-R-21), one per slug. Decorative: the title and text
@@ -16,52 +18,29 @@ export function Coin({ x, y, rx, ry, depth, className }: { x: number; y: number;
 }
 
 const Page = ({ x, className = 'art-card' }: { x: number; className?: string }) => <rect className={className} x={x} y="110" width="58" height="78" rx="7" />;
-const Field = ({ x, y, className }: { x: number; y: number; className: string }) => <rect className={className} x={x} y={y} width="150" height="66" rx="10" />;
-
-const TICKS = Array.from({ length: 12 }, (_, i) => {
-  const a = (i * Math.PI) / 6;
-  const at = (r: number) => `${(300 + r * Math.sin(a)).toFixed(1)} ${(300 - r * Math.cos(a)).toFixed(1)}`;
-  return `M${at(230)}L${at(248)}`;
-}).join('');
-
-/** Half an hour as a dashed half circle, five minutes as a solid slice. */
-const clock = (
+/** Three payments that arrive at the same moment (the dashed line). The second one opens its order twice. */
+const together = (
   <>
-    <circle className="art-face" cx="300" cy="300" r="214" />
-    <path className="art-ticks" d={TICKS} />
-    <path className="art-before" d="M300 300V86A214 214 0 0 1 300 514Z" />
-    <path className="art-now" d="M300 300V86A214 214 0 0 1 407 114.7Z" />
-    <circle className="art-pin" cx="300" cy="300" r="12" />
+    {[34, 116, 198].map((y, i) => (
+      <g key={y}>
+        <path className="art-flow art-run" style={{ ['--k' as string]: i * 8 }} pathLength={1} d={`M150 ${y + 34}H252`} />
+        <rect className="art-card" x="28" y={y} width="122" height="68" rx="10" />
+        <path className="art-stripe" d={`M30 ${y + 22}h118`} />
+        <rect className="art-card" x="252" y={y} width="122" height="68" rx="10" />
+        <path className="art-text" d={`M274 ${y + 24}h72M274 ${y + 46}h46`} />
+      </g>
+    ))}
+    <path className="art-should" d="M201 14V286" />
+    <path className="art-wrong is-solid" d="M374 150H450" />
+    <rect className="art-copy" x="450" y="116" width="122" height="68" rx="10" />
+    <path className="art-text is-wrong" d="M472 140h72M472 162h46" />
+    <circle className="art-badge is-wrong" cx="572" cy="116" r="20" />
+    <path className="art-sign" d="M564 108l16 16M580 108l-16 16" />
   </>
 );
 
 const ART: Record<string, ReactNode> = {
-  'print-hang': clock,
-  'concurrent-payments': (
-    <>
-      {Array.from({ length: 12 }, (_, i) => {
-        const y = 24 + i * 23;
-        return <path key={i} className="art-flow art-run" style={{ ['--k' as string]: i }} pathLength={1} d={`M0 ${y}C190 ${y} 200 150 330 150`} />;
-      })}
-      <rect className="art-copy" x="366" y="58" width="130" height="150" rx="12" />
-      <rect className="art-copy" x="392" y="84" width="130" height="150" rx="12" />
-      <rect className="art-card" x="336" y="76" width="130" height="150" rx="12" />
-      <path className="art-text" d="M360 112h82M360 138h56" />
-    </>
-  ),
-  'partial-external-sync': (
-    <>
-      <rect className="art-card" x="40" y="40" width="190" height="220" rx="14" />
-      <path className="art-text" d="M68 82h134M68 118h96M68 172h134M68 214h110" />
-      <rect className="art-card" x="370" y="40" width="190" height="220" rx="14" />
-      <path className="art-text" d="M398 82h134M398 118h96M398 214h110" />
-      <path className="art-text is-wrong" d="M398 172h70" />
-      <path className="art-link" d="M230 82H370M230 214H370" />
-      <path className="art-should" d="M230 172H370" />
-      <circle className="art-badge is-wrong" cx="300" cy="172" r="21" />
-      <path className="art-sign" d="M292 164l16 16M308 164l-16 16" />
-    </>
-  ),
+  'concurrent-payments': together,
   'payment-disabled-service': (
     <>
       <rect className="art-card" x="44" y="76" width="196" height="136" rx="14" />
@@ -79,9 +58,18 @@ const ART: Record<string, ReactNode> = {
   ),
   'government-integration': (
     <>
-      <path className="art-solid" d="M60 40H540V120H500V160H440V120H380V160H320V120H260V160H200V120H140V160H80V120H60Z" />
-      <path className="art-card" d="M60 260H540V180H500V166H440V180H380V166H320V180H260V206H200V180H140V166H80V180H60Z" />
-      <path className="art-wrong" d="M200 182v-14h60v14" />
+      <rect className="art-card" x="40" y="56" width="176" height="188" rx="14" />
+      <path className="art-stripe" d="M42 78h172" />
+      <path className="art-solid" d="M368 118L464 52L560 118Z" />
+      <path className="art-card" d="M376 118H552V140H376ZM392 140H420V214H392ZM450 140H478V214H450ZM508 140H536V214H508ZM368 214H560V244H368Z" />
+      {[126, 166, 206].map((y, i) => (
+        <g key={y}>
+          <path className="art-text" d={`M68 ${y}h84`} />
+          <path className={i === 1 ? 'art-wrong' : 'art-link'} d={`M216 ${y}H${i ? 390 : 374}`} />
+        </g>
+      ))}
+      <circle className="art-badge is-wrong" cx="296" cy="166" r="20" />
+      <path className="art-sign" d="M288 158l16 16M304 158l-16 16" />
     </>
   ),
   'bulk-splitting-ownership': (
@@ -98,38 +86,99 @@ const ART: Record<string, ReactNode> = {
   ),
   'tenant-validation': (
     <>
-      {[50, 350].map((x) => (
+      {[40, 340].map((x) => (
         <g key={x}>
-          <rect className="art-card" x={x} y="60" width="200" height="180" rx="16" />
-          <circle className="art-solid" cx={x + 100} cy="116" r="24" />
-          <path className="art-text is-wrong" d={`M${x + 40} 164h120`} />
-          <text className="art-at" x={x + 100} y="230" textAnchor="middle">
-            @
-          </text>
+          <rect className="art-card" x={x} y="44" width="220" height="212" rx="16" />
+          <circle className="art-solid" cx={x + 110} cy="100" r="26" />
+          <path className="art-text" d={`M${x + 70} 154h80`} />
         </g>
       ))}
-      <path className="art-should" d="M300 30V270" />
-    </>
-  ),
-  'localization-name-parsing': (
-    <>
-      <Field x={40} y={60} className="art-mine" />
-      <Field x={225} y={60} className="art-should" />
-      <Field x={410} y={60} className="art-mine" />
-      <Field x={410} y={156} className="art-field-wrong" />
-      <path className="art-wrong" d="M405 189H300V134" />
-      <path className="art-text" d="M66 93h98M436 93h98" />
-      <path className="art-text is-on-wrong" d="M436 189h98" />
+      <rect className="art-mine" x="62" y="184" width="176" height="46" rx="10" />
+      <rect className="art-field-wrong" x="362" y="184" width="176" height="46" rx="10" />
+      <text className="art-at" x="150" y="216" textAnchor="middle">
+        user@…
+      </text>
+      <text className="art-at is-on-wrong" x="450" y="216" textAnchor="middle">
+        user@…
+      </text>
     </>
   ),
 };
 
-/** `tall`: the large cover, where the clock fills a square. */
-export function CoverArt({ slug, tall = false }: { slug: string; tall?: boolean }) {
-  const viewBox = slug !== 'print-hang' ? '0 0 600 300' : tall ? '0 0 600 600' : '-250 25 1100 550';
+/** Longest hang before and after, to scale. */
+function Hang({ minutes }: { minutes: string }) {
   return (
-    <svg className="art" viewBox={viewBox} aria-hidden="true" focusable="false">
-      {ART[slug]}
+    <>
+      <path className="art-axis" d="M50 40V260" />
+      <rect className="art-long" x="50" y="60" width="500" height="72" rx="8" />
+      <rect className="art-short" x="50" y="168" width="83.3" height="72" rx="8" />
+      <text className="art-n" x="74" y="110">
+        30 {minutes}
+      </text>
+      <text className="art-n" x="154" y="218">
+        5 {minutes}
+      </text>
+    </>
+  );
+}
+
+/** One record after a manual sync: the status arrived, the invoice did not. */
+function HalfSynced({ status, invoice }: { status: string; invoice: string }) {
+  return (
+    <>
+      <rect className="art-card" x="90" y="30" width="420" height="240" rx="16" />
+      <path className="art-text" d="M122 66h120" />
+      <rect className="art-mine" x="118" y="94" width="364" height="66" rx="10" />
+      <rect className="art-gap" x="118" y="180" width="364" height="66" rx="10" />
+      <text className="art-label" x="142" y="136">
+        {status}
+      </text>
+      <text className="art-label" x="142" y="222">
+        {invoice}
+      </text>
+      <circle className="art-badge is-right" cx="446" cy="127" r="19" />
+      <path className="art-sign" d="M437 127l6 6 11-12" />
+      <circle className="art-badge is-wrong" cx="446" cy="213" r="19" />
+      <path className="art-sign" d="M439 206l14 14M453 206l-14 14" />
+    </>
+  );
+}
+
+/** Three name fields: the middle one is empty, and its value sits in the last one. */
+function NameFields({ fields }: { fields: string[] }) {
+  return (
+    <>
+      {fields.map((f, i) => (
+        <g key={i}>
+          <text className="art-caption" x={40 + i * 180} y="96">
+            {f}
+          </text>
+          <rect className={['art-mine', 'art-gap', 'art-field-wrong'][i]} x={40 + i * 180} y="112" width="160" height="70" rx="10" />
+        </g>
+      ))}
+      <path className="art-text is-on-mine" d="M66 147h84" />
+      <path className="art-text is-on-wrong" d="M426 147h40M484 147h50" />
+      <path className="art-wrong" d="M300 200C320 246 440 246 460 206" />
+      <path className="art-wrong is-solid" d="M445 212L461 200L470 218" />
+    </>
+  );
+}
+
+/** In Arabic v4.css mirrors the whole drawing, so it also reads from the right, and turns its words and signs back. */
+export function CoverArt({ slug }: { slug: string }) {
+  const { t } = useLang();
+  const [status, invoice] = F.sync.rows.map((r) => t(r.label));
+  return (
+    <svg className="art" viewBox="0 0 600 300" aria-hidden="true" focusable="false">
+      {slug === 'print-hang' ? (
+        <Hang minutes={t(F.print.unitShort)} />
+      ) : slug === 'partial-external-sync' ? (
+        <HalfSynced status={status} invoice={invoice} />
+      ) : slug === 'localization-name-parsing' ? (
+        <NameFields fields={F.names.fields.map((f) => t(f))} />
+      ) : (
+        ART[slug]
+      )}
     </svg>
   );
 }
