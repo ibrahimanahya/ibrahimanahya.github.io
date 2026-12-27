@@ -1,18 +1,18 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useRouter } from '../lib/router';
 import { useLang } from '../lib/i18n';
 import { useSeen } from '../lib/seen';
-import { useTabs } from '../lib/tabs';
 import { CaseCover } from '../components/CaseCover';
 import { Icon } from '../components/Icon';
 import { PaymentStage } from '../components/PaymentStage';
 import { SectionHead } from '../components/SectionHead';
-import { assets, home, homeHashMap, site, stories, tracedTests, ui, visibility } from '../data/portfolio';
+import newman from '../assets/lab/newman.jpg';
+import { assets, home, homeHashMap, pages, site, stories, tracedTests, ui, visibility, type L } from '../data/portfolio';
 
 /* ------------------------------------------------------------------ */
-/* Home (V3-R-21): the payment case as a drawing → case covers → how I   */
-/* test → AI and automation → QA Lab → contact. Each section has one     */
-/* drawing and at most one action beside its heading. No footer.         */
+/* Home (V3-R-21, V3-R-22): the payment case as a drawing → case covers  */
+/* → how I test → AI and automation → QA Lab → contact. Each section      */
+/* answers one question, with at most one action beside its heading.     */
 /* ------------------------------------------------------------------ */
 
 function Hero() {
@@ -63,15 +63,9 @@ function CaseStudies() {
       <div className="container">
         <SectionHead id="cases-title" title={t(c.title)} intro={t(c.intro)} action={{ to: href('work'), label: t(c.all), testId: 'all-case-studies' }} />
         <ul className={`covers has-large${seen ? ' is-seen' : ''}`} role="list" ref={ref} data-testid="case-cards">
-          {c.picks.map((pick, i) => (
-            <li key={pick.slug}>
-              <CaseCover story={stories.find((s) => s.slug === pick.slug)!} heading="h3" large={i === 0}>
-                <p>{t(pick.body)}</p>
-                <p className="cover-result">
-                  <Icon name="check" />
-                  {t(pick.result)}
-                </p>
-              </CaseCover>
+          {c.picks.map((slug, i) => (
+            <li key={slug}>
+              <CaseCover story={stories.find((s) => s.slug === slug)!} heading="h3" large={i === 0} />
             </li>
           ))}
         </ul>
@@ -80,72 +74,79 @@ function CaseStudies() {
   );
 }
 
-const PAGE_WIDTH = 86;
+/** One picture per stage: a requirement with a question, the ways through a feature, the step that broke, the test run again. */
+const STAGE_ART: Record<string, ReactNode> = {
+  understand: (
+    <>
+      <path className="stage-page" d="M34 8H96L122 34V124H34Z" />
+      <path className="stage-page" d="M96 8V34H122" />
+      <path className="stage-line" d="M52 50H100M52 72H84M52 94H76" />
+      <circle className="stage-ask" cx="112" cy="92" r="26" />
+      <path className="stage-sign" d="M104 87a8 8 0 1 1 11.700 7.100c-2.500 1.300-3.700 2.500-3.700 5.200M112 106v.2" />
+    </>
+  ),
+  design: (
+    <>
+      <path className="stage-way" d="M22 66H138" />
+      <path className="stage-way is-other" d="M46 66C66 66 62 20 84 20H138M46 66C66 66 62 112 84 112H138" />
+      <circle className="stage-dot" cx="22" cy="66" r="10" />
+      {[20, 66, 112].map((y) => (
+        <circle key={y} className={`stage-end${y === 66 ? '' : ' is-other'}`} cx="138" cy={y} r="11" />
+      ))}
+    </>
+  ),
+  investigate: (
+    <>
+      <path className="stage-way" d="M12 58H52M96 58H150" />
+      <circle className="stage-dot" cx="16" cy="58" r="9" />
+      <circle className="stage-dot" cx="146" cy="58" r="9" />
+      <path className="stage-handle" d="M102 88L128 114" />
+      <circle className="stage-page" cx="74" cy="58" r="40" />
+      <circle className="stage-box is-failed" cx="74" cy="58" r="20" />
+      <path className="stage-sign" d="M66 50l16 16M82 50l-16 16" />
+    </>
+  ),
+  verify: (
+    <>
+      <path className="stage-way" d="M124 40A50 50 0 1 0 130 74" />
+      <path className="stage-way" d="M128 16V42H102" />
+      <circle className="stage-box is-passed" cx="80" cy="66" r="26" />
+      <path className="stage-sign" d="M69 67l8 8 15-17" />
+    </>
+  ),
+};
 
-/** A page in the drawing; `role` marks the two pages that belong to one person. */
-function BenchPage({ x, role = '' }: { x: number; role?: string }) {
-  return (
-    <g className={`bench-page ${role}`}>
-      <rect x={x} y="120" width={PAGE_WIDTH} height="116" rx="9" />
-      <path d={`M${x + 18} 150h50M${x + 18} 172h34`} />
-    </g>
-  );
-}
-
-/** How I test: four questions as tabs, and one drawing of the bulk-splitting case that answers each. */
+/** How I test (V3-R-22): four stages side by side, all readable at once. */
 function Approach() {
   const { t } = useLang();
   const a = home.approach;
-  const id = useId();
-  const { active, tab } = useTabs(a.stages.length);
-  const stage = a.stages[active];
   return (
     <section id="approach" className="band is-tinted" aria-labelledby="approach-title">
       <div className="container">
         <SectionHead id="approach-title" title={t(a.title)} intro={t(a.intro)} />
-        <div className="questions" role="tablist" aria-labelledby="approach-title" data-testid="approach-tabs">
-          {a.stages.map((s, i) => (
-            <button key={s.id} {...tab(i, id)} className={`question${i <= active ? ' is-done' : ''}`}>
-              <strong>{t(s.title)}</strong>
-              <span>{t(s.q)}</span>
-            </button>
+        <ol className="how" role="list" data-testid="approach">
+          {a.stages.map((s) => (
+            <li key={s.id} className={`stage is-${s.id}`}>
+              <svg className="stage-art" viewBox="0 0 160 132" aria-hidden="true" focusable="false">
+                {STAGE_ART[s.id]}
+              </svg>
+              <div>
+                <h3>{t(s.title)}</h3>
+                <p>{t(s.does)}</p>
+              </div>
+            </li>
           ))}
-        </div>
-        <div className="bench" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${active}`} data-stage={stage.id} data-testid="bench">
-          <svg viewBox="0 0 1160 330" role="img" aria-labelledby={`${id}-drawing`}>
-            <title id={`${id}-drawing`}>{t(a.drawing)}</title>
-            <path className="bench-limit" d="M580 40V300" />
-            {a.groups.map((g, i) => (
-              <text key={i} className="bench-group" x={i ? 870 : 290} y="318" textAnchor="middle">
-                {t(g)}
-              </text>
-            ))}
-            {[40, 146, 252, 918, 1024].map((x) => (
-              <BenchPage key={x} x={x} />
-            ))}
-            <path className="bench-tie is-together" d="M401 108C401 62 507 62 507 108" />
-            <path className="bench-tie is-apart" d="M401 108C401 20 855 20 855 108" />
-            <BenchPage x={358} role="is-second" />
-            <BenchPage x={464} role="is-first" />
-            {[401, 507, 655, 1067].map((x, i) => (
-              <circle key={x} className="bench-probe" style={{ ['--k' as string]: i }} cx={x} cy="272" r="11" />
-            ))}
-          </svg>
-          <p className="bench-say" aria-live="polite">
-            {t(stage.say)}
-            {stage.more && <small>{t(stage.more)}</small>}
-          </p>
-        </div>
+        </ol>
       </div>
     </section>
   );
 }
 
-/** The assistant's drafts, reviewed on request: kept, removed, or added by me. */
+/** The assistant's drafts after my review: kept, removed, or added by me. The button shows them as they came. */
 function DraftReview() {
   const { t } = useLang();
   const r = home.ai.review;
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState(true);
   return (
     <div className={`drafts${done ? ' is-reviewed' : ''}`} data-testid="draft-review">
       <h3>{t(r.title)}</h3>
@@ -167,7 +168,7 @@ function DraftReview() {
       </ul>
       <div className="drafts-end">
         <button type="button" className="btn btn-ink" onClick={() => setDone(!done)}>
-          {t(done ? r.again : r.start)}
+          {t(done ? r.before : r.after)}
         </button>
         <p>{t(r.note)}</p>
       </div>
@@ -184,14 +185,11 @@ function RecordedRun() {
       <h3>{t(r.title)}</h3>
       <p>{t(r.intro)}</p>
       <ol role="list">
-        {r.requests.map(([method, path, status], i) => (
-          <li key={i} dir="ltr" style={{ ['--k' as string]: i }}>
-            <b>{method}</b>
-            <span>{path}</span>
-            <i>
-              {status} <Icon name="check" />
-              <span className="sr-only">{t(r.passed)}</span>
-            </i>
+        {r.steps.map((step, i) => (
+          <li key={i} style={{ ['--k' as string]: i }}>
+            <span>{t(step)}</span>
+            <Icon name="check" />
+            <span className="sr-only">{t(r.passed)}</span>
           </li>
         ))}
       </ol>
@@ -203,7 +201,7 @@ function RecordedRun() {
   );
 }
 
-/** Who does what, then one review done by hand and one run done by a machine. */
+/** One review done by hand, and one run done by a machine. */
 function AiAutomation() {
   const { t, href } = useLang();
   const A = home.ai;
@@ -211,14 +209,6 @@ function AiAutomation() {
     <section id="ai" className="band" aria-labelledby="ai-title">
       <div className="container">
         <SectionHead id="ai-title" title={t(A.title)} intro={t(A.intro)} action={{ to: href('lab/ai-workflow'), label: t(A.more), testId: 'ai-more' }} />
-        <ol className="rail" role="list" data-testid="ai-steps">
-          {A.steps.map((s, i) => (
-            <li key={i} className={`is-${s.by}`}>
-              {t(s.title)}
-              <small>{t(s.who)}</small>
-            </li>
-          ))}
-        </ol>
         <div className="ai-pair">
           <DraftReview />
           <RecordedRun />
@@ -228,32 +218,63 @@ function AiAutomation() {
   );
 }
 
+/** Three things to do in the Lab, each shown as it looks there. The whole item is the link. */
 function LabPreview() {
   const { t, href } = useLang();
-  const L = home.lab;
-  const [ref, seen] = useSeen<SVGSVGElement>();
-  const box = (kind: string, label: string, x: number, y: number, width: number) => (
-    <g key={label} className={`map-box is-${kind}`}>
-      <rect x={x} y={y} width={width} height="56" rx="10" />
-      <text x={x + width / 2} y={y + 35} textAnchor="middle">
-        {label}
-      </text>
-    </g>
+  const lab = home.lab;
+  const D = pages.lab.defect;
+  const login = tracedTests.find((x) => x.name === 'Login')!;
+  const text = (item: { title: L; text: L }, anchor: string) => (
+    <div className="try-text">
+      <h3>
+        <Link to={`${href('lab')}#${anchor}`} className="try-link">
+          {t(item.title)}
+          <Icon name="arrow" />
+        </Link>
+      </h3>
+      <p>{t(item.text)}</p>
+    </div>
   );
   return (
     <section id="lab" className="band is-navy" aria-labelledby="lab-title">
       <div className="container">
-        <SectionHead id="lab-title" title={t(L.title)} intro={t(L.intro)} action={{ to: href('lab'), label: t(L.enter), testId: 'enter-lab' }} />
-        <svg className={`map${seen ? ' is-seen' : ''}`} ref={ref} viewBox="0 0 1000 390" role="img" aria-label={t(L.map)} data-testid="lab-map">
-          {[105, 285, 285, 285].map((to, i) => (
-            <path key={i} className="map-line" pathLength={1} style={{ ['--k' as string]: i }} d={`M250 ${60 + i * 90}C360 ${60 + i * 90} 380 ${to} 470 ${to}`} />
-          ))}
-          <path className="map-line is-base" d="M690 105C750 105 750 195 800 195M690 285C750 285 750 195 800 195" />
-          {tracedTests.map((x, i) => box('test', x.name, 20, 32 + i * 90, 230))}
-          {box('page', 'SignupPage', 470, 77, 220)}
-          {box('page', 'LoginPage', 470, 257, 220)}
-          {box('base', 'BasePage', 800, 167, 180)}
-        </svg>
+        <SectionHead id="lab-title" title={t(lab.title)} intro={t(lab.intro)} action={{ to: href('lab'), label: t(lab.enter), testId: 'enter-lab' }} />
+        <ul className="tries" role="list" data-testid="lab-preview">
+          <li className="try is-defect">
+            <div className="try-art" aria-hidden="true">
+              <i className="bubble" />
+              <i className="bubble is-mine" />
+              <p className="try-toast">
+                <span>
+                  <Icon name="check" />
+                </span>
+                {t(D.message)}
+              </p>
+            </div>
+            {text(lab.defect, 'lab-defect')}
+          </li>
+          <li className="try">
+            <div className="try-art is-steps" aria-hidden="true">
+              {login.steps.map((s, i) => (
+                <span key={i}>
+                  <Icon name={s.act} />
+                  {t(s.text)}
+                </span>
+              ))}
+              <span className="is-check">
+                <Icon name="check" />
+                {t(login.result)}
+              </span>
+            </div>
+            {text(lab.browser, 'lab-trace')}
+          </li>
+          <li className="try">
+            <div className="try-art is-report" aria-hidden="true">
+              <img src={newman} alt="" width="1442" height="901" loading="lazy" decoding="async" />
+            </div>
+            {text(lab.report, 'lab-run')}
+          </li>
+        </ul>
       </div>
     </section>
   );

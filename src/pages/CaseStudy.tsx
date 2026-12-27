@@ -1,21 +1,22 @@
 import { useEffect } from 'react';
 import { Link, useRouter } from '../lib/router';
 import { useLang } from '../lib/i18n';
+import { CaseCover } from '../components/CaseCover';
 import { CaseDiagram } from '../components/CaseDiagram';
+import { CaseFigure } from '../components/CaseFigure';
 import { CaseStatus } from '../components/CaseStatus';
-import { PaymentCase } from '../components/PaymentCase';
+import { Icon } from '../components/Icon';
 import { ORDERED_STORIES } from './Work';
-import { caseStudy as C, caseStudyPath, contact, pages, paymentCase, storyLabels as S, ui, type Story } from '../data/portfolio';
+import { caseStudy as C, pages, storyLabels as S, type L } from '../data/portfolio';
 import { NotFound } from './NotFound';
 
 /** Same order as the Case Studies page (caseOrder). */
 const ORDER = ORDERED_STORIES;
 
 /**
- * Case study template (Phase 05B, IA §11): you are here → label and area → title → summary →
- * diagram → risk → my role → how I tested it → what I observed → completed verification →
- * retest plan (always labelled, never collapsed) → attribution → next case study → contact line.
- * The payment case is told in drawings instead (PaymentCase, V3-R-21).
+ * Case study page (V3-R-22), one order for all eight: what the problem was → a picture of it → how I
+ * investigated it → how it ended and who did what → test design for those who want it → next case.
+ * Only the picture changes form (CaseFigure).
  */
 export function CaseStudyPage({ slug }: { slug: string }) {
   const { t, href } = useLang();
@@ -23,11 +24,9 @@ export function CaseStudyPage({ slug }: { slug: string }) {
   if (i < 0) return <NotFound />;
   const st = ORDER[i];
   const next = ORDER[(i + 1) % ORDER.length];
-  const email = contact.links.find((c) => c.id === 'email')!;
   const id = `cs-${st.slug}`;
-  const drawn = st.slug === paymentCase.slug;
   return (
-    <article className={`container cs${drawn ? ' v4 cs-drawn' : ''}`} aria-labelledby={id} data-testid="case-study">
+    <article className="container v4 case" aria-labelledby={id} data-testid="case-study">
       <nav className="crumbs" aria-label={t(C.youAreHere)}>
         <ol>
           <li>
@@ -36,136 +35,106 @@ export function CaseStudyPage({ slug }: { slug: string }) {
           <li aria-current="page">{t(st.title)}</li>
         </ol>
       </nav>
-      <header className="cs-head">
-        <p className="cs-meta">
-          <span className="cs-area">{t(st.area)}</span>
-          <span className="cs-anon">{t(ui.status.anonymized)}</span>
-        </p>
+      <header className="case-head">
+        <p className="case-area">{t(st.area)}</p>
         <h1 id={id}>{t(st.title)}</h1>
-        {drawn && <p className="cs-intro">{t(paymentCase.intro)}</p>}
+        <p className="case-intro">{t(st.summary.problem)}</p>
+        <p className="case-risk">{t(st.risk)}</p>
       </header>
 
-      {drawn ? <PaymentCase story={st} id={id} /> : <CaseBody story={st} id={id} />}
+      <section className="case-problem" aria-labelledby={`${id}-problem`}>
+        <h2 id={`${id}-problem`} className="sr-only">
+          {t(S.problem)}
+        </h2>
+        <CaseFigure slug={st.slug} />
+      </section>
 
-      <footer className="cs-end">
-        <p className="cs-next">
-          <span className="cs-next-label">{t(C.next)}</span>
-          <Link to={href(caseStudyPath(next.slug))} className="arrow" data-testid="next-case">
-            {t(next.title)}
-          </Link>
-        </p>
+      <section className="case-part case-split" aria-labelledby={`${id}-role`} data-testid="case-investigation">
+        <div>
+          <h2 id={`${id}-role`}>{t(S.role)}</h2>
+          <p>{t(st.role)}</p>
+        </div>
+        {st.approach.length + st.observed.length > 0 && (
+          <div className="case-lists">
+            <CaseList title={S.approach} items={st.approach} />
+            <CaseList title={S.found} items={st.observed} className="is-found" />
+          </div>
+        )}
+      </section>
+
+      <section className="case-band" aria-labelledby={`${id}-outcome`} data-testid="case-outcome">
+        <div className="case-outcome">
+          <h2 id={`${id}-outcome`}>{t(S.outcome)}</h2>
+          <CaseStatus status={st.status} />
+          {st.summary.outcome && <p>{t(st.summary.outcome)}</p>}
+        </div>
+        <ol className="trail" role="list" data-testid="case-trail">
+          {st.trail.map((x, k) => (
+            <li key={k} className={`is-${x.by}${k === st.trail.length - 1 ? ' is-end' : ''}`}>
+              <b>{t(x.by === 'me' ? S.me : S.team)}</b>
+              {t(x.text)}
+            </li>
+          ))}
+        </ol>
+        {st.attribution && <p className="case-note">{t(st.attribution)}</p>}
+      </section>
+
+      {(st.diagram || st.proposedRetest.length > 0) && (
+        <details className="deeper" data-testid="case-detail">
+          <summary>
+            <Icon name="plus" />
+            {t(S.detail)}
+          </summary>
+          <div className="deeper-body">
+            {st.diagram && <CaseDiagram diagram={st.diagram} />}
+            {st.completedVerification.length > 1 && (
+              <ul>
+                {st.completedVerification.map((x, k) => (
+                  <li key={k}>{t(x)}</li>
+                ))}
+              </ul>
+            )}
+            {st.proposedRetest.length > 0 && (
+              <section aria-labelledby={`${id}-retest`} data-testid="retest-steps">
+                <h3 id={`${id}-retest`}>{t(S.proposed)}</h3>
+                <p>{t(S.proposedNote)}</p>
+                <ol>
+                  {st.proposedRetest.map((x, k) => (
+                    <li key={k}>{t(x)}</li>
+                  ))}
+                </ol>
+              </section>
+            )}
+          </div>
+        </details>
+      )}
+
+      <footer className="case-next">
+        <h2>{t(C.next)}</h2>
+        <CaseCover story={next} heading="h3" wide />
         <p>
-          <Link to={href('work')}>{t(C.all)}</Link>
-        </p>
-        <p className="cs-contact">
-          {t(C.contact)}{' '}
-          <a href={email.href}>
-            <bdi dir="ltr">{email.value}</bdi>
-          </a>
+          <Link to={href('work')} className="go">
+            {t(C.all)}
+          </Link>
         </p>
       </footer>
     </article>
   );
 }
 
-/** The text template: summary, diagram, why it mattered, what I found, then the verification. */
-function CaseBody({ story: st, id }: { story: Story; id: string }) {
+/** A titled list, or nothing when the picture above already says it all. */
+function CaseList({ title, items, className }: { title: L; items: L[]; className?: string }) {
   const { t } = useLang();
+  if (!items.length) return null;
   return (
-    <div className="cs-layout">
-      {st.summary && (
-        <aside className="cs-side">
-          <p className="cs-side-title" aria-hidden="true">
-            {t(C.summary)}
-          </p>
-          <dl className="cs-summary" aria-label={t(C.summary)} data-testid="case-summary">
-            <div>
-              <dt>{t(C.problem)}</dt>
-              <dd>{t(st.summary.problem)}</dd>
-            </div>
-            <div>
-              <dt>{t(C.role)}</dt>
-              <dd>{t(st.summary.role)}</dd>
-            </div>
-            <div>
-              <dt>{t(C.outcome)}</dt>
-              <dd>
-                <CaseStatus status={st.status} />
-                {t(st.summary.outcome)}
-              </dd>
-            </div>
-          </dl>
-        </aside>
-      )}
-
-      <div className="cs-body">
-        {st.diagram && (
-          <section className="cs-explore" aria-labelledby={`${id}-explore`}>
-            <h2 id={`${id}-explore`}>{t(S.explore)}</h2>
-            <CaseDiagram diagram={st.diagram} />
-          </section>
-        )}
-        <section aria-labelledby={`${id}-risk`}>
-          <h2 id={`${id}-risk`}>{t(S.risk3)}</h2>
-          <p>{t(st.risk)}</p>
-        </section>
-        <section aria-labelledby={`${id}-observed`} className="cs-found">
-          <h2 id={`${id}-observed`}>{t(S.found)}</h2>
-          <ul>
-            {st.observed.map((x, k) => (
-              <li key={k}>{t(x)}</li>
-            ))}
-          </ul>
-        </section>
-        {st.outcome && st.outcome.length > 0 && (
-          <section aria-labelledby={`${id}-outcome`} className="cs-outcome" data-testid="case-outcome">
-            <h2 id={`${id}-outcome`}>{t(S.outcome)}</h2>
-            <ul>
-              {st.outcome.map((x, k) => (
-                <li key={k}>{t(x)}</li>
-              ))}
-            </ul>
-          </section>
-        )}
-        <details className="cs-detail" data-testid="case-detail">
-          <summary>{t(S.detail)}</summary>
-          <section aria-labelledby={`${id}-role`}>
-            <h3 id={`${id}-role`}>{t(S.role)}</h3>
-            <p>{t(st.role)}</p>
-          </section>
-          <section aria-labelledby={`${id}-approach`}>
-            <h3 id={`${id}-approach`}>{t(S.approach)}</h3>
-            <ul>
-              {st.approach.map((x, k) => (
-                <li key={k}>{t(x)}</li>
-              ))}
-            </ul>
-          </section>
-        </details>
-        {st.completedVerification.length > 0 && (
-          <section aria-labelledby={`${id}-done`} data-testid="completed-verification">
-            <h2 id={`${id}-done`}>{t(S.completed)}</h2>
-            <ul>
-              {st.completedVerification.map((x, k) => (
-                <li key={k}>{t(x)}</li>
-              ))}
-            </ul>
-          </section>
-        )}
-        {st.proposedRetest.length > 0 && (
-          <section className="cs-proposed" aria-labelledby={`${id}-proposed`} data-testid="proposed-retest">
-            <h2 id={`${id}-proposed`}>{t(S.proposed)}</h2>
-            <p className="label label-proposed">{t(S.proposedNote)}</p>
-            <ol>
-              {st.proposedRetest.map((x, k) => (
-                <li key={k}>{t(x)}</li>
-              ))}
-            </ol>
-          </section>
-        )}
-        {st.attribution && <p className="cs-note">{t(st.attribution)}</p>}
-      </div>
-    </div>
+    <>
+      <h3>{t(title)}</h3>
+      <ul className={className}>
+        {items.map((x, k) => (
+          <li key={k}>{t(x)}</li>
+        ))}
+      </ul>
+    </>
   );
 }
 

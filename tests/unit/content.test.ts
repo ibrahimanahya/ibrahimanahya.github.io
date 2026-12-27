@@ -48,21 +48,41 @@ describe('bilingual content', () => {
     expect(featured).toEqual(['payment-disabled-service', 'bulk-splitting-ownership', 'partial-external-sync']);
     // Two earlier stories plus three written from the CV text in Portfolio 3.0 (V3-D-010).
     expect(portfolio.stories.filter((s) => !s.featured)).toHaveLength(5);
-    for (const s of portfolio.stories.filter((x) => !x.outcome && x.slug !== 'government-integration')) expect(s.proposedRetest.length, s.slug).toBeGreaterThan(0);
+    const withoutSteps = ['concurrent-payments', 'print-hang', 'government-integration']; // written from the CV text
+    for (const s of portfolio.stories.filter((x) => !withoutSteps.includes(x.slug))) expect(s.proposedRetest.length, s.slug).toBeGreaterThan(0);
   });
 
-  // Phase 04B: home teasers and diagrams come from each story; diagrams add no figures.
-  it('gives each featured story an approved teaser and a diagram without numbers', () => {
+  // Phase 04B: test design diagrams come from each story and add no figures.
+  it('gives each featured story a diagram without numbers', () => {
     const featured = portfolio.stories.filter((s) => s.featured);
     expect(featured.map((s) => s.diagram?.kind)).toEqual(['decision', 'boundary', 'states']);
     for (const s of featured) {
-      expect(s.teaser, s.slug).toBeTruthy();
       // Only the visible text counts: failedRow, limitIndex and failedInto are positions, not figures.
       const text = JSON.stringify(s.diagram, (k, v) => (['failedRow', 'limitIndex', 'failedInto'].includes(k) ? undefined : v));
       expect(text, s.slug).not.toMatch(/\d/);
     }
-    // Non-featured stories may only carry the Portfolio 3.0 diagrams built from CV figures.
-    for (const s of portfolio.stories.filter((x) => !x.featured)) expect([undefined, 'race', 'bars'], s.slug).toContain(s.diagram?.kind);
+  });
+
+  // V3-R-22: finding, fixing and retesting are separate steps, and Ibrahim never claims a fix.
+  it('every trail ends with my passed retest, after a fix by the developers', () => {
+    for (const s of portfolio.stories) {
+      const last = s.trail.at(-1)!;
+      expect(last.by, s.slug).toBe('me');
+      expect(last.text.en, s.slug).toMatch(/retest.*passed/i);
+      expect(s.trail.at(-2)!.by, s.slug).toBe('team');
+      for (const step of s.trail.filter((x) => x.by === 'me')) expect(step.text.en, s.slug).not.toMatch(/\b(I|we)? ?fixed\b/i);
+    }
+  });
+
+  // V3-R-22: the worked AI example ends with the scenarios of the real case, not with invented ones.
+  it('the reviewed tests of the AI example are the payment case retest steps', () => {
+    const steps = portfolio.stories.find((s) => s.slug === 'payment-disabled-service')!.proposedRetest.map((x) => x.en);
+    const final = portfolio.aiWorkflow.example.rows.flatMap((r) => (r.final ? [r.final.en] : []));
+    expect(final).toHaveLength(steps.length);
+    for (const start of ['Service on:', 'Service off:', 'Service turned on after', 'Repeat for every']) {
+      expect(final.some((x) => x.startsWith(start)), start).toBe(true);
+      expect(steps.some((x) => x.startsWith(start)), start).toBe(true);
+    }
   });
 
   // IA §8: case studies live at /work/<slug>/, next to /work/docutrail/; a slug must never collide.
