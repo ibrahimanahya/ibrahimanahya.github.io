@@ -36,9 +36,13 @@ export const site = {
     'ISTQB-certified Software QA Engineer experienced in REST API testing, system integration and release validation for multi-tenant B2B SaaS. Led QA for an integration with an external government platform.',
     'مهندس ضمان جودة برمجيات حاصل على شهادة ISTQB، بخبرة في اختبار REST API وتكامل الأنظمة والتحقق من جاهزية الإصدارات لمنصات SaaS متعددة المستأجرين. قدت ضمان الجودة لمشروع تكامل مع منصة حكومية خارجية.',
   ),
+  /** Other ways people write the name, for search engines. */
+  alsoWritten: ['Ibrahim Nahya', 'ابراهيم نهيا', 'إبراهيم نهيا', 'ibrahimanahya'],
+  /** Search result title of the home page: name, role and place. */
+  searchTitle: l('Ibrahim Nahya · Software QA Engineer in Amman, Jordan', 'ابراهيم نهيا · مهندس ضمان جودة البرمجيات في عمّان، الأردن'),
   description: l(
-    'Software QA Engineer in Amman, Jordan. Manual functional, regression, integration, permissions and Arabic/English localization testing for multi-tenant B2B SaaS.',
-    'مهندس ضمان جودة برمجيات في عمّان، الأردن. اختبار يدوي وظيفي وانحداري وتكاملي واختبار صلاحيات وتوطين عربي/إنجليزي لمنصات SaaS متعددة المستأجرين.',
+    'ISTQB-certified Software QA Engineer in Amman, Jordan. REST API, integration, regression and Arabic/English testing for B2B SaaS, with eight real case studies.',
+    'مهندس ضمان جودة برمجيات في عمّان، الأردن، حاصل على شهادة ISTQB. اختبار REST API والتكامل والانحدار والتوطين العربي لمنصات B2B SaaS، مع ثماني دراسات حالة حقيقية.',
   ),
 };
 
@@ -450,6 +454,9 @@ export function caseStudyPath(slug: string) {
 
 /** Case study page strings (Phase 05B template). New wording by Claude except the labels already in `storyLabels`. */
 export const caseStudy = {
+  /** After the case title and after its problem, in search results. */
+  searchTitle: l('QA case study', 'دراسة حالة'),
+  searchText: l('What I tested, what I found and how it ended.', 'ماذا اختبرت، وماذا وجدت، وكيف انتهت.'),
   youAreHere: l('You are here', 'أنت هنا'),
   next: l('Next case study', 'دراسة الحالة التالية'),
   all: l('All case studies', 'كل دراسات الحالة'),
@@ -461,6 +468,7 @@ export const pages = {
   /** Work overview (Phase 05A). Copy approved in Phase 02 (COPY_DECK §4). */
   work: {
     title: l('Case Studies', 'دراسات حالة'),
+    searchTitle: l('QA Case Studies: payments, integrations, production', 'دراسات حالة في اختبار البرمجيات: الدفع والتكامل والإنتاج'),
     intro: l(
       'Eight real problems from my work at a B2B SaaS company. Every one was fixed, and every fix passed my retest.',
       'ثماني مشكلات حقيقية من عملي في شركة برمجيات B2B. أُصلحت كلها، ونجح كل إصلاح في إعادة اختباري.',
@@ -478,6 +486,7 @@ export const pages = {
   /** QA Lab (V3-R-22): try it, then the browser test, the API test, how it is built, and the code. */
   lab: {
     title: l('QA Lab', 'مختبر الجودة'),
+    searchTitle: l('QA Lab: Selenium, Postman and bug reports', 'مختبر الجودة: Selenium وPostman وتقارير الأخطاء'),
     intro: l(
       'Find a defect yourself, then see how I test a website and an API. Everything here is personal practice, not employer work.',
       'اكتشف خللًا بنفسك، ثم شاهد كيف أختبر موقعًا وواجهة API. كل ما هنا تدريب شخصي، وليس عملًا لجهة توظيف.',

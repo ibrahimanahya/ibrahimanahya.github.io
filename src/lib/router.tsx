@@ -44,7 +44,7 @@ interface RouterCtx {
 
 const Ctx = createContext<RouterCtx | null>(null);
 
-function current(): RouteState {
+export function currentLocation(): RouteState {
   return parseLocation(window.location.pathname, window.location.search, window.location.hash);
 }
 
@@ -59,11 +59,13 @@ function scrollToHash(hash: string) {
   return true;
 }
 
-export function RouterProvider({ children }: { children: ReactNode }) {
-  const [route, setRoute] = useState<RouteState>(current);
+export function RouterProvider({ initial, children }: { initial: RouteState; children: ReactNode }) {
+  const [route, setRoute] = useState<RouteState>(initial);
 
   useEffect(() => {
-    const onPop = () => setRoute(current());
+    const onPop = () => setRoute(currentLocation());
+    // A page written at build time does not know its ?query and #hash.
+    if (window.location.search || window.location.hash) onPop();
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
@@ -73,7 +75,7 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     const samePage = url.pathname === window.location.pathname && url.search === window.location.search;
     if (opts?.replace) window.history.replaceState(null, '', url.pathname + url.search + url.hash);
     else window.history.pushState(null, '', url.pathname + url.search + url.hash);
-    setRoute(current());
+    setRoute(currentLocation());
     const hash = url.hash.replace(/^#/, '');
     // The new page may render a frame or two later (a redirect, a busy device): look for the
     // target for a few frames before falling back to the top of the page.
@@ -94,8 +96,8 @@ export function RouterProvider({ children }: { children: ReactNode }) {
 
   // Scroll to a hash on first load (deep links such as /#contact).
   useEffect(() => {
-    if (route.hash) requestAnimationFrame(() => scrollToHash(route.hash));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const hash = window.location.hash.replace(/^#/, '');
+    if (hash) requestAnimationFrame(() => scrollToHash(hash));
   }, []);
 
   const value = useMemo(() => ({ route, navigate }), [route, navigate]);

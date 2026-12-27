@@ -52,5 +52,5 @@ function subscribe(notify: () => void) {
 }
 
 export function useTheme() {
-  return [useSyncExternalStore(subscribe, current), setTheme] as const;
+  return [useSyncExternalStore(subscribe, current, () => 'light' as Theme), setTheme] as const;
 }

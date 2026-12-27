@@ -4,7 +4,7 @@ import { useLang } from '../lib/i18n';
 import { useSeen } from '../lib/seen';
 import { useTabs } from '../lib/tabs';
 import { Icon } from '../components/Icon';
-import newman from '../assets/lab/newman.jpg';
+import newman from '../assets/lab/newman.webp';
 import { futureProjects, home, pages, sections, tracedTests } from '../data/portfolio';
 
 /*

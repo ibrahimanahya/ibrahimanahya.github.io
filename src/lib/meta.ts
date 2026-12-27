@@ -2,7 +2,7 @@
  * Page titles and descriptions. Pure data (no imports other than portfolio.ts)
  * so scripts/postbuild.mjs can reuse the same logic.
  */
-import { site, stories, aiWorkflow, pages, type Lang } from '../data/portfolio.ts';
+import { site, stories, aiWorkflow, caseStudy, pages, type Lang } from '../data/portfolio.ts';
 
 export interface PageMeta {
   title: string;
@@ -17,24 +17,23 @@ export function canonicalFor(lang: Lang, path: string) {
 }
 
 export function pageMeta(lang: Lang, path: string): PageMeta {
-  const base = `${site.name[lang]} · ${site.role[lang]}`;
   const seg = path.split('/').filter(Boolean);
-  let title = base;
+  let title = site.searchTitle[lang];
   let description = site.description[lang];
   if ((seg[0] === 'stories' || seg[0] === 'work') && seg[1] && seg[1] !== 'docutrail' && !seg[2]) {
     const s = stories.find((x) => x.slug === seg[1]);
     if (s) {
-      title = `${s.title[lang]} · ${site.name[lang]}`;
-      description = s.risk[lang];
+      title = `${s.title[lang]} · ${caseStudy.searchTitle[lang]} · ${site.name[lang]}`;
+      description = `${s.summary.problem[lang]} ${caseStudy.searchText[lang]}`;
     }
   } else if (seg[0] === 'ai-workflow' || (seg[0] === 'lab' && seg[1] === 'ai-workflow' && !seg[2])) {
     title = `${aiWorkflow.title[lang]} · ${site.name[lang]}`;
     description = aiWorkflow.intro[lang];
   } else if (seg[0] === 'lab' && !seg[1]) {
-    title = `${pages.lab.title[lang]} · ${site.name[lang]}`;
+    title = `${pages.lab.searchTitle[lang]} · ${site.name[lang]}`;
     description = pages.lab.description[lang];
   } else if (seg[0] === 'work' && !seg[1]) {
-    title = `${pages.work.title[lang]} · ${site.name[lang]}`;
+    title = `${pages.work.searchTitle[lang]} · ${site.name[lang]}`;
     description = pages.work.description[lang];
   } else if ((seg[0] === 'about' || seg[0] === 'contact') && !seg[1]) {
     const pg = pages[seg[0]];

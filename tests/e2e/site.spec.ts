@@ -540,7 +540,7 @@ test.describe('Case Studies page', () => {
     test(`lists all eight case studies in order, each linked (${lang})`, async ({ page }) => {
       await page.goto(lang === 'ar' ? '/ar/work/' : '/work/');
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(lang === 'ar' ? 'دراسات حالة' : 'Case Studies');
-      await expect(page).toHaveTitle(lang === 'ar' ? 'دراسات حالة · ابراهيم نهيا' : 'Case Studies · Ibrahim Nahya');
+      await expect(page).toHaveTitle(lang === 'ar' ? 'دراسات حالة في اختبار البرمجيات: الدفع والتكامل والإنتاج · ابراهيم نهيا' : 'QA Case Studies: payments, integrations, production · Ibrahim Nahya');
       // That all eight are fixed and retested is said once, above them.
       await expect(page.locator('main .page-top-intro')).toContainText(lang === 'ar' ? 'ونجح كل إصلاح في إعادة اختباري' : 'every fix passed my retest');
       await expect(page.locator('main .page-top-note')).toHaveCount(1);
@@ -587,7 +587,7 @@ test.describe('QA Lab page', () => {
       const p = lang === 'ar' ? '/ar' : '';
       await page.goto(`${p}/lab/`);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(lang === 'ar' ? 'مختبر الجودة' : 'QA Lab');
-      await expect(page).toHaveTitle(lang === 'ar' ? 'مختبر الجودة · ابراهيم نهيا' : 'QA Lab · Ibrahim Nahya');
+      await expect(page).toHaveTitle(lang === 'ar' ? 'مختبر الجودة: Selenium وPostman وتقارير الأخطاء · ابراهيم نهيا' : 'QA Lab: Selenium, Postman and bug reports · Ibrahim Nahya');
       await expect(page.getByTestId('lab-docutrail')).toHaveCount(0);
       await expect(page.locator('main')).not.toContainText(lang === 'ar' ? 'وهمي' : 'DocuTrail');
       // Each repository sits in the section it belongs to: two browser projects, one API collection, the bug reports.
@@ -1057,4 +1057,62 @@ test('the stress test is described without a payment count, in both languages', 
     }
     await expect(page.locator('main')).toContainText(base ? 'اختبار ضغط' : 'stress test');
   }
+});
+
+/* Search engines, AI crawlers and link previews read the file itself. Most AI crawlers do not run JavaScript. */
+test.describe('search and AI crawlers', () => {
+  const urls = async (request: import('@playwright/test').APIRequestContext) =>
+    [...(await (await request.get('/sitemap.xml')).text()).matchAll(/<loc>https:\/\/ibrahimanahya\.github\.io([^<]*)<\/loc>/g)].map((m) => m[1]);
+
+  test('every page has its text, one title, one description and valid structured data in the file', async ({ request }) => {
+    const paths = await urls(request);
+    expect(paths).toHaveLength(26);
+    const titles = new Set<string>();
+    const descriptions = new Set<string>();
+    for (const path of paths) {
+      const html = await (await request.get(path)).text();
+      expect(html.match(/<h1[ >]/g), path).toHaveLength(1);
+      expect(html, path).toContain(`<link rel="canonical" href="https://ibrahimanahya.github.io${path}"`);
+      titles.add(html.match(/<title>([^<]+)<\/title>/)![1]);
+      const description = html.match(/<meta name="description" content="([^"]+)"/)![1];
+      expect(description.length, path).toBeLessThanOrEqual(165);
+      descriptions.add(description);
+      const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1])['@graph'] as { '@type': string }[];
+      const types = graph.map((x) => x['@type']);
+      expect(types.slice(0, 2), path).toEqual(['WebSite', 'Person']);
+      expect(types.includes('BreadcrumbList'), path).toBe(!['/', '/ar/'].includes(path));
+      if (/\/work\/./.test(path)) expect(types, path).toContain('Article');
+    }
+    expect(titles.size).toBe(26);
+    expect(descriptions.size).toBe(26);
+  });
+
+  test('the app takes over every written page without errors, in both themes', async ({ page, request }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    for (const theme of ['light', 'dark']) {
+      await page.addInitScript((t) => localStorage.setItem('in-portfolio-theme', t), theme);
+      for (const path of await urls(request)) {
+        await page.goto(path);
+        await expect(page.locator('#root')).toHaveAttribute('data-live', '');
+      }
+    }
+    expect(errors).toEqual([]);
+  });
+
+  test('a written page keeps the query and the hash in the language link', async ({ page }) => {
+    await page.goto('/work/?ref=cv#main');
+    await expect(page.locator('[data-lang-switch]')).toHaveAttribute('href', '/ar/work/?ref=cv#main');
+  });
+
+  test('llms.txt links only to pages that exist', async ({ request }) => {
+    const res = await request.get('/llms.txt');
+    expect(res.status()).toBe(200);
+    const text = await res.text();
+    expect(text).toMatch(/^# Ibrahim Nahya\n\n> /);
+    const links = [...text.matchAll(/\(https:\/\/ibrahimanahya\.github\.io([^)]*)\)/g)].map((m) => m[1]);
+    expect(links.length).toBeGreaterThan(13);
+    for (const path of links) expect((await request.get(path)).status(), path).toBe(200);
+  });
 });
