@@ -18,24 +18,26 @@ export function Coin({ x, y, rx, ry, depth, className }: { x: number; y: number;
 }
 
 const Page = ({ x, className = 'art-card' }: { x: number; className?: string }) => <rect className={className} x={x} y="110" width="58" height="78" rx="7" />;
-/** Three payments that arrive at the same moment (the dashed line). The second one opens its order twice. */
+/** Three payments that arrive at the same moment (the dashed line). The second one opens two orders. */
 const together = (
   <>
-    {[34, 116, 198].map((y, i) => (
+    {[8, 116, 224].map((y, i) => (
       <g key={y}>
-        <path className="art-flow art-run" style={{ ['--k' as string]: i * 8 }} pathLength={1} d={`M150 ${y + 34}H252`} />
-        <rect className="art-card" x="28" y={y} width="122" height="68" rx="10" />
-        <path className="art-stripe" d={`M30 ${y + 22}h118`} />
-        <rect className="art-card" x="252" y={y} width="122" height="68" rx="10" />
-        <path className="art-text" d={`M274 ${y + 24}h72M274 ${y + 46}h46`} />
+        <path className="art-flow art-run" style={{ ['--k' as string]: i * 8 }} pathLength={1} d={i === 1 ? 'M190 150H292V116Q292 114 294 114H380' : `M190 ${y + 34}H380`} />
+        <rect className="art-card" x="50" y={y} width="140" height="68" rx="10" />
+        <path className="art-stripe" d={`M52 ${y + 22}h136`} />
       </g>
     ))}
-    <path className="art-should" d="M201 14V286" />
-    <path className="art-wrong is-solid" d="M374 150H450" />
-    <rect className="art-copy" x="450" y="116" width="122" height="68" rx="10" />
-    <path className="art-text is-wrong" d="M472 140h72M472 162h46" />
-    <circle className="art-badge is-wrong" cx="572" cy="116" r="20" />
-    <path className="art-sign" d="M564 108l16 16M580 108l-16 16" />
+    <path className="art-wrong is-solid" d="M292 152V184Q292 186 294 186H380" />
+    {[8, 80, 152, 224].map((y, i) => (
+      <g key={y}>
+        <rect className={i === 2 ? 'art-copy' : 'art-card'} x="380" y={y + 2} width="140" height="64" rx="10" />
+        <path className={`art-text${i === 2 ? ' is-wrong' : ''}`} d={`M404 ${y + 24}h84M404 ${y + 44}h54`} />
+      </g>
+    ))}
+    <path className="art-should" d="M240 6V294" />
+    <circle className="art-badge is-wrong" cx="520" cy="186" r="20" />
+    <path className="art-sign" d="M512 178l16 16M528 178l-16 16" />
   </>
 );
 

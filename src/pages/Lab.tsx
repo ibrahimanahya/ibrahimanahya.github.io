@@ -5,15 +5,79 @@ import { useSeen } from '../lib/seen';
 import { useTabs } from '../lib/tabs';
 import { Icon } from '../components/Icon';
 import newman from '../assets/lab/newman.jpg';
-import { futureProjects, home, pages, sections, tracedTests, visibility } from '../data/portfolio';
+import { futureProjects, home, pages, sections, tracedTests } from '../data/portfolio';
 
 /*
- * QA Lab (V3-R-22), from the easiest to the most technical: a defect to find, a browser test in plain
- * steps with its code behind them, an API test with its report, how the tests are built, and the code.
+ * QA Lab (V3-R-22), from the easiest to the most technical: a defect to find, a browser test and an API
+ * test. Each one keeps its code, structure, report and repository with it (V3-R-23).
  */
 
 const REPO = Object.fromEntries(futureProjects.map((p) => [p.id, p.href!]));
 const NEW_TAB = { target: '_blank', rel: 'noopener noreferrer' } as const;
+
+/** A public practice project, beside the part of the page it belongs to. */
+function Repo({ id }: { id: string }) {
+  const { t } = useLang();
+  const p = futureProjects.find((x) => x.id === id)!;
+  return (
+    <div className="repo" data-testid="repo">
+      <h4>{t(p.title)}</h4>
+      <p>{t(p.summary)}</p>
+      <p className="repo-tools" dir="ltr">
+        {p.tools.join(', ')}
+      </p>
+      <a href={p.href!} className="go" {...NEW_TAB}>
+        {t(pages.lab.viewRepo)}{' '}
+        <span className="sr-only">
+          ({t(p.title)}, {t(pages.lab.onGithub)})
+        </span>
+      </a>
+    </div>
+  );
+}
+
+/** The four tests, the two page files and the base file they share. */
+function HowItIsBuilt() {
+  const { t } = useLang();
+  const B = pages.lab.build;
+  const [ref, seen] = useSeen<SVGSVGElement>();
+  const box = (kind: string, label: string, x: number, y: number, width: number) => (
+    <g key={label} className={`map-box is-${kind}`}>
+      <rect x={x} y={y} width={width} height="56" rx="10" />
+      <text x={x + width / 2} y={y + 35} textAnchor="middle">
+        {label}
+      </text>
+    </g>
+  );
+  return (
+    <details className="deeper" id="lab-build" data-testid="tests-built">
+      <summary>
+        <Icon name="plus" />
+        {t(B.title)}
+      </summary>
+      <p>{t(B.intro)}</p>
+      <div className="built">
+        <ol className="built-parts" role="list" dir="ltr">
+          {B.parts.map((p, i) => (
+            <li key={i} dir="auto">
+              <b>{t(p.name)}</b> {t(p.text)}
+            </li>
+          ))}
+        </ol>
+        <svg className={`map${seen ? ' is-seen' : ''}`} ref={ref} viewBox="0 0 1000 390" role="img" aria-label={t(B.map)} data-testid="lab-map">
+          {[105, 285, 285, 285].map((to, i) => (
+            <path key={i} className="map-line" pathLength={1} style={{ ['--k' as string]: i }} d={`M250 ${60 + i * 90}C360 ${60 + i * 90} 380 ${to} 470 ${to}`} />
+          ))}
+          <path className="map-line is-base" d="M690 105C750 105 750 195 800 195M690 285C750 285 750 195 800 195" />
+          {tracedTests.map((x, i) => box('test', x.name, 20, 32 + i * 90, 230))}
+          {box('page', 'SignupPage', 470, 77, 220)}
+          {box('page', 'LoginPage', 470, 257, 220)}
+          {box('base', 'BasePage', 800, 167, 180)}
+        </svg>
+      </div>
+    </details>
+  );
+}
 
 function Tracer() {
   const { t, fmt, dir } = useLang();
@@ -88,12 +152,15 @@ function Tracer() {
               </button>
               <p aria-live="polite">{broken ? fmt(L.broken, { file: test.file }) : t(test.note ?? L.whatIf)}</p>
             </div>
-            <p>
-              <a href={REPO['automationexercise-pom']} className="go" {...NEW_TAB}>
-                {t(L.code)}
-              </a>
-            </p>
           </details>
+        </div>
+        <HowItIsBuilt />
+        <h3 className="repos-title" id="lab-practice">
+          {t(pages.lab.projects)}
+        </h3>
+        <div className="repos">
+          <Repo id="automationexercise-pom" />
+          <Repo id="selenium-testng" />
         </div>
       </div>
     </section>
@@ -155,14 +222,14 @@ function FindDefect() {
                   </div>
                 </dl>
                 <p className="report-note">{t(D.report)}</p>
-                <p>
-                  <a href={REPO['bug-reports']} className="go" {...NEW_TAB}>
-                    {t(D.open)}
-                  </a>
-                </p>
               </div>
             )}
-            <p className="report-note">{t(D.note)}</p>
+            <p className="report-note">
+              {t(D.note)}{' '}
+              <a href={REPO['bug-reports']} className="go" {...NEW_TAB}>
+                {t(D.open)}
+              </a>
+            </p>
           </div>
         </div>
       </div>
@@ -180,6 +247,7 @@ function ApiTest() {
         <h2 id="lab-run">{t(R.title)}</h2>
         <p className="band-intro">{t(R.intro)}</p>
         <div className="api">
+          <div>
           <ol className="api-steps" role="list" data-testid="api-steps">
             {R.steps.map((s, i) => (
               <li key={i} className={i === R.steps.length - 1 ? 'is-end' : undefined}>
@@ -190,6 +258,9 @@ function ApiTest() {
               </li>
             ))}
           </ol>
+            <h3 className="repos-title">{t(pages.lab.project)}</h3>
+            <Repo id="postman-api" />
+          </div>
           <figure className="api-report">
             <a href={newman} {...NEW_TAB} aria-label={t(R.full)}>
               <img src={newman} alt={t(R.alt)} width="1442" height="901" loading="lazy" decoding="async" />
@@ -201,9 +272,6 @@ function ApiTest() {
                 <a href={newman} className="go" {...NEW_TAB}>
                   {t(R.full)}
                 </a>
-                <a href={REPO['postman-api']} className="go" {...NEW_TAB}>
-                  {t(R.open)}
-                </a>
               </p>
             </figcaption>
           </figure>
@@ -213,87 +281,8 @@ function ApiTest() {
   );
 }
 
-/** The four tests, the two page objects and the base page they share. Moved here from the home page. */
-function HowItIsBuilt() {
-  const { t } = useLang();
-  const B = pages.lab.build;
-  const [ref, seen] = useSeen<SVGSVGElement>();
-  const box = (kind: string, label: string, x: number, y: number, width: number) => (
-    <g key={label} className={`map-box is-${kind}`}>
-      <rect x={x} y={y} width={width} height="56" rx="10" />
-      <text x={x + width / 2} y={y + 35} textAnchor="middle">
-        {label}
-      </text>
-    </g>
-  );
-  return (
-    <section className="lab-part" aria-labelledby="lab-build">
-      <div className="container">
-        <h2 id="lab-build">{t(B.title)}</h2>
-        <p className="band-intro">{t(B.intro)}</p>
-        <div className="built">
-          <ol className="built-parts" role="list" dir="ltr">
-            {B.parts.map((p, i) => (
-              <li key={i} dir="auto">
-                <b>{t(p.name)}</b> {t(p.text)}
-              </li>
-            ))}
-          </ol>
-          <svg className={`map${seen ? ' is-seen' : ''}`} ref={ref} viewBox="0 0 1000 390" role="img" aria-label={t(B.map)} data-testid="lab-map">
-            {[105, 285, 285, 285].map((to, i) => (
-              <path key={i} className="map-line" pathLength={1} style={{ ['--k' as string]: i }} d={`M250 ${60 + i * 90}C360 ${60 + i * 90} 380 ${to} 470 ${to}`} />
-            ))}
-            <path className="map-line is-base" d="M690 105C750 105 750 195 800 195M690 285C750 285 750 195 800 195" />
-            {tracedTests.map((x, i) => box('test', x.name, 20, 32 + i * 90, 230))}
-            {box('page', 'SignupPage', 470, 77, 220)}
-            {box('page', 'LoginPage', 470, 257, 220)}
-            {box('base', 'BasePage', 800, 167, 180)}
-          </svg>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Projects() {
-  const { t, href } = useLang();
-  const lab = pages.lab;
-  const projects = futureProjects.filter((p) => p.visible && p.href);
-  return (
-    <section className="lab-part is-tinted" aria-labelledby="lab-practice">
-      <div className="container">
-        <h2 id="lab-practice">{t(lab.projects)}</h2>
-        <p className="band-intro">{t(lab.projectsIntro)}</p>
-        <ul className="repos" role="list" data-testid="lab-projects">
-          {projects.map((p) => (
-            <li key={p.id}>
-              <h3>{t(p.title)}</h3>
-              <p>{t(p.summary)}</p>
-              <p className="repos-tools" dir="ltr">
-                {p.tools.join(', ')}
-              </p>
-              <a href={p.href!} className="go" {...NEW_TAB}>
-                {t(lab.viewRepo)}{' '}
-                <span className="sr-only">
-                  ({t(p.title)}, {t(lab.onGithub)})
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p className="lab-ai" data-testid="lab-ai">
-          <span>{t(home.ai.intro)}</span>{' '}
-          <Link to={href('lab/ai-workflow')} className="go">
-            {t(sections.ai.title)}
-          </Link>
-        </p>
-      </div>
-    </section>
-  );
-}
-
 export function LabPage() {
-  const { t } = useLang();
+  const { t, href } = useLang();
   return (
     <div className="v4">
       <header className="container page-top">
@@ -303,8 +292,14 @@ export function LabPage() {
       <FindDefect />
       <Tracer />
       <ApiTest />
-      <HowItIsBuilt />
-      {visibility.futureProjects && <Projects />}
+      <div className="container lab-ai" data-testid="lab-ai">
+        <p>
+          {t(home.ai.intro)}{' '}
+          <Link to={href('lab/ai-workflow')} className="go">
+            {t(sections.ai.title)}
+          </Link>
+        </p>
+      </div>
     </div>
   );
 }

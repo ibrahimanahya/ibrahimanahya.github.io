@@ -7,7 +7,7 @@ import { CaseFigure } from '../components/CaseFigure';
 import { CaseStatus } from '../components/CaseStatus';
 import { Icon } from '../components/Icon';
 import { ORDERED_STORIES } from './Work';
-import { caseStudy as C, pages, storyLabels as S } from '../data/portfolio';
+import { caseStudy as C, pages, storyLabels as S, type L } from '../data/portfolio';
 import { NotFound } from './NotFound';
 
 /** Same order as the Case Studies page (caseOrder). */
@@ -54,27 +54,19 @@ export function CaseStudyPage({ slug }: { slug: string }) {
           <h2 id={`${id}-role`}>{t(S.role)}</h2>
           <p>{t(st.role)}</p>
         </div>
-        <div className="case-lists">
-          <h3>{t(S.approach)}</h3>
-          <ul>
-            {st.approach.map((x, k) => (
-              <li key={k}>{t(x)}</li>
-            ))}
-          </ul>
-          <h3>{t(S.found)}</h3>
-          <ul className="is-found">
-            {st.observed.map((x, k) => (
-              <li key={k}>{t(x)}</li>
-            ))}
-          </ul>
-        </div>
+        {st.approach.length + st.observed.length > 0 && (
+          <div className="case-lists">
+            <CaseList title={S.approach} items={st.approach} />
+            <CaseList title={S.found} items={st.observed} className="is-found" />
+          </div>
+        )}
       </section>
 
       <section className="case-band" aria-labelledby={`${id}-outcome`} data-testid="case-outcome">
         <div className="case-outcome">
           <h2 id={`${id}-outcome`}>{t(S.outcome)}</h2>
           <CaseStatus status={st.status} />
-          <p>{t(st.summary.outcome)}</p>
+          {st.summary.outcome && <p>{t(st.summary.outcome)}</p>}
         </div>
         <ol className="trail" role="list" data-testid="case-trail">
           {st.trail.map((x, k) => (
@@ -127,6 +119,22 @@ export function CaseStudyPage({ slug }: { slug: string }) {
         </p>
       </footer>
     </article>
+  );
+}
+
+/** A titled list, or nothing when the picture above already says it all. */
+function CaseList({ title, items, className }: { title: L; items: L[]; className?: string }) {
+  const { t } = useLang();
+  if (!items.length) return null;
+  return (
+    <>
+      <h3>{t(title)}</h3>
+      <ul className={className}>
+        {items.map((x, k) => (
+          <li key={k}>{t(x)}</li>
+        ))}
+      </ul>
+    </>
   );
 }
 

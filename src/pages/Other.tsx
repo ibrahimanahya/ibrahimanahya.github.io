@@ -3,7 +3,7 @@ import { useLang } from '../lib/i18n';
 import { Icon, type IconName } from '../components/Icon';
 import { aiWorkflow as W, caseStudy, caseStudyPath, pages } from '../data/portfolio';
 
-const SIGNS: Record<string, IconName> = { keep: 'check', fix: 'check', cut: 'cross', add: 'plus' };
+const SIGNS: Record<string, IconName> = { keep: 'check', fix: 'edit', cut: 'cross', add: 'plus' };
 
 /**
  * AI-assisted QA workflow (/lab/ai-workflow/, IA §8). Since V3-R-22 it opens with one worked example,
@@ -33,6 +33,26 @@ export function AiWorkflowPage() {
           <b>{t(E.requirementLabel)}</b>
           {t(E.requirement)}
         </p>
+        <ul className="picks" role="list" data-testid="ai-decisions">
+          {E.rows.map((r, i) => (
+            <li key={i} className={`is-${r.kind}`}>
+              <b>
+                <Icon name={SIGNS[r.kind]} />
+                {t(r.verdict)}
+              </b>
+              <span>
+                {r.final ? t(r.final) : <s>{t(r.draft!)}</s>}
+                <small>{t(r.why)}</small>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="fig-note">{t(E.note)}</p>
+        <details className="deeper" data-testid="ai-compare">
+          <summary>
+            <Icon name="plus" />
+            {t(E.compare)}
+          </summary>
         <table className="review" data-testid="ai-example">
           <thead>
             <tr>
@@ -65,7 +85,7 @@ export function AiWorkflowPage() {
             ))}
           </tbody>
         </table>
-        <p className="fig-note">{t(E.note)}</p>
+        </details>
         <p>
           <Link to={href(caseStudyPath('payment-disabled-service'))} className="go">
             {t(E.read)}

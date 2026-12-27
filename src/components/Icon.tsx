@@ -19,6 +19,7 @@ const PATHS = {
   type: 'M3 7h18v10H3ZM7 10.5v3M10.5 13.5h6',
   press: 'M6 4l5.5 15 2.2-5.8L19.5 11Z',
   choose: 'M4 6h16v13H4ZM4 10h16M8.5 3.5V7M15.5 3.5V7',
+  edit: 'M4 20l1-4L16.5 4.5l3 3L8 19ZM14 7l3 3',
   search: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM15.5 15.5L20 20',
 } as const;
 

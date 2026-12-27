@@ -41,12 +41,12 @@ function Good({ children }: { children: ReactNode }) {
   );
 }
 
-/** Two coins were there before the payment. The other three are what it should add. */
+/** Two coins were there before the payment. The other three are what it adds, or the empty places where they are missing. */
 function CoinStack({ side }: { side: Side }) {
   return (
     <svg className="stack" viewBox="10 68 220 192" aria-hidden="true" focusable="false">
       {[200, 176, 152, 128, 104].map((y, i) => (
-        <Coin key={y} x={120} y={y} rx={100} ry={32} depth={24} className={i < 2 || side === 'fixed' ? 'stack-have' : `stack-${side}`} />
+        <Coin key={y} x={120} y={y} rx={100} ry={32} depth={24} className={i < 2 ? 'stack-have' : side === 'found' ? 'stack-missing' : 'stack-added'} />
       ))}
     </svg>
   );
@@ -93,7 +93,7 @@ function Payments() {
         {f.payment.map((p, i) => (
           <div key={i} className="lane">
             <span className="lane-pay">{t(p)}</span>
-            <span className="lane-orders">
+            <span className={`lane-orders${side === 'found' && i === 1 ? ' is-two' : ''}`}>
               <span className="lane-order">{t(f.order[i])}</span>
               {side === 'found' && i === 1 && (
                 <span className="lane-order is-bad">

@@ -88,8 +88,8 @@ test.describe('home sections', () => {
       const stages = page.getByTestId('approach').locator(':scope > li');
       await expect(stages.locator('h3')).toHaveText([...names]);
       for (let i = 0; i < 4; i++) {
-        await expect(stages.nth(i).locator('p').first()).toBeVisible();
-        await expect(stages.nth(i).locator('.stage-why')).toBeVisible();
+        await expect(stages.nth(i).locator('p')).toHaveCount(1);
+        await expect(stages.nth(i).locator('p')).toBeVisible();
       }
       await expect(page.locator('#approach').locator('button, [role="tab"], details')).toHaveCount(0);
     }
@@ -590,18 +590,24 @@ test.describe('QA Lab page', () => {
       await expect(page).toHaveTitle(lang === 'ar' ? 'مختبر الجودة · ابراهيم نهيا' : 'QA Lab · Ibrahim Nahya');
       await expect(page.getByTestId('lab-docutrail')).toHaveCount(0);
       await expect(page.locator('main')).not.toContainText(lang === 'ar' ? 'وهمي' : 'DocuTrail');
-      const projects = page.getByTestId('lab-projects').locator(':scope > li');
+      // Each repository sits in the section it belongs to: two browser projects, one API collection, the bug reports.
+      const projects = page.locator('[data-testid="repo"], .report-note');
       await expect(projects).toHaveCount(4);
       for (let i = 0; i < 4; i++) {
         await expect(projects.nth(i).locator('a')).toHaveAttribute('href', /^https:\/\/github\.com\/ibrahimanahya\//);
       }
       await expect(page.locator('main .page-top')).toContainText(lang === 'ar' ? 'كل ما هنا تدريب شخصي' : 'personal practice, not employer work');
       // From the easiest to the most technical.
-      expect(await page.locator('main h2').evaluateAll((els) => els.map((e) => e.id))).toEqual(['lab-defect', 'lab-trace', 'lab-run', 'lab-build', 'lab-practice']);
+      expect(await page.locator('main h2').evaluateAll((els) => els.map((e) => e.id))).toEqual(['lab-defect', 'lab-trace', 'lab-run']);
+      await expect(page.locator('[aria-labelledby="lab-trace"]').getByTestId('repo')).toHaveCount(2);
+      await expect(page.locator('[aria-labelledby="lab-run"]').getByTestId('repo')).toHaveCount(1);
       await expect(page.getByTestId('lab-ai').getByRole('link')).toHaveAttribute('href', `${p}/lab/ai-workflow/`);
       await expect(page.getByRole('img', { name: /Newman/ })).toBeVisible();
       await expect(page.getByTestId('api-steps').locator('li')).toHaveCount(6);
       const map = page.getByTestId('lab-map');
+      await expect(map).toBeHidden();
+      await page.getByTestId('tests-built').locator('summary').click();
+      await expect(map).toBeVisible();
       for (const name of ['Signup', 'Logout', 'Login', 'DeleteAccount', 'SignupPage', 'LoginPage', 'BasePage']) await expect(map.getByText(name, { exact: true })).toHaveCount(1);
     });
   }
@@ -651,12 +657,17 @@ test.describe('QA Lab page', () => {
     await defect.locator('.toast-icon').press('Enter');
     await expect(defect).toHaveAttribute('data-found', 'true');
     await expect(report).toBeVisible();
-    await expect(report.getByRole('link')).toHaveAttribute('href', 'https://github.com/ibrahimanahya/QA-Bug-Reports');
+    await expect(defect.getByRole('link', { name: 'Open all five reports' })).toHaveAttribute('href', 'https://github.com/ibrahimanahya/QA-Bug-Reports');
   });
 
   test('AI workflow opens with one worked example, keeps its nine steps and guardrails, and links back', async ({ page }) => {
     await page.goto('/lab/ai-workflow/');
+    // The five decisions are on the page; the drafts beside them are one click away.
+    await expect(page.getByTestId('ai-decisions').locator('b')).toHaveText(['Keep', 'Correct it', 'Remove it', 'Add it', 'Add it']);
     const example = page.getByTestId('ai-example');
+    await expect(example).toBeHidden();
+    await page.getByTestId('ai-compare').locator('summary').click();
+    await expect(example).toBeVisible();
     await expect(example.locator('.review-mine b')).toHaveText(['Keep', 'Correct it', 'Remove it', 'Add it', 'Add it']);
     await expect(page.locator('.aiw-example')).toContainText('nothing is generated here');
     const steps = page.getByTestId('ai-steps');
@@ -849,7 +860,9 @@ test.describe('linking', () => {
         await expect(page.locator('.case-intro'), slug).not.toBeEmpty();
         await expect(page.getByTestId('case-figure'), slug).toBeVisible();
         await expect(page.locator('main h2'), slug).toHaveText(lang === 'ar' ? ['المشكلة', 'تحقيقي', 'النتيجة', 'دراسة الحالة التالية'] : ['The problem', 'My investigation', 'The outcome', 'Next case study']);
-        await expect(page.getByTestId('case-investigation').locator('ul')).toHaveCount(2);
+        // What I tested, and what I found when the picture does not already show it.
+        const lists: Record<string, number> = { 'print-hang': 0, 'government-integration': 1, 'tenant-validation': 1 };
+        await expect(page.getByTestId('case-investigation').locator('ul'), slug).toHaveCount(lists[slug] ?? 2);
         // The email address is in Contact, not repeated on every case.
         await expect(page.locator('main a[href^="mailto:"]')).toHaveCount(0);
         await expect(page.locator('.case-next .cover-link')).toHaveAttribute('href', `${p}/work/${CASE_ORDER[(i + 1) % 8]}/`);

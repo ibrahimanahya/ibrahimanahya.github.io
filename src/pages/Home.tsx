@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useRouter } from '../lib/router';
 import { useLang } from '../lib/i18n';
 import { useSeen } from '../lib/seen';
@@ -74,38 +74,47 @@ function CaseStudies() {
   );
 }
 
-/**
- * One checklist, four moments: a requirement with a question, planned checks (dashed: not run yet),
- * the run that finds a failure, and the retest where everything passes. Decorative: the text says it.
- */
-function StageArt({ stage }: { stage: string }) {
-  const rows = [66, 106, 146];
-  return (
-    <svg className="stage-art" viewBox="28 14 144 176" aria-hidden="true" focusable="false">
-      <rect className="stage-page" x="30" y="16" width="140" height="172" rx="12" />
-      <path className="stage-title" d="M50 40h56" />
-      {rows.map((y, i) => (
-        <g key={y}>
-          {stage === 'understand' ? (
-            <path className={`stage-line${i === 1 ? ' is-marked' : ''}`} d={`M50 ${y}h${[98, 58, 84][i]}`} />
-          ) : (
-            <>
-              <rect className={`stage-box is-${stage === 'design' ? 'planned' : stage === 'investigate' && i === 1 ? 'failed' : 'passed'}`} x="48" y={y - 13} width="26" height="26" rx="6" />
-              {stage !== 'design' && <path className="stage-sign" d={stage === 'investigate' && i === 1 ? `M55 ${y - 6}l12 12M67 ${y - 6}l-12 12` : `M54 ${y}l5 5 9-10`} />}
-              <path className="stage-line" d={`M88 ${y}h${[62, 48, 56][i]}`} />
-            </>
-          )}
-        </g>
+/** One picture per stage: a requirement with a question, the ways through a feature, the step that broke, the test run again. */
+const STAGE_ART: Record<string, ReactNode> = {
+  understand: (
+    <>
+      <path className="stage-page" d="M34 8H96L122 34V124H34Z" />
+      <path className="stage-page" d="M96 8V34H122" />
+      <path className="stage-line" d="M52 50H100M52 72H84M52 94H76" />
+      <circle className="stage-ask" cx="112" cy="92" r="26" />
+      <path className="stage-sign" d="M104 87a8 8 0 1 1 11.700 7.100c-2.500 1.300-3.700 2.500-3.700 5.200M112 106v.2" />
+    </>
+  ),
+  design: (
+    <>
+      <path className="stage-way" d="M22 66H138" />
+      <path className="stage-way is-other" d="M46 66C66 66 62 20 84 20H138M46 66C66 66 62 112 84 112H138" />
+      <circle className="stage-dot" cx="22" cy="66" r="10" />
+      {[20, 66, 112].map((y) => (
+        <circle key={y} className={`stage-end${y === 66 ? '' : ' is-other'}`} cx="138" cy={y} r="11" />
       ))}
-      {stage === 'understand' && (
-        <>
-          <circle className="stage-ask" cx="146" cy="106" r="21" />
-          <path className="stage-sign" d="M139.5 101.5a6.5 6.5 0 1 1 9.5 5.800c-2 1.1-3 2-3 4.200M146 117.5v.2" />
-        </>
-      )}
-    </svg>
-  );
-}
+    </>
+  ),
+  investigate: (
+    <>
+      <path className="stage-way" d="M12 58H52M96 58H150" />
+      <circle className="stage-dot" cx="16" cy="58" r="9" />
+      <circle className="stage-dot" cx="146" cy="58" r="9" />
+      <path className="stage-handle" d="M102 88L128 114" />
+      <circle className="stage-page" cx="74" cy="58" r="40" />
+      <circle className="stage-box is-failed" cx="74" cy="58" r="20" />
+      <path className="stage-sign" d="M66 50l16 16M82 50l-16 16" />
+    </>
+  ),
+  verify: (
+    <>
+      <path className="stage-way" d="M124 40A50 50 0 1 0 130 74" />
+      <path className="stage-way" d="M128 16V42H102" />
+      <circle className="stage-box is-passed" cx="80" cy="66" r="26" />
+      <path className="stage-sign" d="M69 67l8 8 15-17" />
+    </>
+  ),
+};
 
 /** How I test (V3-R-22): four stages side by side, all readable at once. */
 function Approach() {
@@ -118,11 +127,12 @@ function Approach() {
         <ol className="how" role="list" data-testid="approach">
           {a.stages.map((s) => (
             <li key={s.id} className={`stage is-${s.id}`}>
-              <StageArt stage={s.id} />
+              <svg className="stage-art" viewBox="0 0 160 132" aria-hidden="true" focusable="false">
+                {STAGE_ART[s.id]}
+              </svg>
               <div>
                 <h3>{t(s.title)}</h3>
                 <p>{t(s.does)}</p>
-                <p className="stage-why">{t(s.why)}</p>
               </div>
             </li>
           ))}

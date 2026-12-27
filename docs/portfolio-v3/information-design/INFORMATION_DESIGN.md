@@ -1,4 +1,4 @@
-# Information design and visual storytelling (V3-R-22)
+# Information design and visual storytelling (V3-R-22, refined in V3-R-23)
 
 Checkpoints ID-1 to ID-5, done in one pass on 2026-12-27 at Ibrahim's request («اعمل كل اشي وخبرني»). Built on a branch. **Not deployed.**
 
@@ -10,7 +10,7 @@ The question asked of every section: what does the visitor need to understand at
 |---|---|---|---|
 | Home, hero | Nothing new. The drawing says in words what each layer found | Expressive and explanatory | Kept, with its playback control |
 | Home, case studies | Poetic titles ("Money moved, credits didn't"), the same Verified badge on every card, drawings that needed the text first | Expressive, about the actual defect | Literal titles, one result line per case, drawings redrawn |
-| Home, How I test | Four tabs and a changing drawing: a visitor who does not press sees a quarter of the method | Explanatory, static | Four stages side by side as one checklist that fills in |
+| Home, How I test | Four tabs and a changing drawing: a visitor who does not press sees a quarter of the method | Explanatory, static | Four stages side by side, each with its own drawing |
 | Home, AI and automation | A five-step rail that repeated How I test and the AI page; the review was empty until pressed; the run was written as HTTP requests | Interactive demo and evidence | Rail removed. The review is shown finished and the button shows the draft before it. The run is in plain words |
 | Home, QA Lab | An architecture map (page objects) as the first thing about the Lab | Preview of real experiences | Three links that look like what they open: find the defect, a browser test, a real report |
 | Home, ending | Clear | None | Kept |
@@ -61,7 +61,7 @@ Order for all eight: where you are, title, the problem in one sentence, the risk
 | Credits not added after a successful payment | Three states: payment, credits, service | Paid, but nothing arrived |
 | Payments at the same moment opened duplicate orders | Two lanes from one moment | One payment, two orders |
 | Print requests stuck for up to 30 minutes | Bars to scale, 30 and 5 minutes, "the longest case, not the average" | How long people waited |
-| Matching our records with a government platform | Two columns that must match | What had to agree |
+| Testing the sync with a government platform | Two columns that must match | What had to agree |
 | One person's pages split across two groups | Two groups with the boundary between them | Which page stayed behind |
 | Sync updated the status but not the invoice | One record, field by field | What arrived and what did not |
 | The same email accepted in two customer accounts | Two accounts, then input, expected, observed | Which boundary broke |
@@ -71,17 +71,15 @@ Who did what is a line of steps marked Me or Developers. A fix is always a Devel
 
 ## G. QA Lab journey
 
-1. **Find the defect.** No knowledge needed. Pressing the wrong part explains itself; there is a button for the answer.
-2. **A script that uses a website like a person.** The steps in plain words, then the code, the selectors and the "break a selector" experiment behind one press.
-3. **Is a deleted account really gone?** Six requests with their purpose first, then the genuine Newman report, which opens at full size.
-4. **How the browser tests are built.** The map that was on Home.
-5. **The code.** Four public repositories.
+1. **Find the defect.** No knowledge needed. Pressing the wrong part explains itself; there is a button for the answer. The bug reports repository is linked beside it.
+2. **A script that uses a website like a person.** The steps in plain words. Behind one press: the code with the "break a selector" experiment, and how the browser tests are built (the map). Then the two Selenium repositories.
+3. **Is a deleted account really gone?** Six requests with their purpose, the genuine Newman report beside them, and the Postman repository.
 
-The first line says that everything on the page is personal practice, not employer work.
+Each section holds its own explanation, evidence, structure and code (V3-R-23). The first line says that everything on the page is personal practice, not employer work.
 
 ## H. AI workflow
 
-One requirement, taken from the payment case. For each row: what the assistant drafted, my decision and why, and the reviewed test. The reviewed tests are the retest steps of the real case. The draft was prepared for the page and the page says so. Nothing is generated or executed live.
+One requirement, taken from the payment case. The page shows the five decisions with the reviewed test and the reason. The draft beside each reviewed test is behind one press. The reviewed tests are the retest steps of the real case. The draft was prepared for the page and the page says so. Nothing is generated or executed live.
 
 ## I. Accessibility and responsive behaviour
 
@@ -106,6 +104,53 @@ Hero and its control, wordmark, navigation, language and theme switches, CV down
 
 ## M. For Ibrahim to decide
 
-1. Are the eight new titles right?
+1. Is "Testing the sync with a government platform" right for the government case?
+2. Print case: is there anything more he can confirm about his own investigation?
+3. Cover artwork (section N) and the design skills (section O).
 
 Answered by Ibrahim on 2026-12-27: the payment-link status error was also fixed and passed his retest, and in the names case the middle name did land in the last-name field.
+
+## N. Independent review, round 2 (V3-R-23, 2026-12-27)
+
+The review was of commit 9fe4a96. No new design direction was started.
+
+| Finding | Kind | What was done |
+|---|---|---|
+| ID-EXT-01 payment picture | Content inaccuracy | Expected and corrected states show the added credits. The observed state shows them missing. The coins are symbols |
+| ID-EXT-02 "all fixed" | Content inaccuracy | Resolved by the owner: the payment-link status error was fixed and passed retest. The case says so |
+| ID-EXT-03 names | Owner confirmation | Confirmed by the owner. No change |
+| ID-EXT-04 phone length | Usability | See the table below. No text was made smaller for length |
+| ID-EXT-05 concurrent payments | Content inaccuracy | The payment line forks to its order and to the duplicate, on the cover and on the page. The print picture is unchanged. The print page no longer repeats one sentence as two. New government title |
+| ID-EXT-06, 07 How I test | Creative, content | Four different drawings, one sentence each. Design names the normal path, limits, wrong input, unexpected steps and risk |
+| ID-EXT-08 QA Lab | Usability | Five sections became three. Nothing was removed |
+| ID-EXT-09 AI example | Usability | Five decisions shown at once, the comparison behind one press |
+| ID-EXT-10 covers | Optional creative | Proposal only, not built into the site |
+| ID-EXT-11 skills | Process | Plan in section O. Nothing installed |
+
+Page length at 390 px wide, English, in CSS pixels:
+
+| Page | Original site | Reviewed version | Now | Against reviewed | Against original |
+|---|---|---|---|---|---|
+| Home | 6024 | 7165 | 6988 | -2% | +16% |
+| Case studies | 4270 | 3812 | 3812 | 0% | -11% |
+| Payment | 2512 | 3153 | 2661 | -16% | +6% |
+| Concurrent payments | 2127 | 3003 | 2598 | -13% | +22% |
+| Print | 1989 | 2695 | 2070 | -23% | +4% |
+| Government | 1521 | 2840 | 2213 | -22% | +45% |
+| Bulk splitting | 2499 | 3418 | 2927 | -14% | +17% |
+| Partial sync | 2648 | 3443 | 3053 | -11% | +15% |
+| Tenants | 1845 | 3400 | 2491 | -27% | +35% |
+| Names | 1951 | 3106 | 2571 | -17% | +32% |
+| QA Lab | 3984 | 5313 | 4255 | -20% | +7% |
+| AI workflow | 3171 | 3826 | 2760 | -28% | -13% |
+| Contact | 988 | 988 | 988 | 0% | 0% |
+
+Case pages remain longer than the original because the original had no picture of the problem and no line of who did what. The government and tenant pages grew most: the original pages were the shortest.
+
+**Covers.** The explanatory drawings inside pages stay flat, exact and readable. The covers are a different job: they should attract, and share the light, depth and isometric view of the hero drawing. Two studies (concurrent payments, print) are on the review page. If approved, all eight would be made in one pass, so that perspective, light and colour match.
+
+## O. Design skills
+
+The work runs in a Claude Code cloud session, not on Ibrahim's computer. Available here: frontend-design, the design plugin (critique, accessibility review, UX copy) and Playwright with Chromium. Impeccable, Web App Testing and Web Design Guidelines are not installed here. If approved, they would be development-only files in the cloud environment. The site, its dependencies and its build would not change.
+
+Not checked: Safari, Firefox, real devices, a person using a screen reader, or visitors who have not seen the site.
