@@ -18,7 +18,7 @@ Reviewed version `d27f4cd`; corrections in pull request 13 (V3-R-25).
 1. Case studies are "selected professional investigations, anonymized to protect employer, product and customer identities".
 2. AI assistants helped draft documentation and helped write a payment stress test. They did not run tests or decide results.
 3. The certificate is ISTQB Certified Tester Foundation Level 4.0.1 (CTFL). Its number and scan are not published. The hero line says "ISTQB certified".
-4. API testing was done at work too, a little. The QA Lab says so in one sentence; its projects are personal practice.
+4. API testing with Postman was done at work too. The QA Lab says so in one sentence; its projects are personal practice.
 
 ## Checks by hand and by measurement
 
