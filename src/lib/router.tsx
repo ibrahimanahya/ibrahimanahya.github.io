@@ -48,10 +48,16 @@ export function currentLocation(): RouteState {
   return parseLocation(window.location.pathname, window.location.search, window.location.hash);
 }
 
+/** A link to a closed disclosure, or to something inside one, opens it. */
+function openFor(hash: string) {
+  for (let el = document.getElementById(hash)?.closest('details'); el; el = el.parentElement?.closest('details')) el.open = true;
+}
+
 function scrollToHash(hash: string) {
   if (!hash) return false;
   const el = document.getElementById(hash);
   if (!el) return false;
+  openFor(hash);
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
@@ -63,7 +69,11 @@ export function RouterProvider({ initial, children }: { initial: RouteState; chi
   const [route, setRoute] = useState<RouteState>(initial);
 
   useEffect(() => {
-    const onPop = () => setRoute(currentLocation());
+    const onPop = () => {
+      const now = currentLocation();
+      setRoute(now);
+      if (now.hash) openFor(now.hash);
+    };
     // A page written at build time does not know its ?query and #hash.
     if (window.location.search || window.location.hash) onPop();
     window.addEventListener('popstate', onPop);

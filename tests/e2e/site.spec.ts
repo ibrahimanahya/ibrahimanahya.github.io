@@ -34,6 +34,7 @@ test.describe('first screen', () => {
     const hero = page.locator('#about');
     await expect(page.getByTestId('hero-name')).toHaveText('Ibrahim Nahya');
     await expect(hero.locator('.intro-who')).toContainText('Software QA Engineer, Amman');
+    await expect(hero.locator('.intro-who')).toContainText('ISTQB certified');
     await expect(page.getByTestId('hero-summary')).toContainText('I turn requirements into test scenarios');
     // Owner decisions 9–12: no "slightly", no only-QA or remote-only claims, no employer in the hero.
     await expect(hero).not.toContainText('slightly');
@@ -109,7 +110,7 @@ test.describe('home sections', () => {
       await expect(section.locator('.band-intro')).toContainText(ar ? 'بلا أسماء' : 'with the names removed');
       const cards = page.getByTestId('case-cards').locator(':scope > li');
       const want = [
-        ['print-hang', ar ? 'أطول تعليق: كان 30 دقيقة، وصار 5' : 'Longest hang: 30 minutes, now 5'],
+        ['print-hang', ar ? 'أطول تعليق: كان 30 دقيقة، وصار 5 دقائق' : 'Longest hang: 30 minutes, now 5 minutes'],
         ['concurrent-payments', ar ? 'أُصلح، ونجحت إعادة اختباري' : 'Fixed, and my retest passed'],
         ['partial-external-sync', ar ? 'اكتمل الإصلاح بعد أن كشفت إعادة اختباري الأولى نقصًا' : 'Fixed fully after my first retest caught a gap'],
       ];
@@ -309,6 +310,8 @@ test.describe('hero drawing', () => {
       await expect(stage).toHaveAttribute('data-stage', String(i));
       await expect(layer.locator('.pay-result')).toHaveText(result);
       await expect(page.getByTestId('payment-control')).toHaveAttribute('data-state', 'resume');
+      // V3-R-25: the status names the finding, not only that the drawing stopped.
+      await expect(stage.locator('.pay-say')).toHaveText(['Interface: payment accepted', 'Logic: service switched off', 'Defect in the data: credits not added'][i]);
     }
   });
 
@@ -329,6 +332,29 @@ test.describe('hero drawing', () => {
     await page.waitForTimeout(700);
     await expect(control).toHaveAttribute('data-state', 'resume');
   });
+
+  for (const path of ['/', '/ar/'])
+    test(`on a phone it opens, waits for the visitor, and says what it finds beside the control (${path})`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(path);
+      const control = page.getByTestId('payment-control');
+      const stage = page.getByTestId('payment-stage');
+      await expect.poll(() => ring(page)).toBe(900);
+      await page.waitForTimeout(1200);
+      expect(await ring(page), 'waits').toBe(900);
+      await expect(control).toHaveAttribute('data-state', 'play');
+      await expect(stage).toHaveAttribute('data-stage', '-1');
+      // Control and status are on the first screen, above the picture and beside each other.
+      const [c, s, art] = await Promise.all([control, stage.locator('.pay-say'), stage.locator('.pay-iso').first()].map((x) => x.boundingBox()));
+      expect(c!.y + c!.height).toBeLessThan(844);
+      expect(Math.abs(c!.y - s!.y)).toBeLessThan(4);
+      expect(art!.y).toBeGreaterThan(c!.y);
+      await control.click();
+      await expect(control).toHaveAttribute('data-state', 'pause');
+      await expect(stage).toHaveAttribute('data-stage', '2', { timeout: 9000 });
+      await expect(stage.locator('.pay-say')).toHaveText(path === '/' ? 'Defect in the data: credits not added' : 'الخلل في البيانات: لم يُضف الرصيد');
+      await expect(control).toHaveAttribute('data-state', 'replay', { timeout: 9000 });
+    });
 
   test('with reduced motion it shows the result and does not move until asked', async ({ browser }) => {
     const ctx = await browser.newContext({ reducedMotion: 'reduce' });
@@ -473,7 +499,24 @@ test.describe('theme', () => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     expect(await bodyBg(page)).toBe(DARK);
+    // The drawing and the theme icon are the dark ones too.
+    const art = await page.locator('.pay-iso image').evaluateAll((all) => all.map((i) => i.getAttribute('href')));
+    expect(art.length).toBeGreaterThan(8);
+    expect(art.every((h) => h!.includes('/dark-'))).toBe(true);
+    await expect(page.locator('.pay-iso')).toBeVisible();
+    await expect(page.locator('.theme-btn .to-light')).toBeVisible();
+    await expect(page.locator('.theme-btn .to-dark')).toBeHidden();
   });
+
+  for (const theme of ['light', 'dark'])
+    test(`only the ${theme} artwork is downloaded`, async ({ page }) => {
+      await page.addInitScript((t) => localStorage.setItem('in-portfolio-theme', t), theme);
+      const files: string[] = [];
+      page.on('request', (r) => /(light|dark)-[^/]*\.webp$/.test(r.url()) && files.push(r.url().split('/').pop()!));
+      await page.goto('/', { waitUntil: 'networkidle' });
+      expect(new Set(files).size).toBe(8);
+      expect(files.every((f) => f.startsWith(theme))).toBe(true);
+    });
 
   test('switching does not move the layout, and reduced motion skips the fade', async ({ browser }) => {
     const ctx = await browser.newContext({ reducedMotion: 'reduce' });
@@ -522,6 +565,81 @@ for (const lang of ['en', 'ar'] as const) {
     await expect(page.locator('#site-menu a[data-nav="about"]')).toHaveAttribute('aria-current', 'page');
   });
 }
+
+// V3-R-25 (IR-06): the phone menu is not a dialog, so anything outside it closes it.
+for (const [lang, theme] of [['en', 'light'], ['en', 'dark'], ['ar', 'light'], ['ar', 'dark']] as const)
+  test(`the phone menu closes on an outside tap, on Tab and on the current page (${lang}, ${theme}) @mobile`, async ({ page }) => {
+    await page.addInitScript((t) => localStorage.setItem('in-portfolio-theme', t), theme);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(lang === 'ar' ? '/ar/contact/' : '/contact/');
+    const menu = page.locator('.menu-btn');
+    const panel = page.locator('#site-menu');
+    const open = async () => {
+      await menu.click();
+      await expect(panel).toBeVisible();
+      await expect(panel.getByRole('link').first()).toBeFocused();
+    };
+    await open();
+    await page.mouse.click(195, 820);
+    await expect(panel).toBeHidden();
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await expect(menu).toBeFocused();
+    // Tab past the last link: the menu closes and the focus stays where the visitor moved it.
+    await open();
+    for (let i = 0; i < 4; i++) await page.keyboard.press('Tab');
+    await expect(panel).toBeHidden();
+    await expect(page.getByTestId('theme-switch')).toBeFocused();
+    // The page the visitor is already on.
+    await open();
+    await panel.locator('[data-nav="contact"]').click();
+    await expect(panel).toBeHidden();
+    await expect(menu).toBeFocused();
+    // The Menu button still closes what it opened.
+    await open();
+    await menu.click();
+    await expect(panel).toBeHidden();
+  });
+
+test('an unknown address keeps its own title, in both languages', async ({ page }) => {
+  for (const [path, title] of [['/no-such-page/', 'Page not found · Ibrahim Nahya'], ['/ar/no-such-page/', 'الصفحة غير موجودة · ابراهيم نهيا'], ['/work/no-such-case/', 'Page not found · Ibrahim Nahya']]) {
+    await page.goto(path);
+    await expect(page.getByTestId('not-found')).toBeVisible();
+    await expect(page).toHaveTitle(title);
+  }
+});
+
+test('a link to a disclosure opens it', async ({ page }) => {
+  for (const [path, id] of [['/contact/', 'services'], ['/ar/contact/', 'services'], ['/lab/', 'lab-build'], ['/ar/lab/', 'lab-build']]) {
+    await page.goto(`${path}#${id}`);
+    await expect(page.locator(`#${id}`), path).toHaveAttribute('open', '');
+    await expect(page.locator(`#${id}`)).toBeInViewport();
+  }
+});
+
+for (const path of ['/', '/ar/'])
+  test(`without JavaScript the drawing, the navigation and the note are there (${path})`, async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+    const page = await ctx.newPage();
+    await page.goto(path);
+    await expect(page.locator('.menu-btn')).toBeHidden();
+    await expect(page.locator('.theme-btn')).toBeHidden();
+    await expect(page.getByTestId('payment-control')).toBeHidden();
+    await expect(page.locator('.pay-still .pay-iso image').first()).toHaveAttribute('href', /light-/);
+    await expect(page.locator('.pay-still .pay-iso')).toBeVisible();
+    await expect(page.locator('body > noscript p')).toContainText(path === '/' ? 'Email' : 'البريد الإلكتروني');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await page.locator('.nav [data-nav="work"]').click();
+    await expect(page).toHaveURL(new RegExp(`${path}work/$`));
+    await ctx.close();
+  });
+
+test('on paper each page ends with the contact details', async ({ page }) => {
+  await page.goto('/work/print-hang/');
+  await expect(page.locator('.print-contact')).toBeHidden();
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('.print-contact')).toBeVisible();
+  await expect(page.locator('.print-contact')).toContainText('ibrahim.anahya@gmail.com');
+});
 
 const CASE_ORDER = [
   'payment-disabled-service',
@@ -895,7 +1013,7 @@ test.describe('linking', () => {
       await page.goto(path);
       const cell = page.locator('.fields tbody td').first();
       await expect(cell).toHaveCSS('display', 'grid');
-      expect(await cell.evaluate((e) => getComputedStyle(e, '::before').content)).toContain((await page.locator('.fields thead th').nth(1).textContent())!);
+      expect(await cell.evaluate((e) => getComputedStyle(e, '::before').content)).toContain(path.includes('sync') ? 'Expected' : (await page.locator('.fields thead th').nth(1).textContent())!);
     }
   });
 

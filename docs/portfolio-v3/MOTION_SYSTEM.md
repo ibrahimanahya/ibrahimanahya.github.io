@@ -72,3 +72,10 @@ Same-document navigation: the new main content fades in over 240 ms. No exit ani
 
 - How I test no longer moves: its four stages are read, not played. The line that fills between tabs is gone, and so are the race bars.
 - Disclosures open instantly. The hero drawing, the draft review and the recorded run keep their motion.
+
+## Hero playback (2026-12-28, V3-R-25)
+
+- Above 1000 px the payment plays once on its own, as before. At 1000 px and below, where the drawing is under the text, the three plates open (900 ms) and the drawing waits for the visitor.
+- One circular control. The sentence beside it always says what the drawing shows: the finding of the layer, or the result. "Paused" is used only before the first layer.
+- The red ring marks the missing credits and leaves when they arrive. The green ring was removed: it was a colour with no tick or word.
+- Phone menu: it is not a dialog. It closes on a press outside, on Escape, on a destination and when focus leaves it.

@@ -23,7 +23,7 @@ function Hero() {
       <div className="intro-text">
         <p className="intro-who">
           <strong data-testid="hero-name">{t(site.name)}</strong>
-          <span>{t(ui.hero.role)}</span>
+          <span>{t(ui.hero.role)}</span> <span className="intro-cert">{t(ui.hero.certified)}</span>
         </p>
         <h1 id="hero-title" className="intro-title">
           {t(h.before)}

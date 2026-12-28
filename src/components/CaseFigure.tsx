@@ -199,7 +199,7 @@ function Government() {
         </tbody>
       </table>
       <p className="twin-found">
-        <bdi>{f.count}</bdi>
+        <bdi dir="ltr">{f.count}</bdi>
         {t(f.finding)}
       </p>
     </div>
@@ -264,7 +264,7 @@ function Sync() {
           <tr key={k}>
             <th scope="row">{t(r.label)}</th>
             {r.values.map((v, i) => (
-              <td key={i} data-label={t(f.heads[i])}>
+              <td key={i} data-label={t(f.shortHeads[i])}>
                 {i === 1 && r.bad ? <Bad>{t(v)}</Bad> : t(v)}
               </td>
             ))}
