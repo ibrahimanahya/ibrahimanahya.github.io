@@ -49,11 +49,12 @@
 - 2026-12-18 — Refinement brief received; Ibrahim approved R1–R6 at once. All six done (see `refinement/PORTFOLIO_V3_REFINEMENT_PLAN.md`).
 
 - 2026-12-28: External review accepted the design. Corrections V3-R-25 are in pull request 13. Closure checks are in `ACCEPTANCE.md`.
+- 2026-12-28: Merged and deployed on Ibrahim's word: `22b7c2c`. Live smoke test 78 of 78.
 
 ## Blockers
 
-- Ibrahim's explicit word to merge and deploy.
+None.
 
 ## Next action
 
-On Ibrahim's word: merge pull request 13, deploy, smoke test, and record the deployed commit.
+Maintenance only. Open items: V3-B-12 and V3-B-13 in `BACKLOG.md`.

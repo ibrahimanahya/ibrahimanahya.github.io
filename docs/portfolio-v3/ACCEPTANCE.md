@@ -1,6 +1,8 @@
 # Final acceptance (2026-12-28)
 
-Reviewed version `d27f4cd`; corrections in pull request 13 (V3-R-25).
+Reviewed version `d27f4cd`; corrections in pull request 13 (V3-R-25, V3-R-26).
+
+**Released 2026-12-28 on Ibrahim's word:** candidate `5be4044`, deployed commit `22b7c2c`, with the same content. Live smoke test: 78 of 78 checks passed (26 pages in both themes, phone menu, hero, direct links, CV, not-found pages, a redirect, no JavaScript, and the served home file equal to the build).
 
 ## Findings
 

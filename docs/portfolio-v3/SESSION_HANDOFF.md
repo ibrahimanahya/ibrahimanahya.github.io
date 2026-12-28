@@ -1,17 +1,16 @@
 # Session handoff: Portfolio 3.0
 
-Updated 2026-12-28. The portfolio is in final acceptance. The external review accepted the design; what is left is release and maintenance, not redesign.
+Updated 2026-12-28. The portfolio is accepted and released. What is left is maintenance, not redesign.
 
 ## Where things stand
 
-- Live site: `d27f4cd`.
-- Release candidate: pull request 13, branch `claude/project-thread-piubfn`. Not merged, not deployed.
+- Live site: main `22b7c2c`, the merge of release candidate `5be4044` (pull request 13), deployed 2026-12-28. The previous release was `d27f4cd`.
 - Status of every finding, checks and limits: `ACCEPTANCE.md`. Decisions: `DECISIONS.md`, last row V3-R-26.
 - Settled and not to be reopened: hero artwork, covers, How I test, Case Studies, QA Lab, AI workflow, Contact, navigation.
 
-## Release
+## Next releases
 
-1. Only on Ibrahim's explicit word: merge pull request 13, then run Actions > CI on `main` with "Deploy" ticked. A merge alone does not deploy.
+1. Only on Ibrahim's explicit word: merge the pull request, then run Actions > CI on `main` with "Deploy" ticked. A merge alone does not deploy.
 2. Smoke test the live site: home, a case, Lab and Contact in both languages and themes, the phone menu, the hero, the CV download, an unknown address, a redirect, and that the served script matches the build.
 3. Record the deployed commit here and in `PROGRESS.md`.
 
