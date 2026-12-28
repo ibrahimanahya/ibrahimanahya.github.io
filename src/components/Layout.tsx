@@ -195,20 +195,22 @@ function Header() {
             </ul>
           </nav>
         </div>
-        <ThemeSwitch />
-        <LangSwitch />
-        <button
-          ref={btnRef}
-          type="button"
-          className="menu-btn"
-          aria-expanded={open}
-          aria-controls="site-menu"
-          onClick={() => setOpen((o) => !o)}
-        >
-          <span className="menu-icon" aria-hidden="true" />
-          {/* Same visible label open or closed; aria-expanded carries the state, the icon turns into a cross. */}
-          <span className="menu-label">{t(ui.nav.menu)}</span>
-        </button>
+        <div className="bar-tools">
+          <ThemeSwitch />
+          <LangSwitch />
+          <button
+            ref={btnRef}
+            type="button"
+            className="menu-btn"
+            aria-expanded={open}
+            aria-controls="site-menu"
+            onClick={() => setOpen((o) => !o)}
+          >
+            <span className="menu-icon" aria-hidden="true" />
+            {/* Same visible label open or closed; aria-expanded carries the state, the icon turns into a cross. */}
+            <span className="menu-label">{t(ui.nav.menu)}</span>
+          </button>
+        </div>
       </div>
     </header>
   );

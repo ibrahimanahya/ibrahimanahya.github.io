@@ -188,11 +188,11 @@ function Government() {
             );
             return (
               <tr key={r.icon}>
-                <td>{card}</td>
+                <td data-label={t(f.sides[0])}>{card}</td>
                 <td className="twin-same">
                   <span>{t(f.same)}</span>
                 </td>
-                <td>{card}</td>
+                <td data-label={t(f.sides[1])}>{card}</td>
               </tr>
             );
           })}

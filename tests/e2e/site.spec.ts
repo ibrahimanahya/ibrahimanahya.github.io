@@ -1235,3 +1235,175 @@ test.describe('search and AI crawlers', () => {
     for (const path of links) expect((await request.get(path)).status(), path).toBe(200);
   });
 });
+
+/** V3-R-27: phone header, and text enlarged up to 200% (WCAG 2.2, 1.4.4 and 1.4.10). */
+test.describe('phone header and enlarged text', () => {
+  /** The browser's own font-size setting, so rem, em and media queries all follow it. */
+  const enlarge = async (page: Page, percent: number) => {
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Page.enable');
+    await cdp.send('Page.setFontSizes', { fontSizes: { standard: (16 * percent) / 100, fixed: Math.round((13 * percent) / 100) } });
+  };
+  /** What does not fit: the page's own scroll, header controls outside the bar, and text past either edge. */
+  const misfits = (page: Page) =>
+    page.evaluate(() => {
+      const width = document.documentElement.clientWidth;
+      const bar = document.querySelector('.site-header .bar')!.getBoundingClientRect();
+      const out: string[] = [];
+      if (document.documentElement.scrollWidth > width) out.push(`page scrolls to ${document.documentElement.scrollWidth}`);
+      for (const s of ['.wordmark', '.theme-btn', '.lang-btn', '.menu-btn']) {
+        const r = document.querySelector(`.site-header ${s}`)!.getBoundingClientRect();
+        if (!r.width || r.left < bar.left || r.right > bar.right || r.top < bar.top || r.bottom > bar.bottom) out.push(`${s} outside the bar`);
+        if (s !== '.wordmark' && Math.min(r.width, r.height) < 44) out.push(`${s} under 44px`);
+      }
+      const walk = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT);
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        if (!n.nodeValue!.trim() || n.parentElement!.closest('.sr-only')) continue;
+        const range = document.createRange();
+        range.selectNodeContents(n);
+        if (Array.from(range.getClientRects()).some((r) => r.width > 1 && (r.right > width + 1 || r.left < -1))) out.push(`text "${n.nodeValue!.slice(0, 24)}"`);
+      }
+      return out;
+    });
+
+  for (const lang of ['en', 'ar']) {
+    for (const width of [320, 360, 390]) {
+      test(`${lang} at ${width}px: every page fits with text at 150% and 200%`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 844 });
+        const base = lang === 'ar' ? '/ar' : '';
+        for (const percent of [150, 200]) {
+          await enlarge(page, percent);
+          for (const path of ['/', '/work/', '/lab/', '/lab/ai-workflow/', '/contact/', '/work/concurrent-payments/', '/work/government-integration/', '/work/tenant-validation/']) {
+            await page.goto(base + path);
+            expect(await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize))).toBe((16 * percent) / 100);
+            expect(await misfits(page), `${path} at ${percent}%`).toEqual([]);
+          }
+        }
+      });
+
+      test(`${lang} at ${width}px: the menu, theme and language work at 200%, in both themes`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 844 });
+        await enlarge(page, 200);
+        await page.goto(lang === 'ar' ? '/ar/' : '/');
+        const menu = page.locator('.menu-btn');
+        const panel = page.locator('#site-menu');
+        for (const theme of ['light', 'dark']) {
+          await page.locator('html').evaluate((e, t) => e.dataset.theme !== t && document.querySelector<HTMLElement>('.theme-btn')!.click(), theme);
+          await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+          await menu.focus();
+          await page.keyboard.press('Enter');
+          await expect(menu).toHaveAttribute('aria-expanded', 'true');
+          expect(await misfits(page)).toEqual([]);
+          // Every destination can be reached with the keyboard and is not under the bar or off the screen.
+          const links = panel.getByRole('link');
+          await expect(links).toHaveCount(4);
+          for (let i = 0; i < 4; i++) {
+            if (i) await page.keyboard.press('Tab'); // Opening puts the focus on the first link.
+            await expect(links.nth(i)).toBeFocused();
+            await expect(links.nth(i)).toBeInViewport({ ratio: 1 });
+          }
+          await page.keyboard.press('Escape');
+          await expect(menu).toHaveAttribute('aria-expanded', 'false');
+          await expect(menu).toBeFocused();
+        }
+        await page.locator('.lang-btn').click();
+        await expect(page.locator('html')).toHaveAttribute('lang', lang === 'ar' ? 'en' : 'ar');
+      });
+    }
+  }
+
+  test('the page also fits when a style sheet doubles the root font size', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 844 });
+    for (const path of ['/', '/ar/', '/lab/ai-workflow/', '/work/government-integration/']) {
+      await page.goto(path);
+      await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+      await expect.poll(() => misfits(page), path).toEqual([]);
+    }
+  });
+
+  for (const path of ['/', '/ar/']) {
+    test(`${path} the menu panel is as wide as the bar and ends with its last item @mobile`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(path);
+      await page.locator('.menu-btn').click();
+      await page.waitForTimeout(400);
+      const m = await page.evaluate(() => {
+        const r = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+        const items = Array.from(document.querySelectorAll('#site-menu li'));
+        const style = (s: string) => getComputedStyle(document.querySelector(s)!);
+        return {
+          bar: r('.site-header .bar'), panel: r('#site-menu'), last: items[items.length - 1].getBoundingClientRect(),
+          lastLine: getComputedStyle(items[items.length - 1]).borderBottomWidth, firstLine: getComputedStyle(items[0]).borderBottomWidth,
+          radii: [style('.site-header .bar').borderRadius, style('#site-menu').borderRadius],
+        };
+      });
+      expect(Math.abs(m.panel.left - m.bar.left)).toBeLessThanOrEqual(0.5);
+      expect(Math.abs(m.panel.right - m.bar.right)).toBeLessThanOrEqual(0.5);
+      expect(m.panel.bottom - m.last.bottom).toBeLessThanOrEqual(6);
+      expect(m.lastLine).toBe('0px');
+      expect(m.firstLine).toBe('1px');
+      expect(m.radii[1]).toBe(m.radii[0]);
+    });
+  }
+
+  test('the three header controls are one family, and a tap leaves no accent colour behind @mobile', async ({ page, hasTouch }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    const look = () => page.locator('.theme-btn, .lang-btn, .menu-btn').evaluateAll((all) => all.map((e) => {
+      const s = getComputedStyle(e);
+      return [e.getBoundingClientRect().height, s.borderTopWidth, s.borderTopColor, s.backgroundColor].join(' ');
+    }));
+    const rest = await look();
+    expect(new Set(rest).size).toBe(1);
+    if (!hasTouch) return;
+    const accent = await page.evaluate(() => getComputedStyle(document.querySelector('h1 .does')!).textDecorationColor);
+    for (const s of ['.theme-btn', '.lang-btn']) {
+      await page.locator(s).tap();
+      await page.waitForTimeout(400);
+      const now = await page.locator(s).evaluate((e) => [getComputedStyle(e).color, getComputedStyle(e).borderTopColor]);
+      expect(now).not.toContain(accent);
+    }
+  });
+
+  test('the name under the bar is left out on a phone, and kept on a computer and on paper', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    const name = page.getByTestId('hero-name');
+    await expect(name).toBeHidden();
+    await expect(page.locator('.site-header .wordmark')).toContainText('Ibrahim');
+    await expect(page.locator('.intro-who')).toContainText('Software QA Engineer, Amman');
+    await page.emulateMedia({ media: 'print' });
+    await expect(name).toBeVisible();
+    await page.emulateMedia({ media: 'screen' });
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(name).toBeVisible();
+  });
+
+  test('the menu button still shows its icon in a high-contrast theme', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 844 }); // Below 375px the word "Menu" is not drawn.
+    await page.emulateMedia({ forcedColors: 'active' });
+    await page.goto('/');
+    const colours = await page.locator('.menu-btn').evaluate((e) => [getComputedStyle(e.querySelector('.menu-icon')!).backgroundColor, getComputedStyle(e).backgroundColor]);
+    expect(colours[0]).toBe('rgb(0, 0, 0)');
+    expect(colours[1]).not.toBe(colours[0]);
+  });
+
+  for (const path of ['/', '/ar/']) {
+    test(`${path} the headline's drawn lines stay between the words and the next line`, async ({ page }) => {
+      for (const width of [320, 390, 768, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(path);
+        const m = await page.locator('h1').evaluate((h) => {
+          const does = getComputedStyle(h.querySelector('.does')!);
+          const size = parseFloat(getComputedStyle(h).fontSize);
+          return { line: parseFloat(getComputedStyle(h).lineHeight) / size, offset: parseFloat(does.textUnderlineOffset) / size, thick: parseFloat(does.textDecorationThickness) / size };
+        });
+        const arabic = path === '/ar/';
+        expect(m.offset).toBeGreaterThan(arabic ? 0.33 : 0.2);
+        expect(m.thick).toBeLessThan(0.1);
+        // Baseline to the next line's tallest mark: about 0.72em of capitals, or 1em of Arabic with tanween.
+        expect(m.offset + m.thick).toBeLessThan(m.line - (arabic ? 1 : 0.72));
+      }
+    });
+  }
+});
