@@ -40,6 +40,8 @@ These checks do not prove conformance with WCAG.
 
 ## Second round, 2026-12-28 (V3-R-27)
 
+**Released 2026-12-28 on Ibrahim's word:** candidate `d6e7b6c`, deployed commit `7ec4f1f`, with the same content. Live smoke test: 86 of 86 checks passed, including the phone header and menu at 100 and 200% text.
+
 These results are new and belong to the version with V3-R-27, not to the release above.
 
 | Check | Result |
