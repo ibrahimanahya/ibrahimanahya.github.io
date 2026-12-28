@@ -1,14 +1,24 @@
 # Session handoff: Portfolio 3.0
 
-Updated 2026-12-18, branch `claude/project-thread-slwcut`. Live: main `4105317` (Portfolio 3.0 first version).
+Updated 2026-12-28. The portfolio is in final acceptance. The external review accepted the design; what is left is release and maintenance, not redesign.
 
 ## Where things stand
 
-- Refinement R1–R6 done on the branch (see `refinement/PORTFOLIO_V3_REFINEMENT_PLAN.md`), in a PR to main. Not deployed.
-- Deploy only on Ibrahim's word: merge the PR, then dispatch `ci.yml` on main with `deploy=true`.
-- Checks: `npx tsc --noEmit`, `npx vitest run` (29), `PW_CHROME_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome npx playwright test --trace off` (82, axe on 17 pages).
-- Styles for the refinement are in `src/design/v3r.css`, loaded last.
+- Live site: `d27f4cd`.
+- Release candidate: pull request 13, branch `claude/project-thread-piubfn`. Not merged, not deployed.
+- Status of every finding, checks and limits: `ACCEPTANCE.md`. Decisions: `DECISIONS.md`, last row V3-R-25.
+- Settled and not to be reopened: hero artwork, covers, How I test, Case Studies, QA Lab, AI workflow, Contact, navigation.
+
+## Release
+
+1. Only on Ibrahim's explicit word: merge pull request 13, then run Actions > CI on `main` with "Deploy" ticked. A merge alone does not deploy.
+2. Smoke test the live site: home, a case, Lab and Contact in both languages and themes, the phone menu, the hero, the CV download, an unknown address, a redirect, and that the served script matches the build.
+3. Record the deployed commit here and in `PROGRESS.md`.
+
+## Checks
+
+- `npm run build`, `npm test` (22), `PW_CHROME_PATH=/opt/pw-browsers/chromium npx playwright test --trace off` (119; axe is part of it). GitHub runs the same on every pull request.
 
 ## Open items
 
-- GCC / relocation wording (V3-B-09), higher-resolution portrait (V3-B-02), cleanup (V3-B-08), prerendering (V3-B-10).
+See "Outstanding limitations" in `ACCEPTANCE.md` and `BACKLOG.md`.
