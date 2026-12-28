@@ -715,6 +715,7 @@ test.describe('QA Lab page', () => {
         await expect(projects.nth(i).locator('a')).toHaveAttribute('href', /^https:\/\/github\.com\/ibrahimanahya\//);
       }
       await expect(page.locator('main .page-top')).toContainText(lang === 'ar' ? 'كل ما هنا تدريب شخصي' : 'personal practice, not employer work');
+      await expect(page.locator('main .page-top')).toContainText(lang === 'ar' ? 'وفي عملي اختبرت API باستخدام Postman أيضًا، بشكل محدود' : 'At work I also did a little API testing with Postman');
       // From the easiest to the most technical.
       expect(await page.locator('main h2').evaluateAll((els) => els.map((e) => e.id))).toEqual(['lab-defect', 'lab-trace', 'lab-run']);
       await expect(page.locator('[aria-labelledby="lab-trace"]').getByTestId('repo')).toHaveCount(2);

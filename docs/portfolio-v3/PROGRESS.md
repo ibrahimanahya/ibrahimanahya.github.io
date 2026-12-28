@@ -52,7 +52,7 @@
 
 ## Blockers
 
-- Ibrahim's confirmation of four professional facts, and explicit word to merge and deploy.
+- Ibrahim's explicit word to merge and deploy.
 
 ## Next action
 

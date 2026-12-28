@@ -9,18 +9,16 @@ Reviewed version `d27f4cd`; corrections in pull request 13 (V3-R-25).
 | IR-04 hero layers, IR-05 phone hero, IR-06 phone menu, green ring | Closed |
 | ID-EXT-10 covers | Closed: the existing covers stay |
 | ID-EXT-11 design skills | Process note, nothing installed |
-| FR-01 anonymity note, FR-11 AI introduction, FR-12 metadata | Closed in the text. The facts need the owner's confirmation, below |
+| FR-01 anonymity note, FR-11 AI introduction, FR-12 metadata | Closed. The owner confirmed the facts, below |
 | FR-02 Arabic letters in Safari | Outstanding limitation: not checked on an iPhone. The font did not change |
 | FR-03, FR-04, FR-05, FR-06, FR-07, FR-08, FR-09, FR-10, FR-13, FR-14, breadcrumb target | Closed |
 
-## Professional facts for the owner to confirm
-
-Not confirmed yet at the time of writing.
+## Professional facts, confirmed by Ibrahim on 2026-12-28 (V3-R-26)
 
 1. Case studies are "selected professional investigations, anonymized to protect employer, product and customer identities".
 2. AI assistants helped draft documentation and helped write a payment stress test. They did not run tests or decide results.
-3. The certificate is ISTQB Certified Tester, Foundation Level. The hero line says "ISTQB certified".
-4. API testing is shown as personal practice.
+3. The certificate is ISTQB Certified Tester Foundation Level 4.0.1 (CTFL). Its number and scan are not published. The hero line says "ISTQB certified".
+4. API testing was done at work too, a little. The QA Lab says so in one sentence; its projects are personal practice.
 
 ## Checks by hand and by measurement
 

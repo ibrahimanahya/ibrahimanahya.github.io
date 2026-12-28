@@ -6,7 +6,7 @@ Updated 2026-12-28. The portfolio is in final acceptance. The external review ac
 
 - Live site: `d27f4cd`.
 - Release candidate: pull request 13, branch `claude/project-thread-piubfn`. Not merged, not deployed.
-- Status of every finding, checks and limits: `ACCEPTANCE.md`. Decisions: `DECISIONS.md`, last row V3-R-25.
+- Status of every finding, checks and limits: `ACCEPTANCE.md`. Decisions: `DECISIONS.md`, last row V3-R-26.
 - Settled and not to be reopened: hero artwork, covers, How I test, Case Studies, QA Lab, AI workflow, Contact, navigation.
 
 ## Release

@@ -490,8 +490,8 @@ export const pages = {
     title: l('QA Lab', 'مختبر الجودة'),
     searchTitle: l('QA Lab: Selenium, Postman and bug reports', 'مختبر الجودة: Selenium وPostman وتقارير الأخطاء'),
     intro: l(
-      'Find a defect yourself, then see how I test a website and an API. Everything here is personal practice, not employer work.',
-      'اكتشف خللًا بنفسك، ثم شاهد كيف أختبر موقعًا وواجهة API. كل ما هنا تدريب شخصي، وليس عملًا لجهة توظيف.',
+      'Find a defect yourself, then see how I test a website and an API. Everything here is personal practice, not employer work. At work I also did a little API testing with Postman.',
+      'اكتشف خللًا بنفسك، ثم شاهد كيف أختبر موقعًا وواجهة API. كل ما هنا تدريب شخصي، وليس عملًا لجهة توظيف. وفي عملي اختبرت API باستخدام Postman أيضًا، بشكل محدود.',
     ),
     defect: {
       title: l('Can you find the defect?', 'هل تستطيع اكتشاف الخلل؟'),
