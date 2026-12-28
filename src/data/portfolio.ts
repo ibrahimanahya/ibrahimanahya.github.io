@@ -5,7 +5,7 @@
  * - Asset paths, visibility switches and future projects live here.
  *
  * Public boundary: no partner, product or customer names, no production
- * figures, no internal rules, endpoints or ticket keys. Professional stories
+ * figures beyond those already in the public CV, no internal rules, endpoints or ticket keys. Professional stories
  * are anonymized and generalized. See docs/CONTENT-GUIDE.ar.md.
  * Exceptions approved by Ibrahim (docs/redesign/DECISIONS.md):
  * - D-025: the current employer is named in the hero and in experience only,
@@ -33,16 +33,16 @@ export const site = {
   certification: l('ISTQB Certified', 'حاصل على شهادة ISTQB'),
   headline: l('Software QA Engineer · API & Integration Testing', 'مهندس ضمان جودة البرمجيات · اختبار API والتكامل'),
   summary: l(
-    'ISTQB-certified Software QA Engineer experienced in REST API testing, system integration and release validation for multi-tenant B2B SaaS. Led QA for an integration with an external government platform.',
-    'مهندس ضمان جودة برمجيات حاصل على شهادة ISTQB، بخبرة في اختبار REST API وتكامل الأنظمة والتحقق من جاهزية الإصدارات لمنصات SaaS متعددة المستأجرين. قدت ضمان الجودة لمشروع تكامل مع منصة حكومية خارجية.',
+    'ISTQB-certified Software QA Engineer for multi-tenant B2B SaaS: payments, system integration, regression and Arabic/English testing. Tested an integration with an external government platform from end to end. The API and automation projects are personal practice.',
+    'مهندس ضمان جودة برمجيات حاصل على شهادة ISTQB، لمنصات SaaS متعددة المستأجرين: المدفوعات، وتكامل الأنظمة، والاختبار الانحداري، والاختبار بالعربية والإنجليزية. اختبرت التكامل مع منصة حكومية خارجية من البداية للنهاية. مشاريع API والأتمتة تدريب شخصي.',
   ),
   /** Other ways people write the name, for search engines. */
   alsoWritten: ['Ibrahim Nahya', 'ابراهيم نهيا', 'إبراهيم نهيا', 'ibrahimanahya'],
   /** Search result title of the home page: name, role and place. */
   searchTitle: l('Ibrahim Nahya · Software QA Engineer in Amman, Jordan', 'ابراهيم نهيا · مهندس ضمان جودة البرمجيات في عمّان، الأردن'),
   description: l(
-    'ISTQB-certified Software QA Engineer in Amman, Jordan. REST API, integration, regression and Arabic/English testing for B2B SaaS, with eight real case studies.',
-    'مهندس ضمان جودة برمجيات في عمّان، الأردن، حاصل على شهادة ISTQB. اختبار REST API والتكامل والانحدار والتوطين العربي لمنصات B2B SaaS، مع ثماني دراسات حالة حقيقية.',
+    'ISTQB-certified Software QA Engineer in Amman, Jordan. Payments, integration, regression and Arabic/English testing for B2B SaaS, with eight real case studies.',
+    'مهندس ضمان جودة برمجيات في عمّان، الأردن، حاصل على شهادة ISTQB. اختبار المدفوعات والتكامل والانحدار والتوطين العربي لمنصات B2B SaaS، مع ثماني دراسات حالة حقيقية.',
   ),
 };
 
@@ -248,6 +248,8 @@ export const ui = {
   /** Home hero copy (V3-R-21). The headline carries the drawing rule: `should` is underlined with a dashed line, `does` with a solid one. */
   hero: {
     role: l('Software QA Engineer, Amman', 'مهندس ضمان جودة البرمجيات، عمّان'),
+    /** Said once on the site (V3-R-25, FR-12). The number and date are in the CV. */
+    certified: l('ISTQB certified', 'شهادة ISTQB'),
     headline: {
       before: l('I test what software ', 'أختبر ما '),
       should: l('should do', 'يجب أن يفعله'),
@@ -260,7 +262,7 @@ export const ui = {
       'أحوّل المتطلبات إلى سيناريوهات اختبار، وأحقّق حتى يكتمل الدليل، وأعيد اختبار الإصلاح. الذكاء الاصطناعي والأتمتة يجعلانني أسرع، ويبقى الحكم لي.',
     ),
     viewCases: l('View case studies', 'شاهد دراسات الحالة'),
-    getCv: l('Download CV', 'السيرة الذاتية'),
+    getCv: l('Download CV', 'تحميل السيرة الذاتية'),
     /** Full name of the CV link for screen readers. */
     downloadCv: l('Download CV (PDF)', 'تحميل السيرة الذاتية (PDF)'),
   },
@@ -474,8 +476,8 @@ export const pages = {
       'ثماني مشكلات حقيقية من عملي في شركة برمجيات B2B. أُصلحت كلها، ونجح كل إصلاح في إعادة اختباري.',
     ),
     anonNote: l(
-      'Anonymized: no employer, product or customer names, and no internal figures.',
-      'مُجهَّلة: بلا أسماء جهة العمل أو المنتجات أو العملاء، وبلا أرقام داخلية.',
+      'Selected professional investigations, anonymized to protect employer, product and customer identities.',
+      'تحقيقات مختارة من عملي، مُجهَّلة لحماية هوية جهة العمل والمنتجات والعملاء.',
     ),
     description: l(
       'Eight anonymized case studies from my work as a QA engineer: payments, a production issue, integrations, bulk processing, tenant data and localization.',
@@ -488,14 +490,14 @@ export const pages = {
     title: l('QA Lab', 'مختبر الجودة'),
     searchTitle: l('QA Lab: Selenium, Postman and bug reports', 'مختبر الجودة: Selenium وPostman وتقارير الأخطاء'),
     intro: l(
-      'Find a defect yourself, then see how I test a website and an API. Everything here is personal practice, not employer work.',
-      'اكتشف خللًا بنفسك، ثم شاهد كيف أختبر موقعًا وواجهة API. كل ما هنا تدريب شخصي، وليس عملًا لجهة توظيف.',
+      'Find a defect yourself, then see how I test a website and an API. Everything here is personal practice, not employer work. At work I also tested APIs with Postman.',
+      'اكتشف خللًا بنفسك، ثم شاهد كيف أختبر موقعًا وواجهة API. كل ما هنا تدريب شخصي، وليس عملًا لجهة توظيف. وفي عملي اختبرت API أيضًا باستخدام Postman.',
     ),
     defect: {
       title: l('Can you find the defect?', 'هل تستطيع اكتشاف الخلل؟'),
       intro: l(
-        'A chat app showed this when something failed. One part of it would mislead the user. Tap that part.',
-        'عرض تطبيق دردشة هذا عندما فشل شيء ما. جزء واحد منه يضلّل المستخدم. اضغط عليه.',
+        'A chat app showed this when something failed. One part of it would mislead the user. Choose that part.',
+        'عرض تطبيق دردشة هذا عندما فشل شيء ما. جزء واحد منه يضلّل المستخدم. اختره.',
       ),
       icon: l('The green tick', 'علامة الصح الخضراء'),
       message: l('Something went wrong', 'حدث خطأ'),
@@ -1006,9 +1008,9 @@ export const stories: Story[] = [
     area: l('Production issue · Investigation', 'مشكلة في الإنتاج · تحقيق'),
     summary: {
       problem: l('More than 100 document-print requests across several customers hung, some for up to 30 minutes.', 'أكثر من 100 طلب طباعة مستندات لدى عدة عملاء تعلّقت، بعضها حتى 30 دقيقة.'),
-      outcome: l('The fix cut the longest hang from 30 minutes to 5, and requests arriving together no longer crash the service.', 'خفّض الإصلاح أطول تعليق من 30 دقيقة إلى 5، ولم تعد الطلبات المتزامنة تُسقط الخدمة.'),
+      outcome: l('The fix cut the longest hang from 30 minutes to 5 minutes, and requests arriving together no longer crash the service.', 'خفّض الإصلاح أطول تعليق من 30 دقيقة إلى 5 دقائق، ولم تعد الطلبات المتزامنة تُسقط الخدمة.'),
     },
-    result: l('Longest hang: 30 minutes, now 5', 'أطول تعليق: كان 30 دقيقة، وصار 5'),
+    result: l('Longest hang: 30 minutes, now 5 minutes', 'أطول تعليق: كان 30 دقيقة، وصار 5 دقائق'),
     trail: [
       { by: 'me', text: l('Investigated it in production', 'حقّقت فيه على بيئة الإنتاج') },
       fixedByTeam,
@@ -1156,6 +1158,8 @@ export const caseFigures = {
   /** One record, field by field. */
   sync: {
     heads: [l('Expected after a manual sync', 'المتوقع بعد مزامنة يدوية'), l('What a manual sync did', 'ما فعلته المزامنة اليدوية'), l('After the later automatic sync', 'بعد المزامنة التلقائية اللاحقة')],
+    /** Phones: the same columns, short enough for one line beside each value. */
+    shortHeads: [l('Expected', 'المتوقع'), l('Manual sync', 'المزامنة اليدوية'), l('Automatic sync', 'المزامنة التلقائية')],
     record: l('In the record', 'في السجل'),
     rows: [
       { label: l('Status', 'الحالة'), values: [l('Updated', 'محدّثة'), l('Updated', 'محدّثة'), l('Updated', 'محدّثة')], bad: false },
@@ -1425,14 +1429,14 @@ export const aiWorkflow = {
   who: [
     { id: 'ai', name: l('The assistant', 'المساعد'), text: l('Drafts text: questions, test ideas, bug reports. It never runs a test or decides a result.', 'يصوغ النصوص: أسئلة، وأفكار اختبارات، وتقارير أخطاء. لا يشغّل اختبارًا ولا يقرر نتيجة.') },
     { id: 'me', name: l('Me', 'أنا'), text: l('I run the tests, collect the evidence, confirm every result and approve every word that is sent.', 'أنفّذ الاختبارات، وأجمع الأدلة، وأؤكد كل نتيجة، وأوافق على كل كلمة تُرسل.') },
-    { id: 'auto', name: l('Automation', 'الأتمتة'), text: l('Separate from AI. Scripts in my practice projects repeat fixed checks and report pass or fail.', 'منفصلة عن الذكاء الاصطناعي. برامج في مشاريعي التدريبية تعيد فحوصًا ثابتة وتعطي نجاحًا أو فشلًا.') },
+    { id: 'auto', name: l('Automation', 'الأتمتة'), text: l('Scripts repeat fixed checks and report pass or fail: my practice projects, and the payment stress test at work.', 'برامج تعيد فحوصًا ثابتة وتعطي نجاحًا أو فشلًا: في مشاريعي التدريبية، وفي اختبار الضغط للمدفوعات في العمل.') },
   ],
   stepsTitle: l('The full workflow, step by step', 'سير العمل الكامل، خطوة بخطوة'),
   stepLabel: l('Step', 'الخطوة'),
   title: l('AI-assisted QA, with a human in charge', 'اختبار بمساعدة الذكاء الاصطناعي، والقرار للإنسان'),
   intro: l(
-    'Claude and ChatGPT help me draft documentation. They do not run tests, decide results or post anything. Every final decision is mine.',
-    'يساعدني Claude وChatGPT في صياغة الوثائق. لا يشغّلان الاختبارات ولا يقرران النتائج ولا ينشران شيئًا. كل قرار نهائي يعود لي.',
+    'AI assistants help me draft documentation, and helped me write a payment stress test. They do not run tests or decide results. Every final decision is mine.',
+    'يساعدني الذكاء الاصطناعي في صياغة الوثائق، وساعدني في كتابة اختبار ضغط للمدفوعات. لا يشغّل الاختبارات ولا يقرر النتائج. كل قرار نهائي يعود لي.',
   ),
   steps: [
     { ai: l('Lists rules, fields, limits, roles and affected features from the requirement.', 'يستخرج القواعد والحقول والحدود والأدوار والميزات المتأثرة من المتطلب.'), me: l('I check the list against the story and my product knowledge.', 'أراجع القائمة مقابل القصة ومعرفتي بالمنتج.'), title: l('Requirement analysis', 'تحليل المتطلب') },
@@ -1440,7 +1444,7 @@ export const aiWorkflow = {
     { ai: l('Derives test data from the requirement, such as N-1 / N / N+1 boundaries.', 'يشتق بيانات الاختبار من المتطلب، مثل الحدود N-1 / N / N+1.'), me: l('I reject random or vague data and supply real staging records when needed.', 'أرفض البيانات العشوائية أو المبهمة وأوفر سجلات حقيقية من بيئة الاختبار عند الحاجة.'), title: l('Test data', 'بيانات الاختبار') },
     { ai: l('Drafts test cases mapped to requirements and grouped by category.', 'يصوغ حالات اختبار مرتبطة بالمتطلبات ومصنفة حسب الفئة.'), me: l('I remove duplicates, fix expected results and add cases from risk knowledge.', 'أحذف المكرر وأصحح النتائج المتوقعة وأضيف حالات من معرفتي بالمخاطر.'), title: l('Draft and human review', 'المسودة والمراجعة البشرية') },
     { ai: l('Nothing. Execution is manual.', 'لا شيء. التنفيذ يدوي.'), me: l('I run every test in the UI and collect evidence.', 'أنفذ كل اختبار عبر الواجهة وأجمع الأدلة.'), title: l('Manual execution', 'التنفيذ اليدوي') },
-    { ai: l('Classifies results only from the evidence I give. Weak evidence stays Not Run.', 'يصنف النتائج بناءً على الأدلة التي أقدمها فقط. الدليل الضعيف يبقى "لم يُنفَّذ".'), me: l('I confirm every final status.', 'أؤكد كل حالة نهائية.'), title: l('Evidence review', 'مراجعة الأدلة') },
+    { ai: l('Classifies results only from the evidence I give. Weak evidence stays Not Run.', 'يصنف النتائج بناءً على الأدلة التي أقدمها فقط. الدليل الضعيف يبقى «لم يُنفَّذ».'), me: l('I confirm every final status.', 'أؤكد كل حالة نهائية.'), title: l('Evidence review', 'مراجعة الأدلة') },
     { ai: l('Drafts the bug report: bilingual title, steps, expected and actual, severity with a reason.', 'يصوغ تقرير الخلل: عنوان ثنائي اللغة، خطوات، متوقع وفعلي، وخطورة مع السبب.'), me: l('I correct facts, choose the assignee and links.', 'أصحح الوقائع وأختار المسؤول والروابط.'), title: l('Bug draft', 'مسودة الخلل') },
     { ai: l('Creates the Jira issue only after I approve the exact text.', 'لا يُنشئ تذكرة Jira إلا بعد موافقتي على النص بالضبط.'), me: l('I approve, and I write Jira comments myself.', 'أوافق، وأكتب تعليقات Jira بنفسي.'), title: l('Human approval before Jira', 'موافقة بشرية قبل Jira') },
     { ai: l('Drafts retest notes and regression scope.', 'يصوغ ملاحظات إعادة الاختبار ونطاق الاختبار الانحداري.'), me: l('I retest with the same data and close or reopen the issue.', 'أعيد الاختبار بالبيانات نفسها وأغلق التذكرة أو أعيد فتحها.'), title: l('Retest', 'إعادة الاختبار') },
@@ -1449,7 +1453,7 @@ export const aiWorkflow = {
   guardrailsTitle: l('Guardrails', 'ضوابط'),
   guardrails: [
     l('No invented behavior, messages, causes or IDs. Anything unconfirmed is marked as such.', 'لا اختلاق لسلوك أو رسائل أو أسباب أو معرّفات. وكل ما لم يُؤكَّد يُعلَّم بذلك.'),
-    l('No auto-pass: a test is never marked Pass without execution evidence.', 'لا نجاح تلقائي: لا تُعلَّم أي حالة "ناجحة" دون دليل تنفيذ.'),
+    l('No auto-pass: a test is never marked Pass without execution evidence.', 'لا نجاح تلقائي: لا تُعلَّم أي حالة «ناجحة» دون دليل تنفيذ.'),
     l('No unattended execution. Nothing is sent or posted without my go-ahead on the exact content.', 'لا تنفيذ دون إشراف، ولا يُرسل أو يُنشر شيء دون موافقتي على المحتوى بالضبط.'),
     l('Production data stays out of prompts unless a specific defect needs it.', 'تبقى بيانات الإنتاج خارج الطلبات إلا إذا احتاجها خلل محدد.'),
   ],
@@ -1506,8 +1510,13 @@ export const home = {
     say: {
       ready: l('Follow one payment', 'تتبّع دفعة واحدة'),
       running: l('Following the payment', 'أتتبّع الدفعة'),
+      /** What each layer showed (V3-R-25, IR-04): the same sentence while it plays and when its button is pressed. */
+      layers: [
+        l('Interface: payment accepted', 'الواجهة: الدفع مقبول'),
+        l('Logic: service switched off', 'المنطق: الخدمة موقوفة'),
+        l('Defect in the data: credits not added', 'الخلل في البيانات: لم يُضف الرصيد'),
+      ],
       paused: l('Paused', 'متوقف مؤقتًا'),
-      found: l('Found the defect', 'وجدت الخلل'),
       fixed: l('Fixed. My retest passed.', 'أُصلح، ونجحت إعادة اختباري.'),
     },
     note: l('Illustration of a real case, not a live system.', 'رسم توضيحي لحالة حقيقية، وليس نظامًا حيًا.'),

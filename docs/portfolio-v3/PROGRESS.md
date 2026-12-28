@@ -48,10 +48,12 @@
 - 2026-12-18 — Phases 04–11 done, PR #1 merged and deployed on Ibrahim's word.
 - 2026-12-18 — Refinement brief received; Ibrahim approved R1–R6 at once. All six done (see `refinement/PORTFOLIO_V3_REFINEMENT_PLAN.md`).
 
+- 2026-12-28: External review accepted the design. Corrections V3-R-25 are in pull request 13. Closure checks are in `ACCEPTANCE.md`.
+
 ## Blockers
 
-- Ibrahim's review of the refinement, and his word to deploy.
+- Ibrahim's explicit word to merge and deploy.
 
 ## Next action
 
-Ibrahim reviews the preview; on «انشر», merge the refinement PR and run the deploy workflow.
+On Ibrahim's word: merge pull request 13, deploy, smoke test, and record the deployed commit.

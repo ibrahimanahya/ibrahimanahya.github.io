@@ -10,8 +10,8 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { stories, site } from '../src/data/portfolio.ts';
-import { pageMeta, canonicalFor } from '../src/lib/meta.ts';
+import { stories, site, ui } from '../src/data/portfolio.ts';
+import { pageMeta, canonicalFor, notFoundTitle } from '../src/lib/meta.ts';
 import { schemaFor, llmsTxt } from '../src/lib/schema.ts';
 // Written by `vite build --ssr` just before this script runs.
 import { render as renderPage } from '../.ssr/entry-server.js';
@@ -53,6 +53,17 @@ const PRELOAD = {
 const preloadTags = (lang) =>
   PRELOAD[lang].map((f) => `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>`).join('\n    ');
 
+/** The line for visitors without JavaScript, taken from the template and written again for Arabic pages. */
+const note = template.match(/<p style="padding:1rem[^]*?<\/p>/)?.[0];
+if (!note) throw new Error('postbuild: no <noscript> line in the template');
+const NOTE = {
+  en: note,
+  ar: note
+    .replace(`${site.name.en}, ${site.role.en}, ${site.location.en}. Email:`, `${site.name.ar}، ${site.role.ar}، ${site.location.ar}. البريد الإلكتروني:`)
+    .replace('>LinkedIn<', '>لينكدإن<'),
+};
+if (/Email|Amman/.test(NOTE.ar)) throw new Error('postbuild: the Arabic <noscript> line is not translated');
+
 function render(lang, path) {
   const m = pageMeta(lang, path);
   const en = canonicalFor('en', path);
@@ -76,6 +87,7 @@ function render(lang, path) {
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">${JSON.stringify(schemaFor(lang, path)).replace(/</g, '\\u003c')}</script>`)
     .replace('<div id="root"></div>', () => `<div id="root">${renderPage((lang === 'ar' ? '/ar/' : '/') + (path ? `${path}/` : ''))}</div>`);
   if (!html.includes('<h1')) throw new Error(`postbuild: no page text for ${lang} /${path}`);
+  if (lang === 'ar') html = html.replace(NOTE.en, () => NOTE.ar);
   if (lang === 'ar') html = html.replace('content="en_US"', 'content="ar_JO"').replace('content="ar_JO" />\n    <meta name="twitter', 'content="en_US" />\n    <meta name="twitter');
   return html;
 }
@@ -141,7 +153,11 @@ for (const lang of ['en', 'ar']) {
   }
 }
 
-writeFileSync(join(dist, '404.html'), template.replace(/<title>[^<]*<\/title>/, '<title>Page not found · Ibrahim Nahya</title>'));
+// One file answers every unknown address in both languages, so without JavaScript it says it in both.
+const lost = ['en', 'ar']
+  .map((l) => `<div lang="${l}" dir="${l === 'ar' ? 'rtl' : 'ltr'}" style="padding:1rem;font-family:system-ui"><h1>${esc(ui.notFound.title[l])}</h1><p>${esc(ui.notFound.body[l])} <a href="${l === 'ar' ? '/ar/' : '/'}">${esc(ui.notFound.home[l])}</a></p></div>`)
+  .join('');
+writeFileSync(join(dist, '404.html'), template.replace(/<title>[^<]*<\/title>/, `<title>${esc(notFoundTitle('en'))}</title>`).replace(NOTE.en, () => lost + NOTE.en));
 
 const urls = routes
   .filter((p) => !p.includes('/cases/') && !p.includes('/requirements/') && !p.includes('/reports/'))

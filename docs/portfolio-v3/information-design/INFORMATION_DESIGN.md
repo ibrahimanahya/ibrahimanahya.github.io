@@ -124,8 +124,8 @@ The review was of commit 9fe4a96. No new design direction was started.
 | ID-EXT-06, 07 How I test | Creative, content | Four different drawings, one sentence each. Design names the normal path, limits, wrong input, unexpected steps and risk |
 | ID-EXT-08 QA Lab | Usability | Five sections became three. Nothing was removed |
 | ID-EXT-09 AI example | Usability | Five decisions shown at once, the comparison behind one press |
-| ID-EXT-10 covers | Optional creative | Proposal only, not built into the site |
-| ID-EXT-11 skills | Process | Plan in section O. Nothing installed |
+| ID-EXT-10 covers | Optional creative | Closed 2026-12-28 (V3-R-25): the existing covers stay, neither isometric study is used |
+| ID-EXT-11 skills | Process | Process note, not a blocker. Nothing installed. On 2026-12-28 Web Design Guidelines is on the owner's computer only, not in the cloud environment where the site is built |
 
 Page length at 390 px wide, English, in CSS pixels:
 
