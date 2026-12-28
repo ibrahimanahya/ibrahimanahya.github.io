@@ -16,4 +16,4 @@ Open items from the earlier redesign (B-07, B-09, B-10, B-15, B-21, B-22) remain
 | V3-B-10 | Static prerendering with renderToString at build time (proposal in the refinement plan). | Claude | SEO | Medium |
 | V3-B-11 | Optional: trim the Contact services block and the DocuTrail limits line. | Ibrahim | content | Low |
 | V3-B-12 | FR-02: look at the Arabic home headline in Safari on an iPhone. | A person with an iPhone | after release | Medium |
-| V3-B-13 | Header and hero wider than the phone when only the base text size is raised above about 115%. Existed before V3-R-25. | Claude | maintenance | Low |
+| V3-B-13 | Done in V3-R-27: header and hero fit the phone when only the text size is raised, up to 200%. | Claude | done | Low |

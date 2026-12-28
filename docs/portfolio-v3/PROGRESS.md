@@ -57,4 +57,4 @@ None.
 
 ## Next action
 
-Maintenance only. Open items: V3-B-12 and V3-B-13 in `BACKLOG.md`.
+Ibrahim decides on the release of pull request 14 (V3-R-27, checks in `ACCEPTANCE.md`). Then maintenance only. Open item: V3-B-12 in `BACKLOG.md`.

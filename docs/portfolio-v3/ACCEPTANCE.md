@@ -24,10 +24,10 @@ Reviewed version `d27f4cd`; corrections in pull request 13 (V3-R-25, V3-R-26).
 
 ## Checks by hand and by measurement
 
-- Contrast: the 228 elements that axe could not judge were measured from the rendered page, with the text hidden, in both themes and languages at 1440 and 390 px. The lowest is 6.13:1; 4.5:1 is required. The title on the hero card was judged by eye.
+- Contrast: the 228 elements that axe could not judge were measured from the rendered page, with the text hidden, in both themes and languages at 1440 and 390 px. The lowest is 6.13:1; 4.5:1 is required. The title on the hero card was judged by eye then, and is measured below.
 - Keyboard: 316 focus stops on 26 pages at 390 px. Each one is visible and none sits under the header or the back-to-top button.
 - Structure: each page has one main heading, no skipped level, one main area, the right language, and no control without a name. The names that a screen reader receives for the header and the hero were read in both languages.
-- Forced colours: all text and controls remain. The small icon in the Menu button disappears, its word stays.
+- Forced colours: all text and controls remain. The small icon in the Menu button disappeared; fixed in V3-R-27.
 - Reflow: no sideways scrolling at 320 px, which equals 400% zoom of a 1280 px window.
 
 These checks do not prove conformance with WCAG.
@@ -35,4 +35,22 @@ These checks do not prove conformance with WCAG.
 ## Outstanding limitations
 
 - Safari on an iPhone, including FR-02. A real Android phone. A person using VoiceOver, TalkBack or NVDA. Paper from a printer.
-- When the base text size alone is raised above about 115% on a 390 px phone, the English header becomes wider than the screen (Arabic above about 130%). The live version behaves the same. Page zoom is not affected.
+- WebKitGTK, a Linux browser with a Safari-family engine, draws «يفعله فعلًا» higher than the rest of the line. It does so with every font tried, on a page with nothing else, for a run that ends in a joined lam-alef with tanween. The live version does the same. It is not evidence about Safari on an iPhone, so the Arabic type did not change.
+- No screen reader, iPhone or Android phone was available to Claude. What a screen reader receives was read from the browser's accessibility tree only.
+
+## Second round, 2026-12-28 (V3-R-27)
+
+These results are new and belong to the version with V3-R-27, not to the release above.
+
+| Check | Result |
+|---|---|
+| Text at 115, 130, 150 and 200% of the browser setting, 26 pages, 320, 360, 390 and 768 px | 416 states, no sideways scroll, every header control inside the bar. The live version at 200% on 360 px pushes controls out of the bar on every page |
+| Root font size overridden by a style sheet, 150 and 200%, 9 pages, both languages, 320 to 390 px | 108 states fit |
+| Page zoom on a phone, which narrows the page to 180 to 280 px | 6 pages at 5 widths fit |
+| Firefox with a 32 px default font | 32 states fit |
+| WebKitGTK at 100 and 200%, 320, 360 and 390 px | 96 states fit |
+| Title on the hero card ("Buy credits") | Lowest 13.74:1, 4.5:1 required, both themes and languages |
+| Borders, icons and focus rings of controls at rest, hovered and focused, both themes | Lowest focus ring 3.26:1, 3:1 required. Every control has either a border or icon of 3:1 or a text label of 4.5:1 |
+| Teal control on a phone | Reproduced on the live version with the theme button: the hover colour stays after a tap. It was not keyboard focus. Touch screens now ignore hover |
+| Automated tests | 22 unit and 142 browser tests pass, 23 of them new. axe: 104 states, no violation |
+| 12 pages at 1280, 768 and 360 px and normal text size | Compared by pixel with the live version, no difference outside the hero and the header |
