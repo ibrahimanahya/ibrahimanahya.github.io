@@ -50,6 +50,7 @@
 
 - 2026-12-28: External review accepted the design. Corrections V3-R-25 are in pull request 13. Closure checks are in `ACCEPTANCE.md`.
 - 2026-12-28: Merged and deployed on Ibrahim's word: `22b7c2c`. Live smoke test 78 of 78.
+- 2026-12-28: V3-R-27 merged and deployed on Ibrahim's word: `7ec4f1f`. Live smoke test 86 of 86.
 
 ## Blockers
 
@@ -57,4 +58,4 @@ None.
 
 ## Next action
 
-Ibrahim decides on the release of pull request 14 (V3-R-27, checks in `ACCEPTANCE.md`). Then maintenance only. Open item: V3-B-12 in `BACKLOG.md`.
+Maintenance only. Open item: V3-B-12 in `BACKLOG.md`.
